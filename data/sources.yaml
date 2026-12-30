@@ -1,0 +1,27 @@
+- id: wp-rogue
+  title: 'Wikipedia: Rogue (video game)'
+  url: https://en.wikipedia.org/wiki/Rogue_(video_game)
+- id: wp-nethack
+  title: 'Wikipedia: NetHack'
+  url: https://en.wikipedia.org/wiki/NetHack
+- id: wp-spelunky
+  title: 'Wikipedia: Spelunky'
+  url: https://en.wikipedia.org/wiki/Spelunky
+- id: wp-isaac
+  title: 'Wikipedia: The Binding of Isaac (video game)'
+  url: https://en.wikipedia.org/wiki/The_Binding_of_Isaac_(video_game)
+- id: wp-ftl
+  title: 'Wikipedia: FTL: Faster Than Light'
+  url: https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light
+- id: wp-rogue-legacy
+  title: 'Wikipedia: Rogue Legacy'
+  url: https://en.wikipedia.org/wiki/Rogue_Legacy
+- id: wp-slay-the-spire
+  title: 'Wikipedia: Slay the Spire'
+  url: https://en.wikipedia.org/wiki/Slay_the_Spire
+- id: wp-dead-cells
+  title: 'Wikipedia: Dead Cells'
+  url: https://en.wikipedia.org/wiki/Dead_Cells
+- id: wp-hades
+  title: 'Wikipedia: Hades (video game)'
+  url: https://en.wikipedia.org/wiki/Hades_(video_game)

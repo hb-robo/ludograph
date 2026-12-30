@@ -1,0 +1,35 @@
+id: rogue-legacy
+name: Rogue Legacy
+description: Explore a changing castle as successive members of one family.
+releases:
+- id: original
+  date: '2013-06-27'
+historical_genres:
+- roguelite
+- metroidvania
+uses:
+- concept: procedural-generation
+  evidence: secondary
+  source: wp-rogue-legacy
+- concept: persistent-upgrades
+  evidence: secondary
+  source: wp-rogue-legacy
+- concept: heir-succession
+  evidence: secondary
+  source: wp-rogue-legacy
+- concept: run-reset
+  evidence: inferred
+  note: The next heir starts the castle again.
+- concept: platforming
+  evidence: inferred
+  note: Core movement of the game.
+- concept: real-time-combat
+  evidence: inferred
+  note: Enemies act continuously.
+influenced_by:
+- game: demons-souls
+  evidence: secondary
+  source: wp-rogue-legacy
+- game: dark-souls
+  evidence: secondary
+  source: wp-rogue-legacy

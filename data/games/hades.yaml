@@ -1,0 +1,33 @@
+id: hades
+name: Hades
+description: Fight out of the Greek underworld, returning home after each death.
+releases:
+- id: early-access
+  date: 2018-12
+- id: full
+  date: '2020-09-17'
+historical_genres:
+- roguelite
+- action role-playing
+uses:
+- concept: run-reset
+  evidence: secondary
+  source: wp-hades
+- concept: template-assembly
+  evidence: secondary
+  source: wp-hades
+- concept: persistent-upgrades
+  evidence: secondary
+  source: wp-hades
+- concept: pick-one-reward
+  evidence: secondary
+  source: wp-hades
+- concept: real-time-combat
+  evidence: inferred
+  note: Enemies act continuously.
+- concept: branching-route
+  evidence: inferred
+  note: Doors preview the reward in the next room.
+- concept: stacking-item-effects
+  evidence: inferred
+  note: Boons combine during a run.

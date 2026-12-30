@@ -1,0 +1,35 @@
+id: rogue
+name: Rogue
+description: Explore a generated dungeon, drawn in text characters, one turn at a time.
+releases:
+- id: original
+  date: '1980'
+historical_genres:
+- dungeon crawl
+uses:
+- concept: run-reset
+  evidence: secondary
+  source: wp-rogue
+- concept: procedural-generation
+  evidence: secondary
+  source: wp-rogue
+- concept: turn-based-play
+  evidence: secondary
+  source: wp-rogue
+- concept: grid-movement
+  evidence: secondary
+  source: wp-rogue
+- concept: unidentified-items
+  evidence: secondary
+  source: wp-rogue
+influenced_by:
+- game: star-trek-1971
+  evidence: secondary
+  source: wp-rogue
+- game: dungeons-and-dragons
+  evidence: secondary
+  source: wp-rogue
+  note: High fantasy setting.
+- game: colossal-cave-adventure
+  evidence: secondary
+  source: wp-rogue

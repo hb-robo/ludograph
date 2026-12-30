@@ -1,0 +1,32 @@
+id: nethack
+name: NetHack
+description: A fork of Hack with many more items, creatures and interactions between them.
+releases:
+- id: original
+  date: '1987-07-28'
+historical_genres:
+- roguelike
+uses:
+- concept: run-reset
+  evidence: secondary
+  source: wp-nethack
+- concept: procedural-generation
+  evidence: secondary
+  source: wp-nethack
+- concept: turn-based-play
+  evidence: secondary
+  source: wp-nethack
+- concept: grid-movement
+  evidence: secondary
+  source: wp-nethack
+- concept: unidentified-items
+  evidence: secondary
+  source: wp-nethack
+- concept: bones-levels
+  evidence: secondary
+  source: wp-nethack
+influenced_by:
+- game: hack
+  evidence: secondary
+  source: wp-nethack
+  note: NetHack is a fork of Hack.
