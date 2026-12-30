@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#d9d9d9,#3d3d3d);--fill:light-dark(#f2f2f2,#262626);--work:light-dark(#257de0,#338ced);--concept:light-dark(#f47230,#e76624);--maker:light-dark(#00b894,#00a888)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#d9d9d9,#3d3d3d);--fill:light-dark(#f2f2f2,#262626);--work:light-dark(#257de0,#338ced);--concept:light-dark(#f47230,#e76624);--maker:light-dark(#00b894,#00a888);--hot:light-dark(#c2185b,#ff7eb0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -48,6 +48,10 @@ small,.meta{font-size:14px;color:var(--soft)}
 #graph line.influence{stroke:var(--ink);stroke-width:2;stroke-opacity:.85}
 #graph line.variant{stroke-dasharray:4 4;stroke-opacity:.7}
 #graph line.lit{stroke-opacity:1}
+#graph line.influence.lit{stroke:var(--hot);stroke-width:3.5}
+#graph line.touch{stroke:transparent;stroke-width:16;cursor:pointer}
+#graph text.verb{fill:var(--hot);font-weight:600}
+#graph text.verb.quiet{fill:var(--soft);font-weight:400}
 #graph text{font-size:13px;fill:var(--ink);stroke:var(--bg);stroke-width:4px;paint-order:stroke;text-anchor:middle;pointer-events:none}
 #graph .chosen .shape{stroke:var(--ink);stroke-width:4}
 #graph text.named{font-weight:600}
@@ -65,8 +69,8 @@ small,.meta{font-size:14px;color:var(--soft)}
 </header>
 <div id="stage">
   <svg id="graph" aria-hidden="true">
-    <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--ink)"/></marker></defs>
-    <g id="lines"></g><g id="nodes"></g><g id="labels"></g>
+    <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--ink)"/></marker><marker id="hot" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--hot)"/></marker></defs>
+    <g id="lines"></g><g id="touch"></g><g id="nodes"></g><g id="labels"></g><g id="verbs"></g>
   </svg>
   <div id="zoom"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
 </div>
@@ -86,6 +90,14 @@ for (const l of lines) {
   l.a = byId.get(l.from); l.b = byId.get(l.to);
   l.a.lines.push(l); l.b.lines.push(l);
 }
+// What an arrow says, read from the work it leaves to what it points at, and back.
+const says = {influence: ['Drew from', 'Influenced'], adaptation: ['Adapted', 'Adapted by'], quotation: ['Quotes', 'Quoted by']};
+const arrows = lines.filter(l => l.type === 'influence');
+for (const l of arrows) {
+  l.id = `${l.how}-${l.from}--${l.to}`;
+  l.verb = l.how === 'influence' && l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : says[l.how][0].toLowerCase();
+}
+const arrowById = new Map(arrows.map(l => [l.id, l]));
 const other = (l, n) => l.a === n ? l.b : l.a;
 
 // ---- Pieces: sets of nodes with some path between them, largest first.
@@ -146,10 +158,13 @@ const icon = (kind, extra) => kind === 'influence'
   : `<svg width="16" height="16" viewBox="-8 -8 16 16" stroke-width="2" aria-hidden="true">${shape(kind, 5, extra)}</svg>`;
 
 $('lines').innerHTML = lines.map(l =>
-  `<line class="${l.type}"${l.type === 'influence' ? ' marker-end="url(#arrow)"' : ''}/>`).join('');
+  `<line class="${l.type}"/>`).join('');
 $('nodes').innerHTML = nodes.map((n, i) =>
   `<g data-i="${i}"><circle class="hit" r="${Math.max(n.r + 6, 14)}"/>${shape(n.kind, n.r, n.stub ? 'stub' : '')}</g>`).join('');
 $('labels').innerHTML = nodes.map(n => `<text>${esc(n.name)}</text>`).join('');
+$('touch').innerHTML = arrows.map((l, i) => `<line class="touch" data-l="${i}"/>`).join('');
+$('verbs').innerHTML = arrows.map(l => `<text>${esc(l.verb)}</text>`).join('');
+arrows.forEach((l, i) => { l.touch = $('touch').children[i]; l.label = $('verbs').children[i]; });
 lines.forEach((l, i) => l.el = $('lines').children[i]);
 nodes.forEach((n, i) => { n.el = $('nodes').children[i]; n.label = $('labels').children[i]; });
 
@@ -157,8 +172,8 @@ const layers = {influence: true, concept: true, maker: true};
 let view = {x: 0, y: 0, k: 1}, chosen = null, hovered = null, found = null, queued = false;
 const nodeOn = n => n.kind === 'work' || layers[n.kind];
 const lineOn = l => nodeOn(l.a) && nodeOn(l.b) && (l.type !== 'influence' || layers.influence);
-const around = n => new Set([n, ...n.lines.filter(lineOn).map(l => other(l, n))]);
-const measure = () => { for (const n of nodes) n.w = n.label.getComputedTextLength() || n.name.length * 7; };
+const around = n => n.type ? new Set([n.a, n.b]) : new Set([n, ...n.lines.filter(lineOn).map(l => other(l, n))]);
+const measure = () => { for (const n of nodes) n.w = n.label.getComputedTextLength() || n.name.length * 7; for (const l of arrows) l.w = l.label.getComputedTextLength() * 1.06 || l.verb.length * 7; };
 
 function draw() {
   queued = false;
@@ -173,12 +188,17 @@ function draw() {
       n === chosen && 'chosen'].filter(Boolean).join(' '));
   }
   for (const l of lines) {
-    const on = lineOn(l), lit = focus && (l.a === focus || l.b === focus);
+    const on = lineOn(l), lit = focus && (l === focus || l.a === focus || l.b === focus);
+    l.lit = lit;
     l.el.setAttribute('class', `${l.type}${on ? '' : ' off'}${lit ? ' lit' : near ? ' dim' : ''}`);
     const dx = l.b.sx - l.a.sx, dy = l.b.sy - l.a.sy, d = Math.hypot(dx, dy) || 1;
     const gap = l.type === 'influence' ? Math.min(l.b.r * size + 4, d / 2) : 0;
     l.el.setAttribute('x1', l.a.sx); l.el.setAttribute('y1', l.a.sy);
     l.el.setAttribute('x2', l.b.sx - dx / d * gap); l.el.setAttribute('y2', l.b.sy - dy / d * gap);
+    if (!l.touch) continue;
+    l.el.setAttribute('marker-end', `url(#${lit ? 'hot' : 'arrow'})`);
+    l.touch.setAttribute('class', on ? 'touch' : 'off');
+    for (const at of ['x1', 'y1', 'x2', 'y2']) l.touch.setAttribute(at, l.el.getAttribute(at));
   }
   // Labels go to the node in focus first, then its neighbours, then the best
   // connected. Each tries four sides, and is left out if it would cover a label
@@ -203,6 +223,22 @@ function draw() {
     n.label.setAttribute('x', spot.x); n.label.setAttribute('y', spot.y + 4);
   }
   for (const n of nodes) if (!nodeOn(n)) n.label.style.display = 'none';
+  // Arrows in focus say what they mean. With nothing in focus only the unusual
+  // ones do, such as adaptations. Each slides along its line to find a gap.
+  for (const l of arrows) {
+    const wanted = lineOn(l) && (focus ? l.lit : !near && l.how !== 'influence'), w = l.w / 2 + 2;
+    const spots = !wanted ? [] : [.5, .42, .58, .34, .66, .26, .74].map(t => {
+      const x = l.a.sx + (l.b.sx - l.a.sx) * t, y = l.a.sy + (l.b.sy - l.a.sy) * t;
+      return {x, y, l: x - w, r: x + w, t: y - 8, b: y + 8};
+    });
+    const spot = spots.find(s => !taken.some(p => p.l < s.r && p.r > s.l && p.t < s.b && p.b > s.t))
+      || (l === focus ? spots[0] : null);
+    l.label.style.display = spot ? '' : 'none';
+    if (!spot) continue;
+    taken.push(spot);
+    l.label.setAttribute('class', focus ? 'verb' : 'verb quiet');
+    l.label.setAttribute('x', spot.x); l.label.setAttribute('y', spot.y + 4);
+  }
 }
 const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
 
@@ -239,7 +275,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const facts = n => n.kind === 'work' ? [n.medium, n.year].join(', ') : n.kind;
 const row = (n, detail, source) => `<li><button data-go="${n.id}">${icon(n.kind, n.stub ? 'stub' : '')}<span>${esc(n.name)}</span>${detail ? `<small>${esc(detail)}</small>` : ''}</button>${source && /^https?:/.test(source) ? `<a href="${esc(source)}" target="_blank" rel="noopener">Source</a>` : ''}</li>`;
 const list = (title, rows) => rows.length ? `<h3>${title}</h3><ul>${rows.join('')}</ul>` : '';
-const took = l => [l.how !== 'influence' && l.how, l.took.length && `took ${l.took.join(', ').toLowerCase()}`].filter(Boolean).join(', ');
+const took = l => l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : '';
 const mediaOf = set => [...new Set(set.filter(n => n.medium).map(n => n.medium))];
 
 function showNode(n) {
@@ -250,8 +286,9 @@ function showNode(n) {
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${esc(n.name)}</h2><p class="meta">${esc(facts(n))}</p>`
     + (n.text ? `<p>${esc(n.text)}</p>` : '')
     + (n.stub ? '<p class="meta">Nobody has broken this work down yet. It is here because other works point to it.</p>' : '')
-    + list('Drew from', from('influence').map(drew))
-    + list('Influenced', to('influence').map(fed))
+    + Object.entries(says).map(([how, [out, back]]) =>
+        list(out, from('influence').filter(l => l.how === how).map(drew))
+        + list(back, to('influence').filter(l => l.how === how).map(fed))).join('')
     + list('Influenced through their work', (n.reach || []).map(r => row(byId.get(r.to), `via ${r.via}${r.took.length ? ` · took ${r.took.join(', ').toLowerCase()}` : ''}`)))
     + list('Concepts it uses', from('uses').map(l => row(l.b)))
     + list('A kind of', from('variant').map(l => row(l.b)))
@@ -259,6 +296,11 @@ function showNode(n) {
     + list('Works that use it', to('uses').map(l => row(l.a, facts(l.a))))
     + list('Made by', from('made').map(l => row(l.b, l.detail)))
     + list('Made', to('made').map(l => row(l.a, [facts(l.a), l.detail].filter(Boolean).join(' · '))));
+}
+function showArrow(l) {
+  panel.innerHTML = `<button id="home">Whole graph</button><h2>${esc(l.a.name)} ${says[l.how][0].toLowerCase()} ${esc(l.b.name)}</h2>`
+    + `<p>${l.took.length ? `It took ${esc(l.took.join(', ').toLowerCase())}.` : 'The source does not say what was taken, or nobody has recorded it yet.'}</p>`
+    + `<ul>${row(l.a, facts(l.a))}${row(l.b, facts(l.b), l.source)}</ul>`;
 }
 function showStart() {
   const count = k => nodes.filter(n => n.kind === k).length;
@@ -270,7 +312,7 @@ function showStart() {
   const hub = p => p.reduce((a, b) => b.lines.length > a.lines.length ? b : a);
   panel.innerHTML = `<h2>${plural(count('work'), 'work')}, ${plural(count('concept'), 'concept')}, ${plural(count('maker'), 'maker')}</h2>`
     + `<p>${plural(lines.length, 'line')} between them. Click anything to see what it touches, then keep walking.</p>`
-    + `<p class="meta">Arrows point from a work to what it drew from. Dashed lines join a concept to the broader one above it. Hollow circles are works nobody has broken down yet.</p>`
+    + `<p class="meta">Arrows point from a work to what it drew from or adapted, and you can click them too. Dashed lines join a concept to the broader one above it. Hollow circles are works nobody has broken down yet.</p>`
     + list('Concepts that cross media', bridges.map(([n, m]) => row(n, m.join(', '))))
     + list(pieces.length === 1 ? 'Best connected' : `${pieces.length} separate pieces, by their best-connected node`,
         pieces.map(p => row(hub(p), `${plural(p.length, 'node')} · ${mediaOf(p).join(', ') || 'no works'}`)));
@@ -289,11 +331,15 @@ function setLayer(name, on) {
   document.querySelector(`[data-layer=${name}]`).setAttribute('aria-pressed', on);
 }
 function arrive() {
-  chosen = byId.get(location.hash.slice(1)) || null;
+  const id = location.hash.slice(1);
+  chosen = byId.get(id) || arrowById.get(id) || null;
   hovered = found = null;
   search.value = '';
-  if (chosen && chosen.kind !== 'work') setLayer(chosen.kind, true);
-  chosen ? showNode(chosen) : showStart();
+  if (chosen?.type) {
+    setLayer('influence', true);
+    if (chosen.b.kind === 'maker') setLayer('maker', true);
+  } else if (chosen && chosen.kind !== 'work') setLayer(chosen.kind, true);
+  !chosen ? showStart() : chosen.type ? showArrow(chosen) : showNode(chosen);
   panel.scrollTop = 0;
   moveTo(frame());
 }
@@ -321,14 +367,17 @@ $('layers').addEventListener('click', e => {
   const name = e.target.closest('button')?.dataset.layer;
   if (!name) return;
   setLayer(name, !layers[name]);
-  if (chosen && !nodeOn(chosen)) go(''); else redraw();
+  if (chosen && !(chosen.type ? lineOn(chosen) : nodeOn(chosen))) go(''); else redraw();
 });
 $('in').onclick = () => zoomBy(1.4);
 $('out').onclick = () => zoomBy(1 / 1.4);
 $('fit').onclick = () => moveTo(frame());
 
 // ---- Pointer: drag a node or the background, pinch or scroll to zoom.
-const nodeAt = e => { const g = e.target.closest('g[data-i]'); return g && nodes[g.dataset.i]; };
+const nodeAt = e => {
+  const hit = e.target.closest('[data-i],[data-l]');
+  return hit && (hit.dataset.l ? arrows[hit.dataset.l] : nodes[hit.dataset.i]);
+};
 const touches = new Map();
 let grabbed = null, moved = 0;
 svg.addEventListener('wheel', e => {
@@ -358,7 +407,7 @@ svg.addEventListener('pointermove', e => {
     moved = 99;
   } else if (moved > 4) {
     cancelAnimationFrame(flight);
-    if (grabbed) { grabbed.x += dx / view.k; grabbed.y += dy / view.k; }
+    if (grabbed && !grabbed.type) { grabbed.x += dx / view.k; grabbed.y += dy / view.k; }
     else view = {...view, x: view.x + dx, y: view.y + dy};
     redraw();
   }
@@ -381,7 +430,7 @@ arrive();
 cancelAnimationFrame(flight);
 view = frame();
 draw();
-document.fonts?.ready.then(() => { for (const n of nodes) n.label.style.display = ''; measure(); redraw(); });
+document.fonts?.ready.then(() => { for (const n of [...nodes, ...arrows]) n.label.style.display = ''; measure(); redraw(); });
 const resized = new ResizeObserver(() => { cancelAnimationFrame(flight); view = frame(); redraw(); });
 resized.observe(svg);
 }

@@ -117,7 +117,7 @@ uv run pytest
 The nine roguelikes in `data/` are an example to exercise the schema, tagged by one contributor from Wikipedia. They are not a finding about the genre. The other works are there to show that each medium fits. Most have a single concept, so their similarity scores mean little: two works that share their only concept score 1.00.
 
 ## the plain graph
-The records keep the evidence, and `ludograph view` works out a simple graph from it: works, concepts and makers, with one line per claim. An influence is one arrow from a work to what it drew from, however much evidence sits behind it. The page is a single file that opens in any browser. Click a node to see what it touches, and use Back to retrace your steps.
+The records keep the evidence, and `ludograph view` works out a simple graph from it: works, concepts and makers, with one line per claim. An influence is one arrow from a work to what it drew from, however much evidence sits behind it. The page is a single file that opens in any browser. Click a node to see what it touches, or an arrow to see what it claims, and use Back to retrace your steps.
 
 ## project goals
 - [x] design a graph ontology for representing the medium of games (first version)
