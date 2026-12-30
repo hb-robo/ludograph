@@ -2,6 +2,8 @@ id: meanwhile
 name: Meanwhile
 medium: comics
 description: A comic whose panels fork, with tabs that lead to the page the reader picks.
+makers:
+- maker: jason-shiga
 versions:
 - id: original
   date: '2010'

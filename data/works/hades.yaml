@@ -2,6 +2,8 @@ id: hades
 name: Hades
 medium: game
 description: Fight out of the Greek underworld, returning home after each death.
+makers:
+- maker: supergiant-games
 versions:
 - id: early-access
   date: 2018-12

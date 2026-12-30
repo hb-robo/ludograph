@@ -2,6 +2,8 @@ id: metastaseis
 name: Metastaseis
 medium: music
 description: An orchestral piece built from masses of overlapping string glissandi.
+makers:
+- maker: iannis-xenakis
 versions:
 - id: original
   date: 1953/1954

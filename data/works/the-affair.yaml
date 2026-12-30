@@ -2,6 +2,11 @@ id: the-affair
 name: The Affair
 medium: television
 description: An affair remembered differently by the people in it.
+makers:
+- maker: sarah-treem
+  role: creator
+- maker: hagai-levi
+  role: creator
 versions:
 - id: original
   date: '2014-10-12'

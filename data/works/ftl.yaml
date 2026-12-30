@@ -2,6 +2,8 @@ id: ftl
 name: 'FTL: Faster Than Light'
 medium: game
 description: Command a spaceship and its crew across generated sectors.
+makers:
+- maker: subset-games
 versions:
 - id: original
   date: '2012-09-14'
@@ -34,6 +36,9 @@ influenced_by:
   evidence: secondary
   source: wp-ftl
 - work: star-wars-x-wing
-  concept: power-routing
   evidence: secondary
   source: wp-ftl
+  elements:
+  - concept: power-routing
+    evidence: secondary
+    source: wp-ftl

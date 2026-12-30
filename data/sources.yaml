@@ -64,3 +64,6 @@
 - id: wp-demoiselles
   title: "Wikipedia: Les Demoiselles d'Avignon"
   url: https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon
+- id: wp-monument-valley
+  title: 'Wikipedia: Monument Valley (video game)'
+  url: https://en.wikipedia.org/wiki/Monument_Valley_(video_game)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from .schema import Concept, Medium, Source, Work, date_bounds
+from .schema import Concept, Evidence, Maker, Medium, Source, Work, date_bounds
 
 
 class DataError(Exception):
@@ -19,6 +19,7 @@ class Graph:
     works: dict[str, Work]
     concepts: dict[str, Concept]
     sources: dict[str, Source]
+    makers: dict[str, Maker]
 
     def ancestors(self, concept_id: str) -> list[str]:
         """The concept followed by everything it is a variant of."""
@@ -145,19 +146,29 @@ def problems(graph: Graph) -> list[str]:
         used = Counter(u.concept for u in work.uses)
         found += [f"{where}: uses '{c}' twice" for c, n in used.items() if n > 1]
 
-        for claim in [*work.uses, *work.influenced_by]:
-            if claim.concept is not None and claim.concept not in graph.concepts:
+        found += [f"{where}: unknown maker '{c.maker}'"
+                  for c in work.makers if c.maker not in graph.makers]
+        for claim in work.uses:
+            if claim.concept not in graph.concepts:
                 found.append(f"{where}: unknown concept '{claim.concept}'")
-            elif claim.concept is not None and not (
-                graph.concepts[claim.concept].applies_to(work.medium)
-            ):
+            elif not graph.concepts[claim.concept].applies_to(work.medium):
                 found.append(f"{where}: '{claim.concept}' does not apply to {work.medium}")
+        elements = [e for i in work.influenced_by for e in i.elements]
+        for claim in [*work.uses, *work.influenced_by, *elements]:
             if claim.source is not None and claim.source not in graph.sources:
                 found.append(f"{where}: unknown source '{claim.source}'")
+        for claim in [*work.uses, *work.influenced_by]:
             if claim.since is not None and claim.since not in versions:
                 found.append(f"{where}: unknown version '{claim.since}'")
 
+        links = Counter((i.target, i.kind) for i in work.influenced_by)
+        found += [f"{where}: lists '{t}' twice, put the elements under one link"
+                  for (t, _), n in links.items() if n > 1]
         for claim in work.influenced_by:
+            if claim.maker is not None:
+                if claim.maker not in graph.makers:
+                    found.append(f"{where}: influenced by unknown maker '{claim.maker}'")
+                continue
             target = graph.works.get(claim.work)
             if target is None:
                 found.append(f"{where}: influenced by unknown work '{claim.work}'")
@@ -167,6 +178,28 @@ def problems(graph: Graph) -> list[str]:
             when = versions.get(claim.since, work.versions[0].date)
             if _is_after(target.versions[0].date, when):
                 found.append(f"{where}: '{target.id}' is later, so it cannot be an influence")
+
+    # Following variant_of is only safe once every concept is known to exist.
+    return found or _element_problems(graph)
+
+
+def _element_problems(graph: Graph) -> list[str]:
+    """What an influence passed on has to be in the work, and for a guess, in the origin."""
+    found = []
+    for work in graph.works.values():
+        for link in work.influenced_by:
+            origins = [link.work] if link.work else [
+                w.id for w in graph.works.values()
+                if w.id != work.id and link.maker in {c.maker for c in w.makers}
+                and not _is_after(w.versions[0].date, work.versions[-1].date)
+            ]
+            passed_on = {c for origin in origins for c in graph.concepts_of(origin)}
+            for element in link.elements:
+                where = f"work {work.id}: element '{element.concept}' from '{link.target}'"
+                if element.concept not in graph.concepts_of(work.id):
+                    found.append(f"{where} is not in this work's own 'uses'")
+                elif element.evidence is Evidence.INFERRED and element.concept not in passed_on:
+                    found.append(f"{where} is inferred, so tag it there too or cite a source")
     return found
 
 
@@ -196,6 +229,7 @@ def load(root: Path) -> Graph:
         works=_index(works, "work"),
         concepts=_index(records(root / "concepts.yaml", Concept), "concept"),
         sources=_index(records(root / "sources.yaml", Source), "source"),
+        makers=_index(records(root / "makers.yaml", Maker), "maker"),
     )
     if found := problems(graph):
         raise DataError("\n".join(found))

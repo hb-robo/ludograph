@@ -127,6 +127,8 @@
 - id: opening-of-the-fifth-seal
   name: Opening of the Fifth Seal
   medium: painting
+  makers:
+  - maker: el-greco
   versions:
   - id: original
     date: 1608/1614

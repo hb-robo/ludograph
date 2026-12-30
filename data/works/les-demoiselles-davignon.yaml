@@ -2,6 +2,8 @@ id: les-demoiselles-davignon
 name: Les Demoiselles d'Avignon
 medium: painting
 description: Five figures in a flattened space, one drawn from two angles at once.
+makers:
+- maker: pablo-picasso
 versions:
 - id: original
   date: '1907'

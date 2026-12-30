@@ -20,6 +20,9 @@ CREATE TABLE work    (id TEXT PRIMARY KEY, name TEXT NOT NULL, medium TEXT NOT N
 CREATE TABLE version (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
                       date TEXT NOT NULL, earliest INTEGER NOT NULL,
                       latest INTEGER NOT NULL, PRIMARY KEY (work, id));
+CREATE TABLE maker   (id TEXT PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE made_by (work TEXT NOT NULL REFERENCES work,
+                      maker TEXT NOT NULL REFERENCES maker, role TEXT);
 CREATE TABLE uses    (work TEXT NOT NULL REFERENCES work,
                       concept TEXT NOT NULL REFERENCES concept,
                       since TEXT NOT NULL, evidence TEXT NOT NULL,
@@ -27,31 +30,43 @@ CREATE TABLE uses    (work TEXT NOT NULL REFERENCES work,
                       PRIMARY KEY (work, concept),
                       FOREIGN KEY (work, since) REFERENCES version (work, id));
 CREATE TABLE influenced_by (
+                      id INTEGER PRIMARY KEY,
                       work TEXT NOT NULL REFERENCES work,
-                      influence TEXT NOT NULL REFERENCES work,
+                      influence TEXT REFERENCES work,
+                      influence_maker TEXT REFERENCES maker,
                       kind TEXT NOT NULL,
-                      concept TEXT REFERENCES concept,
                       since TEXT NOT NULL, evidence TEXT NOT NULL,
                       source TEXT NOT NULL REFERENCES source, note TEXT,
-                      FOREIGN KEY (work, since) REFERENCES version (work, id));
+                      FOREIGN KEY (work, since) REFERENCES version (work, id),
+                      CHECK ((influence IS NULL) <> (influence_maker IS NULL)));
+CREATE TABLE influence_element (
+                      link INTEGER NOT NULL REFERENCES influenced_by,
+                      concept TEXT NOT NULL REFERENCES concept,
+                      evidence TEXT NOT NULL, source TEXT REFERENCES source, note TEXT);
+CREATE INDEX influence_element_link ON influence_element (link);
 CREATE INDEX uses_concept ON uses (concept);
 CREATE INDEX influenced_by_work ON influenced_by (work);
 CREATE INDEX influenced_by_influence ON influenced_by (influence);
 """
 
+# A maker ends the trail: being influenced by a person does not say by which works.
 # UNION (not UNION ALL) drops repeats, so this stops even if the data has a cycle.
 LINEAGE = """
 WITH RECURSIVE ancestor(id) AS (
-    SELECT influence FROM influenced_by WHERE work = :work
+    SELECT influence FROM influenced_by WHERE work = :work AND influence IS NOT NULL
     UNION
     SELECT i.influence FROM influenced_by i JOIN ancestor a ON i.work = a.id
+    WHERE i.influence IS NOT NULL
 )
-SELECT child.name, parent.name, parent.medium, parent.date, i.kind, c.name, i.evidence, s.url
+SELECT child.name, coalesce(parent.name, m.name), parent.medium, parent.date, i.kind,
+       (SELECT group_concat(lower(c.name) || iif(e.evidence = 'inferred', ' (inferred)', ''), ', ')
+        FROM influence_element e JOIN concept c ON c.id = e.concept WHERE e.link = i.id),
+       i.evidence, s.url
 FROM influenced_by i
 JOIN work child  ON child.id = i.work
-JOIN work parent ON parent.id = i.influence
+LEFT JOIN work parent ON parent.id = i.influence
+LEFT JOIN maker m ON m.id = i.influence_maker
 JOIN source s    ON s.id = i.source
-LEFT JOIN concept c ON c.id = i.concept
 WHERE i.work = :work OR i.work IN (SELECT id FROM ancestor)
 ORDER BY child.earliest DESC, child.id, parent.earliest DESC, parent.id
 """
@@ -76,13 +91,20 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
         db.executemany("INSERT INTO version VALUES (?,?,?,?,?)",
                        [(w.id, v.id, v.date, *date_bounds(v.date))
                         for w in works for v in w.versions])
+        db.executemany("INSERT INTO maker VALUES (?,?)",
+                       [(m.id, m.name) for m in graph.makers.values()])
+        db.executemany("INSERT INTO made_by VALUES (?,?,?)",
+                       [(w.id, c.maker, c.role) for w in works for c in w.makers])
         db.executemany("INSERT INTO uses VALUES (?,?,?,?,?,?)",
                        [(w.id, u.concept, u.since or w.versions[0].id, u.evidence, u.source, u.note)
                         for w in works for u in w.uses])
-        db.executemany("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?,?)",
-                       [(w.id, i.work, i.kind, i.concept, i.since or w.versions[0].id,
-                         i.evidence, i.source, i.note)
-                        for w in works for i in w.influenced_by])
+        links = list(enumerate((w, i) for w in works for i in w.influenced_by))
+        db.executemany("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?,?,?)",
+                       [(n, w.id, i.work, i.maker, i.kind, i.since or w.versions[0].id,
+                         i.evidence, i.source, i.note) for n, (w, i) in links])
+        db.executemany("INSERT INTO influence_element VALUES (?,?,?,?,?)",
+                       [(n, e.concept, e.evidence, e.source, e.note)
+                        for n, (_, i) in links for e in i.elements])
 
 
 def build(graph: Graph, path: Path) -> None:

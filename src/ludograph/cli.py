@@ -36,7 +36,7 @@ def main() -> None:
         if args.command == "check":
             stubs = sum(g.stub for g in graph.works.values())
             print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "
-                  f"{len(graph.concepts)} concepts")
+                  f"{len(graph.makers)} makers, {len(graph.concepts)} concepts")
             for group in graph.merge_candidates():
                 print(f"not yet told apart by any work: {', '.join(group)}")
             for concept, medium in graph.single_medium_concepts():
@@ -50,9 +50,11 @@ def main() -> None:
                 label = f"{work.name} ({work.medium})"
                 print(f"{score:.2f}  {label:<44} {', '.join(sorted(shared))}")
         elif args.command == "lineage":
-            for child, parent, medium, date, kind, concept, evidence, url in db.lineage(graph, args.work):
-                via = f" for {concept.lower()}" if concept else ""
-                print(f"{child} <- {parent} ({medium}, {years(date)}){via} [{kind}, {evidence}] {url}")
+            for row in db.lineage(graph, args.work):
+                child, parent, medium, date, kind, elements, evidence, url = row
+                what = f"{medium}, {years(date)}" if medium else "maker"
+                via = f" for {elements}" if elements else ""
+                print(f"{child} <- {parent} ({what}){via} [{kind}, {evidence}] {url}")
     except DataError as error:
         sys.exit(str(error))
 

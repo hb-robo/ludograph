@@ -2,6 +2,8 @@ id: dead-cells
 name: Dead Cells
 medium: game
 description: Fight through a changing castle with weapons found on the way.
+makers:
+- maker: motion-twin
 versions:
 - id: early-access
   date: '2017-05-10'

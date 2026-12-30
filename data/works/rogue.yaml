@@ -2,6 +2,10 @@ id: rogue
 name: Rogue
 medium: game
 description: Explore a generated dungeon, drawn in text characters, one turn at a time.
+makers:
+- maker: michael-toy
+- maker: glenn-wichman
+- maker: ken-arnold
 versions:
 - id: original
   date: '1980'

@@ -92,13 +92,39 @@ class InfluenceKind(StrEnum):
     QUOTATION = "quotation"  # contains a recognisable piece of it: sample, collage
 
 
-class Influence(Claim):
-    """Work -> earlier Work, in any medium. Never inferred from shared concepts."""
+class Element(Claim):
+    """One concept that an influence passed on.
 
-    work: Id
+    It rests on the link it sits under, so unlike the link it can be inferred.
+    """
+
+    concept: Id
+
+
+class Influence(Claim):
+    """Work -> earlier Work or Maker, in any medium. Never inferred from shared concepts.
+
+    "My film is inspired by that book" is complete without saying what was taken.
+    `elements` adds that, each with evidence of its own.
+    """
+
+    work: Id | None = None
+    maker: Id | None = None  # when the source names a person, not a work
     kind: InfluenceKind = InfluenceKind.INFLUENCE
-    concept: Id | None = None  # what was borrowed, when the source says
     since: Id | None = None
+    elements: list[Element] = []
+
+    @property
+    def target(self) -> str:
+        return self.work or self.maker
+
+    @model_validator(mode="after")
+    def one_target(self):
+        if (self.work is None) == (self.maker is None):
+            raise ValueError("influence needs either a work or a maker")
+        if self.maker is not None and self.kind is not InfluenceKind.INFLUENCE:
+            raise ValueError(f"'{self.kind}' needs a work, not a maker")
+        return self
 
     @model_validator(mode="after")
     def never_inferred(self):
@@ -114,11 +140,24 @@ class Version(Record):
     date: PartialDate
 
 
+class Maker(Record):
+    """A person, group or studio."""
+
+    id: Id
+    name: str
+
+
+class Credit(Record):
+    maker: Id
+    role: str | None = None
+
+
 class Work(Record):
     id: Id
     name: str
     medium: Medium
     description: str | None = None
+    makers: list[Credit] = []
     versions: list[Version] = Field(min_length=1)  # oldest first
     # A stub is only here to be pointed at. It has no concepts yet, so it is
     # left out of similarity.

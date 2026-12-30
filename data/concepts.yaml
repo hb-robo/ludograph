@@ -110,3 +110,7 @@
   media: [architecture, dance, music, sculpture]
   definition: Many straight lines, each at a slightly different angle, together form a curved
     surface.
+- id: impossible-geometry
+  name: Impossible geometry
+  media: [comics, film, game, painting, photography, sculpture]
+  definition: A space that looks consistent in the image but could not exist in three dimensions.

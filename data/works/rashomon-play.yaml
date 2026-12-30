@@ -2,6 +2,9 @@ id: rashomon-play
 name: Rashomon (play)
 medium: theatre
 description: A Broadway staging of the Rashomon stories.
+makers:
+- maker: fay-kanin
+- maker: michael-kanin
 versions:
 - id: original
   date: 1959-01
@@ -19,3 +22,6 @@ influenced_by:
   evidence: secondary
   source: wp-rashomon-play
   note: The script stays close to the film.
+  elements:
+  - concept: conflicting-accounts
+    evidence: inferred

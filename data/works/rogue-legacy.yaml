@@ -2,6 +2,8 @@ id: rogue-legacy
 name: Rogue Legacy
 medium: game
 description: Explore a changing castle as successive members of one family.
+makers:
+- maker: cellar-door-games
 versions:
 - id: original
   date: '2013-06-27'

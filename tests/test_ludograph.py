@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from ludograph import db
 from ludograph.cli import years
 from ludograph.graph import Graph, load, problems
-from ludograph.schema import Concept, Influence, Medium, Uses, Work
+from ludograph.schema import Concept, Influence, Maker, Medium, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -22,8 +22,9 @@ def work(id, *concepts, date="2000", medium="game", **fields):
                 uses=uses, **fields)
 
 
-def graph(works, concepts):
-    return Graph({g.id: g for g in works}, {c.id: c for c in concepts}, {"s": None})
+def graph(works, concepts, makers=()):
+    return Graph({g.id: g for g in works}, {c.id: c for c in concepts}, {"s": None},
+                 {m: Maker(id=m, name=m) for m in makers})
 
 
 def influence(target, **fields):
@@ -171,3 +172,55 @@ def test_dates_are_shown_as_years():
 
 def test_seed_covers_every_medium():
     assert {w.medium for w in load(DATA).works.values() if not w.stub} == set(Medium)
+
+
+GUESS = [{"concept": "x", "evidence": "inferred"}]
+
+
+def test_a_sourced_link_stands_without_elements():
+    a = work("a", "x", date="2001", influenced_by=[influence("b")])
+    assert problems(graph([a, work("b", "y")], [concept("x"), concept("y")])) == []
+
+
+def test_an_inferred_element_must_be_in_both_works():
+    def found(a_uses, b_uses):
+        a = work("a", a_uses, date="2001", influenced_by=[influence("b", elements=GUESS)])
+        return problems(graph([a, work("b", b_uses)], [concept("x"), concept("y")]))
+
+    assert found("x", "x") == []
+    assert "own 'uses'" in found("y", "x")[0]
+    assert "tag it there too" in found("x", "y")[0]
+
+
+def test_a_sourced_element_does_not_wait_for_the_origin_to_be_tagged():
+    cited = [{"concept": "x", "evidence": "creator", "source": "s"}]
+    a = work("a", "x", date="2001", influenced_by=[influence("b", elements=cited)])
+    assert problems(graph([a, work("b", stub=True)], [concept("x")])) == []
+
+
+def test_one_link_per_origin():
+    a = work("a", "x", date="2001", influenced_by=[influence("b"), influence("b")])
+    assert "twice" in problems(graph([a, work("b", "x")], [concept("x")]))[0]
+
+
+def test_influence_has_exactly_one_target():
+    link = {"evidence": "secondary", "source": "s"}
+    for target in ({}, {"work": "a", "maker": "m"}, {"maker": "m", "kind": "adaptation"}):
+        with pytest.raises(ValidationError):
+            Influence(**link, **target)
+
+
+def test_an_element_from_a_maker_must_be_in_an_earlier_work_of_theirs():
+    def found(date):
+        link = Influence(maker="m", evidence="secondary", source="s", elements=GUESS)
+        b = work("b", "x", date=date, makers=[{"maker": "m"}])
+        return problems(graph([work("a", "x", date="2000", influenced_by=[link]), b],
+                              [concept("x")], ["m"]))
+
+    assert found("1990") == []
+    assert "tag it there too" in found("2010")[0]
+
+
+def test_a_maker_ends_the_lineage():
+    rows = db.lineage(load(DATA), "monument-valley")
+    assert [(r[1], r[2]) for r in rows] == [("M. C. Escher", None)]

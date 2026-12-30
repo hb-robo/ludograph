@@ -2,6 +2,8 @@ id: 3-standard-stoppages
 name: 3 Standard Stoppages
 medium: sculpture
 description: Three threads fixed in the curves they fell into, with templates cut to match.
+makers:
+- maker: marcel-duchamp
 versions:
 - id: original
   date: 1913/1914

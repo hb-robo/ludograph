@@ -2,6 +2,8 @@ id: hundred-thousand-billion-poems
 name: A Hundred Thousand Billion Poems
 medium: literature
 description: Ten sonnets cut into strips, so any line can replace its counterparts.
+makers:
+- maker: raymond-queneau
 versions:
 - id: original
   date: '1961'

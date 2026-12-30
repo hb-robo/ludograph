@@ -2,6 +2,8 @@ id: music-of-changes
 name: Music of Changes
 medium: music
 description: A solo piano piece composed by consulting the I Ching.
+makers:
+- maker: john-cage
 versions:
 - id: original
   date: '1951'

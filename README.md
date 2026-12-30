@@ -9,6 +9,8 @@ An open-source graph database that rips games and other art into tiny pieces, so
     - Two works in the same medium are weighed against that medium alone, so adding films never changes how games compare.
 - Using an idea and being influenced by a work are different claims
     - Two makers can reach the same idea independently, so influence always needs a source and is never inferred from overlap.
+    - "My film is inspired by that book" is a whole claim. It doesn't have to say what was taken.
+    - That sourced link then justifies claims about specific `elements`, which contributors can infer. An inferred element has to be tagged in both works.
 - Academic citation-esque system for relations between works
     - A work points to its influences, and never forward in time
     - Every claim says what kind of evidence it rests on: `creator`, `secondary` or `inferred`
@@ -28,6 +30,19 @@ Every work has one `medium`: architecture, comics, dance, film, game, literature
 - **`influenced_by` has a `kind`:** `influence` (the default), `adaptation` (retells or remakes it) or `quotation` (contains a piece of it, like a sample).
 - **Dates can be ranges or BCE:** `1508/1512`, or `'-0799/-0700'` for roughly the 8th century BCE. Year 0 is 1 BCE, as in ISO 8601.
 
+## recording an influence
+```yaml
+influenced_by:
+- work: rashomon            # or `maker: akira-kurosawa`, if that is all the source says
+  kind: adaptation
+  evidence: secondary       # the link itself always needs a source
+  source: wp-rashomon-play
+  elements:                 # optional: what was taken
+  - concept: conflicting-accounts
+    evidence: inferred      # allowed here, because the link above is sourced
+```
+`lineage` marks inferred elements, and stops at a maker because their name alone doesn't say which works mattered.
+
 ## how it works
 The YAML in `data/` is the source of truth. Python validates it and compiles it to SQLite, which can be deleted and rebuilt at any time.
 
@@ -35,6 +50,7 @@ The YAML in `data/` is the source of truth. Python validates it and compiles it 
 | --- | --- |
 | `data/works/*.yaml` | One work per file: medium, versions, concepts used, influences |
 | `data/stubs.yaml` | Works that others point to but nobody has broken down yet |
+| `data/makers.yaml` | People, groups and studios, credited by works or named as influences |
 | `data/concepts.yaml` | Concepts, their definitions and the media they apply to; `variant_of` makes a hierarchy |
 | `data/sources.yaml` | What the claims cite |
 | `src/ludograph/schema.py` | The ontology |
@@ -49,7 +65,7 @@ uv run ludograph build                    # write build/ludograph.db
 uv run pytest
 ```
 
-The nine roguelikes in `data/` are an example to exercise the schema, tagged by one contributor from Wikipedia. They are not a finding about the genre. The thirteen works in other media are there to show that each medium fits. Most have a single concept, so their similarity scores mean little: two works that share their only concept score 1.00.
+The nine roguelikes in `data/` are an example to exercise the schema, tagged by one contributor from Wikipedia. They are not a finding about the genre. The other works are there to show that each medium fits. Most have a single concept, so their similarity scores mean little: two works that share their only concept score 1.00.
 
 ## project goals
 - [x] design a graph ontology for representing the medium of games (first version)
@@ -57,7 +73,7 @@ The nine roguelikes in `data/` are an example to exercise the schema, tagged by 
 - [ ] test it: two people tag the same ~50 games separately, and we measure how often they agree
 - [ ] repeat that across media, where concepts are more abstract and harder to agree on
 - [ ] model games within games: modes, minigames and disjoint gameplay styles, treated like a compilation. The same goes for tracks, episodes and chapters
-- [ ] add makers, series, characters and tools
+- [ ] add series, characters and tools
 - [ ] create a suitable web interface for browsing and querying the database
 - [ ] open up contributions (pull requests against `data/` work today)
 - [ ] make the contents accessible through an API
