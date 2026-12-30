@@ -11,6 +11,6 @@ versions:
   date: 1953/1954
 uses:
 - concept: ruled-surface
-  evidence: secondary
+  evidence: reported
   source: wp-metastaseis
   note: The string glissandi.

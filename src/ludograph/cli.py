@@ -4,7 +4,7 @@ from pathlib import Path
 
 from . import db
 from .graph import DataError, load
-from .schema import Medium
+from .schema import Evidence, Medium
 
 
 def years(date: str) -> str:
@@ -27,6 +27,11 @@ def main() -> None:
         if name == "neighbors":
             command.add_argument("--medium", type=Medium, choices=list(Medium),
                                  metavar="MEDIUM", help="only compare with this medium")
+        else:
+            grades = Evidence.REPORTED.at_least()  # an influence is never inferred
+            command.add_argument("--evidence", type=Evidence, choices=grades,
+                                 default=Evidence.REPORTED, metavar="GRADE",
+                                 help="weakest grade to follow: maker, team or reported")
     commands.add_parser("maker", help="what someone made, and what it influenced"
                         ).add_argument("maker")
     args = parser.parse_args()
@@ -54,7 +59,7 @@ def main() -> None:
                 label = f"{work.name} ({work.medium})"
                 print(f"{score:.2f}  {label:<44} {', '.join(sorted(shared))}")
         elif args.command == "lineage":
-            for row in db.lineage(graph, args.work):
+            for row in db.lineage(graph, args.work, args.evidence):
                 child, parent, medium, date, kind, elements, evidence, url = row
                 what = f"{medium}, {years(date)}" if medium else "maker"
                 via = f" for {elements}" if elements else ""

@@ -11,5 +11,6 @@ versions:
   date: '1953-03-24'
 uses:
 - concept: chance-determined-form
-  evidence: secondary
+  evidence: maker
+  said_by: merce-cunningham
   source: mct-suite-by-chance

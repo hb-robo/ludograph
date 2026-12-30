@@ -13,28 +13,28 @@ historical_genres:
 - dungeon crawl
 uses:
 - concept: run-reset
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 - concept: procedural-generation
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 - concept: turn-based-play
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 - concept: grid-movement
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 - concept: unidentified-items
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 influenced_by:
 - work: star-trek-1971
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 - work: dungeons-and-dragons
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
   note: High fantasy setting.
 - work: colossal-cave-adventure
-  evidence: secondary
+  evidence: reported
   source: wp-rogue

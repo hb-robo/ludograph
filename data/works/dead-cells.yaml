@@ -14,13 +14,13 @@ historical_genres:
 - metroidvania
 uses:
 - concept: run-reset
-  evidence: secondary
+  evidence: reported
   source: wp-dead-cells
 - concept: template-assembly
-  evidence: secondary
+  evidence: reported
   source: wp-dead-cells
 - concept: persistent-upgrades
-  evidence: secondary
+  evidence: reported
   source: wp-dead-cells
 - concept: platforming
   evidence: inferred
@@ -30,10 +30,10 @@ uses:
   note: Enemies act continuously.
 influenced_by:
 - work: binding-of-isaac
-  evidence: secondary
+  evidence: reported
   source: wp-dead-cells
   note: Item-driven gameplay.
 - work: team-fortress-2
-  evidence: secondary
+  evidence: reported
   source: wp-dead-cells
   note: The Engineer class.

@@ -11,34 +11,34 @@ historical_genres:
 - roguelite
 uses:
 - concept: run-reset
-  evidence: secondary
+  evidence: reported
   source: wp-ftl
 - concept: procedural-generation
-  evidence: secondary
+  evidence: reported
   source: wp-ftl
 - concept: pausable-combat
-  evidence: secondary
+  evidence: reported
   source: wp-ftl
 - concept: unlockable-options
-  evidence: secondary
+  evidence: reported
   source: wp-ftl
 - concept: power-routing
-  evidence: secondary
+  evidence: reported
   source: wp-ftl
 - concept: branching-route
   evidence: inferred
   note: The player picks the next beacon on the sector map.
 influenced_by:
 - work: battlestar-galactica-board-game
-  evidence: secondary
+  evidence: reported
   source: wp-ftl
 - work: weird-worlds
-  evidence: secondary
+  evidence: reported
   source: wp-ftl
 - work: star-wars-x-wing
-  evidence: secondary
+  evidence: reported
   source: wp-ftl
   elements:
   - concept: power-routing
-    evidence: secondary
+    evidence: reported
     source: wp-ftl

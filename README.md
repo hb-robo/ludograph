@@ -13,7 +13,7 @@ An open-source graph database that rips games and other art into tiny pieces, so
     - That sourced link then justifies claims about specific `elements`, which contributors can infer. An inferred element has to be tagged in both works.
 - Academic citation-esque system for relations between works
     - A work points to its influences, and never forward in time
-    - Every claim says what kind of evidence it rests on: `creator`, `secondary` or `inferred`
+    - Every claim is graded by who is speaking: see [grading evidence](#grading-evidence)
     - Works change after release, so a claim can name the version it starts from
 - Genres are not real - or rather, they have to be proven with specific mutual concepts
     - Sort of like unsupervised machine learning, we’re going to inadvertently “create” the likeness groups by way of their atomic parts, not shuffle games into pre-existing labels.
@@ -35,13 +35,26 @@ Every work has one `medium`: architecture, comics, dance, film, game, literature
 influenced_by:
 - work: rashomon            # or `maker: akira-kurosawa`, if that is all the source says
   kind: adaptation
-  evidence: secondary       # the link itself always needs a source
+  evidence: reported        # the link itself always needs a source
   source: wp-rashomon-play
   elements:                 # optional: what was taken
   - concept: conflicting-accounts
     evidence: inferred      # allowed here, because the link above is sourced
 ```
 `lineage` marks inferred elements, and stops at a maker because their name alone doesn't say which works mattered.
+
+## grading evidence
+| Grade | Who is speaking |
+| --- | --- |
+| `maker` | Whoever made that part of the work |
+| `team` | Someone else on the work: in the room, but it wasn't their part |
+| `reported` | Someone outside the work, stating it as fact |
+| `inferred` | A contributor's own reading. Never enough for an influence |
+
+- **Grade the speaker, not the publication.** A maker quoted in a magazine is `maker`. A paraphrase is `reported` until somebody finds the quote.
+- **`maker` and `team` need `said_by`,** and that person has to be credited on the work. If the credits give the concept to someone else, `check` only accepts `team`.
+- **A critic saying two works are alike is not evidence of influence**, at any grade. It isn't recorded yet.
+- `ludograph lineage --evidence team` follows first-hand claims only.
 
 ## crediting makers
 ```yaml

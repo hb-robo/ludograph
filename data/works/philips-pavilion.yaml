@@ -12,14 +12,14 @@ versions:
   date: '1958'
 uses:
 - concept: ruled-surface
-  evidence: secondary
+  evidence: reported
   source: wp-philips-pavilion
   note: Nine hyperbolic paraboloids.
 influenced_by:
 - work: metastaseis
-  evidence: secondary
+  evidence: reported
   source: wp-philips-pavilion
   elements:
   - concept: ruled-surface
-    evidence: secondary
+    evidence: reported
     source: wp-philips-pavilion

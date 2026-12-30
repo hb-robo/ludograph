@@ -9,10 +9,10 @@ versions:
   date: '2014-04-03'
 uses:
 - concept: impossible-geometry
-  evidence: secondary
+  evidence: reported
   source: wp-monument-valley
 influenced_by:
 - maker: m-c-escher
-  evidence: secondary
+  evidence: reported
   source: wp-monument-valley
   note: Development began with concept art drawn in his style.

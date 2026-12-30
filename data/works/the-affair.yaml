@@ -12,5 +12,5 @@ versions:
   date: '2014-10-12'
 uses:
 - concept: conflicting-accounts
-  evidence: secondary
+  evidence: reported
   source: wp-the-affair

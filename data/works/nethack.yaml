@@ -11,25 +11,25 @@ historical_genres:
 - roguelike
 uses:
 - concept: run-reset
-  evidence: secondary
+  evidence: reported
   source: wp-nethack
 - concept: procedural-generation
-  evidence: secondary
+  evidence: reported
   source: wp-nethack
 - concept: turn-based-play
-  evidence: secondary
+  evidence: reported
   source: wp-nethack
 - concept: grid-movement
-  evidence: secondary
+  evidence: reported
   source: wp-nethack
 - concept: unidentified-items
-  evidence: secondary
+  evidence: reported
   source: wp-nethack
 - concept: bones-levels
-  evidence: secondary
+  evidence: reported
   source: wp-nethack
 influenced_by:
 - work: hack
-  evidence: secondary
+  evidence: reported
   source: wp-nethack
   note: NetHack is a fork of Hack.

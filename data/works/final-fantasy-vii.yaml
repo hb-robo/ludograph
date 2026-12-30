@@ -20,14 +20,14 @@ historical_genres:
 - role-playing
 uses:
 - concept: young-lead
-  evidence: secondary
+  evidence: reported
   source: wp-protagonist-of-nier
   note: Cloud Strife.
 - concept: oversized-weapon
-  evidence: secondary
+  evidence: reported
   source: wp-buster-sword
   note: The Buster Sword.
 - concept: socketed-abilities
-  evidence: secondary
+  evidence: reported
   source: wp-final-fantasy-vii
   note: Materia.

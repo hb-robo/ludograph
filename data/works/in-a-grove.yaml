@@ -11,5 +11,5 @@ versions:
   date: '1922'
 uses:
 - concept: conflicting-accounts
-  evidence: secondary
+  evidence: reported
   source: wp-in-a-grove

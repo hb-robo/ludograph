@@ -11,10 +11,10 @@ versions:
   date: '1907'
 uses:
 - concept: simultaneous-viewpoints
-  evidence: secondary
+  evidence: reported
   source: wp-demoiselles
 influenced_by:
 - work: opening-of-the-fifth-seal
-  evidence: secondary
+  evidence: reported
   source: wp-demoiselles
   note: Size, format and composition.

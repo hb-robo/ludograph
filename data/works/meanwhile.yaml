@@ -11,5 +11,5 @@ versions:
   date: '2010'
 uses:
 - concept: audience-chosen-path
-  evidence: secondary
+  evidence: reported
   source: cbr-meanwhile

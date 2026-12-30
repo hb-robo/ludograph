@@ -12,13 +12,13 @@ historical_genres:
 - metroidvania
 uses:
 - concept: procedural-generation
-  evidence: secondary
+  evidence: reported
   source: wp-rogue-legacy
 - concept: persistent-upgrades
-  evidence: secondary
+  evidence: reported
   source: wp-rogue-legacy
 - concept: heir-succession
-  evidence: secondary
+  evidence: reported
   source: wp-rogue-legacy
 - concept: run-reset
   evidence: inferred
@@ -31,8 +31,8 @@ uses:
   note: Enemies act continuously.
 influenced_by:
 - work: demons-souls
-  evidence: secondary
+  evidence: reported
   source: wp-rogue-legacy
 - work: dark-souls
-  evidence: secondary
+  evidence: reported
   source: wp-rogue-legacy

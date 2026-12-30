@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from ludograph import db
 from ludograph.cli import years
 from ludograph.graph import Graph, load, problems
-from ludograph.schema import Concept, Influence, Maker, Medium, Uses, Work
+from ludograph.schema import Concept, Influence, Maker, Medium, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -28,14 +28,14 @@ def graph(works, concepts, makers=()):
 
 
 def influence(target, **fields):
-    return Influence(work=target, evidence="secondary", source="s", **fields)
+    return Influence(work=target, evidence="reported", source="s", **fields)
 
 
 def test_influence_needs_a_source():
     with pytest.raises(ValidationError):
         Influence(work="a", evidence="inferred")
     with pytest.raises(ValidationError):
-        Influence(work="a", evidence="secondary")
+        Influence(work="a", evidence="reported")
 
 
 def test_rare_concepts_outweigh_common_ones():
@@ -197,7 +197,7 @@ def test_an_inferred_element_must_be_in_both_works():
 
 
 def test_a_sourced_element_does_not_wait_for_the_origin_to_be_tagged():
-    cited = [{"concept": "x", "evidence": "creator", "source": "s"}]
+    cited = [{"concept": "x", "evidence": "reported", "source": "s"}]
     a = work("a", "x", date="2001", influenced_by=[influence("b", elements=cited)])
     assert problems(graph([a, work("b", stub=True)], [concept("x")])) == []
 
@@ -208,7 +208,7 @@ def test_one_link_per_origin():
 
 
 def test_influence_has_exactly_one_target():
-    link = {"evidence": "secondary", "source": "s"}
+    link = {"evidence": "reported", "source": "s"}
     for target in ({}, {"work": "a", "maker": "m"}, {"maker": "m", "kind": "adaptation"}):
         with pytest.raises(ValidationError):
             Influence(**link, **target)
@@ -216,7 +216,7 @@ def test_influence_has_exactly_one_target():
 
 def test_an_element_from_a_maker_must_be_in_an_earlier_work_of_theirs():
     def found(date):
-        link = Influence(maker="m", evidence="secondary", source="s", elements=GUESS)
+        link = Influence(maker="m", evidence="reported", source="s", elements=GUESS)
         b = work("b", "x", date=date, makers=[credit("m", ["x"])])
         return problems(graph([work("a", "x", date="2000", influenced_by=[link]), b],
                               [concept("x")], ["m"]))
@@ -241,7 +241,7 @@ def test_credit_must_match_what_the_work_uses():
 
 
 def test_influence_only_reaches_the_maker_of_what_was_taken():
-    took_face = [{"concept": "face", "evidence": "secondary", "source": "s"}]
+    took_face = [{"concept": "face", "evidence": "reported", "source": "s"}]
     old = work("old", "face", "battle", date="1997",
                makers=[credit("artist", ["face"]), credit("designer", ["battle"]), {"maker": "crew"}])
     new = work("new", "face", influenced_by=[influence("old", elements=took_face)])
@@ -263,3 +263,40 @@ def test_credit_covers_variants():
     old = work("old", "sword", makers=[credit("artist", ["weapon"])])
     g = graph([old], [concept("weapon"), concept("sword", "weapon")], ["artist"])
     assert g.made("artist", "old") == {"weapon", "sword"}
+
+
+def test_first_hand_evidence_names_the_speaker():
+    with pytest.raises(ValidationError):
+        Uses(concept="x", evidence="maker", source="s")
+    with pytest.raises(ValidationError):
+        Uses(concept="x", evidence="reported", source="s", said_by="m")
+
+
+def said(who, evidence, *credits):
+    claim = Uses(concept="x", evidence=evidence, source="s", said_by=who)
+    a = Work(id="a", name="a", medium="game", versions=[{"id": "original", "date": "2000"}],
+             makers=credits, uses=[claim])
+    return problems(graph([a], [concept("x")], ["artist", "director"]))
+
+
+def test_a_teammate_cannot_speak_as_the_maker_of_someone_elses_part():
+    credits = [credit("artist", ["x"]), {"maker": "director"}]
+    assert said("artist", "maker", *credits) == []
+    assert "'team'" in said("director", "maker", *credits)[0]
+    assert said("director", "team", *credits) == []
+
+
+def test_someone_outside_the_work_is_only_reporting():
+    assert "'reported'" in said("director", "team", credit("artist", ["x"]))[0]
+
+
+def test_lineage_can_stop_at_a_grade():
+    first_hand = Influence(work="b", evidence="maker", said_by="m", source="s")
+    works = [work("a", "x", date="2002", makers=[{"maker": "m"}], influenced_by=[first_hand]),
+             work("b", "x", date="2001", influenced_by=[influence("c")]),
+             work("c", "x", date="2000")]
+    g = graph(works, [concept("x")], ["m"])
+    g.sources = {"s": Source(id="s", title="s", url="s")}
+    assert problems(g) == []
+    assert [r[1] for r in db.lineage(g, "a")] == ["b", "c"]
+    assert [r[1] for r in db.lineage(g, "a", "maker")] == ["b"]

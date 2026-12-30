@@ -14,13 +14,13 @@ historical_genres:
 - roguelike
 uses:
 - concept: run-reset
-  evidence: secondary
+  evidence: reported
   source: wp-spelunky
 - concept: procedural-generation
-  evidence: secondary
+  evidence: reported
   source: wp-spelunky
 - concept: destructible-terrain
-  evidence: secondary
+  evidence: reported
   source: wp-spelunky
 - concept: platforming
   evidence: inferred
@@ -30,27 +30,27 @@ uses:
   note: Enemies and traps act without waiting for the player.
 influenced_by:
 - work: nethack
-  evidence: secondary
+  evidence: reported
   source: wp-spelunky
   elements:
   - concept: destructible-terrain
-    evidence: secondary
+    evidence: reported
     source: wp-spelunky
     note: The abilities of NetHack's pickaxe.
 - work: super-mario
-  evidence: secondary
+  evidence: reported
   source: wp-spelunky
   elements:
   - concept: platforming
-    evidence: secondary
+    evidence: reported
     source: wp-spelunky
     note: Feel and physics.
 - work: la-mulana
-  evidence: secondary
+  evidence: reported
   source: wp-spelunky
 - work: rick-dangerous
-  evidence: secondary
+  evidence: reported
   source: wp-spelunky
 - work: spelunker
-  evidence: secondary
+  evidence: reported
   source: wp-spelunky

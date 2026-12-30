@@ -60,15 +60,28 @@ class Record(BaseModel):
 
 
 class Evidence(StrEnum):
-    CREATOR = "creator"  # the source is a maker saying it themselves
-    SECONDARY = "secondary"  # the source is someone else reporting it
-    INFERRED = "inferred"  # a contributor's own judgement
+    """Who is speaking, strongest first. The order is the grade.
+
+    It grades the speaker, not the publication: an interview quoted in a magazine
+    is still the maker, but a paraphrase of one is only reported.
+    """
+
+    MAKER = "maker"  # whoever made this part of the work says so
+    TEAM = "team"  # someone else on the work says so: in the room, but not their part
+    REPORTED = "reported"  # someone outside the work states it as fact
+    INFERRED = "inferred"  # a contributor's own reading
+
+    def at_least(self) -> list["Evidence"]:
+        """This grade and everything stronger."""
+        grades = list(Evidence)
+        return grades[: grades.index(self) + 1]
 
 
 class Claim(Record):
     """An edge that somebody asserts, so it has to say why we believe it."""
 
     evidence: Evidence
+    said_by: Id | None = None  # the maker speaking, for the top two grades
     source: Id | None = None
     note: str | None = None
 
@@ -76,6 +89,15 @@ class Claim(Record):
     def cited_unless_inferred(self):
         if self.evidence is not Evidence.INFERRED and self.source is None:
             raise ValueError(f"evidence '{self.evidence}' needs a source")
+        return self
+
+    @model_validator(mode="after")
+    def speaker_is_named(self):
+        first_hand = self.evidence in (Evidence.MAKER, Evidence.TEAM)
+        if first_hand and self.said_by is None:
+            raise ValueError(f"evidence '{self.evidence}' needs 'said_by'")
+        if not first_hand and self.said_by is not None:
+            raise ValueError(f"'said_by' is for people on the work, not '{self.evidence}'")
         return self
 
 

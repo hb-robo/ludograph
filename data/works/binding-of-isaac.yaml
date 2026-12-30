@@ -13,16 +13,16 @@ historical_genres:
 - twin-stick shooter
 uses:
 - concept: run-reset
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
 - concept: template-assembly
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
 - concept: unlockable-options
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
 - concept: stacking-item-effects
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
 - concept: real-time-combat
   evidence: inferred
@@ -32,20 +32,20 @@ uses:
   note: Pill effects are reshuffled each run.
 influenced_by:
 - work: legend-of-zelda
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
   note: Dungeon structure.
 - work: spelunky
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
   elements:
   - concept: procedural-generation
-    evidence: secondary
+    evidence: reported
     source: wp-isaac
 - work: desktop-dungeons
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
   elements:
   - concept: procedural-generation
-    evidence: secondary
+    evidence: reported
     source: wp-isaac

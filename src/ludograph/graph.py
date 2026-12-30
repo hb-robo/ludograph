@@ -216,6 +216,27 @@ def problems(graph: Graph) -> list[str]:
     return found or _element_problems(graph)
 
 
+def _speaker_problems(graph: Graph, work: Work) -> list[str]:
+    """First-hand claims have to come from someone credited on the work.
+
+    If the credits give a concept to somebody else, the speaker was only in the room.
+    """
+    found = []
+    elements = [e for i in work.influenced_by for e in i.elements]
+    for claim in [*work.uses, *work.influenced_by, *elements]:
+        if claim.said_by is None:
+            continue
+        where = f"work {work.id}: '{claim.said_by}'"
+        if claim.said_by not in {c.maker for c in work.makers}:
+            found.append(f"{where} is not credited on it, so the evidence is 'reported'")
+        elif claim.evidence is Evidence.MAKER and not isinstance(claim, Influence):
+            owners = {c.maker for c in work.makers if claim.concept in graph.made(c.maker, work.id)}
+            if owners and claim.said_by not in owners:
+                found.append(f"{where} is not who '{claim.concept}' is credited to, "
+                             "so the evidence is 'team'")
+    return found
+
+
 def _element_problems(graph: Graph) -> list[str]:
     """Credits and elements have to match what the works are tagged with.
 
@@ -224,6 +245,7 @@ def _element_problems(graph: Graph) -> list[str]:
     """
     found = []
     for work in graph.works.values():
+        found += _speaker_problems(graph, work)
         for credit in work.makers:
             if credit.concepts not in (None, "all"):
                 found += [f"work {work.id}: credits '{credit.maker}' with '{c}', "

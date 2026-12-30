@@ -11,7 +11,7 @@ versions:
   date: '1961'
 uses:
 - concept: interchangeable-parts
-  evidence: secondary
+  evidence: reported
   source: wp-hundred-thousand-billion-poems
 - concept: audience-chosen-path
   evidence: inferred
