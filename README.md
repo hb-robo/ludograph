@@ -48,10 +48,10 @@ influenced_by:
 makers:
 - maker: tetsuya-nomura
   role: character designer
-  concepts: [young-lead]    # the parts that are theirs, or `all` for a sole author
-  source: wp-cloud-strife   # required once `concepts` is given
+  concepts: [oversized-weapon]  # the parts that are theirs, or `all` for a sole author
+  source: wp-buster-sword   # required once `concepts` is given
 ```
-When a later work takes `young-lead` from this one, the influence leads back to Nomura and not to whoever wrote the music. `ludograph maker` works that out, so nobody records it twice. A credit without `concepts` attributes nothing.
+When a later work takes `oversized-weapon` from this one, the influence leads back to Nomura and not to whoever wrote the music. Credit only what the source says they decided: designing Cloud is not the same as choosing how old Cloud is. `ludograph maker` works that out, so nobody records it twice. A credit without `concepts` attributes nothing.
 
 ## how it works
 The YAML in `data/` is the source of truth. Python validates it and compiles it to SQLite, which can be deleted and rebuilt at any time.

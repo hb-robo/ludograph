@@ -70,9 +70,6 @@
 - id: wp-final-fantasy-vii
   title: 'Wikipedia: Final Fantasy VII'
   url: https://en.wikipedia.org/wiki/Final_Fantasy_VII
-- id: wp-cloud-strife
-  title: 'Wikipedia: Cloud Strife'
-  url: https://en.wikipedia.org/wiki/Cloud_Strife
 - id: wp-buster-sword
   title: 'Wikipedia: Buster Sword'
   url: https://en.wikipedia.org/wiki/Buster_Sword

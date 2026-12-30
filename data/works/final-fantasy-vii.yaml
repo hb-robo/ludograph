@@ -6,10 +6,6 @@ makers:
 - maker: tetsuya-nomura
   role: character designer
   concepts:
-  - young-lead
-  source: wp-cloud-strife
-- maker: tetsuya-nomura
-  concepts:
   - oversized-weapon
   source: wp-buster-sword
 - maker: hironobu-sakaguchi
