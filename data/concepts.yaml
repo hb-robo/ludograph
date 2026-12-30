@@ -1,0 +1,63 @@
+- id: run-reset
+  name: Run reset
+  definition: Failing ends the attempt, and the next one starts again from the beginning.
+- id: persistent-upgrades
+  name: Persistent upgrades
+  definition: Something earned in one run makes the player stronger in later runs.
+- id: unlockable-options
+  name: Unlockable options
+  definition: Play adds new characters, items or loadouts to later runs without directly adding
+    power.
+- id: procedural-generation
+  name: Procedural generation
+  definition: An algorithm arranges the content, so it differs between playthroughs.
+- id: template-assembly
+  name: Template assembly
+  definition: Levels are assembled at random from hand-made rooms or sections.
+  variant_of: procedural-generation
+- id: turn-based-play
+  name: Turn-based play
+  definition: The game state only advances when a player or enemy takes a turn.
+- id: grid-movement
+  name: Grid movement
+  definition: Characters move between discrete cells.
+- id: real-time-combat
+  name: Real-time combat
+  definition: Combat advances continuously without waiting for input.
+- id: pausable-combat
+  name: Pausable combat
+  definition: Real-time combat that the player can pause to give orders.
+  variant_of: real-time-combat
+- id: platforming
+  name: Platforming
+  definition: Moving through space by jumping between surfaces under gravity.
+- id: unidentified-items
+  name: Unidentified items
+  definition: An item's effect is hidden and reshuffled each run, until it is used or identified.
+- id: bones-levels
+  name: Bones levels
+  definition: A level where an earlier character died can turn up in a later run.
+- id: destructible-terrain
+  name: Destructible terrain
+  definition: The player can permanently remove parts of the level.
+- id: stacking-item-effects
+  name: Stacking item effects
+  definition: Passive pickups combine, so their joint effect defines the run.
+- id: pick-one-reward
+  name: Pick-one reward
+  definition: The player is offered a few random rewards and keeps one.
+- id: branching-route
+  name: Branching route
+  definition: The player picks the next encounter from several visible paths.
+- id: deck-building
+  name: Deck-building
+  definition: The player acts by drawing from a deck that they build up during play.
+- id: enemy-intent
+  name: Enemy intent
+  definition: The game shows what an enemy will do before the player commits to an action.
+- id: heir-succession
+  name: Heir succession
+  definition: After a death, the player continues as a descendant with different traits.
+- id: power-routing
+  name: Power routing
+  definition: A limited power supply is divided between systems during play.

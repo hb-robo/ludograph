@@ -1,0 +1,47 @@
+id: spelunky
+name: Spelunky
+description: Platform through generated caves, collecting treasure and avoiding traps.
+releases:
+- id: original
+  date: '2008-12-21'
+- id: hd
+  date: '2012-07-04'
+historical_genres:
+- platformer
+- roguelike
+uses:
+- concept: run-reset
+  evidence: secondary
+  source: wp-spelunky
+- concept: procedural-generation
+  evidence: secondary
+  source: wp-spelunky
+- concept: destructible-terrain
+  evidence: secondary
+  source: wp-spelunky
+- concept: platforming
+  evidence: inferred
+  note: Core movement of the game.
+- concept: real-time-combat
+  evidence: inferred
+  note: Enemies and traps act without waiting for the player.
+influenced_by:
+- game: nethack
+  concept: destructible-terrain
+  evidence: secondary
+  source: wp-spelunky
+  note: The abilities of NetHack's pickaxe.
+- game: super-mario
+  concept: platforming
+  evidence: secondary
+  source: wp-spelunky
+  note: Feel and physics.
+- game: la-mulana
+  evidence: secondary
+  source: wp-spelunky
+- game: rick-dangerous
+  evidence: secondary
+  source: wp-spelunky
+- game: spelunker
+  evidence: secondary
+  source: wp-spelunky
