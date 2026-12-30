@@ -1,10 +1,11 @@
+import json
 import sqlite3
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from ludograph import db
+from ludograph import db, view
 from ludograph.cli import years
 from ludograph.graph import Graph, load, problems
 from ludograph.schema import Concept, Influence, Maker, Medium, Source, Uses, Work
@@ -353,3 +354,25 @@ def test_quotes_are_short_and_sourced():
         Uses(concept="x", evidence="inferred", quote="It loops.")
     with pytest.raises(ValidationError):
         Uses(concept="x", evidence="reported", source="s", quote="x" * 301)
+
+
+def test_plain_graph_draws_each_claim_as_one_line():
+    g = load(DATA)
+    plain = view.plain_graph(g)
+    ids = [n["id"] for n in plain["nodes"]]
+    assert len(ids) == len(set(ids)) == len(g.works) + len(g.concepts) + len(g.makers)
+    assert all(line["from"] in ids and line["to"] in ids for line in plain["lines"])
+    drawn = [(x["from"], x["to"]) for x in plain["lines"] if x["type"] == "influence"]
+    assert len(drawn) == sum(len(w.influenced_by) for w in g.works.values())
+    assert ("work-philips-pavilion", "work-metastaseis") in drawn
+    assert ("work-monument-valley", "maker-m-c-escher") in drawn
+
+
+def test_view_page_survives_awkward_names(tmp_path):
+    g = graph([work("a", "c")], [concept("c")])
+    g.works["a"].name = "</script><b>"
+    view.build(g, tmp_path / "out" / "page.html")
+    page = (tmp_path / "out" / "page.html").read_text(encoding="utf-8")
+    assert "</script><b>" not in page
+    data = page.split('id="data">')[1].split("</script>")[0]
+    assert json.loads(data)["nodes"][0]["name"] == "</script><b>"

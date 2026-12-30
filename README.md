@@ -99,6 +99,7 @@ The YAML in `data/` is the source of truth. Python validates it and compiles it 
 | `data/concepts.yaml` | Concepts, their definitions and the media they apply to; `variant_of` makes a hierarchy |
 | `data/sources.yaml` | Interviews, reviews and other writing about works, whether or not a claim cites them yet |
 | `src/ludograph/schema.py` | The ontology |
+| `src/ludograph/view.py`, `view.html` | The clickable graph |
 
 ```sh
 uv sync
@@ -108,11 +109,15 @@ uv run ludograph neighbors slay-the-spire --medium comics
 uv run ludograph lineage slay-the-spire   # sourced influences, all the way back
 uv run ludograph maker tetsuya-nomura     # what someone made, and what it influenced
 uv run ludograph sources meanwhile        # everything written about a work
+uv run ludograph view                     # write build/ludograph.html, the clickable graph
 uv run ludograph build                    # write build/ludograph.db
 uv run pytest
 ```
 
 The nine roguelikes in `data/` are an example to exercise the schema, tagged by one contributor from Wikipedia. They are not a finding about the genre. The other works are there to show that each medium fits. Most have a single concept, so their similarity scores mean little: two works that share their only concept score 1.00.
+
+## the plain graph
+The records keep the evidence, and `ludograph view` works out a simple graph from it: works, concepts and makers, with one line per claim. An influence is one arrow from a work to what it drew from, however much evidence sits behind it. The page is a single file that opens in any browser. Click a node to see what it touches, and use Back to retrace your steps.
 
 ## project goals
 - [x] design a graph ontology for representing the medium of games (first version)
@@ -121,6 +126,7 @@ The nine roguelikes in `data/` are an example to exercise the schema, tagged by 
 - [ ] repeat that across media, where concepts are more abstract and harder to agree on
 - [ ] model games within games: modes, minigames and disjoint gameplay styles, treated like a compilation. The same goes for tracks, episodes and chapters
 - [ ] add series, characters and tools
+- [x] draw the graph as a page you can click through
 - [ ] create a suitable web interface for browsing and querying the database
 - [ ] open up contributions (pull requests against `data/` work today)
 - [ ] make the contents accessible through an API

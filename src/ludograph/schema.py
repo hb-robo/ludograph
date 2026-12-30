@@ -23,6 +23,13 @@ def date_bounds(date: str) -> tuple[int, int]:
     return day(start, 1, 1), day(end or start, 12, 31)
 
 
+def years(date: str) -> str:
+    """'1953-04/1954' -> '1953-1954', '-0799' -> '800 BCE'."""
+    numbers = [int(part[:5] if part[0] == "-" else part[:4]) for part in date.split("/")]
+    labels = [str(n) if n > 0 else f"{1 - n} BCE" for n in numbers]
+    return "-".join(dict.fromkeys(labels))
+
+
 def _in_order(date: str) -> str:
     earliest, latest = date_bounds(date)
     if earliest > latest:
