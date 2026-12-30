@@ -64,6 +64,19 @@ class Graph:
                         found.append((work, link, theirs))
         return sorted(found, key=lambda r: (date_bounds(r[0].versions[0].date), r[0].id))
 
+    def sources_for(self, work_id: str) -> list[Source]:
+        """Everything that discusses, compares or is cited by a work, oldest first."""
+        work = self.works[work_id]
+        elements = [e for i in work.influenced_by for e in i.elements]
+        cited = {c.source for c in [*work.uses, *work.influenced_by, *elements, *work.makers]}
+        # A source about someone's influences is about both works.
+        cited |= {i.source for w in self.works.values() for i in w.influenced_by
+                  if i.work == work_id}
+        found = [s for s in self.sources.values()
+                 if s.id in cited or work_id in s.about or any(work_id in c for c in s.compares)]
+        return sorted(found, key=lambda s: (s.published is None,
+                                            date_bounds(s.published) if s.published else (), s.id))
+
     def weights(self, medium: Medium | None = None) -> dict[str, float]:
         """How much sharing each concept says, from how rare it is.
 
@@ -161,6 +174,13 @@ def problems(graph: Graph) -> list[str]:
                 found.append(f"concept {concept.id}: applies to media that '{parent}' does not")
             seen.add(parent)
             parent = graph.concepts[parent].variant_of
+
+    for source in graph.sources.values():
+        for work_id in {*source.about, *(w for group in source.compares for w in group)}:
+            if work_id not in graph.works:
+                found.append(f"source {source.id}: unknown work '{work_id}'")
+        if any(len(set(group)) < len(group) for group in source.compares):
+            found.append(f"source {source.id}: compares a work with itself")
 
     for work in graph.works.values():
         where = f"work {work.id}"

@@ -57,6 +57,23 @@ influenced_by:
 - **An inferred claim can't establish an influence**, whoever makes it. A critic who says two works are alike, and why, supports tagging both with that concept.
 - `ludograph lineage --evidence team` follows first-hand claims only.
 
+## collecting sources
+Interviews and reviews are worth adding on their own, before anyone has pulled claims out of them.
+
+```yaml
+- id: some-review
+  title: A review
+  url: https://example.com/review
+  kind: review              # or interview, article, book, reference
+  author: A. Critic
+  published: '2020-05'
+  about: [hades]
+  compares:                 # likened without saying how
+  - [hades, dead-cells]
+```
+- **An empty comparison is recorded but has no weight.** If the critic says *how* the works are alike, tag that concept on both and cite the review.
+- **Link to the source and describe it.** Don't paste the text in, because it belongs to whoever published it.
+
 ## crediting makers
 ```yaml
 makers:
@@ -76,7 +93,7 @@ The YAML in `data/` is the source of truth. Python validates it and compiles it 
 | `data/stubs.yaml` | Works that others point to but nobody has broken down yet |
 | `data/makers.yaml` | People, groups and studios, credited by works or named as influences |
 | `data/concepts.yaml` | Concepts, their definitions and the media they apply to; `variant_of` makes a hierarchy |
-| `data/sources.yaml` | What the claims cite |
+| `data/sources.yaml` | Interviews, reviews and other writing about works, whether or not a claim cites them yet |
 | `src/ludograph/schema.py` | The ontology |
 
 ```sh
@@ -86,6 +103,7 @@ uv run ludograph neighbors hades          # most similar works, and why
 uv run ludograph neighbors slay-the-spire --medium comics
 uv run ludograph lineage slay-the-spire   # sourced influences, all the way back
 uv run ludograph maker tetsuya-nomura     # what someone made, and what it influenced
+uv run ludograph sources meanwhile        # everything written about a work
 uv run ludograph build                    # write build/ludograph.db
 uv run pytest
 ```

@@ -9,7 +9,8 @@ from .schema import Evidence, Medium, date_bounds
 DDL = """
 -- Rank 0 is the strongest evidence.
 CREATE TABLE grade   (evidence TEXT PRIMARY KEY, rank INTEGER NOT NULL);
-CREATE TABLE source  (id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL);
+CREATE TABLE source  (id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL,
+                      kind TEXT NOT NULL, author TEXT, published TEXT);
 CREATE TABLE concept (id TEXT PRIMARY KEY, name TEXT NOT NULL, definition TEXT NOT NULL,
                       variant_of TEXT REFERENCES concept DEFERRABLE INITIALLY DEFERRED);
 CREATE TABLE concept_medium (
@@ -22,6 +23,13 @@ CREATE TABLE work    (id TEXT PRIMARY KEY, name TEXT NOT NULL, medium TEXT NOT N
 CREATE TABLE version (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
                       date TEXT NOT NULL, earliest INTEGER NOT NULL,
                       latest INTEGER NOT NULL, PRIMARY KEY (work, id));
+CREATE TABLE source_about (
+                      source TEXT NOT NULL REFERENCES source, work TEXT NOT NULL REFERENCES work,
+                      PRIMARY KEY (source, work));
+-- Works a source likens without saying how: one row per work in each comparison.
+CREATE TABLE source_compares (
+                      source TEXT NOT NULL REFERENCES source, comparison INTEGER NOT NULL,
+                      work TEXT NOT NULL REFERENCES work, PRIMARY KEY (source, comparison, work));
 CREATE TABLE maker   (id TEXT PRIMARY KEY, name TEXT NOT NULL);
 CREATE TABLE made_by (work TEXT NOT NULL REFERENCES work,
                       maker TEXT NOT NULL REFERENCES maker, role TEXT,
@@ -98,8 +106,9 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
     with db:
         db.executemany("INSERT INTO grade VALUES (?,?)",
                        [(e, rank) for rank, e in enumerate(Evidence)])
-        db.executemany("INSERT INTO source VALUES (?,?,?)",
-                       [(s.id, s.title, s.url) for s in graph.sources.values()])
+        db.executemany("INSERT INTO source VALUES (?,?,?,?,?,?)",
+                       [(s.id, s.title, s.url, s.kind, s.author, s.published)
+                        for s in graph.sources.values()])
         db.executemany("INSERT INTO concept VALUES (?,?,?,?)",
                        [(c.id, c.name, c.definition, c.variant_of)
                         for c in graph.concepts.values()])
@@ -113,6 +122,11 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
         db.executemany("INSERT INTO version VALUES (?,?,?,?,?)",
                        [(w.id, v.id, v.date, *date_bounds(v.date))
                         for w in works for v in w.versions])
+        db.executemany("INSERT INTO source_about VALUES (?,?)",
+                       [(s.id, w) for s in graph.sources.values() for w in dict.fromkeys(s.about)])
+        db.executemany("INSERT INTO source_compares VALUES (?,?,?)",
+                       [(s.id, n, w) for s in graph.sources.values()
+                        for n, group in enumerate(s.compares) for w in group])
         db.executemany("INSERT INTO maker VALUES (?,?)",
                        [(m.id, m.name) for m in graph.makers.values()])
         db.executemany("INSERT INTO made_by VALUES (?,?,?,?)",

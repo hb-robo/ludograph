@@ -21,13 +21,14 @@ def main() -> None:
     commands.add_parser("check", help="validate data/")
     build = commands.add_parser("build", help="compile data/ into SQLite")
     build.add_argument("--out", type=Path, default=Path("build/ludograph.db"))
-    for name, text in [("neighbors", "most similar works"), ("lineage", "sourced influences")]:
+    for name, text in [("neighbors", "most similar works"), ("lineage", "sourced influences"),
+                       ("sources", "every source about a work")]:
         command = commands.add_parser(name, help=text)
         command.add_argument("work")
         if name == "neighbors":
             command.add_argument("--medium", type=Medium, choices=list(Medium),
                                  metavar="MEDIUM", help="only compare with this medium")
-        else:
+        elif name == "lineage":
             grades = Evidence.REPORTED.at_least()  # an influence is never inferred
             command.add_argument("--evidence", type=Evidence, choices=grades,
                                  default=Evidence.REPORTED, metavar="GRADE",
@@ -38,14 +39,15 @@ def main() -> None:
 
     try:
         graph = load(args.data)
-        if args.command in ("neighbors", "lineage") and args.work not in graph.works:
+        if args.command in ("neighbors", "lineage", "sources") and args.work not in graph.works:
             raise DataError(f"unknown work '{args.work}'")
         if args.command == "maker" and args.maker not in graph.makers:
             raise DataError(f"unknown maker '{args.maker}'")
         if args.command == "check":
             stubs = sum(g.stub for g in graph.works.values())
             print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "
-                  f"{len(graph.makers)} makers, {len(graph.concepts)} concepts")
+                  f"{len(graph.makers)} makers, {len(graph.concepts)} concepts, "
+                  f"{len(graph.sources)} sources")
             for group in graph.merge_candidates():
                 print(f"not yet told apart by any work: {', '.join(group)}")
             for concept, medium in graph.single_medium_concepts():
@@ -64,6 +66,11 @@ def main() -> None:
                 what = f"{medium}, {years(date)}" if medium else "maker"
                 via = f" for {elements}" if elements else ""
                 print(f"{child} <- {parent} ({what}){via} [{kind}, {evidence}] {url}")
+        elif args.command == "sources":
+            for source in graph.sources_for(args.work):
+                details = ", ".join(filter(None, [
+                    source.kind, source.author, source.published and years(source.published)]))
+                print(f"{source.title} [{details}] {source.url}")
         elif args.command == "maker":
             for work in graph.works.values():
                 credits = [c for c in work.makers if c.maker == args.maker]

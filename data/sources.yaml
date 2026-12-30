@@ -1,78 +1,107 @@
 - id: wp-rogue
   title: 'Wikipedia: Rogue (video game)'
   url: https://en.wikipedia.org/wiki/Rogue_(video_game)
+  kind: reference
 - id: wp-nethack
   title: 'Wikipedia: NetHack'
   url: https://en.wikipedia.org/wiki/NetHack
+  kind: reference
 - id: wp-spelunky
   title: 'Wikipedia: Spelunky'
   url: https://en.wikipedia.org/wiki/Spelunky
+  kind: reference
 - id: wp-isaac
   title: 'Wikipedia: The Binding of Isaac (video game)'
   url: https://en.wikipedia.org/wiki/The_Binding_of_Isaac_(video_game)
+  kind: reference
 - id: wp-ftl
   title: 'Wikipedia: FTL: Faster Than Light'
   url: https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light
+  kind: reference
 - id: wp-rogue-legacy
   title: 'Wikipedia: Rogue Legacy'
   url: https://en.wikipedia.org/wiki/Rogue_Legacy
+  kind: reference
 - id: wp-slay-the-spire
   title: 'Wikipedia: Slay the Spire'
   url: https://en.wikipedia.org/wiki/Slay_the_Spire
+  kind: reference
 - id: wp-dead-cells
   title: 'Wikipedia: Dead Cells'
   url: https://en.wikipedia.org/wiki/Dead_Cells
+  kind: reference
 - id: wp-hades
   title: 'Wikipedia: Hades (video game)'
   url: https://en.wikipedia.org/wiki/Hades_(video_game)
+  kind: reference
 - id: wp-in-a-grove
   title: 'Wikipedia: In a Grove'
   url: https://en.wikipedia.org/wiki/In_a_Grove
+  kind: reference
 - id: wp-rashomon
   title: 'Wikipedia: Rashomon'
   url: https://en.wikipedia.org/wiki/Rashomon
+  kind: reference
 - id: wp-rashomon-play
   title: 'Wikipedia: Rashomon (play)'
   url: https://en.wikipedia.org/wiki/Rashomon_(play)
+  kind: reference
 - id: wp-the-affair
   title: 'Wikipedia: The Affair (TV series)'
   url: https://en.wikipedia.org/wiki/The_Affair_(TV_series)
+  kind: reference
 - id: wp-metastaseis
   title: 'Wikipedia: Metastaseis (Xenakis)'
   url: https://en.wikipedia.org/wiki/Metastaseis_(Xenakis)
+  kind: reference
 - id: wp-philips-pavilion
   title: 'Wikipedia: Philips Pavilion'
   url: https://en.wikipedia.org/wiki/Philips_Pavilion
+  kind: reference
 - id: wp-music-of-changes
   title: 'Wikipedia: Music of Changes'
   url: https://en.wikipedia.org/wiki/Music_of_Changes
+  kind: reference
 - id: mct-suite-by-chance
   title: 'Merce Cunningham Trust: Suite by Chance'
   url: https://www.mercecunningham.org/the-work/choreography/suite-by-chance
+  kind: reference
 - id: moma-3-standard-stoppages
   title: 'MoMA: 3 Standard Stoppages'
   url: https://www.moma.org/collection/works/78990
+  kind: reference
 - id: wp-hundred-thousand-billion-poems
   title: 'Wikipedia: A Hundred Thousand Billion Poems'
   url: https://en.wikipedia.org/wiki/A_Hundred_Thousand_Billion_Poems
+  kind: reference
 - id: cbr-meanwhile
   title: 'CBR: Jason Shiga on Meanwhile'
   url: https://www.cbr.com/jason-shiga-on-meanwhile/
+  kind: interview
+  author: Shaun Manning
+  published: '2010-01-29'
+  about: [meanwhile]
 - id: hoa-pearblossom-highway
   title: 'The History of Art: Pearblossom Highway'
   url: https://www.thehistoryofart.org/david-hockney/pearblossom-highway/
+  kind: reference
 - id: wp-demoiselles
   title: "Wikipedia: Les Demoiselles d'Avignon"
   url: https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon
+  kind: reference
 - id: wp-monument-valley
   title: 'Wikipedia: Monument Valley (video game)'
   url: https://en.wikipedia.org/wiki/Monument_Valley_(video_game)
+  kind: reference
 - id: wp-final-fantasy-vii
   title: 'Wikipedia: Final Fantasy VII'
   url: https://en.wikipedia.org/wiki/Final_Fantasy_VII
+  kind: reference
 - id: wp-buster-sword
   title: 'Wikipedia: Buster Sword'
   url: https://en.wikipedia.org/wiki/Buster_Sword
+  kind: reference
 - id: wp-protagonist-of-nier
   title: 'Wikipedia: Protagonist of Nier'
   url: https://en.wikipedia.org/wiki/Protagonist_of_Nier
+  kind: reference

@@ -12,6 +12,10 @@ from ludograph.schema import Concept, Influence, Maker, Medium, Source, Uses, Wo
 DATA = Path(__file__).parent.parent / "data"
 
 
+def source(id, **fields):
+    return Source(id=id, title=id, url=id, kind="review", **fields)
+
+
 def concept(id, variant_of=None, media="any"):
     return Concept(id=id, name=id, definition=id, variant_of=variant_of, media=media)
 
@@ -23,7 +27,7 @@ def work(id, *concepts, date="2000", medium="game", **fields):
 
 
 def graph(works, concepts, makers=()):
-    return Graph({g.id: g for g in works}, {c.id: c for c in concepts}, {"s": None},
+    return Graph({g.id: g for g in works}, {c.id: c for c in concepts}, {"s": source("s")},
                  {m: Maker(id=m, name=m) for m in makers})
 
 
@@ -296,7 +300,7 @@ def test_lineage_can_stop_at_a_grade():
              work("b", "x", date="2001", influenced_by=[influence("c")]),
              work("c", "x", date="2000")]
     g = graph(works, [concept("x")], ["m"])
-    g.sources = {"s": Source(id="s", title="s", url="s")}
+    g.sources = {"s": source("s")}
     assert problems(g) == []
     assert [r[1] for r in db.lineage(g, "a")] == ["b", "c"]
     assert [r[1] for r in db.lineage(g, "a", "maker")] == ["b"]
@@ -306,3 +310,24 @@ def test_a_critic_can_support_a_concept_but_not_an_influence():
     assert Uses(concept="x", evidence="inferred", source="review").source == "review"
     with pytest.raises(ValidationError):
         Influence(work="a", evidence="inferred", source="review")
+
+
+def test_an_empty_comparison_is_kept_but_changes_nothing():
+    g = graph([work("a", "x"), work("b", "y"), work("c", "x")], [concept("x"), concept("y")])
+    before = g.neighbors("a")
+    g.sources["review"] = source("review", compares=[["a", "b"]])
+    assert problems(g) == []
+    assert g.neighbors("a") == before
+    assert db.lineage(g, "a") == []
+    assert [s.id for s in g.sources_for("b")] == ["review"]
+
+
+def test_sources_point_to_known_works():
+    g = graph([work("a", "x")], [concept("x")])
+    g.sources["review"] = source("review", about=["nope"], compares=[["a", "a"]])
+    assert ["unknown work" in p or "with itself" in p for p in problems(g)] == [True, True]
+
+
+def test_a_source_about_an_influence_covers_both_works():
+    g = load(DATA)
+    assert [s.id for s in g.sources_for("metastaseis")] == ["wp-metastaseis", "wp-philips-pavilion"]

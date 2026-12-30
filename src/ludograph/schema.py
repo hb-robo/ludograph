@@ -216,7 +216,24 @@ class Concept(Record):
         return self.media == "any" or medium in self.media
 
 
+class SourceKind(StrEnum):
+    INTERVIEW = "interview"  # includes talks and commentaries
+    REVIEW = "review"  # includes criticism
+    ARTICLE = "article"
+    BOOK = "book"
+    REFERENCE = "reference"  # encyclopedias, museum and archive pages
+
+
 class Source(Record):
+    """Something published about works. Worth recording before any claim cites it."""
+
     id: Id
     title: str
     url: str
+    kind: SourceKind
+    author: str | None = None
+    published: PartialDate | None = None
+    about: list[Id] = []  # works it discusses; ones it is cited for are found anyway
+    # Works it likens to each other without saying how. Kept for the record and
+    # never used in a query. If it says how, tag that concept on the works instead.
+    compares: list[Annotated[list[Id], Field(min_length=2)]] = []
