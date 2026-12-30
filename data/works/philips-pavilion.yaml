@@ -1,0 +1,25 @@
+id: philips-pavilion
+name: Philips Pavilion
+medium: architecture
+description: A temporary concrete pavilion for the 1958 Brussels World's Fair.
+makers:
+- maker: iannis-xenakis
+  role: architect
+- maker: le-corbusier
+  role: architect
+versions:
+- id: original
+  date: '1958'
+uses:
+- concept: ruled-surface
+  evidence: reported
+  source: wp-philips-pavilion
+  note: Nine hyperbolic paraboloids.
+influenced_by:
+- work: metastaseis
+  evidence: reported
+  source: wp-philips-pavilion
+  elements:
+  - concept: ruled-surface
+    evidence: reported
+    source: wp-philips-pavilion

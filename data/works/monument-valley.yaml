@@ -1,0 +1,18 @@
+id: monument-valley
+name: Monument Valley
+medium: game
+description: Guide a princess through buildings that only connect when seen from one angle.
+makers:
+- maker: ustwo
+versions:
+- id: original
+  date: '2014-04-03'
+uses:
+- concept: impossible-geometry
+  evidence: reported
+  source: wp-monument-valley
+influenced_by:
+- maker: m-c-escher
+  evidence: reported
+  source: wp-monument-valley
+  note: Development began with concept art drawn in his style.

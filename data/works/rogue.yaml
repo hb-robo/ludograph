@@ -1,35 +1,40 @@
 id: rogue
 name: Rogue
+medium: game
 description: Explore a generated dungeon, drawn in text characters, one turn at a time.
-releases:
+makers:
+- maker: michael-toy
+- maker: glenn-wichman
+- maker: ken-arnold
+versions:
 - id: original
   date: '1980'
 historical_genres:
 - dungeon crawl
 uses:
 - concept: run-reset
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 - concept: procedural-generation
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 - concept: turn-based-play
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 - concept: grid-movement
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 - concept: unidentified-items
-  evidence: secondary
+  evidence: reported
   source: wp-rogue
 influenced_by:
-- game: star-trek-1971
-  evidence: secondary
+- work: star-trek-1971
+  evidence: reported
   source: wp-rogue
-- game: dungeons-and-dragons
-  evidence: secondary
+- work: dungeons-and-dragons
+  evidence: reported
   source: wp-rogue
   note: High fantasy setting.
-- game: colossal-cave-adventure
-  evidence: secondary
+- work: colossal-cave-adventure
+  evidence: reported
   source: wp-rogue

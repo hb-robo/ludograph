@@ -1,7 +1,10 @@
 id: slay-the-spire
 name: Slay the Spire
+medium: game
 description: Climb a tower by winning card battles with a deck built along the way.
-releases:
+makers:
+- maker: mega-crit
+versions:
 - id: early-access
   date: '2017'
 - id: full
@@ -10,16 +13,16 @@ historical_genres:
 - roguelike deck-builder
 uses:
 - concept: run-reset
-  evidence: secondary
+  evidence: reported
   source: wp-slay-the-spire
 - concept: deck-building
-  evidence: secondary
+  evidence: reported
   source: wp-slay-the-spire
 - concept: enemy-intent
-  evidence: secondary
+  evidence: reported
   source: wp-slay-the-spire
 - concept: branching-route
-  evidence: secondary
+  evidence: reported
   source: wp-slay-the-spire
 - concept: procedural-generation
   evidence: inferred
@@ -37,14 +40,20 @@ uses:
   evidence: inferred
   note: Cards, relics and characters.
 influenced_by:
-- game: dominion
-  concept: deck-building
-  evidence: secondary
+- work: dominion
+  evidence: reported
   source: wp-slay-the-spire
-- game: netrunner
-  evidence: secondary
+  elements:
+  - concept: deck-building
+    evidence: reported
+    source: wp-slay-the-spire
+- work: netrunner
+  evidence: reported
   source: wp-slay-the-spire
-- game: ftl
-  concept: branching-route
-  evidence: secondary
+- work: ftl
+  evidence: reported
   source: wp-slay-the-spire
+  elements:
+  - concept: branching-route
+    evidence: reported
+    source: wp-slay-the-spire

@@ -1,7 +1,10 @@
 id: rogue-legacy
 name: Rogue Legacy
+medium: game
 description: Explore a changing castle as successive members of one family.
-releases:
+makers:
+- maker: cellar-door-games
+versions:
 - id: original
   date: '2013-06-27'
 historical_genres:
@@ -9,13 +12,13 @@ historical_genres:
 - metroidvania
 uses:
 - concept: procedural-generation
-  evidence: secondary
+  evidence: reported
   source: wp-rogue-legacy
 - concept: persistent-upgrades
-  evidence: secondary
+  evidence: reported
   source: wp-rogue-legacy
 - concept: heir-succession
-  evidence: secondary
+  evidence: reported
   source: wp-rogue-legacy
 - concept: run-reset
   evidence: inferred
@@ -27,9 +30,9 @@ uses:
   evidence: inferred
   note: Enemies act continuously.
 influenced_by:
-- game: demons-souls
-  evidence: secondary
+- work: demons-souls
+  evidence: reported
   source: wp-rogue-legacy
-- game: dark-souls
-  evidence: secondary
+- work: dark-souls
+  evidence: reported
   source: wp-rogue-legacy

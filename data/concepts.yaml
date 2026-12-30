@@ -1,63 +1,141 @@
 - id: run-reset
   name: Run reset
+  media: [game]
   definition: Failing ends the attempt, and the next one starts again from the beginning.
 - id: persistent-upgrades
   name: Persistent upgrades
+  media: [game]
   definition: Something earned in one run makes the player stronger in later runs.
 - id: unlockable-options
   name: Unlockable options
+  media: [game]
   definition: Play adds new characters, items or loadouts to later runs without directly adding
     power.
+- id: chance-determined-form
+  name: Chance-determined form
+  media: any
+  definition: Chance, not the maker, settles part of the work, such as its order, timing
+    or shape.
 - id: procedural-generation
   name: Procedural generation
+  media: [game]
   definition: An algorithm arranges the content, so it differs between playthroughs.
+  variant_of: chance-determined-form
 - id: template-assembly
   name: Template assembly
+  media: [game]
   definition: Levels are assembled at random from hand-made rooms or sections.
   variant_of: procedural-generation
 - id: turn-based-play
   name: Turn-based play
+  media: [game]
   definition: The game state only advances when a player or enemy takes a turn.
 - id: grid-movement
   name: Grid movement
+  media: [game]
   definition: Characters move between discrete cells.
 - id: real-time-combat
   name: Real-time combat
+  media: [game]
   definition: Combat advances continuously without waiting for input.
 - id: pausable-combat
   name: Pausable combat
+  media: [game]
   definition: Real-time combat that the player can pause to give orders.
   variant_of: real-time-combat
 - id: platforming
   name: Platforming
+  media: [game]
   definition: Moving through space by jumping between surfaces under gravity.
 - id: unidentified-items
   name: Unidentified items
+  media: [game]
   definition: An item's effect is hidden and reshuffled each run, until it is used or identified.
 - id: bones-levels
   name: Bones levels
+  media: [game]
   definition: A level where an earlier character died can turn up in a later run.
 - id: destructible-terrain
   name: Destructible terrain
+  media: [game]
   definition: The player can permanently remove parts of the level.
 - id: stacking-item-effects
   name: Stacking item effects
+  media: [game]
   definition: Passive pickups combine, so their joint effect defines the run.
 - id: pick-one-reward
   name: Pick-one reward
+  media: [game]
   definition: The player is offered a few random rewards and keeps one.
+- id: audience-chosen-path
+  name: Audience-chosen path
+  media: any
+  definition: The audience picks which of several continuations comes next.
 - id: branching-route
   name: Branching route
+  media: [game]
   definition: The player picks the next encounter from several visible paths.
+  variant_of: audience-chosen-path
 - id: deck-building
   name: Deck-building
+  media: [game]
   definition: The player acts by drawing from a deck that they build up during play.
 - id: enemy-intent
   name: Enemy intent
+  media: [game]
   definition: The game shows what an enemy will do before the player commits to an action.
 - id: heir-succession
   name: Heir succession
+  media: [game]
   definition: After a death, the player continues as a descendant with different traits.
 - id: power-routing
   name: Power routing
+  media: [game]
   definition: A limited power supply is divided between systems during play.
+- id: conflicting-accounts
+  name: Conflicting accounts
+  media: [comics, film, game, literature, television, theatre]
+  definition: The same events are told more than once, and the versions contradict each other.
+- id: interchangeable-parts
+  name: Interchangeable parts
+  media: any
+  definition: The work is published as parts made to be recombined, so it has many valid
+    versions.
+- id: simultaneous-viewpoints
+  name: Simultaneous viewpoints
+  media: [comics, film, painting, photography, sculpture]
+  definition: One image shows its subject from several positions at once.
+- id: ruled-surface
+  name: Ruled surface
+  media: [architecture, dance, music, sculpture]
+  definition: Many straight lines, each at a slightly different angle, together form a curved
+    surface.
+- id: impossible-geometry
+  name: Impossible geometry
+  media: [comics, film, game, painting, photography, sculpture]
+  definition: A space that looks consistent in the image but could not exist in three dimensions.
+- id: young-lead
+  name: Young lead
+  media:
+  - comics
+  - film
+  - game
+  - literature
+  - television
+  - theatre
+  definition: The central figure is a teenager or young adult.
+- id: oversized-weapon
+  name: Oversized weapon
+  media:
+  - comics
+  - film
+  - game
+  - painting
+  - sculpture
+  - television
+  definition: A character carries a weapon far too large to use in reality.
+- id: socketed-abilities
+  name: Socketed abilities
+  media:
+  - game
+  definition: Abilities come from items slotted into equipment, and can be moved between characters.

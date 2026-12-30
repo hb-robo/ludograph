@@ -1,0 +1,15 @@
+id: meanwhile
+name: Meanwhile
+medium: comics
+description: A comic whose panels fork, with tabs that lead to the page the reader picks.
+makers:
+- maker: jason-shiga
+  concepts: all
+  source: cbr-meanwhile
+versions:
+- id: original
+  date: '2010'
+uses:
+- concept: audience-chosen-path
+  evidence: reported
+  source: cbr-meanwhile

@@ -1,0 +1,17 @@
+id: suite-by-chance
+name: Suite by Chance
+medium: dance
+description: A dance whose movements, timing and entrances were drawn from charts by chance.
+makers:
+- maker: merce-cunningham
+  concepts: all
+  source: mct-suite-by-chance
+versions:
+- id: original
+  date: '1953-03-24'
+uses:
+- concept: chance-determined-form
+  evidence: maker
+  said_by: merce-cunningham
+  source: mct-suite-by-chance
+  quote: Suite by Chance is exactly what the title says.

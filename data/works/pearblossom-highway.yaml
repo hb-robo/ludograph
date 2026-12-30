@@ -1,0 +1,15 @@
+id: pearblossom-highway
+name: 'Pearblossom Hwy., 11-18th April 1986, #2'
+medium: photography
+description: A desert crossroads assembled from hundreds of separate photographs.
+makers:
+- maker: david-hockney
+  concepts: all
+  source: hoa-pearblossom-highway
+versions:
+- id: original
+  date: 1986-04-11/1986-04-18
+uses:
+- concept: simultaneous-viewpoints
+  evidence: reported
+  source: hoa-pearblossom-highway

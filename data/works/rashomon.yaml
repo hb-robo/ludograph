@@ -1,0 +1,24 @@
+id: rashomon
+name: Rashomon
+medium: film
+description: Four witnesses give incompatible accounts of the same crime.
+makers:
+- maker: akira-kurosawa
+  role: director
+versions:
+- id: original
+  date: '1950-08-25'
+uses:
+- concept: conflicting-accounts
+  evidence: reported
+  source: wp-rashomon
+influenced_by:
+- work: in-a-grove
+  kind: adaptation
+  evidence: reported
+  source: wp-rashomon
+  note: Supplies the plot and characters.
+  elements:
+  - concept: conflicting-accounts
+    evidence: reported
+    source: wp-rashomon

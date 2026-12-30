@@ -1,0 +1,33 @@
+id: final-fantasy-vii
+name: Final Fantasy VII
+medium: game
+description: A mercenary joins a fight against the company draining the life from the planet.
+makers:
+- maker: tetsuya-nomura
+  role: character designer
+  concepts:
+  - oversized-weapon
+  source: wp-buster-sword
+- maker: hironobu-sakaguchi
+  role: producer
+  concepts:
+  - socketed-abilities
+  source: wp-final-fantasy-vii
+versions:
+- id: original
+  date: '1997-01-31'
+historical_genres:
+- role-playing
+uses:
+- concept: young-lead
+  evidence: reported
+  source: wp-protagonist-of-nier
+  note: Cloud Strife.
+- concept: oversized-weapon
+  evidence: reported
+  source: wp-buster-sword
+  note: The Buster Sword.
+- concept: socketed-abilities
+  evidence: reported
+  source: wp-final-fantasy-vii
+  note: Materia.

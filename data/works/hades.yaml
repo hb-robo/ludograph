@@ -1,7 +1,10 @@
 id: hades
 name: Hades
+medium: game
 description: Fight out of the Greek underworld, returning home after each death.
-releases:
+makers:
+- maker: supergiant-games
+versions:
 - id: early-access
   date: 2018-12
 - id: full
@@ -11,16 +14,16 @@ historical_genres:
 - action role-playing
 uses:
 - concept: run-reset
-  evidence: secondary
+  evidence: reported
   source: wp-hades
 - concept: template-assembly
-  evidence: secondary
+  evidence: reported
   source: wp-hades
 - concept: persistent-upgrades
-  evidence: secondary
+  evidence: reported
   source: wp-hades
 - concept: pick-one-reward
-  evidence: secondary
+  evidence: reported
   source: wp-hades
 - concept: real-time-combat
   evidence: inferred

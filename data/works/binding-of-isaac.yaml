@@ -1,7 +1,11 @@
 id: binding-of-isaac
 name: The Binding of Isaac
+medium: game
 description: Fight through generated rooms, collecting items that change how Isaac attacks.
-releases:
+makers:
+- maker: edmund-mcmillen
+- maker: florian-himsl
+versions:
 - id: original
   date: '2011-09-28'
 historical_genres:
@@ -9,16 +13,16 @@ historical_genres:
 - twin-stick shooter
 uses:
 - concept: run-reset
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
 - concept: template-assembly
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
 - concept: unlockable-options
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
 - concept: stacking-item-effects
-  evidence: secondary
+  evidence: reported
   source: wp-isaac
 - concept: real-time-combat
   evidence: inferred
@@ -27,15 +31,21 @@ uses:
   evidence: inferred
   note: Pill effects are reshuffled each run.
 influenced_by:
-- game: legend-of-zelda
-  evidence: secondary
+- work: legend-of-zelda
+  evidence: reported
   source: wp-isaac
   note: Dungeon structure.
-- game: spelunky
-  concept: procedural-generation
-  evidence: secondary
+- work: spelunky
+  evidence: reported
   source: wp-isaac
-- game: desktop-dungeons
-  concept: procedural-generation
-  evidence: secondary
+  elements:
+  - concept: procedural-generation
+    evidence: reported
+    source: wp-isaac
+- work: desktop-dungeons
+  evidence: reported
   source: wp-isaac
+  elements:
+  - concept: procedural-generation
+    evidence: reported
+    source: wp-isaac
