@@ -4,6 +4,8 @@ medium: literature
 description: Ten sonnets cut into strips, so any line can replace its counterparts.
 makers:
 - maker: raymond-queneau
+  concepts: all
+  source: wp-hundred-thousand-billion-poems
 versions:
 - id: original
   date: '1961'

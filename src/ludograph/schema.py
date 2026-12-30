@@ -148,8 +148,20 @@ class Maker(Record):
 
 
 class Credit(Record):
+    """Who made a work, and which of its concepts are theirs."""
+
     maker: Id
     role: str | None = None
+    # "all" is for a sole author. Left out means nobody has said, and then nothing
+    # is attributed: a designer does not get the credit for the music.
+    concepts: Literal["all"] | Annotated[list[Id], Field(min_length=1)] | None = None
+    source: Id | None = None
+
+    @model_validator(mode="after")
+    def cited_if_specific(self):
+        if self.concepts is not None and self.source is None:
+            raise ValueError("a credit for concepts needs a source")
+        return self
 
 
 class Work(Record):

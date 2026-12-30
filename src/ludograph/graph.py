@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from .schema import Concept, Evidence, Maker, Medium, Source, Work, date_bounds
+from .schema import Concept, Evidence, Influence, Maker, Medium, Source, Work, date_bounds
 
 
 class DataError(Exception):
@@ -32,6 +32,37 @@ class Graph:
 
     def concepts_of(self, work_id: str) -> set[str]:
         return {c for u in self.works[work_id].uses for c in self.ancestors(u.concept)}
+
+    def made(self, maker_id: str, work_id: str) -> set[str]:
+        """The work's concepts credited to this maker, variants included."""
+        concepts = self.concepts_of(work_id)
+        found = set()
+        for credit in self.works[work_id].makers:
+            if credit.maker == maker_id and credit.concepts == "all":
+                return concepts
+            if credit.maker == maker_id and credit.concepts:
+                found |= {c for c in concepts if set(credit.concepts) & {*self.ancestors(c)}}
+        return found
+
+    def reach(self, maker_id: str) -> list[tuple[Work, Influence, set[str]]]:
+        """Influences on other works that lead back to this maker, and through what.
+
+        Either the source names them, or the work it names passed on something
+        they are credited with. A link that does not say what was taken only
+        counts if the whole work is theirs.
+        """
+        found = []
+        for work in self.works.values():
+            for link in work.influenced_by:
+                passed_on = {e.concept for e in link.elements}
+                if link.maker == maker_id:
+                    found.append((work, link, passed_on))
+                elif link.work:
+                    credits = [c for c in self.works[link.work].makers if c.maker == maker_id]
+                    theirs = passed_on & self.made(maker_id, link.work)
+                    if theirs or any(c.concepts == "all" for c in credits):
+                        found.append((work, link, theirs))
+        return sorted(found, key=lambda r: (date_bounds(r[0].versions[0].date), r[0].id))
 
     def weights(self, medium: Medium | None = None) -> dict[str, float]:
         """How much sharing each concept says, from how rare it is.
@@ -148,6 +179,8 @@ def problems(graph: Graph) -> list[str]:
 
         found += [f"{where}: unknown maker '{c.maker}'"
                   for c in work.makers if c.maker not in graph.makers]
+        found += [f"{where}: unknown source '{c.source}'"
+                  for c in work.makers if c.source is not None and c.source not in graph.sources]
         for claim in work.uses:
             if claim.concept not in graph.concepts:
                 found.append(f"{where}: unknown concept '{claim.concept}'")
@@ -184,22 +217,35 @@ def problems(graph: Graph) -> list[str]:
 
 
 def _element_problems(graph: Graph) -> list[str]:
-    """What an influence passed on has to be in the work, and for a guess, in the origin."""
+    """Credits and elements have to match what the works are tagged with.
+
+    An inferred element must also be in the origin. When the origin is a maker,
+    that means an earlier work which credits them with it.
+    """
     found = []
     for work in graph.works.values():
+        for credit in work.makers:
+            if credit.concepts not in (None, "all"):
+                found += [f"work {work.id}: credits '{credit.maker}' with '{c}', "
+                          "which is not in 'uses'"
+                          for c in credit.concepts if c not in graph.concepts_of(work.id)]
         for link in work.influenced_by:
-            origins = [link.work] if link.work else [
-                w.id for w in graph.works.values()
-                if w.id != work.id and link.maker in {c.maker for c in w.makers}
-                and not _is_after(w.versions[0].date, work.versions[-1].date)
-            ]
-            passed_on = {c for origin in origins for c in graph.concepts_of(origin)}
+            if link.work:
+                passed_on = graph.concepts_of(link.work)
+            else:
+                passed_on = {
+                    c for w in graph.works.values()
+                    if w.id != work.id
+                    and not _is_after(w.versions[0].date, work.versions[-1].date)
+                    for c in graph.made(link.maker, w.id)
+                }
             for element in link.elements:
                 where = f"work {work.id}: element '{element.concept}' from '{link.target}'"
                 if element.concept not in graph.concepts_of(work.id):
                     found.append(f"{where} is not in this work's own 'uses'")
                 elif element.evidence is Evidence.INFERRED and element.concept not in passed_on:
-                    found.append(f"{where} is inferred, so tag it there too or cite a source")
+                    found.append(f"{where} is inferred, so tag or credit it there too, "
+                                 "or cite a source")
     return found
 
 

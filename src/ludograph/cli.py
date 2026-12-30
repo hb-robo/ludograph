@@ -27,12 +27,16 @@ def main() -> None:
         if name == "neighbors":
             command.add_argument("--medium", type=Medium, choices=list(Medium),
                                  metavar="MEDIUM", help="only compare with this medium")
+    commands.add_parser("maker", help="what someone made, and what it influenced"
+                        ).add_argument("maker")
     args = parser.parse_args()
 
     try:
         graph = load(args.data)
         if args.command in ("neighbors", "lineage") and args.work not in graph.works:
             raise DataError(f"unknown work '{args.work}'")
+        if args.command == "maker" and args.maker not in graph.makers:
+            raise DataError(f"unknown maker '{args.maker}'")
         if args.command == "check":
             stubs = sum(g.stub for g in graph.works.values())
             print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "
@@ -55,6 +59,19 @@ def main() -> None:
                 what = f"{medium}, {years(date)}" if medium else "maker"
                 via = f" for {elements}" if elements else ""
                 print(f"{child} <- {parent} ({what}){via} [{kind}, {evidence}] {url}")
+        elif args.command == "maker":
+            for work in graph.works.values():
+                credits = [c for c in work.makers if c.maker == args.maker]
+                if credits:
+                    roles = ", ".join(dict.fromkeys(c.role for c in credits if c.role))
+                    made = ", ".join(sorted(graph.made(args.maker, work.id)))
+                    print(f"made {work.name}{f' as {roles}' if roles else ''}: "
+                          f"{made or 'concepts not credited yet'}")
+            for work, link, concepts in graph.reach(args.maker):
+                origin = f" via {graph.works[link.work].name}" if link.work else ""
+                via = f" for {', '.join(sorted(concepts))}" if concepts else ""
+                print(f"influenced {work.name} ({work.medium}){origin}{via} "
+                      f"[{link.kind}, {link.evidence}] {graph.sources[link.source].url}")
     except DataError as error:
         sys.exit(str(error))
 

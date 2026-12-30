@@ -43,6 +43,16 @@ influenced_by:
 ```
 `lineage` marks inferred elements, and stops at a maker because their name alone doesn't say which works mattered.
 
+## crediting makers
+```yaml
+makers:
+- maker: tetsuya-nomura
+  role: character designer
+  concepts: [young-lead]    # the parts that are theirs, or `all` for a sole author
+  source: wp-cloud-strife   # required once `concepts` is given
+```
+When a later work takes `young-lead` from this one, the influence leads back to Nomura and not to whoever wrote the music. `ludograph maker` works that out, so nobody records it twice. A credit without `concepts` attributes nothing.
+
 ## how it works
 The YAML in `data/` is the source of truth. Python validates it and compiles it to SQLite, which can be deleted and rebuilt at any time.
 
@@ -61,6 +71,7 @@ uv run ludograph check                    # validate everything
 uv run ludograph neighbors hades          # most similar works, and why
 uv run ludograph neighbors slay-the-spire --medium comics
 uv run ludograph lineage slay-the-spire   # sourced influences, all the way back
+uv run ludograph maker tetsuya-nomura     # what someone made, and what it influenced
 uv run ludograph build                    # write build/ludograph.db
 uv run pytest
 ```

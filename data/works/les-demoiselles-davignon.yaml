@@ -4,6 +4,8 @@ medium: painting
 description: Five figures in a flattened space, one drawn from two angles at once.
 makers:
 - maker: pablo-picasso
+  concepts: all
+  source: wp-demoiselles
 versions:
 - id: original
   date: '1907'

@@ -4,6 +4,8 @@ medium: music
 description: A solo piano piece composed by consulting the I Ching.
 makers:
 - maker: john-cage
+  concepts: all
+  source: wp-music-of-changes
 versions:
 - id: original
   date: '1951'

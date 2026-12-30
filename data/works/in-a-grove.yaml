@@ -4,6 +4,8 @@ medium: literature
 description: A killing in a wood, told through testimonies that cannot all be true.
 makers:
 - maker: ryunosuke-akutagawa
+  concepts: all
+  source: wp-in-a-grove
 versions:
 - id: original
   date: '1922'

@@ -22,7 +22,14 @@ CREATE TABLE version (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
                       latest INTEGER NOT NULL, PRIMARY KEY (work, id));
 CREATE TABLE maker   (id TEXT PRIMARY KEY, name TEXT NOT NULL);
 CREATE TABLE made_by (work TEXT NOT NULL REFERENCES work,
-                      maker TEXT NOT NULL REFERENCES maker, role TEXT);
+                      maker TEXT NOT NULL REFERENCES maker, role TEXT,
+                      source TEXT REFERENCES source);
+-- Which concepts of a work each maker is credited with, "all" and variants spelled out.
+CREATE TABLE made_concept (
+                      work TEXT NOT NULL REFERENCES work,
+                      maker TEXT NOT NULL REFERENCES maker,
+                      concept TEXT NOT NULL REFERENCES concept,
+                      PRIMARY KEY (work, maker, concept));
 CREATE TABLE uses    (work TEXT NOT NULL REFERENCES work,
                       concept TEXT NOT NULL REFERENCES concept,
                       since TEXT NOT NULL, evidence TEXT NOT NULL,
@@ -59,7 +66,11 @@ WITH RECURSIVE ancestor(id) AS (
     WHERE i.influence IS NOT NULL
 )
 SELECT child.name, coalesce(parent.name, m.name), parent.medium, parent.date, i.kind,
-       (SELECT group_concat(lower(c.name) || iif(e.evidence = 'inferred', ' (inferred)', ''), ', ')
+       (SELECT group_concat(lower(c.name) || iif(e.evidence = 'inferred', ' (inferred)', '')
+               || coalesce(' by ' || (
+                   SELECT group_concat(m2.name, ' and ') FROM made_concept mc
+                   JOIN maker m2 ON m2.id = mc.maker
+                   WHERE mc.work = i.influence AND mc.concept = e.concept), ''), ', ')
         FROM influence_element e JOIN concept c ON c.id = e.concept WHERE e.link = i.id),
        i.evidence, s.url
 FROM influenced_by i
@@ -93,8 +104,11 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                         for w in works for v in w.versions])
         db.executemany("INSERT INTO maker VALUES (?,?)",
                        [(m.id, m.name) for m in graph.makers.values()])
-        db.executemany("INSERT INTO made_by VALUES (?,?,?)",
-                       [(w.id, c.maker, c.role) for w in works for c in w.makers])
+        db.executemany("INSERT INTO made_by VALUES (?,?,?,?)",
+                       [(w.id, c.maker, c.role, c.source) for w in works for c in w.makers])
+        db.executemany("INSERT INTO made_concept VALUES (?,?,?)",
+                       [(w.id, m, c) for w in works for m in {c.maker for c in w.makers}
+                        for c in graph.made(m, w.id)])
         db.executemany("INSERT INTO uses VALUES (?,?,?,?,?,?)",
                        [(w.id, u.concept, u.since or w.versions[0].id, u.evidence, u.source, u.note)
                         for w in works for u in w.uses])

@@ -114,3 +114,28 @@
   name: Impossible geometry
   media: [comics, film, game, painting, photography, sculpture]
   definition: A space that looks consistent in the image but could not exist in three dimensions.
+- id: young-lead
+  name: Young lead
+  media:
+  - comics
+  - film
+  - game
+  - literature
+  - television
+  - theatre
+  definition: The central figure is a teenager or young adult.
+- id: oversized-weapon
+  name: Oversized weapon
+  media:
+  - comics
+  - film
+  - game
+  - painting
+  - sculpture
+  - television
+  definition: A character carries a weapon far too large to use in reality.
+- id: socketed-abilities
+  name: Socketed abilities
+  media:
+  - game
+  definition: Abilities come from items slotted into equipment, and can be moved between characters.

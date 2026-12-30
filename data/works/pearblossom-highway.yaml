@@ -4,6 +4,8 @@ medium: photography
 description: A desert crossroads assembled from hundreds of separate photographs.
 makers:
 - maker: david-hockney
+  concepts: all
+  source: hoa-pearblossom-highway
 versions:
 - id: original
   date: 1986-04-11/1986-04-18

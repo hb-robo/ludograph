@@ -4,6 +4,8 @@ medium: music
 description: An orchestral piece built from masses of overlapping string glissandi.
 makers:
 - maker: iannis-xenakis
+  concepts: all
+  source: wp-metastaseis
 versions:
 - id: original
   date: 1953/1954

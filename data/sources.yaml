@@ -67,3 +67,15 @@
 - id: wp-monument-valley
   title: 'Wikipedia: Monument Valley (video game)'
   url: https://en.wikipedia.org/wiki/Monument_Valley_(video_game)
+- id: wp-final-fantasy-vii
+  title: 'Wikipedia: Final Fantasy VII'
+  url: https://en.wikipedia.org/wiki/Final_Fantasy_VII
+- id: wp-cloud-strife
+  title: 'Wikipedia: Cloud Strife'
+  url: https://en.wikipedia.org/wiki/Cloud_Strife
+- id: wp-buster-sword
+  title: 'Wikipedia: Buster Sword'
+  url: https://en.wikipedia.org/wiki/Buster_Sword
+- id: wp-protagonist-of-nier
+  title: 'Wikipedia: Protagonist of Nier'
+  url: https://en.wikipedia.org/wiki/Protagonist_of_Nier

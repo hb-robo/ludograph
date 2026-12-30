@@ -174,6 +174,10 @@ def test_seed_covers_every_medium():
     assert {w.medium for w in load(DATA).works.values() if not w.stub} == set(Medium)
 
 
+def credit(maker, concepts):
+    return {"maker": maker, "concepts": concepts, "source": "s"}
+
+
 GUESS = [{"concept": "x", "evidence": "inferred"}]
 
 
@@ -189,7 +193,7 @@ def test_an_inferred_element_must_be_in_both_works():
 
     assert found("x", "x") == []
     assert "own 'uses'" in found("y", "x")[0]
-    assert "tag it there too" in found("x", "y")[0]
+    assert "credit it there too" in found("x", "y")[0]
 
 
 def test_a_sourced_element_does_not_wait_for_the_origin_to_be_tagged():
@@ -213,14 +217,49 @@ def test_influence_has_exactly_one_target():
 def test_an_element_from_a_maker_must_be_in_an_earlier_work_of_theirs():
     def found(date):
         link = Influence(maker="m", evidence="secondary", source="s", elements=GUESS)
-        b = work("b", "x", date=date, makers=[{"maker": "m"}])
+        b = work("b", "x", date=date, makers=[credit("m", ["x"])])
         return problems(graph([work("a", "x", date="2000", influenced_by=[link]), b],
                               [concept("x")], ["m"]))
 
     assert found("1990") == []
-    assert "tag it there too" in found("2010")[0]
+    assert "credit it there too" in found("2010")[0]
 
 
 def test_a_maker_ends_the_lineage():
     rows = db.lineage(load(DATA), "monument-valley")
     assert [(r[1], r[2]) for r in rows] == [("M. C. Escher", None)]
+
+
+def test_credit_for_concepts_needs_a_source():
+    with pytest.raises(ValidationError):
+        work("a", "x", makers=[{"maker": "m", "concepts": ["x"]}])
+
+
+def test_credit_must_match_what_the_work_uses():
+    a = work("a", "x", makers=[credit("m", ["y"])])
+    assert "not in 'uses'" in problems(graph([a], [concept("x"), concept("y")], ["m"]))[0]
+
+
+def test_influence_only_reaches_the_maker_of_what_was_taken():
+    took_face = [{"concept": "face", "evidence": "secondary", "source": "s"}]
+    old = work("old", "face", "battle", date="1997",
+               makers=[credit("artist", ["face"]), credit("designer", ["battle"]), {"maker": "crew"}])
+    new = work("new", "face", influenced_by=[influence("old", elements=took_face)])
+    vague = work("vague", "face", influenced_by=[influence("old")])
+    g = graph([old, new, vague], [concept("face"), concept("battle")],
+              ["artist", "designer", "crew"])
+    assert problems(g) == []
+    assert [(w.id, c) for w, _, c in g.reach("artist")] == [("new", {"face"})]
+    assert g.reach("designer") == g.reach("crew") == []
+
+
+def test_a_sole_author_gets_links_that_do_not_say_what_was_taken():
+    old = work("old", "x", date="1922", makers=[credit("author", "all")])
+    g = graph([old, work("new", "x", influenced_by=[influence("old")])], [concept("x")], ["author"])
+    assert [w.id for w, _, _ in g.reach("author")] == ["new"]
+
+
+def test_credit_covers_variants():
+    old = work("old", "sword", makers=[credit("artist", ["weapon"])])
+    g = graph([old], [concept("weapon"), concept("sword", "weapon")], ["artist"])
+    assert g.made("artist", "old") == {"weapon", "sword"}

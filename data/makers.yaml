@@ -18,6 +18,8 @@
   name: Glenn Wichman
 - id: hagai-levi
   name: Hagai Levi
+- id: hironobu-sakaguchi
+  name: Hironobu Sakaguchi
 - id: iannis-xenakis
   name: Iannis Xenakis
 - id: jason-shiga
@@ -56,5 +58,9 @@
   name: Subset Games
 - id: supergiant-games
   name: Supergiant Games
+- id: tetsuya-nomura
+  name: Tetsuya Nomura
 - id: ustwo
   name: ustwo
+- id: yoko-taro
+  name: Yoko Taro
