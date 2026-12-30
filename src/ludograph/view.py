@@ -39,6 +39,7 @@ def plain_graph(graph: Graph) -> dict:
             target = f"work-{link.work}" if link.work else f"maker-{link.maker}"
             lines.append({"from": here, "to": target, "type": "influence", "how": link.kind,
                           "took": names(e.concept for e in link.elements),
+                          "quote": link.quote, "note": link.note,
                           "source": graph.sources[link.source].url})
     for concept in graph.concepts.values():
         here = f"concept-{concept.id}"

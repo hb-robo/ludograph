@@ -67,12 +67,16 @@ class Record(BaseModel):
 
 
 class Evidence(StrEnum):
-    """Who is speaking, strongest first. The order is the grade.
+    """What a claim rests on, strongest first. The order is the grade.
+
+    Code can show that one work was built from another without anybody saying so.
+    Every other grade is about who is speaking.
 
     It grades the speaker, not the publication: an interview quoted in a magazine
     is still the maker, but a paraphrase of one is only reported.
     """
 
+    CODE = "code"  # the works' own code or files show it; for forks only
     MAKER = "maker"  # whoever made this part of the work says so
     TEAM = "team"  # someone else on the work says so: in the room, but not their part
     REPORTED = "reported"  # someone outside passes on how the work was made
@@ -115,17 +119,25 @@ class Claim(Record):
         return self
 
 
+def _not_code(claim: Claim) -> Claim:
+    if claim.evidence is Evidence.CODE:
+        raise ValueError("evidence 'code' is for a fork, not a concept")
+    return claim
+
+
 class Uses(Claim):
     """Work -> Concept. Says nothing about where the work got the idea."""
 
     concept: Id
     since: Id | None = None  # version that introduced it; default is the first
+    _no_code = model_validator(mode="after")(_not_code)
 
 
 class InfluenceKind(StrEnum):
     INFLUENCE = "influence"  # took something from it
     ADAPTATION = "adaptation"  # retells or remakes it: film of a novel, cover, remake
     QUOTATION = "quotation"  # contains a recognisable piece of it: sample, collage
+    FORK = "fork"  # built from a copy of its code or files, then changed
 
 
 class Element(Claim):
@@ -135,6 +147,7 @@ class Element(Claim):
     """
 
     concept: Id
+    _no_code = model_validator(mode="after")(_not_code)
 
 
 class Influence(Claim):
@@ -160,6 +173,12 @@ class Influence(Claim):
             raise ValueError("influence needs either a work or a maker")
         if self.maker is not None and self.kind is not InfluenceKind.INFLUENCE:
             raise ValueError(f"'{self.kind}' needs a work, not a maker")
+        return self
+
+    @model_validator(mode="after")
+    def code_shows_forks(self):
+        if self.evidence is Evidence.CODE and self.kind is not InfluenceKind.FORK:
+            raise ValueError(f"evidence 'code' is for a fork, not '{self.kind}'")
         return self
 
     @model_validator(mode="after")
@@ -233,6 +252,7 @@ class SourceKind(StrEnum):
     REVIEW = "review"  # includes criticism
     ARTICLE = "article"
     BOOK = "book"
+    CODE = "code"  # source code or other files of a work
     REFERENCE = "reference"  # encyclopedias, museum and archive pages
 
 

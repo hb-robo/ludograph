@@ -130,3 +130,15 @@
   url: https://en.wikipedia.org/wiki/Protagonist_of_Nier
   archived: https://web.archive.org/web/20261012071232/https://en.wikipedia.org/wiki/Protagonist_of_Nier
   kind: reference
+- id: nethack-343-code
+  title: NetHack 3.4.3 source code
+  url: http://archive.ubuntu.com/ubuntu/pool/universe/n/nethack/nethack_3.4.3.orig.tar.gz
+  kind: code
+  author: NetHack DevTeam
+  published: '2003-12'
+  about: [nethack]
+- id: hack-103-code
+  title: Hack 1.0.3 source code, as kept in NetBSD's games
+  url: http://old-releases.ubuntu.com/ubuntu/pool/universe/b/bsdgames/bsdgames_2.17.orig.tar.gz
+  kind: code
+  about: [hack]

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from .schema import Concept, Evidence, Influence, Maker, Medium, Source, Work, date_bounds
+from .schema import Concept, Evidence, Influence, Maker, Medium, Source, SourceKind, Work, date_bounds
 
 
 class DataError(Exception):
@@ -221,6 +221,11 @@ def problems(graph: Graph) -> list[str]:
         for claim in [*work.uses, *work.influenced_by, *elements]:
             if claim.source is not None and claim.source not in graph.sources:
                 found.append(f"{where}: unknown source '{claim.source}'")
+        for claim in work.influenced_by:
+            source = graph.sources.get(claim.source)
+            if claim.evidence is Evidence.CODE and source and source.kind is not SourceKind.CODE:
+                found.append(f"{where}: evidence 'code' needs a source of kind 'code', "
+                             f"not '{source.id}'")
         for claim in [*work.uses, *work.influenced_by]:
             if claim.since is not None and claim.since not in versions:
                 found.append(f"{where}: unknown version '{claim.since}'")

@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from ludograph import db, view
 from ludograph.cli import years
 from ludograph.graph import Graph, load, problems
-from ludograph.schema import Concept, Influence, Maker, Medium, Source, Uses, Work
+from ludograph.schema import Concept, Evidence, Influence, Maker, Medium, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -376,3 +376,25 @@ def test_view_page_survives_awkward_names(tmp_path):
     assert "</script><b>" not in page
     data = page.split('id="data">')[1].split("</script>")[0]
     assert json.loads(data)["nodes"][0]["name"] == "</script><b>"
+
+
+def test_code_can_only_show_a_fork():
+    fork = Influence(work="a", kind="fork", evidence="code", source="s")
+    with pytest.raises(ValidationError, match="for a fork"):
+        Influence(work="a", evidence="code", source="s")
+    with pytest.raises(ValidationError, match="for a fork"):
+        Uses(concept="x", evidence="code", source="s")
+    with pytest.raises(ValidationError, match="needs a source"):
+        Influence(work="a", kind="fork", evidence="code")
+    with pytest.raises(ValidationError, match="needs a work"):
+        Influence(maker="m", kind="fork", evidence="reported", source="s")
+
+    g = graph([work("a", "x", date="1990"), work("b", "x", influenced_by=[fork])], [concept("x")])
+    assert "needs a source of kind 'code'" in problems(g)[0]  # "s" is a review
+    g.sources["s"] = Source(id="s", title="s", url="s", kind="code")
+    assert problems(g) == []
+
+
+def test_nethack_is_a_fork_of_hack():
+    rows = db.lineage(load(DATA), "nethack", Evidence.CODE)
+    assert [(r[1], r[4], r[6]) for r in rows] == [("Hack", "fork", "code")]

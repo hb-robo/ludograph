@@ -91,7 +91,7 @@ for (const l of lines) {
   l.a.lines.push(l); l.b.lines.push(l);
 }
 // What an arrow says, read from the work it leaves to what it points at, and back.
-const says = {influence: ['Drew from', 'Influenced'], adaptation: ['Adapted', 'Adapted by'], quotation: ['Quotes', 'Quoted by']};
+const says = {influence: ['Drew from', 'Influenced'], adaptation: ['Adapted', 'Adapted by'], quotation: ['Quotes', 'Quoted by'], fork: ['Forked', 'Forked by']};
 const arrows = lines.filter(l => l.type === 'influence');
 for (const l of arrows) {
   l.id = `${l.how}-${l.from}--${l.to}`;
@@ -299,7 +299,9 @@ function showNode(n) {
 }
 function showArrow(l) {
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${esc(l.a.name)} ${says[l.how][0].toLowerCase()} ${esc(l.b.name)}</h2>`
-    + `<p>${l.took.length ? `It took ${esc(l.took.join(', ').toLowerCase())}.` : 'The source does not say what was taken, or nobody has recorded it yet.'}</p>`
+    + (l.took.length ? `<p>It took ${esc(l.took.join(', ').toLowerCase())}.</p>`
+      : l.how === 'influence' ? '<p>The source does not say what was taken, or nobody has recorded it yet.</p>' : '')
+    + (l.quote ? `<p>“${esc(l.quote)}”</p>` : '') + (l.note ? `<p class="meta">${esc(l.note)}</p>` : '')
     + `<ul>${row(l.a, facts(l.a))}${row(l.b, facts(l.b), l.source)}</ul>`;
 }
 function showStart() {
@@ -312,7 +314,7 @@ function showStart() {
   const hub = p => p.reduce((a, b) => b.lines.length > a.lines.length ? b : a);
   panel.innerHTML = `<h2>${plural(count('work'), 'work')}, ${plural(count('concept'), 'concept')}, ${plural(count('maker'), 'maker')}</h2>`
     + `<p>${plural(lines.length, 'line')} between them. Click anything to see what it touches, then keep walking.</p>`
-    + `<p class="meta">Arrows point from a work to what it drew from or adapted, and you can click them too. Dashed lines join a concept to the broader one above it. Hollow circles are works nobody has broken down yet.</p>`
+    + `<p class="meta">Arrows point from a work to what it drew from, adapted or forked, and you can click them too. Dashed lines join a concept to the broader one above it. Hollow circles are works nobody has broken down yet.</p>`
     + list('Concepts that cross media', bridges.map(([n, m]) => row(n, m.join(', '))))
     + list(pieces.length === 1 ? 'Best connected' : `${pieces.length} separate pieces, by their best-connected node`,
         pieces.map(p => row(hub(p), `${plural(p.length, 'node')} · ${mediaOf(p).join(', ') || 'no works'}`)));

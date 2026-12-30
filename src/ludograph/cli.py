@@ -27,7 +27,7 @@ def main() -> None:
             grades = Evidence.REPORTED.at_least()  # an influence is never inferred
             command.add_argument("--evidence", type=Evidence, choices=grades,
                                  default=Evidence.REPORTED, metavar="GRADE",
-                                 help="weakest grade to follow: maker, team or reported")
+                                 help="weakest grade to follow: code, maker, team or reported")
     commands.add_parser("maker", help="what someone made, and what it influenced"
                         ).add_argument("maker")
     args = parser.parse_args()
