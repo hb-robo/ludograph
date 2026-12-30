@@ -10,7 +10,7 @@ An open-source graph database that rips games and other art into tiny pieces, so
 - Using an idea and being influenced by a work are different claims
     - Two makers can reach the same idea independently, so influence always needs a source and is never inferred from overlap.
     - "My film is inspired by that book" is a whole claim. It doesn't have to say what was taken.
-    - That sourced link then justifies claims about specific `elements`, which contributors can infer. An inferred element has to be tagged in both works.
+    - That sourced link then justifies claims about specific `elements`, which critics and contributors can infer. An inferred element has to be tagged in both works.
 - Academic citation-esque system for relations between works
     - A work points to its influences, and never forward in time
     - Every claim is graded by who is speaking: see [grading evidence](#grading-evidence)
@@ -48,12 +48,13 @@ influenced_by:
 | --- | --- |
 | `maker` | Whoever made that part of the work |
 | `team` | Someone else on the work: in the room, but it wasn't their part |
-| `reported` | Someone outside the work, stating it as fact |
-| `inferred` | A contributor's own reading. Never enough for an influence |
+| `reported` | Someone outside the work, passing on how it was made: a journalist, historian or Wikipedia |
+| `inferred` | Someone outside, reading it off the finished work: a critic (cite the review as `source`) or you (no source) |
 
 - **Grade the speaker, not the publication.** A maker quoted in a magazine is `maker`. A paraphrase is `reported` until somebody finds the quote.
 - **`maker` and `team` need `said_by`,** and that person has to be credited on the work. If the credits give the concept to someone else, `check` only accepts `team`.
-- **A critic saying two works are alike is not evidence of influence**, at any grade. It isn't recorded yet.
+- **`reported` or `inferred`?** Ask whether the speaker is passing on something they learned about the making, or describing what they see in the work.
+- **An inferred claim can't establish an influence**, whoever makes it. A critic who says two works are alike, and why, supports tagging both with that concept.
 - `ludograph lineage --evidence team` follows first-hand claims only.
 
 ## crediting makers

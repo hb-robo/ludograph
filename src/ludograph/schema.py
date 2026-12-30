@@ -68,8 +68,10 @@ class Evidence(StrEnum):
 
     MAKER = "maker"  # whoever made this part of the work says so
     TEAM = "team"  # someone else on the work says so: in the room, but not their part
-    REPORTED = "reported"  # someone outside the work states it as fact
-    INFERRED = "inferred"  # a contributor's own reading
+    REPORTED = "reported"  # someone outside passes on how the work was made
+    # Someone outside read it off the finished work: a critic, cited in `source`,
+    # or the contributor, with no source.
+    INFERRED = "inferred"
 
     def at_least(self) -> list["Evidence"]:
         """This grade and everything stronger."""
@@ -151,7 +153,7 @@ class Influence(Claim):
     @model_validator(mode="after")
     def never_inferred(self):
         if self.evidence is Evidence.INFERRED:
-            raise ValueError("influence cannot be inferred, it needs a source")
+            raise ValueError("influence cannot be inferred, even by a critic")
         return self
 
 

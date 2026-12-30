@@ -300,3 +300,9 @@ def test_lineage_can_stop_at_a_grade():
     assert problems(g) == []
     assert [r[1] for r in db.lineage(g, "a")] == ["b", "c"]
     assert [r[1] for r in db.lineage(g, "a", "maker")] == ["b"]
+
+
+def test_a_critic_can_support_a_concept_but_not_an_influence():
+    assert Uses(concept="x", evidence="inferred", source="review").source == "review"
+    with pytest.raises(ValidationError):
+        Influence(work="a", evidence="inferred", source="review")
