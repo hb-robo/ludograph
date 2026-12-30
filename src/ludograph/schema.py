@@ -85,10 +85,15 @@ class Claim(Record):
     evidence: Evidence
     said_by: Id | None = None  # the maker speaking, for the top two grades
     source: Id | None = None
+    # The sentence that supports this, word for word. The only thing a reader can
+    # check when the source is paywalled or gone. Short, because it is their text.
+    quote: Annotated[str, Field(max_length=300)] | None = None
     note: str | None = None
 
     @model_validator(mode="after")
     def cited_unless_inferred(self):
+        if self.quote is not None and self.source is None:
+            raise ValueError("a quote needs a source")
         if self.evidence is not Evidence.INFERRED and self.source is None:
             raise ValueError(f"evidence '{self.evidence}' needs a source")
         return self
@@ -230,6 +235,9 @@ class Source(Record):
     id: Id
     title: str
     url: str
+    # A saved copy that shows the text. A capture of a login page does not count.
+    archived: Annotated[str, Field(pattern=r"^https://")] | None = None
+    paywalled: bool = False
     kind: SourceKind
     author: str | None = None
     published: PartialDate | None = None

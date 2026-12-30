@@ -331,3 +331,25 @@ def test_sources_point_to_known_works():
 def test_a_source_about_an_influence_covers_both_works():
     g = load(DATA)
     assert [s.id for s in g.sources_for("metastaseis")] == ["wp-metastaseis", "wp-philips-pavilion"]
+
+
+def test_a_paywalled_source_needs_a_quote_or_a_saved_copy():
+    def found(quote=None, **fields):
+        claim = Uses(concept="x", evidence="inferred", source="s", quote=quote)
+        a = Work(id="a", name="a", medium="game", uses=[claim],
+                 versions=[{"id": "original", "date": "2000"}])
+        g = graph([a], [concept("x")])
+        g.sources["s"] = source("s", **fields)
+        return g.unquoted_paywalls()
+
+    assert found(paywalled=True) == [("a", "s")]
+    assert found(paywalled=True, quote="It loops.") == []
+    assert found(paywalled=True, archived="https://web.archive.org/web/2020/x") == []
+    assert found() == []
+
+
+def test_quotes_are_short_and_sourced():
+    with pytest.raises(ValidationError):
+        Uses(concept="x", evidence="inferred", quote="It loops.")
+    with pytest.raises(ValidationError):
+        Uses(concept="x", evidence="reported", source="s", quote="x" * 301)

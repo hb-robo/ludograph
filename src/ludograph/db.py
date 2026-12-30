@@ -10,6 +10,7 @@ DDL = """
 -- Rank 0 is the strongest evidence.
 CREATE TABLE grade   (evidence TEXT PRIMARY KEY, rank INTEGER NOT NULL);
 CREATE TABLE source  (id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NULL,
+                      archived TEXT, paywalled INTEGER NOT NULL,
                       kind TEXT NOT NULL, author TEXT, published TEXT);
 CREATE TABLE concept (id TEXT PRIMARY KEY, name TEXT NOT NULL, definition TEXT NOT NULL,
                       variant_of TEXT REFERENCES concept DEFERRABLE INITIALLY DEFERRED);
@@ -44,7 +45,8 @@ CREATE TABLE uses    (work TEXT NOT NULL REFERENCES work,
                       concept TEXT NOT NULL REFERENCES concept,
                       since TEXT NOT NULL, evidence TEXT NOT NULL REFERENCES grade,
                       said_by TEXT REFERENCES maker,
-                      source TEXT REFERENCES source, note TEXT,
+                      source TEXT REFERENCES source,
+                      quote TEXT, note TEXT,
                       PRIMARY KEY (work, concept),
                       FOREIGN KEY (work, since) REFERENCES version (work, id));
 CREATE TABLE influenced_by (
@@ -55,14 +57,16 @@ CREATE TABLE influenced_by (
                       kind TEXT NOT NULL,
                       since TEXT NOT NULL, evidence TEXT NOT NULL REFERENCES grade,
                       said_by TEXT REFERENCES maker,
-                      source TEXT NOT NULL REFERENCES source, note TEXT,
+                      source TEXT NOT NULL REFERENCES source,
+                      quote TEXT, note TEXT,
                       FOREIGN KEY (work, since) REFERENCES version (work, id),
                       CHECK ((influence IS NULL) <> (influence_maker IS NULL)));
 CREATE TABLE influence_element (
                       link INTEGER NOT NULL REFERENCES influenced_by,
                       concept TEXT NOT NULL REFERENCES concept,
                       evidence TEXT NOT NULL REFERENCES grade,
-                      said_by TEXT REFERENCES maker, source TEXT REFERENCES source, note TEXT);
+                      said_by TEXT REFERENCES maker, source TEXT REFERENCES source,
+                      quote TEXT, note TEXT);
 CREATE INDEX influence_element_link ON influence_element (link);
 CREATE INDEX uses_concept ON uses (concept);
 CREATE INDEX influenced_by_work ON influenced_by (work);
@@ -106,8 +110,9 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
     with db:
         db.executemany("INSERT INTO grade VALUES (?,?)",
                        [(e, rank) for rank, e in enumerate(Evidence)])
-        db.executemany("INSERT INTO source VALUES (?,?,?,?,?,?)",
-                       [(s.id, s.title, s.url, s.kind, s.author, s.published)
+        db.executemany("INSERT INTO source VALUES (?,?,?,?,?,?,?,?)",
+                       [(s.id, s.title, s.url, s.archived, s.paywalled, s.kind,
+                         s.author, s.published)
                         for s in graph.sources.values()])
         db.executemany("INSERT INTO concept VALUES (?,?,?,?)",
                        [(c.id, c.name, c.definition, c.variant_of)
@@ -134,16 +139,16 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
         db.executemany("INSERT INTO made_concept VALUES (?,?,?)",
                        [(w.id, m, c) for w in works for m in {c.maker for c in w.makers}
                         for c in graph.made(m, w.id)])
-        db.executemany("INSERT INTO uses VALUES (?,?,?,?,?,?,?)",
+        db.executemany("INSERT INTO uses VALUES (?,?,?,?,?,?,?,?)",
                        [(w.id, u.concept, u.since or w.versions[0].id, u.evidence, u.said_by,
-                         u.source, u.note)
+                         u.source, u.quote, u.note)
                         for w in works for u in w.uses])
         links = list(enumerate((w, i) for w in works for i in w.influenced_by))
-        db.executemany("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?,?,?,?)",
+        db.executemany("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                        [(n, w.id, i.work, i.maker, i.kind, i.since or w.versions[0].id,
-                         i.evidence, i.said_by, i.source, i.note) for n, (w, i) in links])
-        db.executemany("INSERT INTO influence_element VALUES (?,?,?,?,?,?)",
-                       [(n, e.concept, e.evidence, e.said_by, e.source, e.note)
+                         i.evidence, i.said_by, i.source, i.quote, i.note) for n, (w, i) in links])
+        db.executemany("INSERT INTO influence_element VALUES (?,?,?,?,?,?,?)",
+                       [(n, e.concept, e.evidence, e.said_by, e.source, e.quote, e.note)
                         for n, (_, i) in links for e in i.elements])
 
 

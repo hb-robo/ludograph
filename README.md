@@ -64,6 +64,8 @@ Interviews and reviews are worth adding on their own, before anyone has pulled c
 - id: some-review
   title: A review
   url: https://example.com/review
+  archived: https://web.archive.org/web/20200501000000/https://example.com/review
+  paywalled: false
   kind: review              # or interview, article, book, reference
   author: A. Critic
   published: '2020-05'
@@ -72,6 +74,8 @@ Interviews and reviews are worth adding on their own, before anyone has pulled c
   - [hades, dead-cells]
 ```
 - **An empty comparison is recorded but has no weight.** If the critic says *how* the works are alike, tag that concept on both and cite the review.
+- **Save a copy with the [Wayback Machine](https://web.archive.org/save)** and put its address in `archived`. Open it first: paywalled pages are often saved as a login screen, and some publishers block the archive entirely.
+- **Quote the sentence a claim rests on** in the claim's `quote`, up to 300 characters. `check` lists claims that cite a paywalled source with neither a quote nor a saved copy.
 - **Link to the source and describe it.** Don't paste the text in, because it belongs to whoever published it.
 
 ## crediting makers

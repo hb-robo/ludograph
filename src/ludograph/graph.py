@@ -64,6 +64,17 @@ class Graph:
                         found.append((work, link, theirs))
         return sorted(found, key=lambda r: (date_bounds(r[0].versions[0].date), r[0].id))
 
+    def unquoted_paywalls(self) -> list[tuple[str, str]]:
+        """Claims resting on a paywalled source with no saved copy and no quote."""
+        found = set()
+        for work in self.works.values():
+            elements = [e for i in work.influenced_by for e in i.elements]
+            for claim in [*work.uses, *work.influenced_by, *elements]:
+                source = self.sources.get(claim.source)
+                if source and source.paywalled and not source.archived and not claim.quote:
+                    found.add((work.id, source.id))
+        return sorted(found)
+
     def sources_for(self, work_id: str) -> list[Source]:
         """Everything that discusses, compares or is cited by a work, oldest first."""
         work = self.works[work_id]

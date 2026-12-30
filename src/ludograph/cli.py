@@ -52,6 +52,11 @@ def main() -> None:
                 print(f"not yet told apart by any work: {', '.join(group)}")
             for concept, medium in graph.single_medium_concepts():
                 print(f"meant for several media, only seen in {medium}: {concept}")
+            for work, source in graph.unquoted_paywalls():
+                print(f"paywalled, so add a quote or a saved copy: {source} in {work}")
+            unsaved = sum(s.archived is None for s in graph.sources.values())
+            if unsaved:
+                print(f"no saved copy: {unsaved} of {len(graph.sources)} sources")
         elif args.command == "build":
             db.build(graph, args.out)
             print(f"wrote {args.out}")
@@ -69,8 +74,9 @@ def main() -> None:
         elif args.command == "sources":
             for source in graph.sources_for(args.work):
                 details = ", ".join(filter(None, [
-                    source.kind, source.author, source.published and years(source.published)]))
-                print(f"{source.title} [{details}] {source.url}")
+                    source.kind, "paywalled" if source.paywalled else None, source.author,
+                    source.published and years(source.published)]))
+                print(f"{source.title} [{details}] {source.archived or source.url}")
         elif args.command == "maker":
             for work in graph.works.values():
                 credits = [c for c in work.makers if c.maker == args.maker]
