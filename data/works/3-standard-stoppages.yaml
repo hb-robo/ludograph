@@ -1,0 +1,11 @@
+id: 3-standard-stoppages
+name: 3 Standard Stoppages
+medium: sculpture
+description: Three threads fixed in the curves they fell into, with templates cut to match.
+versions:
+- id: original
+  date: 1913/1914
+uses:
+- concept: chance-determined-form
+  evidence: secondary
+  source: moma-3-standard-stoppages

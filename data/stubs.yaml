@@ -1,108 +1,133 @@
 - id: star-trek-1971
   name: Star Trek (1971 text game)
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '1971'
   stub: true
 - id: dungeons-and-dragons
   name: Dungeons & Dragons
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '1974'
   stub: true
 - id: colossal-cave-adventure
   name: Colossal Cave Adventure
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '1976'
   stub: true
 - id: spelunker
   name: Spelunker
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '1983'
   stub: true
 - id: hack
   name: Hack
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '1984'
   stub: true
 - id: super-mario
   name: Super Mario (series)
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '1985'
   stub: true
 - id: legend-of-zelda
   name: The Legend of Zelda
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '1986'
   stub: true
 - id: rick-dangerous
   name: Rick Dangerous
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '1989'
   stub: true
 - id: star-wars-x-wing
   name: 'Star Wars: X-Wing'
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '1993'
   stub: true
 - id: netrunner
   name: Netrunner
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '1996'
   stub: true
 - id: la-mulana
   name: La-Mulana
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '2005'
   stub: true
 - id: weird-worlds
   name: 'Weird Worlds: Return to Infinite Space'
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '2005'
   stub: true
 - id: team-fortress-2
   name: Team Fortress 2
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '2007'
   stub: true
 - id: battlestar-galactica-board-game
   name: 'Battlestar Galactica: The Board Game'
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '2008'
   stub: true
 - id: dominion
   name: Dominion
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '2008'
   stub: true
 - id: demons-souls
   name: Demon's Souls
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '2009'
   stub: true
 - id: desktop-dungeons
   name: Desktop Dungeons
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '2010'
   stub: true
 - id: dark-souls
   name: Dark Souls
-  releases:
+  medium: game
+  versions:
   - id: original
     date: '2011'
+  stub: true
+- id: opening-of-the-fifth-seal
+  name: Opening of the Fifth Seal
+  medium: painting
+  versions:
+  - id: original
+    date: 1608/1614
   stub: true

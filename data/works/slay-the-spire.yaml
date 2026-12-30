@@ -1,7 +1,8 @@
 id: slay-the-spire
 name: Slay the Spire
+medium: game
 description: Climb a tower by winning card battles with a deck built along the way.
-releases:
+versions:
 - id: early-access
   date: '2017'
 - id: full
@@ -37,14 +38,14 @@ uses:
   evidence: inferred
   note: Cards, relics and characters.
 influenced_by:
-- game: dominion
+- work: dominion
   concept: deck-building
   evidence: secondary
   source: wp-slay-the-spire
-- game: netrunner
+- work: netrunner
   evidence: secondary
   source: wp-slay-the-spire
-- game: ftl
+- work: ftl
   concept: branching-route
   evidence: secondary
   source: wp-slay-the-spire

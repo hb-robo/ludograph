@@ -1,7 +1,8 @@
 id: rogue-legacy
 name: Rogue Legacy
+medium: game
 description: Explore a changing castle as successive members of one family.
-releases:
+versions:
 - id: original
   date: '2013-06-27'
 historical_genres:
@@ -27,9 +28,9 @@ uses:
   evidence: inferred
   note: Enemies act continuously.
 influenced_by:
-- game: demons-souls
+- work: demons-souls
   evidence: secondary
   source: wp-rogue-legacy
-- game: dark-souls
+- work: dark-souls
   evidence: secondary
   source: wp-rogue-legacy

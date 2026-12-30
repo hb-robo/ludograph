@@ -1,7 +1,8 @@
 id: dead-cells
 name: Dead Cells
+medium: game
 description: Fight through a changing castle with weapons found on the way.
-releases:
+versions:
 - id: early-access
   date: '2017-05-10'
 - id: full
@@ -26,11 +27,11 @@ uses:
   evidence: inferred
   note: Enemies act continuously.
 influenced_by:
-- game: binding-of-isaac
+- work: binding-of-isaac
   evidence: secondary
   source: wp-dead-cells
   note: Item-driven gameplay.
-- game: team-fortress-2
+- work: team-fortress-2
   evidence: secondary
   source: wp-dead-cells
   note: The Engineer class.

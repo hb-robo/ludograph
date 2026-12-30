@@ -1,7 +1,8 @@
 id: binding-of-isaac
 name: The Binding of Isaac
+medium: game
 description: Fight through generated rooms, collecting items that change how Isaac attacks.
-releases:
+versions:
 - id: original
   date: '2011-09-28'
 historical_genres:
@@ -27,15 +28,15 @@ uses:
   evidence: inferred
   note: Pill effects are reshuffled each run.
 influenced_by:
-- game: legend-of-zelda
+- work: legend-of-zelda
   evidence: secondary
   source: wp-isaac
   note: Dungeon structure.
-- game: spelunky
+- work: spelunky
   concept: procedural-generation
   evidence: secondary
   source: wp-isaac
-- game: desktop-dungeons
+- work: desktop-dungeons
   concept: procedural-generation
   evidence: secondary
   source: wp-isaac

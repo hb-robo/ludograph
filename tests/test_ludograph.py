@@ -5,39 +5,41 @@ import pytest
 from pydantic import ValidationError
 
 from ludograph import db
+from ludograph.cli import years
 from ludograph.graph import Graph, load, problems
-from ludograph.schema import Concept, Game, Influence, Uses
+from ludograph.schema import Concept, Influence, Medium, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
 
-def concept(id, variant_of=None):
-    return Concept(id=id, name=id, definition=id, variant_of=variant_of)
+def concept(id, variant_of=None, media="any"):
+    return Concept(id=id, name=id, definition=id, variant_of=variant_of, media=media)
 
 
-def game(id, *concepts, date="2000", **fields):
+def work(id, *concepts, date="2000", medium="game", **fields):
     uses = [Uses(concept=c, evidence="inferred") for c in concepts]
-    return Game(id=id, name=id, releases=[{"id": "original", "date": date}], uses=uses, **fields)
+    return Work(id=id, name=id, medium=medium, versions=[{"id": "original", "date": date}],
+                uses=uses, **fields)
 
 
-def graph(games, concepts):
-    return Graph({g.id: g for g in games}, {c.id: c for c in concepts}, {"s": None})
+def graph(works, concepts):
+    return Graph({g.id: g for g in works}, {c.id: c for c in concepts}, {"s": None})
 
 
 def influence(target, **fields):
-    return Influence(game=target, evidence="secondary", source="s", **fields)
+    return Influence(work=target, evidence="secondary", source="s", **fields)
 
 
 def test_influence_needs_a_source():
     with pytest.raises(ValidationError):
-        Influence(game="a", evidence="inferred")
+        Influence(work="a", evidence="inferred")
     with pytest.raises(ValidationError):
-        Influence(game="a", evidence="secondary")
+        Influence(work="a", evidence="secondary")
 
 
 def test_rare_concepts_outweigh_common_ones():
     g = graph(
-        [game("a", "jump", "rare"), game("b", "jump", "rare"), game("c", "jump"), game("d", "other")],
+        [work("a", "jump", "rare"), work("b", "jump", "rare"), work("c", "jump"), work("d", "other")],
         [concept("jump"), concept("rare"), concept("other")],
     )
     # b and c are both two hops from a, but only b shares the rare concept.
@@ -46,32 +48,32 @@ def test_rare_concepts_outweigh_common_ones():
 
 def test_variants_share_their_parent():
     g = graph(
-        [game("a", "x"), game("b", "y"), game("c", "z")],
+        [work("a", "x"), work("b", "y"), work("c", "z")],
         [concept("parent"), concept("x", "parent"), concept("y", "parent"), concept("z")],
     )
     assert g.neighbors("a")[0][2] == {"parent"}
 
 
 def test_influence_cannot_come_from_the_future():
-    old = game("old", "x", date="1990", influenced_by=[influence("new")])
-    new = game("new", "x", date="1991-05")
-    assert "came out later" in problems(graph([old, new], [concept("x")]))[0]
+    old = work("old", "x", date="1990", influenced_by=[influence("new")])
+    new = work("new", "x", date="1991-05")
+    assert "is later" in problems(graph([old, new], [concept("x")]))[0]
 
 
-def test_a_later_release_can_have_later_influences():
-    old = Game(
-        id="old", name="old",
-        releases=[{"id": "original", "date": "1990"}, {"id": "remake", "date": "2000"}],
+def test_a_later_version_can_have_later_influences():
+    old = Work(
+        id="old", name="old", medium="game",
+        versions=[{"id": "original", "date": "1990"}, {"id": "remake", "date": "2000"}],
         uses=[Uses(concept="x", evidence="inferred", since="remake")],
         influenced_by=[influence("new", since="remake")],
     )
-    assert problems(graph([old, game("new", "x", date="1995")], [concept("x")])) == []
+    assert problems(graph([old, work("new", "x", date="1995")], [concept("x")])) == []
 
 
 def test_partial_dates_are_not_guessed():
     # 1990 against 1990-05 could be either order, so it is allowed.
-    a = game("a", "x", date="1990", influenced_by=[influence("b")])
-    assert problems(graph([a, game("b", "x", date="1990-05")], [concept("x")])) == []
+    a = work("a", "x", date="1990", influenced_by=[influence("b")])
+    assert problems(graph([a, work("b", "x", date="1990-05")], [concept("x")])) == []
 
 
 def test_variant_cycles_are_reported():
@@ -85,10 +87,87 @@ def test_seed_data_builds(tmp_path):
     db.build(seed, out)
     connection = sqlite3.connect(out)
     assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
-    assert connection.execute("SELECT count(*) FROM game").fetchone()[0] == len(seed.games)
+    assert connection.execute("SELECT count(*) FROM work").fetchone()[0] == len(seed.works)
     connection.close()
 
 
 def test_lineage_is_transitive():
     parents = {row[1] for row in db.lineage(load(DATA), "dead-cells")}
     assert {"The Binding of Isaac", "Spelunky", "NetHack", "Hack"} <= parents
+
+
+def test_other_media_do_not_change_how_games_compare():
+    games = [work("a", "fork", "jump"), work("b", "fork"), work("c", "jump"), work("d", "run")]
+    films = [work(f"film-{n}", "choice", medium="film") for n in range(5)]
+    mechanics = [concept("jump", media=["game"]), concept("run", media=["game"])]
+
+    def scores(works, concepts):
+        return [n[:2] for n in graph(works, concepts).neighbors("a", "game")]
+
+    # The second graph also puts a shared parent above one of the game concepts.
+    before = scores(games, [concept("fork", media=["game"]), *mechanics])
+    after = scores(games + films,
+                   [concept("choice"), concept("fork", "choice", media=["game"]), *mechanics])
+    assert after == before
+
+
+def test_the_most_specific_shared_concept_is_named():
+    g = graph([work("a", "fork"), work("b", "fork"), work("c", "z")],
+              [concept("choice"), concept("fork", "choice"), concept("z")])
+    assert g.neighbors("a")[0][2] == {"fork"}
+
+
+def test_works_in_different_media_can_be_neighbors():
+    g = graph([work("a", "x"), work("b", "x", medium="film"), work("c", "y")],
+              [concept("x"), concept("y")])
+    assert [n[0] for n in g.neighbors("a")] == ["b", "c"]
+    assert [n[0] for n in g.neighbors("a", "film")] == ["b"]
+
+
+def test_concepts_stay_inside_their_media():
+    g = graph([work("a", "jump", medium="painting")], [concept("jump", media=["game"])])
+    assert "does not apply to painting" in problems(g)[0]
+
+
+def test_variants_cannot_reach_past_their_parent():
+    g = graph([], [concept("wide", "narrow"), concept("narrow", media=["game"])])
+    assert "applies to media" in problems(g)[0]
+
+
+def test_concepts_seen_in_one_medium_are_listed():
+    g = graph([work("a", "x", "y"), work("b", "y", medium="film")], [concept("x"), concept("y")])
+    assert g.single_medium_concepts() == [("x", "game")]
+
+
+@pytest.mark.parametrize("earlier, later", [
+    ("-0799/-0700", "-0018"),  # the older BCE date has the larger number
+    ("-0018", "1321"),
+    ("1508/1512", "1513"),
+])
+def test_old_and_long_dates_are_ordered(earlier, later):
+    def found(first, second):
+        a = work("a", "x", date=second, influenced_by=[influence("b")])
+        return problems(graph([a, work("b", "x", date=first)], [concept("x")]))
+
+    assert found(earlier, later) == []
+    assert "is later" in found(later, earlier)[0]
+
+
+def test_overlapping_date_ranges_are_not_guessed():
+    a = work("a", "x", date="1508/1512", influenced_by=[influence("b")])
+    assert problems(graph([a, work("b", "x", date="1510/1520")], [concept("x")])) == []
+
+
+@pytest.mark.parametrize("date", ["1512/1508", "1990-13", "800 BCE"])
+def test_bad_dates_are_rejected(date):
+    with pytest.raises(ValidationError):
+        work("a", "x", date=date)
+
+
+def test_dates_are_shown_as_years():
+    assert [years(d) for d in ("1986-04-11/1986-04-18", "1953/1954", "-0799")] == [
+        "1986", "1953-1954", "800 BCE"]
+
+
+def test_seed_covers_every_medium():
+    assert {w.medium for w in load(DATA).works.values() if not w.stub} == set(Medium)

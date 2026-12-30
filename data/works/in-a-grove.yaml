@@ -1,0 +1,11 @@
+id: in-a-grove
+name: In a Grove
+medium: literature
+description: A killing in a wood, told through testimonies that cannot all be true.
+versions:
+- id: original
+  date: '1922'
+uses:
+- concept: conflicting-accounts
+  evidence: secondary
+  source: wp-in-a-grove

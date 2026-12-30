@@ -1,7 +1,8 @@
 id: nethack
 name: NetHack
+medium: game
 description: A fork of Hack with many more items, creatures and interactions between them.
-releases:
+versions:
 - id: original
   date: '1987-07-28'
 historical_genres:
@@ -26,7 +27,7 @@ uses:
   evidence: secondary
   source: wp-nethack
 influenced_by:
-- game: hack
+- work: hack
   evidence: secondary
   source: wp-nethack
   note: NetHack is a fork of Hack.

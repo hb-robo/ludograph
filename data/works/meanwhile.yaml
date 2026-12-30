@@ -1,0 +1,11 @@
+id: meanwhile
+name: Meanwhile
+medium: comics
+description: A comic whose panels fork, with tabs that lead to the page the reader picks.
+versions:
+- id: original
+  date: '2010'
+uses:
+- concept: audience-chosen-path
+  evidence: secondary
+  source: cbr-meanwhile

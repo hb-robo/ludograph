@@ -4,6 +4,14 @@ from pathlib import Path
 
 from . import db
 from .graph import DataError, load
+from .schema import Medium
+
+
+def years(date: str) -> str:
+    """'1953-04/1954' -> '1953-1954', '-0799' -> '800 BCE'."""
+    numbers = [int(part[:5] if part[0] == "-" else part[:4]) for part in date.split("/")]
+    labels = [str(n) if n > 0 else f"{1 - n} BCE" for n in numbers]
+    return "-".join(dict.fromkeys(labels))
 
 
 def main() -> None:
@@ -13,30 +21,38 @@ def main() -> None:
     commands.add_parser("check", help="validate data/")
     build = commands.add_parser("build", help="compile data/ into SQLite")
     build.add_argument("--out", type=Path, default=Path("build/ludograph.db"))
-    for name, text in [("neighbors", "most similar games"), ("lineage", "sourced influences")]:
-        commands.add_parser(name, help=text).add_argument("game")
+    for name, text in [("neighbors", "most similar works"), ("lineage", "sourced influences")]:
+        command = commands.add_parser(name, help=text)
+        command.add_argument("work")
+        if name == "neighbors":
+            command.add_argument("--medium", type=Medium, choices=list(Medium),
+                                 metavar="MEDIUM", help="only compare with this medium")
     args = parser.parse_args()
 
     try:
         graph = load(args.data)
-        if args.command in ("neighbors", "lineage") and args.game not in graph.games:
-            raise DataError(f"unknown game '{args.game}'")
+        if args.command in ("neighbors", "lineage") and args.work not in graph.works:
+            raise DataError(f"unknown work '{args.work}'")
         if args.command == "check":
-            stubs = sum(g.stub for g in graph.games.values())
-            print(f"ok: {len(graph.games) - stubs} games, {stubs} stubs, "
+            stubs = sum(g.stub for g in graph.works.values())
+            print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "
                   f"{len(graph.concepts)} concepts")
             for group in graph.merge_candidates():
-                print(f"not yet told apart by any game: {', '.join(group)}")
+                print(f"not yet told apart by any work: {', '.join(group)}")
+            for concept, medium in graph.single_medium_concepts():
+                print(f"meant for several media, only seen in {medium}: {concept}")
         elif args.command == "build":
             db.build(graph, args.out)
             print(f"wrote {args.out}")
         elif args.command == "neighbors":
-            for game_id, score, shared in graph.neighbors(args.game):
-                print(f"{score:.2f}  {graph.games[game_id].name:<24} {', '.join(sorted(shared))}")
+            for work_id, score, shared in graph.neighbors(args.work, args.medium):
+                work = graph.works[work_id]
+                label = f"{work.name} ({work.medium})"
+                print(f"{score:.2f}  {label:<44} {', '.join(sorted(shared))}")
         elif args.command == "lineage":
-            for child, parent, year, concept, evidence, url in db.lineage(graph, args.game):
+            for child, parent, medium, date, kind, concept, evidence, url in db.lineage(graph, args.work):
                 via = f" for {concept.lower()}" if concept else ""
-                print(f"{child} <- {parent} ({year[:4]}){via} [{evidence}] {url}")
+                print(f"{child} <- {parent} ({medium}, {years(date)}){via} [{kind}, {evidence}] {url}")
     except DataError as error:
         sys.exit(str(error))
 

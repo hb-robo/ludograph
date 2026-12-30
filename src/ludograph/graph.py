@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from .schema import Concept, Game, Source
+from .schema import Concept, Medium, Source, Work, date_bounds
 
 
 class DataError(Exception):
@@ -16,7 +16,7 @@ class DataError(Exception):
 
 @dataclass
 class Graph:
-    games: dict[str, Game]
+    works: dict[str, Work]
     concepts: dict[str, Concept]
     sources: dict[str, Source]
 
@@ -29,53 +29,87 @@ class Graph:
             current = self.concepts[current].variant_of
         return chain
 
-    def concepts_of(self, game_id: str) -> set[str]:
-        return {c for u in self.games[game_id].uses for c in self.ancestors(u.concept)}
+    def concepts_of(self, work_id: str) -> set[str]:
+        return {c for u in self.works[work_id].uses for c in self.ancestors(u.concept)}
 
-    def weights(self) -> dict[str, float]:
-        """Inverse document frequency: a concept every game has is worth 0."""
-        tagged = [g for g in self.games.values() if not g.stub]
-        counts = Counter(c for g in tagged for c in self.concepts_of(g.id))
-        return {c: math.log(len(tagged) / n) for c, n in counts.items()}
+    def weights(self, medium: Medium | None = None) -> dict[str, float]:
+        """How much sharing each concept says, from how rare it is.
 
-    def neighbors(self, game_id: str) -> list[tuple[str, float, set[str]]]:
-        """Other games by weighted Jaccard: shared weight over combined weight."""
-        if self.games[game_id].stub:
-            raise DataError(f"{game_id} is a stub with no concepts to compare")
-        weights = self.weights()
-        mine = self.concepts_of(game_id)
+        Rarity is log(works that could have it / works that do), among one medium
+        or all of them. A variant only adds what its parents have not already
+        counted, so putting a parent above a concept does not make it worth more.
+        """
+        pool = [w for w in self.works.values() if not w.stub and medium in (None, w.medium)]
+        media = Counter(w.medium for w in pool)
+        counts = Counter(c for w in pool for c in self.concepts_of(w.id))
+        rarity = {
+            c: math.log(sum(m for medium, m in media.items()
+                            if self.concepts[c].applies_to(medium)) / n)
+            for c, n in counts.items()
+        }
+        return {
+            c: max(0.0, rarity[c] - max((rarity[p] for p in self.ancestors(c)[1:]), default=0.0))
+            for c in rarity
+        }
+
+    def neighbors(
+        self, work_id: str, medium: Medium | None = None
+    ) -> list[tuple[str, float, set[str]]]:
+        """Other works by weighted Jaccard: shared weight over combined weight.
+
+        Two works in one medium are weighed against that medium alone, so tagging
+        films cannot change how games compare. Other pairs use every work.
+        """
+        if self.works[work_id].stub:
+            raise DataError(f"{work_id} is a stub with no concepts to compare")
+        home = self.works[work_id].medium
+        within, across = self.weights(home), self.weights()
+        mine = self.concepts_of(work_id)
         result = []
-        for other in self.games.values():
-            if other.stub or other.id == game_id:
+        for other in self.works.values():
+            if other.stub or other.id == work_id or medium not in (None, other.medium):
                 continue
+            weights = within if other.medium == home else across
             theirs = self.concepts_of(other.id)
             total = sum(weights[c] for c in mine | theirs)
-            shared = {c for c in mine & theirs if weights[c] > 0}
+            shared = mine & theirs
             score = sum(weights[c] for c in shared) / total if total else 0.0
-            result.append((other.id, score, shared))
+            # Name the most specific shared concepts, leaving out those worth nothing.
+            implied = {p for c in shared for p in self.ancestors(c)[1:]}
+            reasons = {c for c in shared - implied
+                       if any(weights[a] > 0 for a in self.ancestors(c))}
+            result.append((other.id, score, reasons))
         return sorted(result, key=lambda r: (-r[1], r[0]))
 
     def merge_candidates(self) -> list[list[str]]:
-        """Concepts used by exactly the same games (two or more).
+        """Concepts used by exactly the same works (two or more).
 
-        The atomicity test is that two concepts are separate only if some game
+        The atomicity test is that two concepts are separate only if some work
         has one without the other. These have not passed it yet.
         """
         users = defaultdict(set)
-        for game in self.games.values():
-            for concept in self.concepts_of(game.id):
-                users[concept].add(game.id)
+        for work in self.works.values():
+            for concept in self.concepts_of(work.id):
+                users[concept].add(work.id)
         groups = defaultdict(list)
-        for concept, games in users.items():
-            if len(games) > 1:
-                groups[frozenset(games)].append(concept)
+        for concept, works in users.items():
+            if len(works) > 1:
+                groups[frozenset(works)].append(concept)
         return sorted(sorted(g) for g in groups.values() if len(g) > 1)
+
+    def single_medium_concepts(self) -> list[tuple[str, Medium]]:
+        """Concepts said to reach several media but so far used in only one."""
+        seen = defaultdict(set)
+        for work in self.works.values():
+            for concept in self.concepts_of(work.id):
+                seen[concept].add(work.medium)
+        return sorted((c, *media) for c, media in seen.items()
+                      if len(media) == 1 and self.concepts[c].media != [*media])
 
 
 def _is_after(a: str, b: str) -> bool:
-    """True only if a is certainly later than b at their shared precision."""
-    n = min(len(a), len(b))
-    return a[:n] > b[:n]
+    """True only if a is certainly later than b, whatever their precision."""
+    return date_bounds(a)[0] > date_bounds(b)[1]
 
 
 def problems(graph: Graph) -> list[str]:
@@ -90,42 +124,49 @@ def problems(graph: Graph) -> list[str]:
             if parent in seen:
                 found.append(f"concept {concept.id}: variant_of loops back on itself")
                 break
+            if any(concept.applies_to(m) and not graph.concepts[parent].applies_to(m)
+                   for m in Medium):
+                found.append(f"concept {concept.id}: applies to media that '{parent}' does not")
             seen.add(parent)
             parent = graph.concepts[parent].variant_of
 
-    for game in graph.games.values():
-        where = f"game {game.id}"
-        releases = {r.id: r.date for r in game.releases}
-        if len(releases) != len(game.releases):
-            found.append(f"{where}: duplicate release id")
-        for earlier, later in zip(game.releases, game.releases[1:]):
+    for work in graph.works.values():
+        where = f"work {work.id}"
+        versions = {r.id: r.date for r in work.versions}
+        if len(versions) != len(work.versions):
+            found.append(f"{where}: duplicate version id")
+        for earlier, later in zip(work.versions, work.versions[1:]):
             if _is_after(earlier.date, later.date):
-                found.append(f"{where}: releases must be oldest first")
-        if game.stub and (game.uses or game.influenced_by):
+                found.append(f"{where}: versions must be oldest first")
+        if work.stub and (work.uses or work.influenced_by):
             found.append(f"{where}: a stub cannot make claims, remove 'stub'")
-        if not game.stub and not game.uses:
+        if not work.stub and not work.uses:
             found.append(f"{where}: needs at least one concept, or 'stub: true'")
-        used = Counter(u.concept for u in game.uses)
+        used = Counter(u.concept for u in work.uses)
         found += [f"{where}: uses '{c}' twice" for c, n in used.items() if n > 1]
 
-        for claim in [*game.uses, *game.influenced_by]:
+        for claim in [*work.uses, *work.influenced_by]:
             if claim.concept is not None and claim.concept not in graph.concepts:
                 found.append(f"{where}: unknown concept '{claim.concept}'")
+            elif claim.concept is not None and not (
+                graph.concepts[claim.concept].applies_to(work.medium)
+            ):
+                found.append(f"{where}: '{claim.concept}' does not apply to {work.medium}")
             if claim.source is not None and claim.source not in graph.sources:
                 found.append(f"{where}: unknown source '{claim.source}'")
-            if claim.since is not None and claim.since not in releases:
-                found.append(f"{where}: unknown release '{claim.since}'")
+            if claim.since is not None and claim.since not in versions:
+                found.append(f"{where}: unknown version '{claim.since}'")
 
-        for claim in game.influenced_by:
-            target = graph.games.get(claim.game)
+        for claim in work.influenced_by:
+            target = graph.works.get(claim.work)
             if target is None:
-                found.append(f"{where}: influenced by unknown game '{claim.game}'")
+                found.append(f"{where}: influenced by unknown work '{claim.work}'")
                 continue
-            if target.id == game.id:
+            if target.id == work.id:
                 found.append(f"{where}: cannot influence itself")
-            when = releases.get(claim.since, game.releases[0].date)
-            if _is_after(target.releases[0].date, when):
-                found.append(f"{where}: '{target.id}' came out later, so it cannot be an influence")
+            when = versions.get(claim.since, work.versions[0].date)
+            if _is_after(target.versions[0].date, when):
+                found.append(f"{where}: '{target.id}' is later, so it cannot be an influence")
     return found
 
 
@@ -148,11 +189,11 @@ def load(root: Path) -> Graph:
         except (OSError, ValueError, yaml.YAMLError) as error:
             raise DataError(f"{path}: {error}") from error
 
-    games = records(root / "stubs.yaml", Game)
-    for path in sorted((root / "games").glob("*.yaml")):
-        games += records(path, Game)
+    works = records(root / "stubs.yaml", Work)
+    for path in sorted((root / "works").glob("*.yaml")):
+        works += records(path, Work)
     graph = Graph(
-        games=_index(games, "game"),
+        works=_index(works, "work"),
         concepts=_index(records(root / "concepts.yaml", Concept), "concept"),
         sources=_index(records(root / "sources.yaml", Source), "source"),
     )

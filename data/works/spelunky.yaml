@@ -1,7 +1,8 @@
 id: spelunky
 name: Spelunky
+medium: game
 description: Platform through generated caves, collecting treasure and avoiding traps.
-releases:
+versions:
 - id: original
   date: '2008-12-21'
 - id: hd
@@ -26,22 +27,22 @@ uses:
   evidence: inferred
   note: Enemies and traps act without waiting for the player.
 influenced_by:
-- game: nethack
+- work: nethack
   concept: destructible-terrain
   evidence: secondary
   source: wp-spelunky
   note: The abilities of NetHack's pickaxe.
-- game: super-mario
+- work: super-mario
   concept: platforming
   evidence: secondary
   source: wp-spelunky
   note: Feel and physics.
-- game: la-mulana
+- work: la-mulana
   evidence: secondary
   source: wp-spelunky
-- game: rick-dangerous
+- work: rick-dangerous
   evidence: secondary
   source: wp-spelunky
-- game: spelunker
+- work: spelunker
   evidence: secondary
   source: wp-spelunky

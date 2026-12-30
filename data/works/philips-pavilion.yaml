@@ -1,0 +1,17 @@
+id: philips-pavilion
+name: Philips Pavilion
+medium: architecture
+description: A temporary concrete pavilion for the 1958 Brussels World's Fair.
+versions:
+- id: original
+  date: '1958'
+uses:
+- concept: ruled-surface
+  evidence: secondary
+  source: wp-philips-pavilion
+  note: Nine hyperbolic paraboloids.
+influenced_by:
+- work: metastaseis
+  concept: ruled-surface
+  evidence: secondary
+  source: wp-philips-pavilion

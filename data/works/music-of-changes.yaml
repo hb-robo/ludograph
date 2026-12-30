@@ -1,0 +1,11 @@
+id: music-of-changes
+name: Music of Changes
+medium: music
+description: A solo piano piece composed by consulting the I Ching.
+versions:
+- id: original
+  date: '1951'
+uses:
+- concept: chance-determined-form
+  evidence: secondary
+  source: wp-music-of-changes

@@ -25,3 +25,42 @@
 - id: wp-hades
   title: 'Wikipedia: Hades (video game)'
   url: https://en.wikipedia.org/wiki/Hades_(video_game)
+- id: wp-in-a-grove
+  title: 'Wikipedia: In a Grove'
+  url: https://en.wikipedia.org/wiki/In_a_Grove
+- id: wp-rashomon
+  title: 'Wikipedia: Rashomon'
+  url: https://en.wikipedia.org/wiki/Rashomon
+- id: wp-rashomon-play
+  title: 'Wikipedia: Rashomon (play)'
+  url: https://en.wikipedia.org/wiki/Rashomon_(play)
+- id: wp-the-affair
+  title: 'Wikipedia: The Affair (TV series)'
+  url: https://en.wikipedia.org/wiki/The_Affair_(TV_series)
+- id: wp-metastaseis
+  title: 'Wikipedia: Metastaseis (Xenakis)'
+  url: https://en.wikipedia.org/wiki/Metastaseis_(Xenakis)
+- id: wp-philips-pavilion
+  title: 'Wikipedia: Philips Pavilion'
+  url: https://en.wikipedia.org/wiki/Philips_Pavilion
+- id: wp-music-of-changes
+  title: 'Wikipedia: Music of Changes'
+  url: https://en.wikipedia.org/wiki/Music_of_Changes
+- id: mct-suite-by-chance
+  title: 'Merce Cunningham Trust: Suite by Chance'
+  url: https://www.mercecunningham.org/the-work/choreography/suite-by-chance
+- id: moma-3-standard-stoppages
+  title: 'MoMA: 3 Standard Stoppages'
+  url: https://www.moma.org/collection/works/78990
+- id: wp-hundred-thousand-billion-poems
+  title: 'Wikipedia: A Hundred Thousand Billion Poems'
+  url: https://en.wikipedia.org/wiki/A_Hundred_Thousand_Billion_Poems
+- id: cbr-meanwhile
+  title: 'CBR: Jason Shiga on Meanwhile'
+  url: https://www.cbr.com/jason-shiga-on-meanwhile/
+- id: hoa-pearblossom-highway
+  title: 'The History of Art: Pearblossom Highway'
+  url: https://www.thehistoryofart.org/david-hockney/pearblossom-highway/
+- id: wp-demoiselles
+  title: "Wikipedia: Les Demoiselles d'Avignon"
+  url: https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon

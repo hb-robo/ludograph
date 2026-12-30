@@ -1,7 +1,7 @@
 [project]
 name = "ludograph"
 version = "0.1.0"
-description = "An open graph of game design concepts and where they came from"
+description = "An open graph of the concepts in games and other art, and where they came from"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = ["pydantic>=2.7", "pyyaml>=6"]

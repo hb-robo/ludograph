@@ -1,0 +1,12 @@
+id: metastaseis
+name: Metastaseis
+medium: music
+description: An orchestral piece built from masses of overlapping string glissandi.
+versions:
+- id: original
+  date: 1953/1954
+uses:
+- concept: ruled-surface
+  evidence: secondary
+  source: wp-metastaseis
+  note: The string glissandi.

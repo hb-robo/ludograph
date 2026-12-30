@@ -1,13 +1,58 @@
 """The Ludograph ontology. Every record in data/ is validated against these models."""
 
 from enum import StrEnum
-from typing import Annotated
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 Id = Annotated[str, Field(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")]
-# Year, year-month or full date: old games often have no exact release date.
-PartialDate = Annotated[str, Field(pattern=r"^\d{4}(-\d{2}(-\d{2})?)?$")]
+
+_DAY = r"-?\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?"
+
+
+def date_bounds(date: str) -> tuple[int, int]:
+    """The earliest and latest day a date can mean, as integers that sort by time."""
+
+    def day(text: str, month: int, day_of_month: int) -> int:
+        sign = -1 if text.startswith("-") else 1
+        year, *rest = (int(part) for part in text.lstrip("-").split("-"))
+        month, day_of_month = [*rest, *[month, day_of_month][len(rest):]]
+        return sign * year * 10000 + month * 100 + day_of_month
+
+    start, _, end = date.partition("/")
+    return day(start, 1, 1), day(end or start, 12, 31)
+
+
+def _in_order(date: str) -> str:
+    earliest, latest = date_bounds(date)
+    if earliest > latest:
+        raise ValueError("a date range must run from earlier to later")
+    return date
+
+
+# A subset of ISO 8601-2: a year, year-month or full date, or two of them as a
+# range ("1508/1512") for work that took years or can only be dated roughly.
+# Years BCE are negative and count from 0, so 800 BCE is "-0799".
+PartialDate = Annotated[
+    str, Field(pattern=rf"^{_DAY}(/{_DAY})?$"), AfterValidator(_in_order)
+]
+
+
+class Medium(StrEnum):
+    """The form a work is presented in. Hybrids take the closest one."""
+
+    ARCHITECTURE = "architecture"
+    COMICS = "comics"
+    DANCE = "dance"
+    FILM = "film"  # includes animation
+    GAME = "game"  # video, board, card and role-playing
+    LITERATURE = "literature"
+    MUSIC = "music"
+    PAINTING = "painting"  # includes drawing and printmaking
+    PHOTOGRAPHY = "photography"
+    SCULPTURE = "sculpture"  # includes installation
+    TELEVISION = "television"  # includes web series
+    THEATRE = "theatre"  # includes opera, musicals and performance art
 
 
 class Record(BaseModel):
@@ -15,7 +60,7 @@ class Record(BaseModel):
 
 
 class Evidence(StrEnum):
-    CREATOR = "creator"  # the source is a developer saying it themselves
+    CREATOR = "creator"  # the source is a maker saying it themselves
     SECONDARY = "secondary"  # the source is someone else reporting it
     INFERRED = "inferred"  # a contributor's own judgement
 
@@ -35,16 +80,23 @@ class Claim(Record):
 
 
 class Uses(Claim):
-    """Game -> Concept. Says nothing about where the game got the idea."""
+    """Work -> Concept. Says nothing about where the work got the idea."""
 
     concept: Id
-    since: Id | None = None  # release that introduced it; default is the first
+    since: Id | None = None  # version that introduced it; default is the first
+
+
+class InfluenceKind(StrEnum):
+    INFLUENCE = "influence"  # took something from it
+    ADAPTATION = "adaptation"  # retells or remakes it: film of a novel, cover, remake
+    QUOTATION = "quotation"  # contains a recognisable piece of it: sample, collage
 
 
 class Influence(Claim):
-    """Game -> earlier Game. Never inferred from shared concepts."""
+    """Work -> earlier Work, in any medium. Never inferred from shared concepts."""
 
-    game: Id
+    work: Id
+    kind: InfluenceKind = InfluenceKind.INFLUENCE
     concept: Id | None = None  # what was borrowed, when the source says
     since: Id | None = None
 
@@ -55,16 +107,19 @@ class Influence(Claim):
         return self
 
 
-class Release(Record):
+class Version(Record):
+    """A dated state of a work: a release, edition, premiere or cut."""
+
     id: Id
     date: PartialDate
 
 
-class Game(Record):
+class Work(Record):
     id: Id
     name: str
+    medium: Medium
     description: str | None = None
-    releases: list[Release] = Field(min_length=1)  # oldest first
+    versions: list[Version] = Field(min_length=1)  # oldest first
     # A stub is only here to be pointed at. It has no concepts yet, so it is
     # left out of similarity.
     stub: bool = False
@@ -77,7 +132,13 @@ class Concept(Record):
     id: Id
     name: str
     definition: str
-    variant_of: Id | None = None  # a game using the variant also uses the parent
+    # Where the concept could apply at all. Required, so that reaching across media
+    # is a decision and not a default.
+    media: Literal["any"] | Annotated[list[Medium], Field(min_length=1)]
+    variant_of: Id | None = None  # a work using the variant also uses the parent
+
+    def applies_to(self, medium: Medium) -> bool:
+        return self.media == "any" or medium in self.media
 
 
 class Source(Record):

@@ -1,0 +1,21 @@
+id: rashomon-play
+name: Rashomon (play)
+medium: theatre
+description: A Broadway staging of the Rashomon stories.
+versions:
+- id: original
+  date: 1959-01
+uses:
+- concept: conflicting-accounts
+  evidence: inferred
+  note: Carried over from the story and the film.
+influenced_by:
+- work: in-a-grove
+  kind: adaptation
+  evidence: secondary
+  source: wp-rashomon-play
+- work: rashomon
+  kind: adaptation
+  evidence: secondary
+  source: wp-rashomon-play
+  note: The script stays close to the film.
