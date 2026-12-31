@@ -332,6 +332,16 @@ def test_only_a_lead_or_sole_author_speaks_for_the_whole_work():
     assert found(credit("m", ["x"]), elements=[took()]) == []  # it is about their part
 
 
+def test_a_flat_team_can_share_the_lead():
+    link = influence("b", support=[says("maker", "n")])
+    team = work("a", "x", date="2001", makers=[credit("m", led=True), credit("n", led=True)],
+                influenced_by=[link])
+    g = graph([team, work("b", "x")], [concept("x")], ["m", "n"])
+    assert problems(g) == []
+    led = [x["led"] for x in view.plain_graph(g)["lines"] if x["type"] == "made"]
+    assert led == ["shared the lead"] * 2
+
+
 def test_someone_outside_the_work_is_only_reporting():
     assert "'reported'" in said("director", "team", credit("artist", ["x"]))[0]
 
@@ -583,4 +593,4 @@ def test_every_line_says_what_it_rests_on():
     dance, = claims["work-suite-by-chance", "concept-chance-determined-form"]
     assert dance["support"][0]["said_by"] == "Merce Cunningham"
     led, = [x for x in plain["lines"] if (x["from"], x["to"]) == ("work-nier", "maker-yoko-taro")]
-    assert led["led"] and led["claims"][0]["evidence"] == "reported"
+    assert led["led"] == "led the work" and led["claims"][0]["evidence"] == "reported"

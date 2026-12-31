@@ -73,6 +73,7 @@ Every claim has a `support` list with one entry per source. The best grade count
 - **Grade the speaker, not the publication.** A maker quoted in a magazine is `maker`. A paraphrase is `reported` until somebody finds the quote.
 - **`maker` and `team` need `said_by` and a `quote`.** Keep the quote in its own language and put the English in `translation`. The speaker has to be credited on the work.
 - **Only whoever made a part speaks as its `maker`.** For the work as a whole, that is a sole author or someone whose credit says `led: true`, such as a director. They also speak for parts nobody is credited with, but on someone else's part they are `team`.
+- **A work doesn't need a lead.** If a flat team made it together, mark each of them `led: true`, and any of them can speak for the whole work. If no source says how they worked, mark nobody, and they all speak as `team`.
 - **`code` needs a source of kind `code`.** Cite both works' files and put what you found in `note`. A fork can also rest on what somebody says, graded as usual.
 - **`reported` or `inferred`?** Ask whether the speaker is passing on something they learned about the making, or describing what they see in the work.
 - **An inferred claim can't establish an influence**, whoever makes it. A critic who says two works are alike, and why, supports tagging both with that concept.

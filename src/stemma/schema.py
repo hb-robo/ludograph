@@ -277,7 +277,9 @@ class Credit(Claim):
 
     maker: Id
     role: str | None = None
-    led: bool = False  # led the whole work, as a director does, so can speak for it
+    # Led the whole work, as a director does, so can speak for it. Optional: a work may
+    # have no lead on record, or several, as when a flat team shared every decision.
+    led: bool = False
     # "all" is for a sole author. Left out means nobody has said, and then nothing
     # is attributed: a designer does not get the credit for the music.
     concepts: Literal["all"] | Annotated[list[Id], Field(min_length=1)] | None = None

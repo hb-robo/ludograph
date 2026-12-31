@@ -42,13 +42,15 @@ def plain_graph(graph: Graph) -> dict:
         nodes.append({"id": here, "kind": "work", "name": work.name, "media": work.media,
                       "year": years(work.versions[0].date), "text": work.description,
                       "stub": work.stub})
+        leads = {c.maker for c in work.makers if c.led}
+        lead = "shared the lead" if len(leads) > 1 else "led the work"
         # A credit can be repeated for a second role, but it is still one line.
         credits = {}
         for credit in work.makers:
             credits.setdefault(credit.maker, []).append(credit)
         lines += [{"from": here, "to": f"maker-{maker}", "type": "made",
                    "detail": ", ".join(c.role for c in held if c.role),
-                   "led": any(c.led for c in held),
+                   "led": lead if maker in leads else None,
                    "credited": names(graph.made(maker, work.id)),
                    "claims": [claim(c, work) for c in held]}
                   for maker, held in credits.items()]

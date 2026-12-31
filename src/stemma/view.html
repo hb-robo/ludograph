@@ -311,7 +311,7 @@ const proof = claims => {
 };
 const row = (n, detail, claims) => `<li><button data-go="${n.id}">${icon(n.kind, n.stub ? 'stub' : '')}<span>${esc(n.name)}</span>${detail ? `<small>${esc(detail)}</small>` : ''}</button>${claims ? proof(claims) : ''}</li>`;
 const list = (title, rows) => rows.length ? `<h3>${title}</h3><ul>${rows.join('')}</ul>` : '';
-const role = l => [l.led && 'led the work', l.detail].filter(Boolean).join(', ');
+const role = l => [l.led, l.detail].filter(Boolean).join(', ');
 const took = l => l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : '';
 const mediaOf = set => [...new Set(set.flatMap(n => n.media || []))];
 
