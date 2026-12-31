@@ -14,5 +14,5 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -e . pytest
-      - run: ludograph check
+      - run: stemma check
       - run: pytest

@@ -1,9 +1,9 @@
-# ludograph
+# stemma
 An open-source graph database that rips games and other art into tiny pieces, so we can properly see and track each idea’s path between works and between media - how it evolves and transforms, and what it influences.
 
 ## project philosophy
 - Aspects of a work are represented in a succinct set of atomic concepts
-    - Two concepts are separate only if some work has one without the other. `ludograph check` lists the ones no work has told apart yet.
+    - Two concepts are separate only if some work has one without the other. `stemma check` lists the ones no work has told apart yet.
 - Similarity comes from shared concepts, weighted by how rare they are
     - Plain graph distance can't do this: any two works that share anything are two hops apart.
     - Two works in the same medium are weighed against that medium alone, so adding films never changes how games compare.
@@ -23,7 +23,7 @@ An open-source graph database that rips games and other art into tiny pieces, so
 Every work has one `medium`: architecture, comics, dance, film, game, literature, music, painting, photography, sculpture, television or theatre. They all share one graph, so a pavilion can point to the piece of music it came from.
 
 - **Hybrids take the closest medium.** Opera is theatre and animation is film. What makes them hybrids belongs in their concepts.
-- **A concept says which media it can apply to**, as a list or `any`. Define it without naming a medium if it is meant to cross them. `ludograph check` lists the ones that have only been seen in one.
+- **A concept says which media it can apply to**, as a list or `any`. Define it without naming a medium if it is meant to cross them. `stemma check` lists the ones that have only been seen in one.
 - **Use `variant_of` to connect a medium's own version of an idea to the shared one.** Procedural generation in games and coin tosses in dance are both chance-determined form.
 - **A performance, recording or production is a new work only if it has claims of its own.** Link it to the original with `kind: adaptation`. Otherwise it is a version.
 - **Tag an album or a series as one work** until parts are modelled.
@@ -57,7 +57,7 @@ influenced_by:
 - **`maker` and `team` need `said_by`,** and that person has to be credited on the work. If the credits give the concept to someone else, `check` only accepts `team`.
 - **`reported` or `inferred`?** Ask whether the speaker is passing on something they learned about the making, or describing what they see in the work.
 - **An inferred claim can't establish an influence**, whoever makes it. A critic who says two works are alike, and why, supports tagging both with that concept.
-- `ludograph lineage --evidence team` follows first-hand claims only.
+- `stemma lineage --evidence team` follows first-hand claims only.
 
 ## collecting sources
 Interviews and reviews are worth adding on their own, before anyone has pulled claims out of them.
@@ -88,7 +88,7 @@ makers:
   concepts: [oversized-weapon]  # the parts that are theirs, or `all` for a sole author
   source: wp-buster-sword   # required once `concepts` is given
 ```
-When a later work takes `oversized-weapon` from this one, the influence leads back to Nomura and not to whoever wrote the music. Credit only what the source says they decided: designing Cloud is not the same as choosing how old Cloud is. `ludograph maker` works that out, so nobody records it twice. A credit without `concepts` attributes nothing.
+When a later work takes `oversized-weapon` from this one, the influence leads back to Nomura and not to whoever wrote the music. Credit only what the source says they decided: designing Cloud is not the same as choosing how old Cloud is. `stemma maker` works that out, so nobody records it twice. A credit without `concepts` attributes nothing.
 
 ## how it works
 The YAML in `data/` is the source of truth. Python validates it and compiles it to SQLite, which can be deleted and rebuilt at any time.
@@ -100,26 +100,26 @@ The YAML in `data/` is the source of truth. Python validates it and compiles it 
 | `data/makers.yaml` | People, groups and studios, credited by works or named as influences |
 | `data/concepts.yaml` | Concepts, their definitions and the media they apply to; `variant_of` makes a hierarchy |
 | `data/sources.yaml` | Interviews, reviews and other writing about works, whether or not a claim cites them yet |
-| `src/ludograph/schema.py` | The ontology |
-| `src/ludograph/view.py`, `view.html` | The clickable graph |
+| `src/stemma/schema.py` | The ontology |
+| `src/stemma/view.py`, `view.html` | The clickable graph |
 
 ```sh
 uv sync
-uv run ludograph check                    # validate everything
-uv run ludograph neighbors hades          # most similar works, and why
-uv run ludograph neighbors slay-the-spire --medium comics
-uv run ludograph lineage slay-the-spire   # sourced influences, all the way back
-uv run ludograph maker tetsuya-nomura     # what someone made, and what it influenced
-uv run ludograph sources meanwhile        # everything written about a work
-uv run ludograph view                     # write build/ludograph.html, the clickable graph
-uv run ludograph build                    # write build/ludograph.db
+uv run stemma check                    # validate everything
+uv run stemma neighbors hades          # most similar works, and why
+uv run stemma neighbors slay-the-spire --medium comics
+uv run stemma lineage slay-the-spire   # sourced influences, all the way back
+uv run stemma maker tetsuya-nomura     # what someone made, and what it influenced
+uv run stemma sources meanwhile        # everything written about a work
+uv run stemma view                     # write build/stemma.html, the clickable graph
+uv run stemma build                    # write build/stemma.db
 uv run pytest
 ```
 
 The nine roguelikes in `data/` are an example to exercise the schema, tagged by one contributor from Wikipedia. They are not a finding about the genre. The other works are there to show that each medium fits. Most have a single concept, so their similarity scores mean little: two works that share their only concept score 1.00.
 
 ## the plain graph
-The records keep the evidence, and `ludograph view` works out a simple graph from it: works, concepts and makers, with one line per claim. An influence is one arrow from a work to what it drew from, however much evidence sits behind it. The page is a single file that opens in any browser. Click a node to see what it touches, or a line to see the evidence and source behind it, and use Back to retrace your steps.
+The records keep the evidence, and `stemma view` works out a simple graph from it: works, concepts and makers, with one line per claim. An influence is one arrow from a work to what it drew from, however much evidence sits behind it. The page is a single file that opens in any browser. Click a node to see what it touches, or a line to see the evidence and source behind it, and use Back to retrace your steps.
 
 ## project goals
 - [x] design a graph ontology for representing the medium of games (first version)

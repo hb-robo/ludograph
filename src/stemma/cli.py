@@ -8,14 +8,14 @@ from .schema import Evidence, Medium, years
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="ludograph")
+    parser = argparse.ArgumentParser(prog="stemma")
     parser.add_argument("--data", type=Path, default=Path("data"))
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="validate data/")
     build = commands.add_parser("build", help="compile data/ into SQLite")
-    build.add_argument("--out", type=Path, default=Path("build/ludograph.db"))
+    build.add_argument("--out", type=Path, default=Path("build/stemma.db"))
     page = commands.add_parser("view", help="draw the graph as a clickable page")
-    page.add_argument("--out", type=Path, default=Path("build/ludograph.html"))
+    page.add_argument("--out", type=Path, default=Path("build/stemma.html"))
     for name, text in [("neighbors", "most similar works"), ("lineage", "sourced influences"),
                        ("sources", "every source about a work")]:
         command = commands.add_parser(name, help=text)

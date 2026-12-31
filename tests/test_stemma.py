@@ -5,10 +5,10 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from ludograph import db, view
-from ludograph.cli import years
-from ludograph.graph import Graph, load, problems
-from ludograph.schema import Concept, Evidence, Influence, Maker, Medium, Source, Uses, Work
+from stemma import db, view
+from stemma.cli import years
+from stemma.graph import Graph, load, problems
+from stemma.schema import Concept, Evidence, Influence, Maker, Medium, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -89,7 +89,7 @@ def test_variant_cycles_are_reported():
 
 def test_seed_data_builds(tmp_path):
     seed = load(DATA)
-    out = tmp_path / "ludograph.db"
+    out = tmp_path / "stemma.db"
     db.build(seed, out)
     connection = sqlite3.connect(out)
     assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
