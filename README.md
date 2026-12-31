@@ -1,6 +1,8 @@
 # stemma
 An open-source graph database that rips games and other art into tiny pieces, so we can properly see and track each idea’s path between works and between media - how it evolves and transforms, and what it influences.
 
+**[Explore the graph](https://hb-robo.github.io/stemma/)**
+
 ## project philosophy
 - Aspects of a work are represented in a succinct set of atomic concepts
     - Two concepts are separate only if some work has one without the other. `stemma check` lists the ones no work has told apart yet.
@@ -120,6 +122,8 @@ The nine roguelikes in `data/` are an example to exercise the schema, tagged by 
 
 ## the plain graph
 The records keep the evidence, and `stemma view` works out a simple graph from it: works, concepts and makers, with one line per claim. An influence is one arrow from a work to what it drew from, however much evidence sits behind it. The page is a single file that opens in any browser. Click a node to see what it touches, or a line to see the evidence and source behind it, and use Back to retrace your steps.
+
+Every push to `main` that passes the checks rebuilds the page and publishes it to GitHub Pages.
 
 ## project goals
 - [x] design a graph ontology for representing the medium of games (first version)
