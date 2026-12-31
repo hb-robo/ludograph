@@ -754,3 +754,29 @@ def test_quotes_are_matched_to_the_page_word_for_word(tmp_path):
     assert found("It's a great game", page) == (False, "It's a big game, ")
     assert not found("It was small", page)[0]
     assert found("an adventurer", "an adven-\nturer")[0]  # split at the end of a line
+
+
+def test_only_an_outside_claim_needs_a_second_independent_source():
+    def lone(*support, **sources):
+        g = graph([], [concept("c")])
+        g.sources |= {id: source(id, **fields) for id, fields in sources.items()}
+        return g.lone_source(Uses(concept="c", support=support))
+    critic, report = says("inferred") | {"source": "s"}, says("reported", source="t")
+    assert lone(critic) == "s"
+    assert lone(critic, report, t={}) is None
+    assert lone(says("maker", "m")) is None and lone(says("maker", "m", checked=None)) is None
+    assert lone(*GUESS) is None  # there is no source at all, which is listed by itself
+    # None of these is somebody else agreeing.
+    s = says("reported")
+    assert lone(s, report | {"secondhand": True}, t={}) == "s"
+    assert lone(s, report | {"disputes": True}, t={}) == "s"
+    assert lone(s | {"source": "u"}, report, t={"author": "A"}, u={"author": "A"}) == "u"
+
+
+def test_a_link_can_rest_on_what_its_elements_cite():
+    g = graph([], [concept("x")])
+    g.sources["t"] = source("t")
+    assert g.lone_source(influence("a")) == "s"
+    assert g.lone_source(influence("a", elements=[took(support=[says("inferred") | {"source": "t"}])])) == "s"
+    assert g.lone_source(influence("a", elements=[took(support=[says("reported", source="t")])])) is None
+    assert g.lone_source(influence("a", elements=[took(support=[says("maker", "m")])])) is None

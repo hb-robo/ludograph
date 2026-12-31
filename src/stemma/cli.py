@@ -97,6 +97,13 @@ def main() -> None:
                       "repeats others, so open and cite the original")
                 for source, count in untraced.items():
                     print(f"  {source}: {count}")
+            if lone := graph.lone_sources():
+                print(f"single source: {sum(lone.values())} claims rest on one report or critic, "
+                      "so find a second, independent one")
+                for source, count in lone.items():
+                    print(f"  {source}: {count}")
+            if unsourced := graph.unsourced():
+                print(f"no source: {unsourced} claims are only a contributor's reading")
             for work in graph.works.values():
                 if disputed := sum(c.disputed for c in work.claims):
                     print(f"disputed: {disputed} in {work.id}")

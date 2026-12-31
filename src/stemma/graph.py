@@ -8,7 +8,8 @@ from pathlib import Path
 import yaml
 
 from .schema import (Claim, Concept, Credit, Depiction, Element, Entity, Evidence, Influence,
-                     InfluenceKind, Maker, Medium, PartLink, Source, SourceKind, Uses, Work, date_bounds)
+                     InfluenceKind, Maker, Medium, PartLink, Source, SourceKind, Support, Uses, Work,
+                     date_bounds)
 
 
 class DataError(Exception):
@@ -170,14 +171,46 @@ class Graph:
                  for s in c.support if s.quote and not s.checked}
         return dict(Counter(source for source, _ in sorted(found)).most_common())
 
+    def repeats(self, support: Support) -> bool:
+        """Whether its source only passes on another one."""
+        return support.secondhand or self.sources[support.source].kind is SourceKind.ENCYCLOPEDIA
+
+    def lone_source(self, claim: Claim) -> str | None:
+        """The one source a claim rests on, if it needs a second.
+
+        The people on a work, and the work itself, are the best source there is, so their
+        word is enough. A report or a critic's reading needs somebody else to agree. A
+        source that repeats another, or is by the same author, is not somebody else.
+        """
+        backing = [s for s in claim.support if not s.disputes]
+        if isinstance(claim, Credit) and claim.concepts:
+            backing = [s for s in backing if s.evidence is not Evidence.CREDITS]
+        if isinstance(claim, Influence):  # whoever says what was taken says that something was
+            backing += [s for e in [*claim.elements, *claim.parts] for s in e.support
+                        if not s.disputes and s.evidence is not Evidence.INFERRED]
+        if any(s.evidence.rank < Evidence.REPORTED.rank for s in backing):
+            return None
+        own = [s.source for s in backing if s.source and not self.repeats(s)]
+        voices = {self.sources[s].author or s for s in own}
+        return own[0] if len(voices) == 1 else None
+
+    def lone_sources(self) -> dict[str, int]:
+        """Sources that a claim rests on alone when it needs a second, and how many do."""
+        return dict(Counter(source for w in self.works.values() for c in w.claims
+                            if (source := self.lone_source(c))).most_common())
+
+    def unsourced(self) -> int:
+        """How many claims are only a contributor's own reading of the work."""
+        return sum(not any(s.source and not s.disputes for s in c.support)
+                   for w in self.works.values() for c in w.claims)
+
     def untraced(self) -> dict[str, int]:
         """Sources that only repeat another one, and how many claims rest on nothing better."""
         found = Counter()
         for work in self.works.values():
             for claim in work.claims:
                 cited = [s for s in claim.support if s.source and not s.disputes]
-                if cited and all(s.secondhand or self.sources[s.source].kind
-                                 is SourceKind.ENCYCLOPEDIA for s in cited):
+                if cited and all(self.repeats(s) for s in cited):
                     found.update({s.source for s in cited})
         return dict(found.most_common())
 

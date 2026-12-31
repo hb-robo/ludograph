@@ -105,7 +105,7 @@ depicts:
 `lineage` marks inferred elements, and stops at a maker because their name alone doesn't say which works mattered.
 
 ## grading evidence
-Every claim has a `support` list with one entry per source. The best grade counts, and more sources of the same grade add nothing: five articles repeating one interview are still one interview.
+Every claim has a `support` list with one entry per source. The best grade counts, and more sources never raise it: five articles repeating one interview are still one interview.
 
 | Grade | Who is speaking |
 | --- | --- |
@@ -118,6 +118,7 @@ Every claim has a `support` list with one entry per source. The best grade count
 
 - **Grade the speaker, not the publication.** A maker quoted in a magazine is `maker`. A paraphrase is `reported` until somebody finds the quote.
 - **A quote counts once it is `checked`.** Save the page, run `stemma quotes <source> <file>`, and give the date it matched. Only spacing and the style of quote marks may differ. Until then `maker` and `team` count as `reported`. Never check a quote against a summary of the page.
+- **A report or a critic's reading needs a second, independent source.** Until it has one, the page marks it "single source" and `stemma check` lists it. A source that repeats another, or has the same author, isn't independent. The word of the people on the work is enough by itself, and so are its credits and code. A second source doesn't change the grade.
 - **`maker` and `team` need `said_by` and a `quote`.** Keep the quote in its own language and put the English in `translation`. The speaker has to be credited on the work.
 - **Only whoever made a part speaks as its `maker`.** For the work as a whole, that is a sole author or someone whose credit says `led: true`, such as a director. They also speak for parts nobody is credited with, but on someone else's part they are `team`.
 - **A work doesn't need a lead.** If a flat team made it together, mark each of them `led: true`, and any of them can speak for the whole work. If no source says how they worked, mark nobody, and they all speak as `team`.
