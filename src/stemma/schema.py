@@ -1,4 +1,4 @@
-"""The Ludograph ontology. Every record in data/ is validated against these models."""
+"""The Stemma ontology. Every record in data/ is validated against these models."""
 
 from enum import StrEnum
 from typing import Annotated, Literal
