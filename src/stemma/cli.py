@@ -2,7 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import db, quotes, view
+from . import archive, db, quotes, view
 from .graph import DataError, Graph, load
 from .schema import Claim, Element, Evidence, Influence, Medium, Work, years
 
@@ -62,6 +62,7 @@ def main() -> None:
     quoted = commands.add_parser("quotes", help="match a source's quotes to its saved page")
     quoted.add_argument("source")
     quoted.add_argument("page", type=Path, help="the page as downloaded, HTML or plain text")
+    commands.add_parser("archive", help="find or make a saved copy of each source")
     args = parser.parse_args()
 
     try:
@@ -75,6 +76,8 @@ def main() -> None:
                 raise DataError(f"unknown source '{args.source}'")
             for quote, found, near in quotes.match(graph, args.source, args.page):
                 print(f"{'found   ' if found else 'MISSING '} {quote}\n  {'within' if found else 'nearest'}: {near}")
+        elif args.command == "archive":
+            archive.run(graph)
         elif args.command == "check":
             stubs = sum(g.stub for g in graph.works.values())
             print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "

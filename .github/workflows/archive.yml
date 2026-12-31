@@ -1,0 +1,24 @@
+# Finds or makes a Wayback Machine copy of each source, and prints the links.
+# New copies need the secret WAYBACK_KEY; without it, only existing ones are checked.
+name: archive
+on:
+  pull_request:
+    paths: [data/sources.yaml, src/stemma/archive.py, .github/workflows/archive.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: archive
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e .
+      - run: stemma archive | tee "$GITHUB_STEP_SUMMARY"
+        shell: bash  # so that a crash is not hidden by the pipe
+        env:
+          WAYBACK_KEY: ${{ secrets.WAYBACK_KEY }}

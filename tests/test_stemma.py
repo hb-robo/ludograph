@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from stemma import db, quotes, view
+from stemma import archive, db, quotes, view
 from stemma.cli import years
 from stemma.graph import DataError, Graph, load, problems
 from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Source, Uses, Work
@@ -780,3 +780,27 @@ def test_a_link_can_rest_on_what_its_elements_cite():
     assert g.lone_source(influence("a", elements=[took(support=[says("inferred") | {"source": "t"}])])) == "s"
     assert g.lone_source(influence("a", elements=[took(support=[says("reported", source="t")])])) is None
     assert g.lone_source(influence("a", elements=[took(support=[says("maker", "m")])])) is None
+
+
+def test_a_copy_is_only_confirmed_if_it_shows_the_quotes(monkeypatch, capsys):
+    g = graph([work("a", Uses(concept="c", support=[says("reported", quote="big game")]))],
+              [concept("c")])
+    pages = {"1": b"please log in", "2": b"a big game", "3": b"a big game"}
+    copy = "https://web.archive.org/web/{}/s".format
+
+    def fetch(url, data=None, headers=None, tries=3):
+        if "/save" in url:
+            done = {"status": "success", "timestamp": "3", "original_url": "s"}
+            return json.dumps(done if "/status/" in url else {"job_id": "j"}).encode()
+        return pages[url.split("/web/")[1].split("id_")[0]]
+    monkeypatch.setattr(archive, "fetch", fetch)
+    monkeypatch.setattr(archive.time, "sleep", lambda _: None)
+
+    def run(*copies, key=""):
+        monkeypatch.setattr(archive, "existing", lambda _: list(copies))
+        monkeypatch.setenv("WAYBACK_KEY", key)
+        archive.run(g)
+        return capsys.readouterr().out
+    assert f"confirmed {copy(2)}" in run(copy(1), copy(2))
+    assert "confirmed" not in run(copy(1))
+    assert f"confirmed {copy(3)}" in run(copy(1), key="a:b")
