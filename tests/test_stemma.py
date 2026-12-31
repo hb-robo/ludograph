@@ -804,3 +804,6 @@ def test_a_copy_is_only_confirmed_if_it_shows_the_quotes(monkeypatch, capsys):
     assert f"confirmed {copy(2)}" in run(copy(1), copy(2))
     assert "confirmed" not in run(copy(1))
     assert f"confirmed {copy(3)}" in run(copy(1), key="a:b")
+    # A recorded copy that still works is not looked for again.
+    g.sources["s"].archived = copy(2)
+    assert f"confirmed {copy(2)}" in run(copy(3))

@@ -69,6 +69,7 @@
 - id: nethack-guidebook
   title: 'A Guide to the Mazes of Menace: Guidebook for NetHack 3.4'
   url: http://www.nethack.org/v343/Guidebook.html
+  archived: https://web.archive.org/web/20261211041511/http://www.nethack.org/v343/Guidebook.html
   kind: reference
   author: Eric S. Raymond and the NetHack DevTeam
   published: '2003-12-02'
@@ -77,6 +78,7 @@
 - id: rogue-guide
   title: A Guide to the Dungeons of Doom
   url: http://archive.ubuntu.com/ubuntu/pool/multiverse/b/bsdgames-nonfree/bsdgames-nonfree_2.17.orig.tar.gz
+  archived: https://web.archive.org/web/20220216144017/http://archive.ubuntu.com/ubuntu/pool/multiverse/b/bsdgames-nonfree/bsdgames-nonfree_2.17.orig.tar.gz
   kind: reference
   author: Michael C. Toy and Kenneth C. R. C. Arnold
   about:
@@ -84,6 +86,7 @@
 - id: wichman-rogue-history
   title: A Brief History of "Rogue"
   url: http://www.wichman.org/roguehistory.html
+  archived: https://web.archive.org/web/19980625212119/http://www.wichman.org:80/roguehistory.html
   kind: article
   author: Glenn R. Wichman
   published: '1997'
@@ -92,6 +95,7 @@
 - id: spillhistorie-rogue
   title: The story of Rogue
   url: https://spillhistorie.no/the-story-of-rogue/
+  archived: https://web.archive.org/web/20240813122045/https://spillhistorie.no/the-story-of-rogue/
   kind: interview
   author: Joachim Froholt
   published: '2024-07-14'
@@ -100,6 +104,7 @@
 - id: gamereactor-derek-yu
   title: 'Gamereactor: Interview with Derek Yu'
   url: https://www.gamereactor.eu/articles/5997/Interview:%2BDerek%2BYu/
+  archived: https://web.archive.org/web/20110107003939/http://www.gamereactor.eu:80/articles/5997/Interview:+Derek+Yu
   kind: interview
   author: Gillen McAllister
   published: '2011-01-04'
@@ -108,6 +113,7 @@
 - id: igf-spelunky
   title: 'Road to the IGF: Derek Yu''s Spelunky'
   url: https://www.gamedeveloper.com/business/road-to-the-igf-derek-yu-s-i-spelunky-i-
+  archived: https://web.archive.org/web/20210827105658/https://www.gamedeveloper.com/business/road-to-the-igf-derek-yu-s-i-spelunky-i-
   kind: interview
   author: Mike Rose
   published: '2012-03-05'
@@ -116,6 +122,7 @@
 - id: isaac-postmortem
   title: 'Postmortem: McMillen and Himsl''s The Binding of Isaac'
   url: https://www.gamedeveloper.com/business/postmortem-mcmillen-and-himsl-s-i-the-binding-of-isaac-i-
+  archived: https://web.archive.org/web/20210827102603/https://www.gamedeveloper.com/business/postmortem-mcmillen-and-himsl-s-i-the-binding-of-isaac-i-
   kind: article
   author: Edmund McMillen
   published: '2012-11-28'
@@ -140,6 +147,7 @@
 - id: epic-ftl-decade
   title: 'A decade of FTL: Faster Than Light'
   url: https://store.epicgames.com/news/a-decade-of-ftl-faster-than-light
+  archived: https://web.archive.org/web/20260903115125/https://store.epicgames.com/news/a-decade-of-ftl-faster-than-light
   kind: interview
   author: Craig Pearson
   published: '2022-09-14'
@@ -148,6 +156,7 @@
 - id: joystiq-ftl
   title: 'The Joystiq Indie Pitch: FTL: Faster than Light'
   url: https://www.engadget.com/2012/09/19/the-joystiq-indie-pitch-ftl-faster-than-light/
+  archived: https://web.archive.org/web/20150607023029/http://www.engadget.com:80/2012/09/19/the-joystiq-indie-pitch-ftl-faster-than-light/
   kind: interview
   author: Jessica Conditt
   published: '2012-09-19'
@@ -156,6 +165,7 @@
 - id: destructoid-ftl
   title: 'Kickstart to Lightspeed: An FTL Interview'
   url: https://www.destructoid.com/blogs/CjnLion/kickstart-to-lightspeed-an-ftl-interview-227284.phtml
+  archived: https://web.archive.org/web/20120513142326/http://www.destructoid.com:80/blogs/CjnLion/kickstart-to-lightspeed-an-ftl-interview-227284.phtml
   kind: interview
   author: CjnLion
   published: '2012-05-10'
@@ -164,6 +174,7 @@
 - id: gamespot-ftl
   title: 'GameSpot: FTL: Faster Than Light review'
   url: http://www.gamespot.com/reviews/ftl-faster-than-light-review/1900-6396645/
+  archived: https://web.archive.org/web/20260206041512/https://www.gamespot.com/reviews/ftl-faster-than-light-review/1900-6396645/
   kind: review
   author: Brett Todd
   published: '2012-09-17'
@@ -172,6 +183,7 @@
 - id: shacknews-rogue-legacy
   title: Making failure fun in Rogue Legacy, a new 'lite' Roguelike
   url: https://shacknews.com/article/80415/cellar-doors-teddy-lee-discusses-rogue-legacy-and-making-failure
+  archived: https://web.archive.org/web/20130804051037/http://www.shacknews.com:80/article/80415/cellar-doors-teddy-lee-discusses-rogue-legacy-and-making-failure
   kind: interview
   author: Ozzie Mejia
   published: '2013-08-02'
@@ -180,6 +192,7 @@
 - id: psls-rogue-legacy
   title: 'PlayStation LifeStyle: Rogue Legacy interview'
   url: https://www.playstationlifestyle.net/2014/08/08/rogue-legacy-interview-souls-inspiration-vertigo-polygon-counts/
+  archived: https://web.archive.org/web/20140809162948/http://www.playstationlifestyle.net/2014/08/08/rogue-legacy-interview-souls-inspiration-vertigo-polygon-counts/
   kind: interview
   author: Chandler Wood
   published: '2014-08-08'
@@ -188,6 +201,7 @@
 - id: igf-slay-the-spire
   title: 'Road to the IGF: Mega Crit Games'' Slay the Spire'
   url: https://gamedeveloper.com/game-platforms/road-to-the-igf-mega-crit-games-i-slay-the-spire-i-
+  archived: https://web.archive.org/web/20241225080705/https://www.gamedeveloper.com/game-platforms/road-to-the-igf-mega-crit-games-i-slay-the-spire-i-
   kind: interview
   author: Joel Couture
   published: '2020-01-22'
@@ -196,6 +210,7 @@
 - id: pcgamer-giovannetti
   title: Slay the Spire designer discusses new characters and card game inspirations
   url: https://pcgamer.com/slay-the-spire-designer-discusses-new-characters-and-card-game-inspirations
+  archived: https://web.archive.org/web/20180426023058/https://www.pcgamer.com/slay-the-spire-designer-discusses-new-characters-and-card-game-inspirations/
   kind: interview
   author: Tom Senior
   published: '2018-04-25'
@@ -204,6 +219,7 @@
 - id: screenhype-slay-the-spire
   title: 'Screen Hype: Slay the Spire interview'
   url: https://www.screenhype.co.uk/slay-the-spire-interview-mega-crit-games/
+  archived: https://web.archive.org/web/20210813203327/https://www.screenhype.co.uk/slay-the-spire-interview-mega-crit-games/
   kind: interview
   author: Melika Jeddi
   published: '2021-08-13'
@@ -212,6 +228,7 @@
 - id: pcgamer-slay-the-spire-early-access
   title: Slay the Spire is a brilliant genre mash-up with third-act problems
   url: https://www.pcgamer.com/slay-the-spire-is-a-brilliant-genre-mash-up-with-third-act-problems/
+  archived: https://web.archive.org/web/20180125033329/http://www.pcgamer.com/slay-the-spire-is-a-brilliant-genre-mash-up-with-third-act-problems/
   kind: review
   author: Bruno Dias
   published: '2018-01-24'
@@ -220,6 +237,7 @@
 - id: gamedeveloper-dead-cells-weapons
   title: Designing each of the 50 weapons in Dead Cells to feel distinctive
   url: https://www.gamedeveloper.com/design/designing-each-of-the-50-weapons-in-i-dead-cells-i-to-feel-distinctive
+  archived: https://web.archive.org/web/20251125220746/https://www.gamedeveloper.com/design/designing-each-of-the-50-weapons-in-i-dead-cells-i-to-feel-distinctive
   kind: interview
   author: Joel Couture
   published: '2017-07-07'
@@ -228,6 +246,7 @@
 - id: gamedeveloper-dead-cells-levels
   title: 'Building the level design of a procedurally generated Metroidvania: a hybrid approach'
   url: https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-
+  archived: https://web.archive.org/web/20210827134524/https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-
   kind: article
   author: Sébastien Bénard
   published: '2017-03-29'
@@ -236,6 +255,7 @@
 - id: playstation-blog-dead-cells
   title: 'PlayStation Blog: Dead Cells is battling onto PS4 this year'
   url: https://blog.eu.playstation.com/2018/01/25/gorgeous-rogue-lite-action-platformer-dead-cells-is-battling-onto-ps4-this-year/
+  archived: https://web.archive.org/web/20191215071200/https://blog.eu.playstation.com/2018/01/25/gorgeous-rogue-lite-action-platformer-dead-cells-is-battling-onto-ps4-this-year/
   kind: article
   author: Sébastien Bénard
   published: '2018-01-25'
@@ -244,6 +264,7 @@
 - id: game-informer-benard
   title: Dead Cells designer discusses scrapped ideas and roguelikes
   url: https://www.gameinformer.com/interview/2018/12/30/dead-cells-designer-discusses-scrapped-ideas-roguelikes-and-the-potential-for
+  archived: https://web.archive.org/web/20190102032303/https://www.gameinformer.com/interview/2018/12/30/dead-cells-designer-discusses-scrapped-ideas-roguelikes-and-the-potential-for
   kind: interview
   author: Andrew Reiner
   published: '2018-12-30'
@@ -252,6 +273,7 @@
 - id: tomsguide-kasavin
   title: 'Hades exclusive: Supergiant explains why we love (and hate) roguelikes'
   url: https://www.tomsguide.com/features/hades-exclusive-interview-supergiant
+  archived: https://web.archive.org/web/20210907151315/https://www.tomsguide.com/features/hades-exclusive-interview-supergiant
   kind: interview
   author: Marshall Honorof
   published: '2021-09-05'
@@ -260,6 +282,7 @@
 - id: gamedeveloper-hades-death
   title: How Supergiant weaves narrative rewards into Hades' cycle of perpetual death
   url: https://gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death
+  archived: https://web.archive.org/web/20210827202355/https://www.gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death
   kind: interview
   author: Alissa McAloon
   published: '2020-02-13'
@@ -268,12 +291,14 @@
 - id: digipen-gorinstein
   title: 'DigiPen: Eduardo Gorinstein delivers challenge and fun in Hades'
   url: https://digipen.edu/showcase/news/eduardo-gorinstein-delivers-challenge-and-fun-hades
+  archived: https://web.archive.org/web/20261109130221/https://www.digipen.edu/showcase/news/eduardo-gorinstein-delivers-challenge-and-fun-hades
   kind: interview
   about:
   - hades
 - id: kotaku-hades-levels
   title: Hades level design is less random than it seems
   url: https://kotaku.com/hades-level-design-is-less-random-than-it-seems-1845254545
+  archived: https://web.archive.org/web/20261106014549/https://kotaku.com/hades-level-design-is-less-random-than-it-seems-1845254545
   kind: article
   author: Nathan Grayson
   published: '2020-10-02'
@@ -297,6 +322,7 @@
 - id: gamespot-yoko-taro
   title: Yoko Taro didn't mean to make Nier sad on purpose
   url: https://www.gamespot.com/articles/yoko-taro-didnt-mean-to-make-nier-sad-on-purpose/1100-6490892/
+  archived: https://web.archive.org/web/20210501221917/https://www.gamespot.com/articles/yoko-taro-didnt-mean-to-make-nier-sad-on-purpose/1100-6490892/
   kind: interview
   author: Michael Higham
   published: '2021-05-01'
@@ -306,6 +332,7 @@
 - id: inside-games-nier
   title: 'Inside Games: NieR developer talk'
   url: http://www.inside-games.jp/article/2010/05/18/42090.html
+  archived: https://web.archive.org/web/20100522120455/http://www.inside-games.jp:80/article/2010/05/18/42090.html
   kind: interview
   published: '2010-05-18'
   about:
@@ -313,6 +340,7 @@
 - id: kotaku-nier-macho
   title: Ever wonder why there are two versions of role-playing game Nier?
   url: https://kotaku.com/macho-macho-man-niers-gotta-be-a-macho-man-5544287
+  archived: https://web.archive.org/web/20191021063028/https://kotaku.com/macho-macho-man-niers-gotta-be-a-macho-man-5544287
   kind: article
   author: Brian Ashcraft
   published: '2010-05-21'
@@ -321,6 +349,7 @@
 - id: game-informer-nier
   title: Making Nier new again
   url: https://www.gameinformer.com/2021/04/20/making-nier-new-again
+  archived: https://web.archive.org/web/20210420171458/https://www.gameinformer.com/2021/04/20/making-nier-new-again
   kind: article
   author: Kimberley Wallace
   published: '2021-04-20'
@@ -330,6 +359,7 @@
 - id: creative-bloq-monument-valley
   title: The making of Monument Valley
   url: https://creativebloq.com/computer-arts/making-monument-valley-71412213
+  archived: https://web.archive.org/web/20140705033333/http://www.creativebloq.com/computer-arts/making-monument-valley-71412213
   kind: article
   author: Ken Wong
   published: '2014-07-04'
@@ -338,6 +368,7 @@
 - id: deadline-the-affair
   title: 'Deadline: Showtime to pick up drama ''The Affair'''
   url: https://deadline.com/2014/01/showtime-to-pick-up-drama-the-affair-philip-seymour-hoffman-comedy-to-series-665322/
+  archived: https://web.archive.org/web/20140830001015/http://deadline.com:80/2014/01/showtime-to-pick-up-drama-the-affair-philip-seymour-hoffman-comedy-to-series-665322/
   kind: article
   author: Nellie Andreeva
   published: '2014-01-16'
@@ -346,6 +377,7 @@
 - id: indiewire-treem
   title: Sarah Treem on constructing the 'Rashomon' of relationship dramas
   url: https://www.indiewire.com/2014/10/the-affair-creator-sarah-treem-on-constructing-the-rashomon-of-relationship-dramas-69194/
+  archived: https://web.archive.org/web/20170301201001/http://www.indiewire.com/2014/10/the-affair-creator-sarah-treem-on-constructing-the-rashomon-of-relationship-dramas-69194/
   kind: interview
   author: Liz Shannon Miller
   published: '2014-10-10'
@@ -362,6 +394,7 @@
 - id: bfi-rashomon
   title: 'BFI: The Rashomon effect'
   url: https://bfi.org.uk/features/rashomon-akira-kurosawa
+  archived: https://web.archive.org/web/20220707041450/https://www.bfi.org.uk/features/rashomon-akira-kurosawa
   kind: article
   author: Jasper Sharp
   published: '2020-08-25'
@@ -371,6 +404,7 @@
 - id: ibdb-rashomon
   title: 'Internet Broadway Database: Rashomon'
   url: https://www.ibdb.com/broadway-production/rashomon-2068
+  archived: https://web.archive.org/web/20260903005323/https://www.ibdb.com/broadway-production/rashomon-2068
   kind: reference
   about:
   - rashomon-play
@@ -400,12 +434,14 @@
 - id: grolier-queneau
   title: 'Grolier Club: One Hundred Million Million Poems'
   url: https://grolierclub.omeka.net/exhibits/show/after-words/item/5518
+  archived: https://web.archive.org/web/20260710112154/https://grolierclub.omeka.net/exhibits/show/after-words/item/5518
   kind: reference
   about:
   - hundred-thousand-billion-poems
 - id: richardson-demoiselles
   title: Picasso's Apocalyptic Whorehouse
   url: https://www.nybooks.com/articles/1987/04/23/picassos-apocalyptic-whorehouse/
+  archived: https://web.archive.org/web/20261009180616/https://www.nybooks.com/articles/1987/04/23/picassos-apocalyptic-whorehouse/
   kind: article
   author: John Richardson
   published: '1987-04-23'
@@ -415,6 +451,7 @@
 - id: gameskinny-hades
   title: 'GameSkinny: Hades review'
   url: https://www.gameskinny.com/q9311/hades-review-hell-was-never-so-much-fun
+  archived: https://web.archive.org/web/20201006153230/https://www.gameskinny.com/q9311/hades-review-hell-was-never-so-much-fun
   kind: review
   author: John Schutt
   published: '2020-09-23'
@@ -430,6 +467,7 @@
 - id: uvu-demoiselles
   title: 'Renaissance Through Contemporary Art History: Les Demoiselles d''Avignon'
   url: https://uen.pressbooks.pub/arth2720/chapter/picasso-les-demoiselles-davignon/
+  archived: https://web.archive.org/web/20260722021521/https://uen.pressbooks.pub/arth2720/chapter/picasso-les-demoiselles-davignon/
   kind: book
   author: Utah Valley University
   about:
@@ -437,6 +475,7 @@
 - id: game-informer-spelunky
   title: 'Game Informer: Spelunky review'
   url: https://gameinformer.com/games/spelunky/b/xbox360/archive/2012/07/02/an-addictive-indie-platformer-blemished-by-randomness.aspx
+  archived: https://web.archive.org/web/20120705044940/http://www.gameinformer.com:80/games/spelunky/b/xbox360/archive/2012/07/02/an-addictive-indie-platformer-blemished-by-randomness.aspx
   kind: review
   author: Jeff Marchiafava
   published: '2012-07-02'
@@ -481,6 +520,7 @@
 - id: gamesradar-jak
   title: 'GamesRadar: The making of Jak and Daxter: The Precursor Legacy'
   url: https://gamesradar.com/jak-and-daxter-the-precursor-legacy-anniversary-making-of
+  archived: https://web.archive.org/web/20210312143605/https://www.gamesradar.com/jak-and-daxter-the-precursor-legacy-anniversary-making-of/
   kind: article
   author: Alex Avard
   published: '2021-03-12'

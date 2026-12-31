@@ -18,7 +18,7 @@ from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 from .graph import Graph
-from .quotes import match
+from .quotes import match, page_text
 from .schema import Source, date_bounds
 
 WAYBACK = "https://web.archive.org"
@@ -40,8 +40,8 @@ def fetch(url: str, data: dict | None = None, headers: dict | None = None, tries
 
 
 def existing(source: Source) -> list[str]:
-    """Copies it may already have: the recorded one, one from when it came out, the latest."""
-    found = [source.archived] if source.archived else []
+    """Copies it may already have: one from when it came out, and the latest."""
+    found = []
     stamps = [str(date_bounds(source.published)[1])] if source.published else []
     for stamp in [*stamps, ""]:
         query = urlencode({"url": source.url, "timestamp": stamp})
@@ -68,51 +68,57 @@ def save(url: str, key: str) -> str:
     raise ValueError("took too long")
 
 
-def missing(graph: Graph, source: Source, copy: str) -> list[str]:
-    """The quotes that a copy does not show."""
+def read(graph: Graph, source: Source, copy: str) -> tuple[str, list[tuple[str, bool, str]]]:
+    """What a copy shows: its start, and each quote with whether it is there and the text around it."""
     stamp, _, page = copy.removeprefix(f"{WAYBACK}/web/").partition("/")
     # "id_" asks for the page as it was, without the Wayback Machine's own banner.
     raw = fetch(f"{WAYBACK}/web/{stamp}id_/{quote(page, safe='/:?=&%+,;@~()!*')}")
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "page"
         path.write_bytes(raw)
-        return [text for text, found, _ in match(graph, source.id, path) if not found]
+        return page_text(path)[:100], match(graph, source.id, path)
+
+
+def copies(source: Source, key: str | None):
+    """Copies to try, cheapest first. A new one is only made if none before it will do."""
+    if source.archived:
+        yield source.archived
+    yield from (c for c in existing(source) if c != source.archived)
+    if key:
+        yield save(source.url, key)
 
 
 def run(graph: Graph) -> None:
     key = os.environ.get("WAYBACK_KEY")  # "access:secret", from archive.org/account/s3.php
-    quoted = {s.source for w in graph.works.values() for c in w.claims for s in c.support if s.quote}
+    unread = {(s.source, s.quote) for w in graph.works.values() for c in w.claims for s in c.support
+              if s.quote and not s.checked}
+
+    def say(source: Source, text: str) -> None:
+        print(f"{source.id}: {text}", flush=True)
+
+    def settle(source: Source) -> str:
+        for copy in copies(source, key):
+            try:
+                start, quotes = read(graph, source, copy)
+            except (URLError, OSError) as error:
+                say(source, f"could not open {copy}, {error}")
+                continue
+            for text, found, near in quotes:
+                if not found:
+                    say(source, f"lacks “{text}” {copy}\n    nearest: {near}")
+                elif (source.id, text) in unread:
+                    say(source, f"has “{text}”, so read who says it\n    within: {near}")
+            if not quotes:
+                return f"no quote to confirm it by {copy}\n    starts: {start}"
+            if all(found for _, found, _ in quotes):
+                return f"confirmed {copy}"
+        return "no copy that will do"
+
     for source in graph.sources.values():
         if urlsplit(source.url).hostname == "archive.org":
-            print(f"{source.id}: already kept by archive.org", flush=True)
+            say(source, "already kept by archive.org")
             continue
         try:
-            copies = existing(source)
+            say(source, settle(source))
         except (URLError, OSError, ValueError) as error:
-            copies = []
-            print(f"{source.id}: lookup failed, {error}", flush=True)
-        tried = []
-        while True:
-            if not copies:
-                if not key or "new" in tried:
-                    break
-                tried.append("new")
-                try:
-                    copies.append(save(source.url, key))
-                except (URLError, OSError, ValueError) as error:
-                    print(f"{source.id}: not saved, {error}", flush=True)
-                    break
-            copy = copies.pop(0)
-            if source.id not in quoted:
-                print(f"{source.id}: no quote to confirm it by {copy}", flush=True)
-                break
-            try:
-                gaps = missing(graph, source, copy)
-            except (URLError, OSError) as error:
-                print(f"{source.id}: could not open {copy}, {error}", flush=True)
-                continue
-            if not gaps:
-                print(f"{source.id}: confirmed {copy}", flush=True)
-                break
-            for text in gaps:
-                print(f"{source.id}: lacks “{text}” {copy}", flush=True)
+            say(source, f"gave up, {error}")
