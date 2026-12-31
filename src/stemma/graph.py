@@ -54,8 +54,14 @@ class Graph:
     def concepts_of(self, work_id: str, by: float = math.inf) -> set[str]:
         """What the work has, variants included, leaving out what it certainly got after `by`."""
         work = self.works[work_id]
-        return {c for u in work.uses if earliest(work, u.since) <= by
+        return {c for u in work.tagged if earliest(work, u.since) <= by
                 for c in self.ancestors(u.concept)}
+
+    def shown_by(self, entity_id: str, concept_id: str, besides: str) -> list[str]:
+        """Other works whose version of an entity has a concept."""
+        return [w.id for w in self.works.values() if w.id != besides
+                for d in w.depicts if d.entity == entity_id
+                for u in d.uses if concept_id in self.ancestors(u.concept)]
 
     def credits_for(self, work_id: str, maker_id: str, concept_id: str) -> list[Credit]:
         """The credits that make a concept of a work this maker's.
@@ -64,7 +70,7 @@ class Graph:
         every kind is, because otherwise nobody can say whose was meant.
         """
         work = self.works[work_id]
-        kinds = {u.concept for u in work.uses if concept_id in self.ancestors(u.concept)}
+        kinds = {u.concept for u in work.tagged if concept_id in self.ancestors(u.concept)}
         held = [c for c in work.makers if c.maker == maker_id and c.concepts]
         found = []
         for kind in kinds:
@@ -309,9 +315,9 @@ def problems(graph: Graph) -> list[str]:
                   for p, n in Counter(p.id for p in work.parts).items() if n > 1]
         if len(set(work.media)) < len(work.media):
             found.append(f"{where}: lists a medium twice")
-        if work.stub and work.uses:
+        if work.stub and work.tagged:
             found.append(f"{where}: has concepts, so remove 'stub'")
-        if not work.stub and not work.uses:
+        if not work.stub and not work.tagged:
             found.append(f"{where}: needs at least one concept, or 'stub: true'")
         used = Counter(u.concept for u in work.uses)
         found += [f"{where}: uses '{c}' twice" for c, n in used.items() if n > 1]
@@ -321,7 +327,7 @@ def problems(graph: Graph) -> list[str]:
         if any(c.concepts == "all" for c in work.makers) and (
                 work.crew or len({c.maker for c in work.makers}) > 1):
             found.append(f"{where}: 'concepts: all' is for a sole author, but others are credited")
-        for claim in work.uses:
+        for claim in [*work.tagged, *(u for d in work.depicts for u in d.lacks)]:
             if claim.concept not in graph.concepts:
                 found.append(f"{where}: unknown concept '{claim.concept}'")
         for link in work.influenced_by:
@@ -340,9 +346,17 @@ def problems(graph: Graph) -> list[str]:
         shown = Counter(d.entity for d in work.depicts)
         found += [f"{where}: unknown entity '{e}'" for e in shown if e not in graph.entities]
         found += [f"{where}: depicts '{e}' twice" for e, n in shown.items() if n > 1]
-        found += [f"{where}: '{u.concept}' is seen through '{e}', which it does not depict"
-                  for u in work.uses for e in u.through if e not in shown]
-        for claim in [*work.uses, *work.depicts, *work.influenced_by]:
+        for d in work.depicts:
+            who = f"{where}: '{d.entity}'"
+            listed = Counter(u.concept for u in [*d.uses, *d.lacks])
+            found += [f"{who} lists '{c}' twice" for c, n in listed.items() if n > 1]
+            found += [f"{who} already has '{u.concept}', so remove it from the work's 'uses'"
+                      for u in d.uses if u.concept in used]
+            if all(c in graph.concepts for c in listed):
+                found += [f"{who} lacks '{u.concept}', but no other work's version has it"
+                          for u in d.lacks if not graph.shown_by(d.entity, u.concept, work.id)]
+        lacks = [u for d in work.depicts for u in d.lacks]
+        for claim in [*work.tagged, *work.depicts, *lacks, *work.influenced_by]:
             if claim.since is not None and claim.since not in versions:
                 found.append(f"{where}: unknown version '{claim.since}'")
 
@@ -386,7 +400,7 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
     leads = {c.maker for c in work.makers if c.led or c.concepts == "all"}
 
     def is_maker(who: str, concept: str) -> bool:
-        kinds = {u.concept for u in work.uses if concept in graph.ancestors(u.concept)}
+        kinds = {u.concept for u in work.tagged if concept in graph.ancestors(u.concept)}
         taken = any(graph.made(m, work.id) & kinds for m in crew)
         return bool(graph.credits_for(work.id, who, concept)) or (not taken and who in leads)
 

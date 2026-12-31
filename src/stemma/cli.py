@@ -99,7 +99,7 @@ def main() -> None:
         elif args.command == "neighbors":
             for work_id, score, shared in graph.neighbors(args.work, args.medium):
                 work = graph.works[work_id]
-                doubted = {c for w in (args.work, work_id) for u in graph.works[w].uses if u.disputed
+                doubted = {c for w in (args.work, work_id) for u in graph.works[w].tagged if u.disputed
                            for c in graph.ancestors(u.concept)}
                 names = [f"{c} (disputed)" if c in doubted else c for c in sorted(shared)]
                 label = f"{work.name} ({media(work)})"

@@ -1,0 +1,31 @@
+id: jak-2
+name: Jak II
+media:
+- game
+makers:
+- maker: naughty-dog
+  role: developer
+  support:
+  - evidence: reported
+    source: wp-jak-2
+- maker: jason-rubin
+  role: director
+  led: true
+  support:
+  - evidence: reported
+    source: wp-jak-2
+versions:
+- id: original
+  date: '2003-10-14'
+stub: true
+depicts:
+- entity: jak
+  support:
+  - evidence: reported
+    source: gamesradar-jak
+  lacks:
+  - concept: silent-hero
+    support:
+    - evidence: reported
+      source: gamesradar-jak
+      quote: eventually found a voice by the time of his 2003 sequel

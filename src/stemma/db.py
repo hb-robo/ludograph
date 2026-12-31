@@ -67,7 +67,7 @@ CREATE TABLE made_concept (
 CREATE TABLE uses    (claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
                       concept TEXT NOT NULL REFERENCES concept, since TEXT,
-                      UNIQUE (work, concept),
+                      depicts INTEGER REFERENCES depicts,  -- the entity that has it, if one does
                       FOREIGN KEY (work, since) REFERENCES version (work, id));
 -- One work's own version of an entity. `description` is only true in that work.
 CREATE TABLE depicts (claim INTEGER PRIMARY KEY REFERENCES claim,
@@ -75,10 +75,10 @@ CREATE TABLE depicts (claim INTEGER PRIMARY KEY REFERENCES claim,
                       entity TEXT NOT NULL REFERENCES entity, description TEXT, since TEXT,
                       UNIQUE (work, entity),
                       FOREIGN KEY (work, since) REFERENCES version (work, id));
--- Which of its entities a work shows a concept through.
-CREATE TABLE uses_through (
-                      claim INTEGER NOT NULL REFERENCES uses,
-                      entity TEXT NOT NULL REFERENCES entity, PRIMARY KEY (claim, entity));
+-- What one work's version of an entity does not have, though another's does.
+CREATE TABLE lacks   (claim INTEGER PRIMARY KEY REFERENCES claim,
+                      depicts INTEGER NOT NULL REFERENCES depicts,
+                      concept TEXT NOT NULL REFERENCES concept, since TEXT);
 -- Kind 'release' only publishes another work's material, so leave it out of influence.
 CREATE TABLE influenced_by (
                       claim INTEGER PRIMARY KEY REFERENCES claim,
@@ -165,13 +165,18 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                 db.execute("INSERT INTO crew VALUES (?,?,?)", (row, w.id, c.role))
                 db.executemany("INSERT INTO crew_name VALUES (?,?)", [(row, n) for n in c.names])
             for u in w.uses:
-                row = _claim(db, u)
-                db.execute("INSERT INTO uses VALUES (?,?,?,?)", (row, w.id, u.concept, u.since))
-                db.executemany("INSERT INTO uses_through VALUES (?,?)",
-                               [(row, e) for e in dict.fromkeys(u.through)])
+                db.execute("INSERT INTO uses VALUES (?,?,?,?,NULL)",
+                           (_claim(db, u), w.id, u.concept, u.since))
             for d in w.depicts:
+                row = _claim(db, d)
                 db.execute("INSERT INTO depicts VALUES (?,?,?,?,?)",
-                           (_claim(db, d), w.id, d.entity, d.description, d.since))
+                           (row, w.id, d.entity, d.description, d.since))
+                for u in d.uses:
+                    db.execute("INSERT INTO uses VALUES (?,?,?,?,?)",
+                               (_claim(db, u), w.id, u.concept, u.since, row))
+                for u in d.lacks:
+                    db.execute("INSERT INTO lacks VALUES (?,?,?,?)",
+                               (_claim(db, u), row, u.concept, u.since))
             for i in w.influenced_by:
                 link = _claim(db, i)
                 db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?)",

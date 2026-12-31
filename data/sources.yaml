@@ -478,3 +478,17 @@
   title: 'Wikipedia: Gordon Freeman'
   url: https://en.wikipedia.org/wiki/Gordon_Freeman
   kind: encyclopedia
+- id: gamesradar-jak
+  title: 'GamesRadar: The making of Jak and Daxter: The Precursor Legacy'
+  url: https://gamesradar.com/jak-and-daxter-the-precursor-legacy-anniversary-making-of
+  kind: article
+  author: Alex Avard
+  published: '2021-03-12'
+- id: wp-jak-1
+  title: 'Wikipedia: Jak and Daxter: The Precursor Legacy'
+  url: https://en.wikipedia.org/wiki/Jak_and_Daxter:_The_Precursor_Legacy
+  kind: encyclopedia
+- id: wp-jak-2
+  title: 'Wikipedia: Jak II'
+  url: https://en.wikipedia.org/wiki/Jak_II
+  kind: encyclopedia

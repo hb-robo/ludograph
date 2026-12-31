@@ -88,12 +88,16 @@ depicts:
   support: [...]
 ```
 - **What is true in one work stays there.** Half-Life's Gordon can long jump and Half-Life 2's can't, and neither statement touches the other.
-- **A concept can say which entity shows it.** The claim stays on the work, so it counts towards similarity once, however many characters show it:
+- **A concept can belong to one work's version.** Put it under that `depicts` entry, not under the work's own `uses`. The work still has it, and it counts towards similarity once.
+- **`lacks` records what a version doesn't have, though another version does.** Leaving a concept out only means that nobody has recorded it. Jak is silent in his first game and speaks in the second:
   ```yaml
-  uses:
-  - concept: silent-hero
-    through: [gordon-freeman]
-    support: [...]
+  # jak-and-daxter             # jak-2
+  depicts:                     depicts:
+  - entity: jak                - entity: jak
+    support: [...]               support: [...]
+    uses:                        lacks:
+    - concept: silent-hero       - concept: silent-hero
+      support: [...]               support: [...]
   ```
 - **Sharing an entity isn't influence.** Record who drew from whom under `influenced_by`.
 - **A type anyone can use is a concept.** Gordon Freeman is an entity. The silent hero is a concept.

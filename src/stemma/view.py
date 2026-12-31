@@ -65,12 +65,20 @@ def plain_graph(graph: Graph) -> dict:
                           "crew": [{"role": c.role, "names": c.names, **claim(c, work)}
                                    for c in work.crew]})
             lines.append({"from": here, "to": f"crew-{work.id}", "type": "made"})
-        lines += [{"from": here, "to": f"concept-{use.concept}", "type": "uses",
-                   "through": [f"entity-{e}" for e in use.through],
-                   "claims": [claim(use, work)]}
-                  for use in work.uses]
+        # A concept can be the whole work's or one entity's, but it is one line either way.
+        holders = {}
+        for use, entity in [*((u, None) for u in work.uses),
+                            *((u, d.entity) for d in work.depicts for u in d.uses)]:
+            holders.setdefault(use.concept, []).append((use, entity))
+        lines += [{"from": here, "to": f"concept-{concept}", "type": "uses",
+                   "through": [f"entity-{e}" for _, e in held if e],
+                   "claims": [claim(u, work) | ({"name": graph.entities[e].name}
+                                                if e and len(held) > 1 else {}) for u, e in held]}
+                  for concept, held in holders.items()]
         lines += [{"from": here, "to": f"entity-{d.entity}", "type": "depicts",
-                   "detail": d.description, "claims": [claim(d, work)]}
+                   "detail": d.description, "claims": [claim(d, work)],
+                   **{key: [{"concept": f"concept-{u.concept}", **claim(u, work)} for u in held]
+                      for key, held in (("has", d.uses), ("lacks", d.lacks))}}
                   for d in work.depicts]
         for link in work.influenced_by:
             target = f"work-{link.work}" if link.work else f"maker-{link.maker}"

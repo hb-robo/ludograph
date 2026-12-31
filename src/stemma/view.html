@@ -348,7 +348,7 @@ const gather = (claims, elements) => {
   }
   const whole = claims.filter((c, i) => claims.findIndex(d => same(c, d)) === i
     && !groups.some(g => same(g, c, c.support.some(s => s.note) ? undefined : bare)));
-  return [...whole.map(c => ({...c, names: []})), ...groups];
+  return [...whole.map(c => ({...c, names: c.name ? [c.name] : []})), ...groups];
 };
 const cites = (claims, elements = []) => gather(claims, elements).map(g => {
   const names = g.pairs?.length ? plural(g.pairs.length, 'reused part') : g.names.join(', ') || (elements.length ? 'The link as a whole' : '');
@@ -386,7 +386,25 @@ const unsaid = l => !l.led && !l.detail && l.claims.some(c => c.support.some(s =
 // A crew is a list of names, not of known people, so none of them is a link.
 // Which characters or things a concept is seen through in one work, and the reverse.
 const through = l => l.through?.length ? `through ${l.through.map(e => byId.get(e).name).join(', ')}` : '';
-const shows = l => l.a.lines.filter(u => u.through?.includes(l.b.id)).map(u => u.b);
+const conceptOf = c => byId.get(c.concept);
+const traits = l => [l.has.map(c => conceptOf(c).name).join(', '), l.lacks.length && `not ${l.lacks.map(c => conceptOf(c).name).join(', ')}`].filter(Boolean).join(' · ').toLowerCase();
+// What the versions of an entity share and where they part. A version that says
+// nothing about a concept is unknown, which is not the same as lacking it.
+const compare = versions => {
+  const groups = {same: [], differ: [], unknown: []};
+  for (const id of new Set(versions.flatMap(l => [...l.has, ...l.lacks]).map(c => c.concept))) {
+    const held = versions.map(l => {
+      const yes = l.has.find(c => c.concept === id), no = l.lacks.find(c => c.concept === id);
+      return {work: l.a.name, word: yes ? 'yes' : no ? 'no' : 'not recorded', claim: yes || no};
+    });
+    const all = word => held.every(h => h.word === word), some = word => held.some(h => h.word === word);
+    const key = all('yes') ? 'same' : some('yes') && some('no') ? 'differ' : 'unknown';
+    groups[key].push(row(byId.get(id), key === 'same' ? '' : held.map(h => `${h.work}: ${h.word}`).join(' · '), [],
+      held.filter(h => h.claim).map(h => ({...h.claim, name: `${h.work}: ${h.word}`}))));
+  }
+  return versions.length < 2 ? list('Concepts', groups.same)
+    : list('The same in every version', groups.same) + list('Different between versions', groups.differ) + list('Not recorded for every version', groups.unknown);
+};
 const crewText = n => '<p class="meta">Spelled as the source has them. The same name on another work may be someone else.</p>'
   + n.crew.map(c => (c.role ? `<h3>${esc(c.role[0].toUpperCase() + c.role.slice(1))}</h3>` : '') + `${cites([c])}<p>${c.names.map(esc).join(', ')}</p>`).join('');
 const role = l => l.b.crew ? facts(l.b) : unsaid(l) ? 'the credits give no role' : [l.led, l.detail].filter(Boolean).join(', ');
@@ -418,11 +436,13 @@ function showNode(n) {
         + list(back, to('influence').filter(l => l.how === how).map(fed))).join('')
     + list('Influenced through their work', (n.reach || []).map(r => row(byId.get(r.to), `via ${r.via}${r.took.length ? ` · took ${r.took.join(', ').toLowerCase()}` : ''} · ${r.disputed ? 'disputed' : r.evidence}`)))
     + list('Concepts it uses', rows(from('uses'), l => l.b, through))
-    + list('Depicts', rows(from('depicts'), l => l.b, l => l.detail))
-    + list('Appears in, each with its own version', rows(to('depicts').sort((a, b) => a.a.year < b.a.year ? -1 : 1), l => l.a, l => [facts(l.a), l.detail, shows(l).map(c => c.name).join(', ')].filter(Boolean).join(' · ')))
+    + list('Depicts', rows(from('depicts'), l => l.b, l => [l.detail, traits(l)].filter(Boolean).join(' · ')))
+    + (n.kind === 'entity' ? compare(to('depicts').sort((a, b) => a.a.year < b.a.year ? -1 : 1)) : '')
+    + list('Appears in, each with its own version', rows(to('depicts').sort((a, b) => a.a.year < b.a.year ? -1 : 1), l => l.a, l => [facts(l.a), l.detail].filter(Boolean).join(' · ')))
     + list('A kind of', from('variant').map(l => row(l.b)))
     + list('Kinds of this', to('variant').map(l => row(l.a)))
     + list('Works that use it', rows(to('uses'), l => l.a, l => [facts(l.a), through(l)].filter(Boolean).join(' · ')))
+    + list('Characters and things without it', nodes.flatMap(e => e.kind !== 'entity' ? [] : e.lines.flatMap(l => l.lacks.filter(c => c.concept === n.id).map(c => row(l.a, `${facts(l.a)} · ${e.name}`, [c])))))
     + list('Made by', rows(from('made'), l => l.b, role))
     + partList(n)
     + list('Made', rows(to('made'), l => l.a, l => [facts(l.a), role(l)].filter(Boolean).join(' · ')));
@@ -432,9 +452,9 @@ function showLine(l) {
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${name(l.a)} ${says[l.how][0].toLowerCase()} ${name(l.b)}</h2>`
     + (l.through?.length ? `<p>Seen through ${l.through.map(e => name(byId.get(e))).join(', ')}.</p>` : '')
     + (l.how === 'influence' && !l.took.length && !l.parts.length && !l.claims.some(c => c.support.some(s => s.quote || s.note)) ? '<p class="meta">What it took is not recorded yet.</p>' : '')
-    + (l.type === 'depicts' ? `<p>${esc(l.detail || '')}</p>` + (shows(l).length ? `<p>Concepts: ${shows(l).map(name).join(', ')}.</p>` : '') : unsaid(l) ? '<p>The credits give no role.</p>' : role(l) && !l.b.crew ? `<p>Role: ${esc(role(l))}.</p>` : '')
+    + (l.type === 'depicts' ? `<p>${esc(l.detail || '')}</p>` : unsaid(l) ? '<p>The credits give no role.</p>' : role(l) && !l.b.crew ? `<p>Role: ${esc(role(l))}.</p>` : '')
     + (l.credited?.length ? `<p>Credited with ${esc(l.credited.join(', ').toLowerCase())}.</p>` : '')
-    + (l.b.crew ? crewText(l.b) : cites(l.claims, l.bits));
+    + (l.b.crew ? crewText(l.b) : l.type === 'depicts' ? cites(l.claims, [...l.has.map(c => ({...c, name: conceptOf(c).name})), ...l.lacks.map(c => ({...c, name: `Not ${conceptOf(c).name.toLowerCase()}`}))]) : cites(l.claims, l.bits));
 }
 function showStart() {
   const count = k => nodes.filter(n => n.kind === k && !n.crew).length;

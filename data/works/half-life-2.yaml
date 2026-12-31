@@ -129,16 +129,24 @@ influenced_by:
     note: Music from the first game plays again in this one. The soundtrack lists which tracks.
 depicts:
 - entity: gordon-freeman
-  description: Wears the Mark V suit, which adds zoom and sprint and drops the long jump.
+  description: Wears the Mark V suit, which adds zoom.
   support:
   - evidence: reported
     source: wp-gordon-freeman
     note: 'Wikipedia cites nothing for the suits. For the face, it cites the book Raising the Bar: Valve
       combined references from four people.'
-uses:
-- concept: silent-hero
-  through:
-  - gordon-freeman
-  support:
-  - evidence: reported
-    source: wp-gordon-freeman
+  uses:
+  - concept: silent-hero
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+  - concept: limited-sprint
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+  lacks:
+  - concept: long-jump
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+      note: The later suit dropped it.

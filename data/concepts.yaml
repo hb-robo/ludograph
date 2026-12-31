@@ -98,3 +98,9 @@
 - id: silent-hero
   name: Silent hero
   definition: The character the player controls never speaks.
+- id: long-jump
+  name: Long jump
+  definition: The player can leap much further than a normal jump.
+- id: limited-sprint
+  name: Limited sprint
+  definition: The player can run faster, but only for a short time.

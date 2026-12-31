@@ -704,13 +704,27 @@ def test_an_archival_release_counts_from_when_it_was_made():
     assert "created after" in problems(albums("2020"))[0]
 
 
-def test_a_concept_can_be_seen_through_an_entity():
-    use = Uses(concept="c", through=["hero"], support=GUESS)
-    g = graph([work("a", use, depicts=[{"entity": "hero", "support": GUESS}])], [concept("c")])
-    g.entities["hero"] = Entity(id="hero", name="Hero", kind="character")
+def test_versions_of_an_entity_keep_their_own_concepts():
+    silent = {"concept": "c", "support": GUESS}
+
+    def jak(**fields):
+        return [{"entity": "jak", "support": GUESS, **fields}]
+    one = work("one", depicts=jak(uses=[silent]))
+    two = work("two", stub=True, depicts=jak(lacks=[silent]))
+    g = graph([one, two], [concept("c"), concept("d")])
+    g.entities["jak"] = Entity(id="jak", name="Jak", kind="character")
     assert problems(g) == []
+    assert (g.concepts_of("one"), g.concepts_of("two")) == ({"c"}, set())
+    line, = [x for x in view.plain_graph(g)["lines"] if x["type"] == "uses"]
+    assert (line["from"], line["through"]) == ("work-one", ["entity-jak"])
     connection = sqlite3.connect(":memory:")
     db.fill(connection, g)
-    assert connection.execute("SELECT entity FROM uses_through").fetchall() == [("hero",)]
-    g.works["a"].depicts.clear()
-    assert "does not depict" in problems(g)[0]
+    has, lacks = (connection.execute(
+        f"SELECT d.work, x.concept FROM {t} x JOIN depicts d ON d.claim = x.depicts").fetchall()
+        for t in ("uses", "lacks"))
+    assert (has, lacks) == ([("one", "c")], [("two", "c")])
+
+    two.depicts[0].lacks[0].concept = "d"
+    assert "no other work's version has it" in problems(g)[0]
+    one.uses.append(Uses(**silent))
+    assert "already has 'c'" in problems(g)[0]

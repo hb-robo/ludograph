@@ -19,14 +19,22 @@ versions:
   date: '1998-11-19'
 depicts:
 - entity: gordon-freeman
-  description: Wears the Mark IV suit, which can take a long-jump module.
+  description: Wears the Mark IV suit.
   support:
   - evidence: reported
     source: wp-gordon-freeman
-uses:
-- concept: silent-hero
-  through:
-  - gordon-freeman
-  support:
-  - evidence: reported
-    source: wp-gordon-freeman
+  uses:
+  - concept: silent-hero
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+  - concept: long-jump
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+  lacks:
+  - concept: limited-sprint
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+      note: It came with the later suit.

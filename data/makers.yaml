@@ -28,6 +28,8 @@
   name: Hironobu Sakaguchi
 - id: iannis-xenakis
   name: Iannis Xenakis
+- id: jason-rubin
+  name: Jason Rubin
 - id: jason-shiga
   name: Jason Shiga
 - id: john-cage
@@ -62,6 +64,8 @@
   name: Michael Toy
 - id: motion-twin
   name: Motion Twin
+- id: naughty-dog
+  name: Naughty Dog
 - id: nethack-devteam
   name: NetHack DevTeam
 - id: pablo-picasso

@@ -2,3 +2,7 @@
   name: Gordon Freeman
   kind: character
   description: Physicist and hero of the Half-Life games.
+- id: jak
+  name: Jak
+  kind: character
+  description: Hero of the Jak and Daxter games.

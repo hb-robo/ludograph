@@ -186,19 +186,22 @@ class Uses(ConceptClaim):
     """Work -> Concept. Says nothing about where the work got the idea."""
 
     since: Id | None = None  # version that introduced it; left out if nobody says
-    # The entities that show it here: this work's Gordon is silent, whatever others do.
-    through: list[Id] = []
 
 
 class Depiction(Claim):
     """Work -> Entity: this work's own version of a character, place or thing.
 
-    What is true of it here stays here. Another work's version is a separate claim.
+    What is true of it here stays here, concepts included. Jak is silent in his first
+    game and speaks in the second, so the concept belongs to the first game's Jak.
     """
 
     entity: Id
     description: str | None = None  # what it is like in this work
     since: Id | None = None  # version that introduced it; left out if nobody says
+    uses: list[Uses] = []  # the work has these too, without tagging them again
+    # What it does not have, though another work's version does. Leaving a concept out
+    # of both lists only means that nobody has recorded it.
+    lacks: list[Uses] = []
 
     @model_validator(mode="after")
     def evidence_fits(self):
@@ -410,10 +413,17 @@ class Work(Record):
     influenced_by: list[Influence] = []
 
     @property
+    def tagged(self) -> list[Uses]:
+        """Every concept here, whether the whole work has it or one of its entities."""
+        return [*self.uses, *(u for d in self.depicts for u in d.uses)]
+
+    @property
     def claims(self) -> list[Claim]:
         """Every claim on this work, including the ones inside its influences."""
         elements = [e for i in self.influenced_by for e in [*i.elements, *i.parts]]
-        return [*self.makers, *self.crew, *self.uses, *self.depicts, *self.influenced_by, *elements]
+        lacks = [u for d in self.depicts for u in d.lacks]
+        return [*self.makers, *self.crew, *self.tagged, *self.depicts, *lacks,
+                *self.influenced_by, *elements]
 
 
 class EntityKind(StrEnum):
