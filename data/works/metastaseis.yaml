@@ -12,6 +12,7 @@ makers:
     source: xenakis-formalized-music
     quote: It is possible to produce ruled surfaces by drawing the glissandi as straight lines. I performed
       this experiment with Metastasis
+    checked: '2026-12-31'
 versions:
 - id: original
   date: 1953/1954
@@ -23,4 +24,5 @@ uses:
     source: xenakis-formalized-music
     quote: It is possible to produce ruled surfaces by drawing the glissandi as straight lines. I performed
       this experiment with Metastasis
+    checked: '2026-12-31'
     note: The string glissandi.

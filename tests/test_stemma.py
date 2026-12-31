@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from stemma import db, view
+from stemma import db, quotes, view
 from stemma.cli import years
 from stemma.graph import DataError, Graph, load, problems
 from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Source, Uses, Work
@@ -26,6 +26,7 @@ def says(evidence, said_by=None, source="s", **fields):
     """One source behind a claim, with a quote where the grade needs one."""
     if said_by:
         fields.setdefault("quote", "I did.")
+        fields.setdefault("checked", "2026-01-01")
     return {"evidence": evidence, "said_by": said_by,
             "source": None if evidence == "inferred" else source, **fields}
 
@@ -728,3 +729,28 @@ def test_versions_of_an_entity_keep_their_own_concepts():
     assert "no other work's version has it" in problems(g)[0]
     one.uses.append(Uses(**silent))
     assert "already has 'c'" in problems(g)[0]
+
+
+def test_a_first_hand_quote_counts_once_it_is_checked():
+    use = Uses(concept="c", support=[says("maker", "m", checked=None)])
+    assert use.evidence == "reported"
+    g = graph([work("a", use, makers=[{"maker": "m", "led": True, "support": REPORTED}])],
+              [concept("c")], ["m"])
+    assert problems(g) == [] and g.unchecked() == {"s": 1}
+    use.support[0].checked = "2026-01-01"
+    assert use.evidence == "maker" and g.unchecked() == {}
+    with pytest.raises(ValidationError, match="there is none"):
+        Uses(concept="c", support=[says("reported", checked="2026-01-01")])
+
+
+def test_quotes_are_matched_to_the_page_word_for_word(tmp_path):
+    def found(quote, page):
+        g = graph([work("a", Uses(concept="c", support=[says("reported", quote=quote)]))],
+                  [concept("c")])
+        (tmp_path / "page").write_text(page, encoding="utf-8")
+        return quotes.match(g, "s", tmp_path / "page")[0][1:]
+    page = "<p>It’s <a href='x'>a big\n game</a>, he said.</p><script>It was small</script>"
+    assert found("It's a big game", page)[0]
+    assert found("It's a great game", page) == (False, "It's a big game, ")
+    assert not found("It was small", page)[0]
+    assert found("an adventurer", "an adven-\nturer")[0]  # split at the end of a line

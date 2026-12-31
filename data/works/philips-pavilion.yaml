@@ -14,6 +14,7 @@ makers:
     source: xenakis-formalized-music
     quote: the architect Le Corbusier, whose collaborator I was, asked me to suggest a design for the
       architecture of the Philips Pavilion in Brussels
+    checked: '2026-12-31'
 - maker: le-corbusier
   role: architecture firm
   support:
@@ -22,6 +23,7 @@ makers:
     source: xenakis-formalized-music
     quote: the architect Le Corbusier, whose collaborator I was, asked me to suggest a design for the
       architecture of the Philips Pavilion in Brussels
+    checked: '2026-12-31'
 versions:
 - id: original
   date: '1958'
@@ -32,6 +34,7 @@ uses:
     said_by: iannis-xenakis
     source: xenakis-formalized-music
     quote: my inspiration was pin-pointed by the experiment with Metastasis.
+    checked: '2026-12-31'
     note: The experiment was drawing its glissandi as ruled surfaces.
 influenced_by:
 - work: metastaseis
@@ -40,6 +43,7 @@ influenced_by:
     said_by: iannis-xenakis
     source: xenakis-formalized-music
     quote: my inspiration was pin-pointed by the experiment with Metastasis.
+    checked: '2026-12-31'
   elements:
   - concept: ruled-surface
     support:
@@ -47,4 +51,5 @@ influenced_by:
       said_by: iannis-xenakis
       source: xenakis-formalized-music
       quote: my inspiration was pin-pointed by the experiment with Metastasis.
+      checked: '2026-12-31'
       note: The experiment was drawing its glissandi as ruled surfaces.

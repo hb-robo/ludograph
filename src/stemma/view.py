@@ -33,7 +33,7 @@ def plain_graph(graph: Graph) -> dict:
         since = getattr(record, "since", None)
         return {"evidence": record.evidence, "disputed": record.disputed,
                 "since": next((years(v.date) for v in work.versions if v.id == since), None),
-                "support": [s.model_dump(exclude={"said_by"})
+                "support": [s.model_dump(exclude={"said_by"}) | {"grade": s.grade}
                             | {"said_by": graph.makers[s.said_by].name if s.said_by else None,
                                # Two people can share a name, so only this says who it was.
                                "speaker": f"maker-{s.said_by}" if s.said_by else None}

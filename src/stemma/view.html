@@ -317,7 +317,7 @@ const grade = c => ({
   team: `${c.said_by}, who worked on it`,
   reported: 'Reported from outside the work',
   inferred: c.source ? 'Read from the work by a critic' : 'Read from the work by a contributor',
-})[c.evidence] + (untraced(c) ? ', not traced yet' : '');
+})[c.evidence] + (untraced(c) ? ', not traced yet' : '') + (c.quote && !c.checked ? ', quote not checked' : '');
 // What sort of source it is, unless its title or its grade already says so.
 const sort = s => s.kind === 'encyclopedia' || s.title.toLowerCase().includes(s.kind) ? '' : s.kind;
 // One source behind a claim or against it: the words, who says so, and where.
@@ -356,7 +356,7 @@ const cites = (claims, elements = []) => gather(claims, elements).map(g => {
   return `<div class="cites">${title ? `<h3>${esc(title[0].toUpperCase() + title.slice(1))}</h3>` : ''}${g.pairs?.length ? `<ul class="pairs">${g.pairs.map(p => `<li>${esc(p.name)}<br><small>${esc(p.pair)}</small></li>`).join('')}</ul>` : ''}${g.support.map(cite).join('')}</div>`;
 }).join('');
 const fold = (summary, claims, elements) => `<details><summary>${esc(summary)}</summary>${cites(claims, elements)}</details>`;
-const best = c => c.support.find(s => !s.disputes && s.evidence === c.evidence) || c.support.find(s => !s.disputes);
+const best = c => c.support.find(s => !s.disputes && s.grade === c.evidence) || c.support.find(s => !s.disputes);
 const proof = (claims, elements = []) => {
   const all = [...claims, ...elements];
   if (!all.length) return '';

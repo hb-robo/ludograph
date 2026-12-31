@@ -117,6 +117,7 @@ Every claim has a `support` list with one entry per source. The best grade count
 | `inferred` | Someone outside, reading it off the finished work: a critic (cite the review as `source`) or you (no source) |
 
 - **Grade the speaker, not the publication.** A maker quoted in a magazine is `maker`. A paraphrase is `reported` until somebody finds the quote.
+- **A quote counts once it is `checked`.** Save the page, run `stemma quotes <source> <file>`, and give the date it matched. Only spacing and the style of quote marks may differ. Until then `maker` and `team` count as `reported`. Never check a quote against a summary of the page.
 - **`maker` and `team` need `said_by` and a `quote`.** Keep the quote in its own language and put the English in `translation`. The speaker has to be credited on the work.
 - **Only whoever made a part speaks as its `maker`.** For the work as a whole, that is a sole author or someone whose credit says `led: true`, such as a director. They also speak for parts nobody is credited with, but on someone else's part they are `team`.
 - **A work doesn't need a lead.** If a flat team made it together, mark each of them `led: true`, and any of them can speak for the whole work. If no source says how they worked, mark nobody, and they all speak as `team`.

@@ -2,7 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import db, view
+from . import db, quotes, view
 from .graph import DataError, Graph, load
 from .schema import Claim, Element, Evidence, Influence, Medium, Work, years
 
@@ -59,6 +59,9 @@ def main() -> None:
                                  help="weakest grade to follow: code, maker, team or reported")
     commands.add_parser("maker", help="what someone made, and what it influenced"
                         ).add_argument("maker")
+    quoted = commands.add_parser("quotes", help="match a source's quotes to its saved page")
+    quoted.add_argument("source")
+    quoted.add_argument("page", type=Path, help="the page as downloaded, HTML or plain text")
     args = parser.parse_args()
 
     try:
@@ -67,7 +70,12 @@ def main() -> None:
             raise DataError(f"unknown work '{args.work}'")
         if args.command == "maker" and args.maker not in graph.makers:
             raise DataError(f"unknown maker '{args.maker}'")
-        if args.command == "check":
+        if args.command == "quotes":
+            if args.source not in graph.sources:
+                raise DataError(f"unknown source '{args.source}'")
+            for quote, found, near in quotes.match(graph, args.source, args.page):
+                print(f"{'found   ' if found else 'MISSING '} {quote}\n  {'within' if found else 'nearest'}: {near}")
+        elif args.command == "check":
             stubs = sum(g.stub for g in graph.works.values())
             print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "
                   f"{len(graph.makers)} makers, {len(graph.concepts)} concepts, "
@@ -79,6 +87,11 @@ def main() -> None:
                 print(f"same name, so check whether they are one person: {', '.join(group)}")
             for work, source in graph.unquoted_paywalls():
                 print(f"paywalled, so add a quote or a saved copy: {source} in {work}")
+            if unchecked := graph.unchecked():
+                print(f"quotes not checked yet: {sum(unchecked.values())}, so match them to the "
+                      "page with `stemma quotes`")
+                for source, count in unchecked.items():
+                    print(f"  {source}: {count}")
             if untraced := graph.untraced():
                 print(f"not traced yet: {sum(untraced.values())} claims rest only on a source that "
                       "repeats others, so open and cite the original")

@@ -164,6 +164,12 @@ class Graph:
                     found.add((work.id, source.id))
         return sorted(found)
 
+    def unchecked(self) -> dict[str, int]:
+        """Sources with quotes nobody has matched to the page yet, and how many."""
+        found = {(s.source, s.quote) for w in self.works.values() for c in w.claims
+                 for s in c.support if s.quote and not s.checked}
+        return dict(Counter(source for source, _ in sorted(found)).most_common())
+
     def untraced(self) -> dict[str, int]:
         """Sources that only repeat another one, and how many claims rest on nothing better."""
         found = Counter()

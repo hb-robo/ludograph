@@ -46,7 +46,7 @@ CREATE TABLE claim   (id INTEGER PRIMARY KEY, evidence TEXT NOT NULL REFERENCES 
 CREATE TABLE support (claim INTEGER NOT NULL REFERENCES claim,
                       evidence TEXT NOT NULL REFERENCES grade, disputes INTEGER NOT NULL,
                       said_by TEXT REFERENCES maker, source TEXT REFERENCES source,
-                      secondhand INTEGER NOT NULL, quote TEXT, translation TEXT, note TEXT);
+                      secondhand INTEGER NOT NULL, quote TEXT, checked TEXT, translation TEXT, note TEXT);
 CREATE TABLE made_by (claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
                       maker TEXT NOT NULL REFERENCES maker, role TEXT,
@@ -113,9 +113,9 @@ def _claim(db: sqlite3.Connection, claim: Claim) -> int:
     """Write what every claim has in common, and return the id it goes by."""
     row = db.execute("INSERT INTO claim (evidence, disputed) VALUES (?,?)",
                      (claim.evidence, claim.disputed)).lastrowid
-    db.executemany("INSERT INTO support VALUES (?,?,?,?,?,?,?,?,?)",
+    db.executemany("INSERT INTO support VALUES (?,?,?,?,?,?,?,?,?,?)",
                    [(row, s.evidence, s.disputes, s.said_by, s.source, s.secondhand,
-                     s.quote, s.translation, s.note) for s in claim.support])
+                     s.quote, s.checked, s.translation, s.note) for s in claim.support])
     return row
 
 

@@ -11,6 +11,7 @@ makers:
     source: rogue-guide
     quote: Rogue was originally conceived of by Glenn Wichman and Michael Toy. Ken Arnold and Michael
       Toy then smoothed out the user interface, and added jillions of new features.
+    checked: '2026-12-31'
     note: Toy and Arnold wrote the guide together.
 - maker: glenn-wichman
   support:
@@ -19,6 +20,7 @@ makers:
     source: rogue-guide
     quote: Rogue was originally conceived of by Glenn Wichman and Michael Toy. Ken Arnold and Michael
       Toy then smoothed out the user interface, and added jillions of new features.
+    checked: '2026-12-31'
     note: Toy and Arnold wrote the guide together.
   - evidence: maker
     said_by: glenn-wichman
@@ -32,6 +34,7 @@ makers:
     source: rogue-guide
     quote: Rogue was originally conceived of by Glenn Wichman and Michael Toy. Ken Arnold and Michael
       Toy then smoothed out the user interface, and added jillions of new features.
+    checked: '2026-12-31'
     note: Toy and Arnold wrote the guide together.
 versions:
 - id: original
@@ -46,6 +49,7 @@ uses:
     source: rogue-guide
     quote: This is to prevent people from saving a game just before a dangerous position and then restarting
       it if they die.
+    checked: '2026-12-31'
     note: Why the game deletes a save file once it is loaded. Toy and Arnold wrote the guide together.
 - concept: procedural-generation
   support:
@@ -66,6 +70,7 @@ uses:
     said_by: michael-toy
     source: rogue-guide
     quote: You move one space to the left.
+    checked: '2026-12-31'
     note: Toy and Arnold wrote the guide together.
 - concept: unidentified-items
   support:
@@ -74,6 +79,7 @@ uses:
     source: rogue-guide
     quote: any two of the same kind of object with the same label are the same type. However, the labels
       will vary from game to game.
+    checked: '2026-12-31'
     note: On scrolls and potions. Toy and Arnold wrote the guide together.
 influenced_by:
 - work: star-trek-1971
