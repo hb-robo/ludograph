@@ -36,6 +36,7 @@ input{flex:1 1 180px;max-width:320px;height:44px;padding:0 12px;background:var(-
 #panel{overflow-y:auto;padding:18px 16px 32px;border-left:1px solid var(--rule)}
 #panel ul{list-style:none;margin:0;padding:0}
 #panel li{border-top:1px solid var(--rule)}
+#panel li.more{border:0}
 #panel li button{display:grid;grid-template-columns:18px minmax(0,1fr);gap:0 8px;align-items:center;width:100%;min-height:44px;padding:7px 4px;text-align:start;border-radius:0}
 #panel li button:hover{background:var(--fill)}
 #panel li svg{grid-row:1}
@@ -300,14 +301,18 @@ const grade = c => ({
   reported: 'Reported from outside the work',
   inferred: c.source ? 'Read from the work by a critic' : 'Read from the work by a contributor',
 })[c.evidence] + (untraced(c) ? ', not traced yet' : '');
+// What sort of source it is, unless its title or its grade already says so.
+const sort = s => s.kind === 'encyclopedia' || s.title.toLowerCase().includes(s.kind) ? '' : s.kind;
 // One source behind a claim or against it: the words, who says so, and where.
-const cite = c => {
-  const s = sources[c.source];
+// Sources without a quote that say the same as the one before share its heading.
+const cite = (c, i, all) => {
+  const s = sources[c.source], last = all[i - 1];
+  const again = last && !c.quote && !last.quote && c.disputes === last.disputes && grade(c) === grade(last);
   return '<div class="cite">'
     + (c.quote ? `<blockquote>“${esc(c.quote)}”</blockquote>` : '')
     + (c.translation ? `<p>In English: “${esc(c.translation)}”</p>` : '')
-    + `<p class="who">${c.disputes ? 'Disputed: ' : ''}${esc(grade(c))}</p>`
-    + (s ? `<p>${[link(s.url, s.title), ...[s.kind, s.author !== c.said_by && s.author, s.published, s.paywalled && 'paywalled'].filter(Boolean).map(esc), s.archived && link(s.archived, 'saved copy')].filter(Boolean).join(', ')}</p>` : '')
+    + (again ? '' : `<p class="who">${c.disputes ? 'Disputed: ' : ''}${esc(grade(c))}</p>`)
+    + (s ? `<p>${[link(s.url, s.title), ...[sort(s), s.author !== c.said_by && s.author, s.published, s.paywalled && 'paywalled'].filter(Boolean).map(esc), s.archived && link(s.archived, 'saved copy')].filter(Boolean).join(', ')}</p>` : '')
     + (c.note ? `<p>${esc(c.note)}</p>` : '')
     + '</div>';
 };
@@ -321,7 +326,7 @@ const gather = (claims, elements) => {
   const groups = [];
   for (const c of elements) {
     const g = groups.find(g => same(g, c));
-    g ? g.names.push(c.name) : groups.push({...c, names: [c.name]});
+    g ? g.names.includes(c.name) || g.names.push(c.name) : groups.push({...c, names: [c.name]});
   }
   const whole = claims.filter((c, i) => claims.findIndex(d => same(c, d)) === i
     && !groups.some(g => same(g, c, c.support.some(s => s.note) ? undefined : bare)));
@@ -332,15 +337,32 @@ const cites = (claims, elements = []) => gather(claims, elements).map(g => {
   const title = [names, g.since && `since the ${g.since} version`, g.disputed && 'disputed'].filter(Boolean).join(', ');
   return `<div class="cites">${title ? `<h3>${esc(title[0].toUpperCase() + title.slice(1))}</h3>` : ''}${g.support.map(cite).join('')}</div>`;
 }).join('');
+const fold = (summary, claims, elements) => `<details><summary>${esc(summary)}</summary>${cites(claims, elements)}</details>`;
 const best = c => c.support.find(s => !s.disputes && s.evidence === c.evidence) || c.support.find(s => !s.disputes);
 const proof = (claims, elements = []) => {
   const all = [...claims, ...elements];
   if (!all.length) return '';
   const more = gather(claims, elements).reduce((n, g) => n + g.support.length, 0) - 1;
-  return `<details><summary>${all.some(c => c.disputed) ? 'Disputed. ' : ''}${esc(grade(best(all[0])))}${more ? `, and ${more} more` : ''}</summary>${cites(claims, elements)}</details>`;
+  return fold(`${all.some(c => c.disputed) ? 'Disputed. ' : ''}${grade(best(all[0]))}${more ? `, and ${more} more` : ''}`, claims, elements);
 };
-const row = (n, detail, claims, elements) => `<li><button data-go="${n.id}">${icon(n.kind, n.stub ? 'stub' : '')}<span>${esc(n.name)}</span>${detail ? `<small>${esc(detail)}</small>` : ''}</button>${claims ? proof(claims, elements) : ''}</li>`;
+const row = (n, detail, claims, elements) => item(n, detail, claims ? proof(claims, elements) : '');
+const item = (n, detail, tail, more) => `<li${more ? ' class="more"' : ''}><button data-go="${n.id}">${icon(n.kind, n.stub ? 'stub' : '')}<span>${esc(n.name)}</span>${detail ? `<small>${esc(detail)}</small>` : ''}</button>${tail}</li>`;
 const list = (title, rows) => rows.length ? `<h3>${title}</h3><ul>${rows.join('')}</ul>` : '';
+// Rows that rest on the same voice stand together above one toggle, which holds
+// the evidence for each of them. Disputed rows, and rows with several sources,
+// keep a toggle of their own.
+const rows = (lines, node, detail = () => '') => {
+  const groups = new Map();
+  for (const l of lines) {
+    const {claims} = l, [c] = claims;
+    const alone = claims.length !== 1 || c.disputed || c.support.length > 1;
+    const key = alone ? l : grade(best(c));
+    groups.set(key, [...groups.get(key) || [], l]);
+  }
+  return [...groups.values()].flatMap(g => g.length === 1 ? [row(node(g[0]), detail(g[0]), g[0].claims)]
+    : g.map((l, i) => item(node(l), detail(l), i < g.length - 1 ? '' : fold(`All ${g.length}: ${grade(best(l.claims[0]))}`,
+        [], g.map(l => ({...l.claims[0], name: node(l).name}))), i)));
+};
 const role = l => [l.led, l.detail].filter(Boolean).join(', ');
 const took = l => l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : '';
 const mediaOf = set => [...new Set(set.flatMap(n => n.media || []))];
@@ -357,17 +379,17 @@ function showNode(n) {
         list(out, from('influence').filter(l => l.how === how).map(drew))
         + list(back, to('influence').filter(l => l.how === how).map(fed))).join('')
     + list('Influenced through their work', (n.reach || []).map(r => row(byId.get(r.to), `via ${r.via}${r.took.length ? ` · took ${r.took.join(', ').toLowerCase()}` : ''} · ${r.disputed ? 'disputed' : r.evidence}`)))
-    + list('Concepts it uses', from('uses').map(l => row(l.b, '', l.claims)))
+    + list('Concepts it uses', rows(from('uses'), l => l.b))
     + list('A kind of', from('variant').map(l => row(l.b)))
     + list('Kinds of this', to('variant').map(l => row(l.a)))
-    + list('Works that use it', to('uses').map(l => row(l.a, facts(l.a), l.claims)))
-    + list('Made by', from('made').map(l => row(l.b, role(l), l.claims)))
-    + list('Made', to('made').map(l => row(l.a, [facts(l.a), role(l)].filter(Boolean).join(' · '), l.claims)));
+    + list('Works that use it', rows(to('uses'), l => l.a, l => facts(l.a)))
+    + list('Made by', rows(from('made'), l => l.b, role))
+    + list('Made', rows(to('made'), l => l.a, l => [facts(l.a), role(l)].filter(Boolean).join(' · ')));
 }
 function showLine(l) {
   const name = n => `<a href="#${esc(n.id)}">${esc(n.name)}</a>`;
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${name(l.a)} ${says[l.how][0].toLowerCase()} ${name(l.b)}</h2>`
-    + (l.how === 'influence' && !l.took.length ? '<p class="meta">The source does not say what was taken, or nobody has recorded it yet.</p>' : '')
+    + (l.how === 'influence' && !l.took.length && !l.claims.some(c => c.support.some(s => s.quote || s.note)) ? '<p class="meta">What it took is not recorded yet.</p>' : '')
     + (role(l) ? `<p>Role: ${esc(role(l))}.</p>` : '')
     + (l.credited?.length ? `<p>Credited with ${esc(l.credited.join(', ').toLowerCase())}.</p>` : '')
     + cites(l.claims, l.elements);
