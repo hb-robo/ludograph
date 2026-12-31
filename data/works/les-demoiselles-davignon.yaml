@@ -8,18 +8,21 @@ makers:
   concepts: all
   support:
   - evidence: reported
-    source: wp-demoiselles
+    source: richardson-demoiselles
+    quote: had a special stretcher made of almost the same awkward size and format as The Fifth Seal
 versions:
 - id: original
   date: '1907'
 uses:
 - concept: simultaneous-viewpoints
   support:
-  - evidence: reported
-    source: wp-demoiselles
+  - evidence: inferred
+    source: uvu-demoiselles
+    quote: one object or figure from two different points of view
 influenced_by:
 - work: opening-of-the-fifth-seal
   support:
   - evidence: reported
-    source: wp-demoiselles
-    note: Size, format and composition.
+    source: richardson-demoiselles
+    quote: had a special stretcher made of almost the same awkward size and format as The Fifth Seal
+    note: He says the enveloping draperies are borrowed from it too.

@@ -9,7 +9,9 @@ makers:
   led: true
   support:
   - evidence: reported
-    source: wp-protagonist-of-nier
+    source: inside-games-nier
+    quote: ディレクターとして"横尾ワールド"を今回も展開。
+    translation: As director, he unfolds his "Yokoo world" once again.
 versions:
 - id: original
   date: '2010-04-22'
@@ -18,6 +20,7 @@ historical_genres:
 uses:
 - concept: young-lead
   support:
-  - evidence: reported
-    source: wp-protagonist-of-nier
-    note: The brother, at first only in the Japanese PlayStation 3 version.
+  - evidence: inferred
+    source: kotaku-nier-macho
+    quote: the slender, younger hero
+    note: The hero of the Japanese PlayStation 3 version, against the older one sold abroad.

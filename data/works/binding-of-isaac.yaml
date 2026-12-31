@@ -5,13 +5,20 @@ media:
 description: Fight through generated rooms, collecting items that change how Isaac attacks.
 makers:
 - maker: edmund-mcmillen
+  role: designer
+  led: true
   support:
-  - evidence: reported
-    source: wp-isaac
+  - evidence: maker
+    said_by: edmund-mcmillen
+    source: isaac-postmortem
+    quote: when I started designing Isaac
 - maker: florian-himsl
+  role: programmer
   support:
-  - evidence: reported
-    source: wp-florian-himsl
+  - evidence: team
+    said_by: edmund-mcmillen
+    source: isaac-postmortem
+    quote: I decided to do the game jam with Florian Himsl
 versions:
 - id: original
   date: '2011-09-28'
@@ -21,20 +28,28 @@ historical_genres:
 uses:
 - concept: run-reset
   support:
-  - evidence: reported
-    source: wp-isaac
+  - evidence: maker
+    said_by: edmund-mcmillen
+    source: venturebeat-mcmillen
+    quote: When you die in Isaac, that game is 100 percent over
 - concept: template-assembly
   support:
-  - evidence: reported
-    source: wp-isaac
+  - evidence: maker
+    said_by: edmund-mcmillen
+    source: venturebeat-mcmillen
+    quote: The 10 to 20 rooms are randomly picked from a set of 200 plus custom designed rooms (per chapter).
 - concept: unlockable-options
   support:
-  - evidence: reported
-    source: wp-isaac
+  - evidence: maker
+    said_by: edmund-mcmillen
+    source: venturebeat-mcmillen
+    quote: the more you play, the more the game unfolds and unlocks new bosses, items, and levels.
 - concept: stacking-item-effects
   support:
-  - evidence: reported
-    source: wp-isaac
+  - evidence: maker
+    said_by: edmund-mcmillen
+    source: isaac-postmortem
+    quote: 70 percent of the items in Isaac stack
 - concept: real-time-combat
   support:
   - evidence: inferred
@@ -46,18 +61,30 @@ uses:
 influenced_by:
 - work: legend-of-zelda
   support:
-  - evidence: reported
-    source: wp-isaac
+  - evidence: maker
+    said_by: edmund-mcmillen
+    source: isaac-postmortem
+    quote: I wanted to make a roguelike game using the Legend of Zelda dungeon structure
     note: Dungeon structure.
 - work: spelunky
   support:
-  - evidence: reported
-    source: wp-isaac
+  - evidence: maker
+    said_by: edmund-mcmillen
+    source: isaac-postmortem
+    quote: I wanted to combine the roguelike formula with some kind of real-time experience, like Spelunky
   elements:
   - concept: procedural-generation
     support:
     - evidence: reported
       source: wp-isaac
+      note: Wikipedia cites a video, not watched yet. In his postmortem McMillen says it was the real-time
+        play he took from Spelunky.
+  - concept: real-time-combat
+    support:
+    - evidence: maker
+      said_by: edmund-mcmillen
+      source: isaac-postmortem
+      quote: I wanted to combine the roguelike formula with some kind of real-time experience, like Spelunky
 - work: desktop-dungeons
   support:
   - evidence: reported

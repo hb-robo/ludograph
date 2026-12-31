@@ -3,11 +3,6 @@
   url: https://en.wikipedia.org/wiki/Rogue_(video_game)
   archived: https://web.archive.org/web/20261219025010/https://en.wikipedia.org/wiki/Rogue_(video_game)
   kind: encyclopedia
-- id: wp-nethack
-  title: 'Wikipedia: NetHack'
-  url: https://en.wikipedia.org/wiki/NetHack
-  archived: https://web.archive.org/web/20261121021552/https://en.wikipedia.org/wiki/NetHack
-  kind: encyclopedia
 - id: wp-spelunky
   title: 'Wikipedia: Spelunky'
   url: https://en.wikipedia.org/wiki/Spelunky
@@ -18,65 +13,15 @@
   url: https://en.wikipedia.org/wiki/The_Binding_of_Isaac_(video_game)
   archived: https://web.archive.org/web/20261215210225/https://en.wikipedia.org/wiki/The_Binding_of_Isaac_(video_game)
   kind: encyclopedia
-- id: wp-ftl
-  title: 'Wikipedia: FTL: Faster Than Light'
-  url: https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light
-  archived: https://web.archive.org/web/20261217074042/https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light
-  kind: encyclopedia
 - id: wp-rogue-legacy
   title: 'Wikipedia: Rogue Legacy'
   url: https://en.wikipedia.org/wiki/Rogue_Legacy
   archived: https://web.archive.org/web/20261216162221/https://en.wikipedia.org/wiki/Rogue_Legacy
   kind: encyclopedia
-- id: wp-slay-the-spire
-  title: 'Wikipedia: Slay the Spire'
-  url: https://en.wikipedia.org/wiki/Slay_the_Spire
-  archived: https://web.archive.org/web/20261220204312/https://en.wikipedia.org/wiki/Slay_the_Spire
-  kind: encyclopedia
-- id: wp-dead-cells
-  title: 'Wikipedia: Dead Cells'
-  url: https://en.wikipedia.org/wiki/Dead_Cells
-  archived: https://web.archive.org/web/20261207094439/https://en.wikipedia.org/wiki/Dead_Cells
-  kind: encyclopedia
-- id: wp-hades
-  title: 'Wikipedia: Hades (video game)'
-  url: https://en.wikipedia.org/wiki/Hades_(video_game)
-  archived: https://web.archive.org/web/20261218172512/https://en.wikipedia.org/wiki/Hades_(video_game)
-  kind: encyclopedia
-- id: wp-in-a-grove
-  title: 'Wikipedia: In a Grove'
-  url: https://en.wikipedia.org/wiki/In_a_Grove
-  archived: https://web.archive.org/web/20261114142551/https://en.wikipedia.org/wiki/In_a_Grove
-  kind: encyclopedia
-- id: wp-rashomon
-  title: 'Wikipedia: Rashomon'
-  url: https://en.wikipedia.org/wiki/Rashomon
-  archived: https://web.archive.org/web/20261206135402/https://en.wikipedia.org/wiki/Rashomon
-  kind: encyclopedia
 - id: wp-rashomon-play
   title: 'Wikipedia: Rashomon (play)'
   url: https://en.wikipedia.org/wiki/Rashomon_(play)
   archived: https://web.archive.org/web/20261112133638/https://en.wikipedia.org/wiki/Rashomon_(play)
-  kind: encyclopedia
-- id: wp-the-affair
-  title: 'Wikipedia: The Affair (TV series)'
-  url: https://en.wikipedia.org/wiki/The_Affair_(TV_series)
-  archived: https://web.archive.org/web/20261124105822/https://en.wikipedia.org/wiki/The_Affair_(TV_series)
-  kind: encyclopedia
-- id: wp-metastaseis
-  title: 'Wikipedia: Metastaseis (Xenakis)'
-  url: https://en.wikipedia.org/wiki/Metastaseis_(Xenakis)
-  archived: https://web.archive.org/web/20261009052031/https://en.wikipedia.org/wiki/Metastaseis_(Xenakis)
-  kind: encyclopedia
-- id: wp-philips-pavilion
-  title: 'Wikipedia: Philips Pavilion'
-  url: https://en.wikipedia.org/wiki/Philips_Pavilion
-  archived: https://web.archive.org/web/20261103092417/https://en.wikipedia.org/wiki/Philips_Pavilion
-  kind: encyclopedia
-- id: wp-music-of-changes
-  title: 'Wikipedia: Music of Changes'
-  url: https://en.wikipedia.org/wiki/Music_of_Changes
-  archived: https://web.archive.org/web/20261019191530/https://en.wikipedia.org/wiki/Music_of_Changes
   kind: encyclopedia
 - id: mct-suite-by-chance
   title: 'Merce Cunningham Trust: Suite by Chance'
@@ -88,11 +33,6 @@
   url: https://www.moma.org/collection/works/78990
   archived: https://web.archive.org/web/20261125013712/https://www.moma.org/collection/works/78990
   kind: reference
-- id: wp-hundred-thousand-billion-poems
-  title: 'Wikipedia: A Hundred Thousand Billion Poems'
-  url: https://en.wikipedia.org/wiki/A_Hundred_Thousand_Billion_Poems
-  archived: https://web.archive.org/web/20261112002611/https://en.wikipedia.org/wiki/A_Hundred_Thousand_Billion_Poems
-  kind: encyclopedia
 - id: cbr-meanwhile
   title: 'CBR: Jason Shiga on Meanwhile'
   url: https://www.cbr.com/jason-shiga-on-meanwhile/
@@ -100,35 +40,16 @@
   kind: interview
   author: Shaun Manning
   published: '2010-01-29'
-  about: [meanwhile]
+  about:
+  - meanwhile
 - id: hoa-pearblossom-highway
   title: 'The History of Art: Pearblossom Highway'
   url: https://www.thehistoryofart.org/david-hockney/pearblossom-highway/
   kind: reference
-- id: wp-demoiselles
-  title: "Wikipedia: Les Demoiselles d'Avignon"
-  url: https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon
-  archived: https://web.archive.org/web/20261223223702/https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon
-  kind: encyclopedia
-- id: wp-monument-valley
-  title: 'Wikipedia: Monument Valley (video game)'
-  url: https://en.wikipedia.org/wiki/Monument_Valley_(video_game)
-  archived: https://web.archive.org/web/20261221045944/https://en.wikipedia.org/wiki/Monument_Valley_(video_game)
-  kind: encyclopedia
-- id: wp-final-fantasy-vii
-  title: 'Wikipedia: Final Fantasy VII'
-  url: https://en.wikipedia.org/wiki/Final_Fantasy_VII
-  archived: https://web.archive.org/web/20261221171928/https://en.wikipedia.org/wiki/Final_Fantasy_VII
-  kind: encyclopedia
 - id: wp-buster-sword
   title: 'Wikipedia: Buster Sword'
   url: https://en.wikipedia.org/wiki/Buster_Sword
   archived: https://web.archive.org/web/20260822055141/https://en.wikipedia.org/wiki/Buster_Sword
-  kind: encyclopedia
-- id: wp-protagonist-of-nier
-  title: 'Wikipedia: Protagonist of Nier'
-  url: https://en.wikipedia.org/wiki/Protagonist_of_Nier
-  archived: https://web.archive.org/web/20261012071232/https://en.wikipedia.org/wiki/Protagonist_of_Nier
   kind: encyclopedia
 - id: nethack-343-code
   title: NetHack 3.4.3 source code
@@ -136,16 +57,388 @@
   archived: https://web.archive.org/web/20220303141619/http://archive.ubuntu.com/ubuntu/pool/universe/n/nethack/nethack_3.4.3.orig.tar.gz
   kind: code
   author: NetHack DevTeam
-  published: '2003-12'
-  about: [nethack]
+  published: 2003-12
+  about:
+  - nethack
 - id: hack-103-code
   title: Hack 1.0.3 source code, as kept in NetBSD's games
   url: http://old-releases.ubuntu.com/ubuntu/pool/universe/b/bsdgames/bsdgames_2.17.orig.tar.gz
   kind: code
-  about: [hack]
-- id: wp-florian-himsl
-  title: 'Wikipedia: Florian Himsl'
-  url: https://en.wikipedia.org/wiki/Florian_Himsl
-  archived: https://web.archive.org/web/20260705002109/https://en.wikipedia.org/wiki/Florian_Himsl
-  kind: encyclopedia
-  about: [binding-of-isaac]
+  about:
+  - hack
+- id: nethack-guidebook
+  title: 'A Guide to the Mazes of Menace: Guidebook for NetHack 3.4'
+  url: http://www.nethack.org/v343/Guidebook.html
+  kind: reference
+  author: Eric S. Raymond and the NetHack DevTeam
+  published: '2003-12-02'
+  about:
+  - nethack
+- id: rogue-guide
+  title: A Guide to the Dungeons of Doom
+  url: http://archive.ubuntu.com/ubuntu/pool/multiverse/b/bsdgames-nonfree/bsdgames-nonfree_2.17.orig.tar.gz
+  kind: reference
+  author: Michael C. Toy and Kenneth C. R. C. Arnold
+  about:
+  - rogue
+- id: wichman-rogue-history
+  title: A Brief History of "Rogue"
+  url: http://www.wichman.org/roguehistory.html
+  kind: article
+  author: Glenn R. Wichman
+  published: '1997'
+  about:
+  - rogue
+- id: spillhistorie-rogue
+  title: The story of Rogue
+  url: https://spillhistorie.no/the-story-of-rogue/
+  kind: interview
+  author: Joachim Froholt
+  published: '2024-07-14'
+  about:
+  - rogue
+- id: gamereactor-derek-yu
+  title: 'Gamereactor: Interview with Derek Yu'
+  url: https://www.gamereactor.eu/articles/5997/Interview:%2BDerek%2BYu/
+  kind: interview
+  author: Gillen McAllister
+  published: '2011-01-04'
+  about:
+  - spelunky
+- id: igf-spelunky
+  title: 'Road to the IGF: Derek Yu''s Spelunky'
+  url: https://www.gamedeveloper.com/business/road-to-the-igf-derek-yu-s-i-spelunky-i-
+  kind: interview
+  author: Mike Rose
+  published: '2012-03-05'
+  about:
+  - spelunky
+- id: isaac-postmortem
+  title: 'Postmortem: McMillen and Himsl''s The Binding of Isaac'
+  url: https://www.gamedeveloper.com/business/postmortem-mcmillen-and-himsl-s-i-the-binding-of-isaac-i-
+  kind: article
+  author: Edmund McMillen
+  published: '2012-11-28'
+  about:
+  - binding-of-isaac
+- id: venturebeat-mcmillen
+  title: 'VentureBeat: Interview with Team Meat''s Edmund McMillen'
+  url: https://venturebeat.com/community/2011/09/02/interview-with-team-meats-edmund-mcmillen/
+  kind: interview
+  author: Rachel Jagielski
+  published: '2011-09-02'
+  about:
+  - binding-of-isaac
+- id: igf-ftl
+  title: 'Road to the IGF: Subset Games'' FTL'
+  url: https://www.gamedeveloper.com/design/road-to-the-igf-subset-games-i-ftl-i-
+  kind: interview
+  author: Kris Graft
+  published: '2013-02-13'
+  about:
+  - ftl
+- id: epic-ftl-decade
+  title: 'A decade of FTL: Faster Than Light'
+  url: https://store.epicgames.com/news/a-decade-of-ftl-faster-than-light
+  kind: interview
+  author: Craig Pearson
+  published: '2022-09-14'
+  about:
+  - ftl
+- id: joystiq-ftl
+  title: 'The Joystiq Indie Pitch: FTL: Faster than Light'
+  url: https://www.engadget.com/2012/09/19/the-joystiq-indie-pitch-ftl-faster-than-light/
+  kind: interview
+  author: Jessica Conditt
+  published: '2012-09-19'
+  about:
+  - ftl
+- id: destructoid-ftl
+  title: 'Kickstart to Lightspeed: An FTL Interview'
+  url: https://www.destructoid.com/blogs/CjnLion/kickstart-to-lightspeed-an-ftl-interview-227284.phtml
+  kind: interview
+  author: CjnLion
+  published: '2012-05-10'
+  about:
+  - ftl
+- id: gamespot-ftl
+  title: 'GameSpot: FTL: Faster Than Light review'
+  url: http://www.gamespot.com/reviews/ftl-faster-than-light-review/1900-6396645/
+  kind: review
+  author: Brett Todd
+  published: '2012-09-17'
+  about:
+  - ftl
+- id: shacknews-rogue-legacy
+  title: Making failure fun in Rogue Legacy, a new 'lite' Roguelike
+  url: https://shacknews.com/article/80415/cellar-doors-teddy-lee-discusses-rogue-legacy-and-making-failure
+  kind: interview
+  author: Ozzie Mejia
+  published: '2013-08-02'
+  about:
+  - rogue-legacy
+- id: psls-rogue-legacy
+  title: 'PlayStation LifeStyle: Rogue Legacy interview'
+  url: https://www.playstationlifestyle.net/2014/08/08/rogue-legacy-interview-souls-inspiration-vertigo-polygon-counts/
+  kind: interview
+  author: Chandler Wood
+  published: '2014-08-08'
+  about:
+  - rogue-legacy
+- id: igf-slay-the-spire
+  title: 'Road to the IGF: Mega Crit Games'' Slay the Spire'
+  url: https://gamedeveloper.com/game-platforms/road-to-the-igf-mega-crit-games-i-slay-the-spire-i-
+  kind: interview
+  author: Joel Couture
+  published: '2020-01-22'
+  about:
+  - slay-the-spire
+- id: pcgamer-giovannetti
+  title: Slay the Spire designer discusses new characters and card game inspirations
+  url: https://pcgamer.com/slay-the-spire-designer-discusses-new-characters-and-card-game-inspirations
+  kind: interview
+  author: Tom Senior
+  published: '2018-04-25'
+  about:
+  - slay-the-spire
+- id: screenhype-slay-the-spire
+  title: 'Screen Hype: Slay the Spire interview'
+  url: https://www.screenhype.co.uk/slay-the-spire-interview-mega-crit-games/
+  kind: interview
+  author: Melika Jeddi
+  published: '2021-08-13'
+  about:
+  - slay-the-spire
+- id: pcgamer-slay-the-spire-early-access
+  title: Slay the Spire is a brilliant genre mash-up with third-act problems
+  url: https://www.pcgamer.com/slay-the-spire-is-a-brilliant-genre-mash-up-with-third-act-problems/
+  kind: review
+  author: Bruno Dias
+  published: '2018-01-24'
+  about:
+  - slay-the-spire
+- id: gamedeveloper-dead-cells-weapons
+  title: Designing each of the 50 weapons in Dead Cells to feel distinctive
+  url: https://www.gamedeveloper.com/design/designing-each-of-the-50-weapons-in-i-dead-cells-i-to-feel-distinctive
+  kind: interview
+  author: Joel Couture
+  published: '2017-07-07'
+  about:
+  - dead-cells
+- id: gamedeveloper-dead-cells-levels
+  title: 'Building the level design of a procedurally generated Metroidvania: a hybrid approach'
+  url: https://www.gamedeveloper.com/design/building-the-level-design-of-a-procedurally-generated-metroidvania-a-hybrid-approach-
+  kind: article
+  author: Sébastien Bénard
+  published: '2017-03-29'
+  about:
+  - dead-cells
+- id: playstation-blog-dead-cells
+  title: 'PlayStation Blog: Dead Cells is battling onto PS4 this year'
+  url: https://blog.eu.playstation.com/2018/01/25/gorgeous-rogue-lite-action-platformer-dead-cells-is-battling-onto-ps4-this-year/
+  kind: article
+  author: Sébastien Bénard
+  published: '2018-01-25'
+  about:
+  - dead-cells
+- id: game-informer-benard
+  title: Dead Cells designer discusses scrapped ideas and roguelikes
+  url: https://www.gameinformer.com/interview/2018/12/30/dead-cells-designer-discusses-scrapped-ideas-roguelikes-and-the-potential-for
+  kind: interview
+  author: Andrew Reiner
+  published: '2018-12-30'
+  about:
+  - dead-cells
+- id: tomsguide-kasavin
+  title: 'Hades exclusive: Supergiant explains why we love (and hate) roguelikes'
+  url: https://www.tomsguide.com/features/hades-exclusive-interview-supergiant
+  kind: interview
+  author: Marshall Honorof
+  published: '2021-09-05'
+  about:
+  - hades
+- id: gamedeveloper-hades-death
+  title: How Supergiant weaves narrative rewards into Hades' cycle of perpetual death
+  url: https://gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death
+  kind: interview
+  author: Alissa McAloon
+  published: '2020-02-13'
+  about:
+  - hades
+- id: digipen-gorinstein
+  title: 'DigiPen: Eduardo Gorinstein delivers challenge and fun in Hades'
+  url: https://digipen.edu/showcase/news/eduardo-gorinstein-delivers-challenge-and-fun-hades
+  kind: interview
+  about:
+  - hades
+- id: kotaku-hades-levels
+  title: Hades level design is less random than it seems
+  url: https://kotaku.com/hades-level-design-is-less-random-than-it-seems-1845254545
+  kind: article
+  author: Nathan Grayson
+  published: '2020-10-02'
+  about:
+  - hades
+- id: final-fantasy-vii-manual
+  title: Final Fantasy VII manual (North America)
+  url: https://archive.org/details/final-fantasy-vii-usa_20250212
+  kind: reference
+  author: Square
+  published: '1997'
+  about:
+  - final-fantasy-vii
+- id: famitsu-kitase-2012
+  title: 'Weekly Famitsu 1224: Yoshinori Kitase interview, translated by Hitoshura'
+  url: https://thelifestream.net/?p=16677
+  kind: interview
+  published: '2012'
+  about:
+  - final-fantasy-vii
+- id: gamespot-yoko-taro
+  title: Yoko Taro didn't mean to make Nier sad on purpose
+  url: https://www.gamespot.com/articles/yoko-taro-didnt-mean-to-make-nier-sad-on-purpose/1100-6490892/
+  kind: interview
+  author: Michael Higham
+  published: '2021-05-01'
+  about:
+  - nier
+  - nier-replicant-ver-1-22
+- id: inside-games-nier
+  title: 'Inside Games: NieR developer talk'
+  url: http://www.inside-games.jp/article/2010/05/18/42090.html
+  kind: interview
+  published: '2010-05-18'
+  about:
+  - nier
+- id: kotaku-nier-macho
+  title: Ever wonder why there are two versions of role-playing game Nier?
+  url: https://kotaku.com/macho-macho-man-niers-gotta-be-a-macho-man-5544287
+  kind: article
+  author: Brian Ashcraft
+  published: '2010-05-21'
+  about:
+  - nier
+- id: game-informer-nier
+  title: Making Nier new again
+  url: https://www.gameinformer.com/2021/04/20/making-nier-new-again
+  kind: article
+  author: Kimberley Wallace
+  published: '2021-04-20'
+  about:
+  - nier
+  - nier-replicant-ver-1-22
+- id: creative-bloq-monument-valley
+  title: The making of Monument Valley
+  url: https://creativebloq.com/computer-arts/making-monument-valley-71412213
+  kind: article
+  author: Ken Wong
+  published: '2014-07-04'
+  about:
+  - monument-valley
+- id: deadline-the-affair
+  title: 'Deadline: Showtime to pick up drama ''The Affair'''
+  url: https://deadline.com/2014/01/showtime-to-pick-up-drama-the-affair-philip-seymour-hoffman-comedy-to-series-665322/
+  kind: article
+  author: Nellie Andreeva
+  published: '2014-01-16'
+  about:
+  - the-affair
+- id: indiewire-treem
+  title: Sarah Treem on constructing the 'Rashomon' of relationship dramas
+  url: https://www.indiewire.com/2014/10/the-affair-creator-sarah-treem-on-constructing-the-rashomon-of-relationship-dramas-69194/
+  kind: interview
+  author: Liz Shannon Miller
+  published: '2014-10-10'
+  about:
+  - the-affair
+- id: hibbett-akutagawa
+  title: Introduction to Rashomon and Other Stories, translated by Takashi Kojima
+  url: https://archive.org/details/rashomonothersto00ryun
+  kind: book
+  author: Howard Hibbett
+  published: '1952'
+  about:
+  - in-a-grove
+- id: bfi-rashomon
+  title: 'BFI: The Rashomon effect'
+  url: https://bfi.org.uk/features/rashomon-akira-kurosawa
+  kind: article
+  author: Jasper Sharp
+  published: '2020-08-25'
+  about:
+  - rashomon
+  - in-a-grove
+- id: ibdb-rashomon
+  title: 'Internet Broadway Database: Rashomon'
+  url: https://www.ibdb.com/broadway-production/rashomon-2068
+  kind: reference
+  about:
+  - rashomon-play
+- id: csmonitor-rashomon
+  title: 'Christian Science Monitor: ''Rashomon'' returns with its engaging irony'
+  url: https://www.csmonitor.com/layout/set/amphtml/1988/0325/lrash.html
+  kind: review
+  published: '1988-03-25'
+  about:
+  - rashomon-play
+- id: xenakis-formalized-music
+  title: 'Formalized Music: Thought and Mathematics in Composition'
+  url: https://archive.org/details/formalizedmusict0000xena
+  kind: book
+  author: Iannis Xenakis
+  about:
+  - metastaseis
+  - philips-pavilion
+- id: cage-silence
+  title: 'Silence: Lectures and Writings'
+  url: https://archive.org/details/silencelecturesw1961cage
+  kind: book
+  author: John Cage
+  published: '1961'
+  about:
+  - music-of-changes
+- id: grolier-queneau
+  title: 'Grolier Club: One Hundred Million Million Poems'
+  url: https://grolierclub.omeka.net/exhibits/show/after-words/item/5518
+  kind: reference
+  about:
+  - hundred-thousand-billion-poems
+- id: richardson-demoiselles
+  title: Picasso's Apocalyptic Whorehouse
+  url: https://www.nybooks.com/articles/1987/04/23/picassos-apocalyptic-whorehouse/
+  kind: article
+  author: John Richardson
+  published: '1987-04-23'
+  about:
+  - les-demoiselles-davignon
+  - opening-of-the-fifth-seal
+- id: gameskinny-hades
+  title: 'GameSkinny: Hades review'
+  url: https://www.gameskinny.com/q9311/hades-review-hell-was-never-so-much-fun
+  kind: review
+  author: John Schutt
+  published: '2020-09-23'
+  about:
+  - hades
+- id: time-rashomon
+  title: 'Time: New plays in Manhattan'
+  url: https://time.com/archive/6827227/the-theater-new-plays-in-manhattan-feb-9-1959
+  kind: review
+  published: '1959-02-09'
+  about:
+  - rashomon-play
+- id: uvu-demoiselles
+  title: 'Renaissance Through Contemporary Art History: Les Demoiselles d''Avignon'
+  url: https://uen.pressbooks.pub/arth2720/chapter/picasso-les-demoiselles-davignon/
+  kind: book
+  author: Utah Valley University
+  about:
+  - les-demoiselles-davignon
+- id: game-informer-spelunky
+  title: 'Game Informer: Spelunky review'
+  url: https://gameinformer.com/games/spelunky/b/xbox360/archive/2012/07/02/an-addictive-indie-platformer-blemished-by-randomness.aspx
+  kind: review
+  author: Jeff Marchiafava
+  published: '2012-07-02'
+  about:
+  - spelunky

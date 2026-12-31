@@ -11,13 +11,28 @@ makers:
   support:
   - evidence: reported
     source: wp-buster-sword
+    note: Wikipedia rests this on the Advent Children Reunion Files (2006), a book not read yet.
 - maker: hironobu-sakaguchi
   role: producer
   concepts:
   - socketed-abilities
   support:
-  - evidence: reported
-    source: wp-final-fantasy-vii
+  - evidence: team
+    said_by: yoshinori-kitase
+    source: famitsu-kitase-2012
+    quote: It was Mr. Sakaguchi who suggested the materia system.
+    note: From a fan translation; the Japanese original has not been read.
+- maker: square
+  role: developer
+  support:
+  - evidence: credits
+    source: final-fantasy-vii-manual
+- maker: yoshinori-kitase
+  role: director
+  led: true
+  support:
+  - evidence: credits
+    source: final-fantasy-vii-manual
 versions:
 - id: original
   date: '1997-01-31'
@@ -26,16 +41,21 @@ historical_genres:
 uses:
 - concept: young-lead
   support:
-  - evidence: reported
-    source: wp-protagonist-of-nier
-    note: Cloud Strife.
+  - evidence: inferred
+    source: gamespot-yoko-taro
+    quote: maybe like a Cloud [from Final Fantasy 7].
+    note: Yoko Taro, naming him as an example of a younger protagonist.
 - concept: oversized-weapon
   support:
-  - evidence: reported
-    source: wp-buster-sword
-    note: The Buster Sword.
+  - evidence: team
+    said_by: square
+    source: final-fantasy-vii-manual
+    quote: His enormous sword can cut almost anything in two.
+    note: On Cloud, in the North American manual.
 - concept: socketed-abilities
   support:
-  - evidence: reported
-    source: wp-final-fantasy-vii
+  - evidence: team
+    said_by: square
+    source: final-fantasy-vii-manual
+    quote: If Materia orbs are inserted into slots in weapons or armor, various abilities become available.
     note: Materia.

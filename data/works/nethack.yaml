@@ -7,8 +7,9 @@ makers:
 - maker: nethack-devteam
   led: true
   support:
-  - evidence: reported
-    source: wp-nethack
+  - evidence: credits
+    source: nethack-guidebook
+    note: The Guidebook ends with the names of each version's development team.
 versions:
 - id: original
   date: '1987-07-28'
@@ -17,42 +18,61 @@ historical_genres:
 uses:
 - concept: run-reset
   support:
-  - evidence: reported
-    source: wp-nethack
+  - evidence: maker
+    said_by: nethack-devteam
+    source: nethack-guidebook
+    quote: mode that enables you to keep old save files and cheat death, at the paltry cost of not getting
+      on the high score list
+    note: On explore mode, the exception to the normal rules.
 - concept: procedural-generation
   support:
-  - evidence: reported
-    source: wp-nethack
+  - evidence: maker
+    said_by: nethack-devteam
+    source: nethack-guidebook
+    quote: NetHack generates a new dungeon every time you play it
 - concept: turn-based-play
   support:
-  - evidence: reported
-    source: wp-nethack
+  - evidence: maker
+    said_by: nethack-devteam
+    source: nethack-guidebook
+    quote: Rest, do nothing for one turn.
+    note: The wait command.
 - concept: grid-movement
   support:
-  - evidence: reported
-    source: wp-nethack
+  - evidence: maker
+    said_by: nethack-devteam
+    source: nethack-guidebook
+    quote: Go one step in the direction indicated
+    note: The movement keys, in eight directions.
 - concept: unidentified-items
   support:
-  - evidence: reported
-    source: wp-nethack
+  - evidence: maker
+    said_by: nethack-devteam
+    source: nethack-guidebook
+    quote: any two objects with the same description are the same type. However, the descriptions will
+      vary from game to game.
+    note: On scrolls and potions.
 - concept: bones-levels
   support:
-  - evidence: reported
-    source: wp-nethack
+  - evidence: maker
+    said_by: nethack-devteam
+    source: nethack-guidebook
+    quote: You may encounter the shades and corpses of other adventurers (or even former incarnations
+      of yourself!) and their personal effects.
 influenced_by:
 - work: hack
   kind: fork
   support:
   - evidence: code
     source: nethack-343-code
-    note: In a line-by-line comparison, 846 of the 4,718 code lines of 20 or more characters
-      in Hack 1.0.3 are still in NetHack 3.4.3. For a separate Rogue, it was 10 of 2,612.
+    note: In a line-by-line comparison, 846 of the 4,718 code lines of 20 or more characters in Hack 1.0.3
+      are still in NetHack 3.4.3. For a separate Rogue, it was 10 of 2,612.
   - evidence: code
     source: hack-103-code
     note: The other side of the same comparison.
   - evidence: maker
     said_by: nethack-devteam
     source: nethack-343-code
-    quote: Mike Stephenson merged these various versions back together, incorporating many
-      of the added features, and produced NetHack version 1.4.
+    quote: Mike Stephenson merged these various versions back together, incorporating many of the added
+      features, and produced NetHack version 1.4.
     note: From the history file. "These various versions" are ports of Hack.

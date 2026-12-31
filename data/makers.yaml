@@ -1,11 +1,15 @@
 - id: akira-kurosawa
   name: Akira Kurosawa
+- id: anthony-giovannetti
+  name: Anthony Giovannetti
 - id: cellar-door-games
   name: Cellar Door Games
 - id: david-hockney
   name: David Hockney
 - id: derek-yu
   name: Derek Yu
+- id: ed-gorinstein
+  name: Ed Gorinstein
 - id: edmund-mcmillen
   name: Edmund McMillen
 - id: el-greco
@@ -16,6 +20,8 @@
   name: Florian Himsl
 - id: glenn-wichman
   name: Glenn Wichman
+- id: greg-kasavin
+  name: Greg Kasavin
 - id: hagai-levi
   name: Hagai Levi
 - id: hironobu-sakaguchi
@@ -26,14 +32,22 @@
   name: Jason Shiga
 - id: john-cage
   name: John Cage
+- id: justin-ma
+  name: Justin Ma
 - id: ken-arnold
   name: Ken Arnold
+- id: ken-wong
+  name: Ken Wong
+- id: kenny-lee
+  name: Kenny Lee
 - id: le-corbusier
   name: Le Corbusier
 - id: m-c-escher
   name: M. C. Escher
 - id: marcel-duchamp
   name: Marcel Duchamp
+- id: matthew-davis
+  name: Matthew Davis
 - id: mega-crit
   name: Mega Crit
 - id: merce-cunningham
@@ -54,13 +68,23 @@
   name: Ryūnosuke Akutagawa
 - id: sarah-treem
   name: Sarah Treem
+- id: sebastien-benard
+  name: Sébastien Bénard
+- id: square
+  name: Square
+- id: steve-filby
+  name: Steve Filby
 - id: subset-games
   name: Subset Games
 - id: supergiant-games
   name: Supergiant Games
+- id: teddy-lee
+  name: Teddy Lee
 - id: tetsuya-nomura
   name: Tetsuya Nomura
 - id: ustwo
   name: ustwo
 - id: yoko-taro
   name: Yoko Taro
+- id: yoshinori-kitase
+  name: Yoshinori Kitase

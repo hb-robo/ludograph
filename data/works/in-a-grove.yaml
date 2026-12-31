@@ -8,12 +8,13 @@ makers:
   concepts: all
   support:
   - evidence: reported
-    source: wp-in-a-grove
+    source: hibbett-akutagawa
 versions:
 - id: original
   date: '1922'
 uses:
 - concept: conflicting-accounts
   support:
-  - evidence: reported
-    source: wp-in-a-grove
+  - evidence: inferred
+    source: hibbett-akutagawa
+    quote: converts an old melodramatic tale into a series of conflicting statements

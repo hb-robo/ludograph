@@ -7,7 +7,15 @@ makers:
 - maker: mega-crit
   support:
   - evidence: reported
-    source: wp-slay-the-spire
+    source: igf-slay-the-spire
+- maker: anthony-giovannetti
+  role: lead designer and programmer
+  led: true
+  support:
+  - evidence: maker
+    said_by: anthony-giovannetti
+    source: igf-slay-the-spire
+    quote: I led the design effort and did programming on Slay the Spire.
 versions:
 - id: early-access
   date: '2017'
@@ -18,20 +26,27 @@ historical_genres:
 uses:
 - concept: run-reset
   support:
-  - evidence: reported
-    source: wp-slay-the-spire
+  - evidence: maker
+    said_by: anthony-giovannetti
+    source: pcgamer-giovannetti
+    quote: In a roguelike you're always restarting from ground zero
 - concept: deck-building
   support:
-  - evidence: reported
-    source: wp-slay-the-spire
+  - evidence: maker
+    said_by: anthony-giovannetti
+    source: pcgamer-giovannetti
+    quote: I thought that roguelikes would pair really well with deck building games.
 - concept: enemy-intent
   support:
-  - evidence: reported
-    source: wp-slay-the-spire
+  - evidence: inferred
+    source: pcgamer-slay-the-spire-early-access
+    quote: Monsters show their next move as an icon above them
 - concept: branching-route
   support:
-  - evidence: reported
-    source: wp-slay-the-spire
+  - evidence: maker
+    said_by: anthony-giovannetti
+    source: igf-slay-the-spire
+    quote: The paths that the player can take were inspired by FTL.
 - concept: procedural-generation
   support:
   - evidence: inferred
@@ -55,23 +70,36 @@ uses:
 influenced_by:
 - work: dominion
   support:
-  - evidence: reported
-    source: wp-slay-the-spire
+  - evidence: maker
+    said_by: anthony-giovannetti
+    source: screenhype-slay-the-spire
+    quote: We had so many inspirations for Slay the Spire, but especially deckbuilding physical games
+      like Dominion and Ascension.
   elements:
   - concept: deck-building
     support:
-    - evidence: reported
-      source: wp-slay-the-spire
+    - evidence: maker
+      said_by: anthony-giovannetti
+      source: screenhype-slay-the-spire
+      quote: We had so many inspirations for Slay the Spire, but especially deckbuilding physical games
+        like Dominion and Ascension.
 - work: netrunner
   support:
-  - evidence: reported
-    source: wp-slay-the-spire
+  - evidence: maker
+    said_by: anthony-giovannetti
+    source: pcgamer-giovannetti
+    quote: I've played a lot of Magic growing up, a lot of Netrunner
+    note: His answer when asked about broader design inspirations. He does not say what it gave the game.
 - work: ftl
   support:
-  - evidence: reported
-    source: wp-slay-the-spire
+  - evidence: maker
+    said_by: anthony-giovannetti
+    source: igf-slay-the-spire
+    quote: The paths that the player can take were inspired by FTL.
   elements:
   - concept: branching-route
     support:
-    - evidence: reported
-      source: wp-slay-the-spire
+    - evidence: maker
+      said_by: anthony-giovannetti
+      source: igf-slay-the-spire
+      quote: The paths that the player can take were inspired by FTL.

@@ -7,7 +7,22 @@ makers:
 - maker: subset-games
   support:
   - evidence: reported
-    source: wp-ftl
+    source: igf-ftl
+    note: Names Ma and Davis as its co-founders.
+- maker: justin-ma
+  role: artist and co-designer
+  led: true
+  support:
+  - evidence: reported
+    source: epic-ftl-decade
+    quote: artist and co-designer of FTL
+- maker: matthew-davis
+  role: programmer and co-designer
+  led: true
+  support:
+  - evidence: reported
+    source: epic-ftl-decade
+    quote: Programmer and co-designer
 versions:
 - id: original
   date: '2012-09-14'
@@ -16,24 +31,39 @@ historical_genres:
 uses:
 - concept: run-reset
   support:
-  - evidence: reported
-    source: wp-ftl
+  - evidence: maker
+    said_by: justin-ma
+    source: igf-ftl
+    quote: mistakes being punished brutally (with permadeath)
+  - evidence: inferred
+    source: gamespot-ftl
+    quote: this lone save is wiped out as soon as your ship is destroyed.
 - concept: procedural-generation
   support:
-  - evidence: reported
-    source: wp-ftl
+  - evidence: maker
+    said_by: justin-ma
+    source: joystiq-ftl
+    quote: explore a randomized galaxy
 - concept: pausable-combat
   support:
-  - evidence: reported
-    source: wp-ftl
+  - evidence: maker
+    said_by: justin-ma
+    source: epic-ftl-decade
+    quote: slow and/or pausable combat between two stationary objects
+  - evidence: inferred
+    source: gamespot-ftl
+    quote: Battles run in pausable real time, with you in control of all ship functions and crewmen.
 - concept: unlockable-options
   support:
-  - evidence: reported
-    source: wp-ftl
+  - evidence: inferred
+    source: gamespot-ftl
+    quote: unlocking new vessels to pilot
 - concept: power-routing
   support:
-  - evidence: reported
-    source: wp-ftl
+  - evidence: maker
+    said_by: matthew-davis
+    source: destructoid-ftl
+    quote: I missed power management from games like X-Wing, which had you constantly shifting power
 - concept: branching-route
   support:
   - evidence: inferred
@@ -41,18 +71,28 @@ uses:
 influenced_by:
 - work: battlestar-galactica-board-game
   support:
-  - evidence: reported
-    source: wp-ftl
+  - evidence: maker
+    said_by: matthew-davis
+    source: joystiq-ftl
+    quote: Battlestar Galactica, and Space Alert demonstrated to us how awesome the subject matter could
+      be.
+    note: On board games about running a ship from the inside.
 - work: weird-worlds
   support:
-  - evidence: reported
-    source: wp-ftl
+  - evidence: maker
+    said_by: matthew-davis
+    source: epic-ftl-decade
+    quote: 'FTL was at least partially inspired by Weird Worlds: Return to Infinite Space.'
 - work: star-wars-x-wing
   support:
-  - evidence: reported
-    source: wp-ftl
+  - evidence: maker
+    said_by: matthew-davis
+    source: destructoid-ftl
+    quote: I missed power management from games like X-Wing, which had you constantly shifting power
   elements:
   - concept: power-routing
     support:
-    - evidence: reported
-      source: wp-ftl
+    - evidence: maker
+      said_by: matthew-davis
+      source: destructoid-ftl
+      quote: I missed power management from games like X-Wing, which had you constantly shifting power

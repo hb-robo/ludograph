@@ -515,7 +515,8 @@ def test_sources_point_to_known_works():
 
 def test_a_source_about_an_influence_covers_both_works():
     g = load(DATA)
-    assert [s.id for s in g.sources_for("metastaseis")] == ["wp-metastaseis", "wp-philips-pavilion"]
+    for work_id in ("rogue-legacy", "dark-souls"):
+        assert "psls-rogue-legacy" in [s.id for s in g.sources_for(work_id)]
 
 
 def test_a_paywalled_source_needs_a_quote_or_a_saved_copy():

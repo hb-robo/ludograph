@@ -8,15 +8,17 @@ makers:
   concepts: all
   support:
   - evidence: reported
-    source: wp-hundred-thousand-billion-poems
+    source: grolier-queneau
+    quote: Queneau's ten sonnets are printed so that every line exists on its own cut strip of paper.
 versions:
 - id: original
   date: '1961'
 uses:
 - concept: interchangeable-parts
   support:
-  - evidence: reported
-    source: wp-hundred-thousand-billion-poems
+  - evidence: inferred
+    source: grolier-queneau
+    quote: Queneau's ten sonnets are printed so that every line exists on its own cut strip of paper.
 - concept: audience-chosen-path
   support:
   - evidence: inferred

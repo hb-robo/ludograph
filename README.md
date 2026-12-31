@@ -47,7 +47,8 @@ influenced_by:
   kind: adaptation
   support:                  # the link itself always needs a source
   - evidence: reported
-    source: wp-rashomon-play
+    source: time-rashomon
+    quote: essentially a stage remake of the eight-year-old Japanese film classic
   elements:                 # optional: what was taken
   - concept: conflicting-accounts
     support:
@@ -153,7 +154,7 @@ uv run stemma build                    # write build/stemma.db
 uv run pytest
 ```
 
-The nine roguelikes in `data/` are an example to exercise the schema, tagged by one contributor from Wikipedia. They are not a finding about the genre. The other works are there to show that each medium fits. Most have a single concept, so their similarity scores mean little: two works that share their only concept score 1.00.
+The nine roguelikes in `data/` are an example to exercise the schema, tagged by one contributor, mostly from interviews and reviews found through Wikipedia. They are not a finding about the genre. The other works are there to show that each medium fits. Most have a single concept, so their similarity scores mean little: two works that share their only concept score 1.00.
 
 ## the plain graph
 The records keep the evidence, and `stemma view` works out a simple graph from it: works, concepts and makers, with one line per claim. An influence is one arrow from a work to what it drew from, however much evidence sits behind it. The page is a single file that opens in any browser. Click a node to see what it touches, or a line to see the evidence and source behind it, and use Back to retrace your steps.
