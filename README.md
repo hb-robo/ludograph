@@ -126,6 +126,8 @@ When a later work takes `oversized-weapon` from this one, the influence leads ba
 - **Credits are graded like any other claim.** Here `maker` means that they are speaking about themselves, and `team` that a colleague is speaking about them. Who made something can't be inferred.
 - **A traced influence is as strong as its weaker step:** that the later work took it, and that this person made it.
 - **If a source is vague, it leads to a person only when it can't mean anyone else.** "They took the giant weapons" leads to whoever made the sword, unless somebody else made a hammer.
+- **A matching name is not a matching person.** Reuse a maker only when a source ties them to both works; otherwise add a new one with an id that tells them apart. `stemma check` lists makers who share a name.
+- **Credits may list names without roles.** Leave `role` out, and the page says that the credits give none.
 - **A studio credit means somebody there, but we don't know who.** Someone from the studio speaks as `team` until they are credited by name. A statement the studio signs itself is `maker`.
 
 ## how it works

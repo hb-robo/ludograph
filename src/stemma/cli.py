@@ -74,6 +74,8 @@ def main() -> None:
                   f"{len(graph.sources)} sources")
             for group in graph.merge_candidates():
                 print(f"not yet told apart by any work: {', '.join(group)}")
+            for group in graph.namesakes():
+                print(f"same name, so check whether they are one person: {', '.join(group)}")
             for work, source in graph.unquoted_paywalls():
                 print(f"paywalled, so add a quote or a saved copy: {source} in {work}")
             if untraced := graph.untraced():

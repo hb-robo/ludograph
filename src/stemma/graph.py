@@ -218,6 +218,13 @@ class Graph:
             result.append((other.id, score, reasons))
         return sorted(result, key=lambda r: (-r[1], r[0]))
 
+    def namesakes(self) -> list[list[str]]:
+        """Makers who share a name: one person entered twice, or two who need telling apart."""
+        same = defaultdict(list)
+        for maker in self.makers.values():
+            same[" ".join(maker.name.casefold().split())].append(maker.id)
+        return [ids for ids in same.values() if len(ids) > 1]
+
     def merge_candidates(self) -> list[list[str]]:
         """Concepts used by exactly the same works (two or more).
 

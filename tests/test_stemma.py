@@ -595,3 +595,14 @@ def test_every_line_says_what_it_rests_on():
     assert dance["support"][0]["said_by"] == "Merce Cunningham"
     led, = [x for x in plain["lines"] if (x["from"], x["to"]) == ("work-nier", "maker-yoko-taro")]
     assert led["led"] == "led the work" and led["claims"][0]["evidence"] == "reported"
+
+
+def test_makers_who_share_a_name_stay_apart():
+    said = [work(w, "c", makers=[{"maker": m, "support": [says("maker", m)]}])
+            for w, m in (("a", "smith-1"), ("b", "smith-2"))]
+    g = graph(said, [concept("c")], ["smith-1", "smith-2", "jones"])
+    assert g.namesakes() == []
+    g.makers["smith-1"].name, g.makers["smith-2"].name = "Jo Smith", "jo  smith"
+    assert g.namesakes() == [["smith-1", "smith-2"]]
+    made = [x for x in view.plain_graph(g)["lines"] if x["type"] == "made"]
+    assert [x["claims"][0]["support"][0]["speaker"] for x in made] == [x["to"] for x in made]

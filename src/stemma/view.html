@@ -113,7 +113,7 @@ lines.sort((a, b) => (a.type === 'influence') - (b.type === 'influence'));
 for (const l of lines) {
   l.how ??= l.type; l.took ??= []; l.claims ??= []; l.elements ??= [];
   // A credit can come from the person credited. "Who made it" would only repeat the claim.
-  if (l.type === 'made') for (const c of l.claims) for (const s of c.support) s.own = s.evidence === 'maker' && s.said_by === l.b.name;
+  if (l.type === 'made') for (const c of l.claims) for (const s of c.support) s.own = s.evidence === 'maker' && s.speaker === l.b.id;
   l.id = `${l.how}-${l.from}--${l.to}`;
   l.verb = l.how === 'influence' && l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : says[l.how][0].toLowerCase();
 }
@@ -358,14 +358,16 @@ const rows = (lines, node, detail = () => '') => {
   for (const l of lines) {
     const {claims} = l, [c] = claims;
     const alone = claims.length !== 1 || c.disputed || c.support.length > 1;
-    const key = alone ? l : grade(best(c));
+    const key = alone ? l : JSON.stringify([grade(best(c)), !best(c).own && best(c).speaker]);
     groups.set(key, [...groups.get(key) || [], l]);
   }
   return [...groups.values()].flatMap(g => g.length === 1 ? [row(node(g[0]), detail(g[0]), g[0].claims)]
     : g.map((l, i) => item(node(l), detail(l), i < g.length - 1 ? '' : fold(`All ${g.length}: ${grade(best(l.claims[0]))}`,
         [], g.map(l => ({...l.claims[0], name: node(l).name}))), i)));
 };
-const role = l => [l.led, l.detail].filter(Boolean).join(', ');
+// Credits often list names alone. That is a fact about them, not a gap in the data.
+const unsaid = l => !l.led && !l.detail && l.claims.some(c => c.support.some(s => s.evidence === 'credits' && !s.disputes));
+const role = l => unsaid(l) ? 'the credits give no role' : [l.led, l.detail].filter(Boolean).join(', ');
 const took = l => l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : '';
 const mediaOf = set => [...new Set(set.flatMap(n => n.media || []))];
 
@@ -392,7 +394,7 @@ function showLine(l) {
   const name = n => `<a href="#${esc(n.id)}">${esc(n.name)}</a>`;
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${name(l.a)} ${says[l.how][0].toLowerCase()} ${name(l.b)}</h2>`
     + (l.how === 'influence' && !l.took.length && !l.claims.some(c => c.support.some(s => s.quote || s.note)) ? '<p class="meta">What it took is not recorded yet.</p>' : '')
-    + (role(l) ? `<p>Role: ${esc(role(l))}.</p>` : '')
+    + (unsaid(l) ? '<p>The credits give no role.</p>' : role(l) ? `<p>Role: ${esc(role(l))}.</p>` : '')
     + (l.credited?.length ? `<p>Credited with ${esc(l.credited.join(', ').toLowerCase())}.</p>` : '')
     + cites(l.claims, l.elements);
 }
