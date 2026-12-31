@@ -3,28 +3,45 @@ name: Nier Replicant ver.1.22474487139...
 media:
 - game
 description: A remake of Nier with redone art and voices and a new ending.
+makers:
+- maker: yoko-taro
+  support:
+  - evidence: reported
+    source: gamespot-yoko-taro
+    note: He talks about making it, including his idea for its new ending.
 versions:
 - id: original
   date: '2021-04-22'
 uses:
 - concept: young-lead
   support:
-  - evidence: reported
-    source: wp-protagonist-of-nier
+  - evidence: team
+    said_by: yoko-taro
+    source: gamespot-yoko-taro
+    quote: I thought next time, I will make sure to have a younger protagonist. So, here we are with Brother
+      Nier.
     note: The brother, now in every region.
 influenced_by:
 - work: nier
   kind: adaptation
   support:
   - evidence: reported
-    source: wp-protagonist-of-nier
+    source: game-informer-nier
+    quote: a re-release of the original with an array of interesting updates
 - work: final-fantasy-vii
   support:
-  - evidence: reported
-    source: wp-protagonist-of-nier
+  - evidence: team
+    said_by: yoko-taro
+    source: gamespot-yoko-taro
+    quote: maybe like a Cloud [from Final Fantasy 7].
+    note: Cloud was not his own example. Square Enix's team named him when they told Yoko that Western
+      fans prefer a younger lead.
   elements:
   - concept: young-lead
     support:
-    - evidence: reported
-      source: wp-protagonist-of-nier
-      note: Yoko Taro cited Cloud when choosing the brother for the worldwide release.
+    - evidence: team
+      said_by: yoko-taro
+      source: gamespot-yoko-taro
+      quote: maybe like a Cloud [from Final Fantasy 7].
+      note: Cloud was not his own example. Square Enix's team named him when they told Yoko that Western
+        fans prefer a younger lead.

@@ -7,11 +7,13 @@ makers:
 - maker: fay-kanin
   support:
   - evidence: reported
-    source: wp-rashomon-play
+    source: ibdb-rashomon
+    quote: Written by Fay Kanin and Michael Kanin; from stories by Ryunosuke Akutagawa
 - maker: michael-kanin
   support:
   - evidence: reported
-    source: wp-rashomon-play
+    source: ibdb-rashomon
+    quote: Written by Fay Kanin and Michael Kanin; from stories by Ryunosuke Akutagawa
 versions:
 - id: original
   date: 1959-01
@@ -26,12 +28,19 @@ influenced_by:
   support:
   - evidence: reported
     source: wp-rashomon-play
+    note: The 1959 credits and Time's review say it draws on stories by Akutagawa, but neither names this
+      one.
 - work: rashomon
   kind: adaptation
   support:
   - evidence: reported
-    source: wp-rashomon-play
-    note: The script stays close to the film.
+    source: time-rashomon
+    quote: essentially a stage remake of the eight-year-old Japanese film classic
+  - evidence: reported
+    source: csmonitor-rashomon
+    quote: Rashomon Play by Fay and Michael Kanin, based on stories by Ryunosuke Akutagawa and Akira Kurosawa's
+      film
+    note: From the credits of the 1988 revival. The 1959 Broadway credits name only the stories.
   elements:
   - concept: conflicting-accounts
     support:

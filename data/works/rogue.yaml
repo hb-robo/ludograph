@@ -6,16 +6,33 @@ description: Explore a generated dungeon, drawn in text characters, one turn at 
 makers:
 - maker: michael-toy
   support:
-  - evidence: reported
-    source: wp-rogue
+  - evidence: maker
+    said_by: michael-toy
+    source: rogue-guide
+    quote: Rogue was originally conceived of by Glenn Wichman and Michael Toy. Ken Arnold and Michael
+      Toy then smoothed out the user interface, and added jillions of new features.
+    note: Toy and Arnold wrote the guide together.
 - maker: glenn-wichman
   support:
-  - evidence: reported
-    source: wp-rogue
+  - evidence: team
+    said_by: michael-toy
+    source: rogue-guide
+    quote: Rogue was originally conceived of by Glenn Wichman and Michael Toy. Ken Arnold and Michael
+      Toy then smoothed out the user interface, and added jillions of new features.
+    note: Toy and Arnold wrote the guide together.
+  - evidence: maker
+    said_by: glenn-wichman
+    source: wichman-rogue-history
+    quote: The ideas in the game came from both of us.
+    note: Himself and Toy.
 - maker: ken-arnold
   support:
-  - evidence: reported
-    source: wp-rogue
+  - evidence: maker
+    said_by: ken-arnold
+    source: rogue-guide
+    quote: Rogue was originally conceived of by Glenn Wichman and Michael Toy. Ken Arnold and Michael
+      Toy then smoothed out the user interface, and added jillions of new features.
+    note: Toy and Arnold wrote the guide together.
 versions:
 - id: original
   date: '1980'
@@ -24,35 +41,57 @@ historical_genres:
 uses:
 - concept: run-reset
   support:
-  - evidence: reported
-    source: wp-rogue
+  - evidence: team
+    said_by: michael-toy
+    source: rogue-guide
+    quote: This is to prevent people from saving a game just before a dangerous position and then restarting
+      it if they die.
+    note: Why the game deletes a save file once it is loaded. Toy and Arnold wrote the guide together.
 - concept: procedural-generation
   support:
-  - evidence: reported
-    source: wp-rogue
+  - evidence: team
+    said_by: glenn-wichman
+    source: wichman-rogue-history
+    quote: We decided that with Rogue, the program itself should "build the dungeon", giving you a new
+      adventure every time you played
 - concept: turn-based-play
   support:
-  - evidence: reported
-    source: wp-rogue
+  - evidence: team
+    said_by: glenn-wichman
+    source: spillhistorie-rogue
+    quote: you need to treat it as a turn-based puzzle game to survive.
 - concept: grid-movement
   support:
-  - evidence: reported
-    source: wp-rogue
+  - evidence: team
+    said_by: michael-toy
+    source: rogue-guide
+    quote: You move one space to the left.
+    note: Toy and Arnold wrote the guide together.
 - concept: unidentified-items
   support:
-  - evidence: reported
-    source: wp-rogue
+  - evidence: team
+    said_by: michael-toy
+    source: rogue-guide
+    quote: any two of the same kind of object with the same label are the same type. However, the labels
+      will vary from game to game.
+    note: On scrolls and potions. Toy and Arnold wrote the guide together.
 influenced_by:
 - work: star-trek-1971
   support:
   - evidence: reported
     source: wp-rogue
+    note: Doubtful. The first chapter of David Craddock's Dungeon Hacks has Toy cloning Star Trek for
+      years, but does not say that Rogue drew from it. Wikipedia cites the second chapter, not read yet.
 - work: dungeons-and-dragons
   support:
-  - evidence: reported
-    source: wp-rogue
+  - evidence: team
+    said_by: glenn-wichman
+    source: spillhistorie-rogue
+    quote: Our main inspiration was absolutely Dungeons and Dragons.
     note: High fantasy setting.
 - work: colossal-cave-adventure
   support:
-  - evidence: reported
-    source: wp-rogue
+  - evidence: team
+    said_by: glenn-wichman
+    source: spillhistorie-rogue
+    quote: Colossal Cave Adventure and other similar text-based RPGs were also an inspiration.

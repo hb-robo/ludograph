@@ -9,24 +9,28 @@ makers:
   led: true
   support:
   - evidence: reported
-    source: wp-rashomon
+    source: bfi-rashomon
+    quote: introduced the name of director Akira Kurosawa to overseas audiences
 versions:
 - id: original
   date: '1950-08-25'
 uses:
 - concept: conflicting-accounts
   support:
-  - evidence: reported
-    source: wp-rashomon
+  - evidence: inferred
+    source: bfi-rashomon
+    quote: the different versions of the events in the forest aggrandize or protect the egos of the persons
+      who related them
+    note: Henry Hart in Films in Review, January 1952, as quoted here.
 influenced_by:
 - work: in-a-grove
   kind: adaptation
   support:
   - evidence: reported
-    source: wp-rashomon
-    note: Supplies the plot and characters.
+    source: bfi-rashomon
+    quote: derived from the 1922 story ‘In a Grove’
+    note: On the main incident.
   elements:
   - concept: conflicting-accounts
     support:
-    - evidence: reported
-      source: wp-rashomon
+    - evidence: inferred

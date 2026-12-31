@@ -8,17 +8,21 @@ makers:
   role: creator
   support:
   - evidence: reported
-    source: wp-the-affair
+    source: deadline-the-affair
+    quote: co-created with In Treatment creator Hagai Levi
 - maker: hagai-levi
   role: creator
   support:
   - evidence: reported
-    source: wp-the-affair
+    source: deadline-the-affair
+    quote: co-created with In Treatment creator Hagai Levi
 versions:
 - id: original
   date: '2014-10-12'
 uses:
 - concept: conflicting-accounts
   support:
-  - evidence: reported
-    source: wp-the-affair
+  - evidence: team
+    said_by: sarah-treem
+    source: indiewire-treem
+    quote: I'm pretty sure we first talked about a “Rashomon” structure first, where there were two perspectives

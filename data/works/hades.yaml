@@ -7,7 +7,20 @@ makers:
 - maker: supergiant-games
   support:
   - evidence: reported
-    source: wp-hades
+    source: tomsguide-kasavin
+- maker: greg-kasavin
+  role: creative director and writer
+  led: true
+  support:
+  - evidence: reported
+    source: tomsguide-kasavin
+    quote: creative director and writer of Hades
+- maker: ed-gorinstein
+  role: designer
+  support:
+  - evidence: reported
+    source: digipen-gorinstein
+    note: He oversaw many of the levels and boss fights.
 versions:
 - id: early-access
   date: 2018-12
@@ -19,20 +32,34 @@ historical_genres:
 uses:
 - concept: run-reset
   support:
-  - evidence: reported
-    source: wp-hades
+  - evidence: maker
+    said_by: greg-kasavin
+    source: gamedeveloper-hades-death
+    quote: It was an explicit goal of our early development, to take the pain out of dying and having
+      to restart
 - concept: template-assembly
   support:
-  - evidence: reported
-    source: wp-hades
+  - evidence: team
+    said_by: ed-gorinstein
+    source: digipen-gorinstein
+    quote: We found that it was actually more effort to try and make a room modular versus just making
+      more rooms
+    note: Why whole rooms are made by hand.
+  - evidence: inferred
+    source: kotaku-hades-levels
+    quote: combined and recombined each time you play
+    note: On the game's rooms.
 - concept: persistent-upgrades
   support:
-  - evidence: reported
-    source: wp-hades
+  - evidence: maker
+    said_by: greg-kasavin
+    source: tomsguide-kasavin
+    quote: We specifically decided that we would have many channels of permanent progression
 - concept: pick-one-reward
   support:
-  - evidence: reported
-    source: wp-hades
+  - evidence: inferred
+    source: gameskinny-hades
+    quote: which ability you receive is random, and each time you have three to choose from.
 - concept: real-time-combat
   support:
   - evidence: inferred

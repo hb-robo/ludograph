@@ -6,30 +6,45 @@ description: A temporary concrete pavilion for the 1958 Brussels World's Fair.
 makers:
 - maker: iannis-xenakis
   role: architect
+  concepts:
+  - ruled-surface
   support:
-  - evidence: reported
-    source: wp-philips-pavilion
+  - evidence: maker
+    said_by: iannis-xenakis
+    source: xenakis-formalized-music
+    quote: the architect Le Corbusier, whose collaborator I was, asked me to suggest a design for the
+      architecture of the Philips Pavilion in Brussels
 - maker: le-corbusier
   role: architecture firm
   support:
-  - evidence: reported
-    source: wp-philips-pavilion
+  - evidence: team
+    said_by: iannis-xenakis
+    source: xenakis-formalized-music
+    quote: the architect Le Corbusier, whose collaborator I was, asked me to suggest a design for the
+      architecture of the Philips Pavilion in Brussels
 versions:
 - id: original
   date: '1958'
 uses:
 - concept: ruled-surface
   support:
-  - evidence: reported
-    source: wp-philips-pavilion
-    note: Nine hyperbolic paraboloids.
+  - evidence: maker
+    said_by: iannis-xenakis
+    source: xenakis-formalized-music
+    quote: my inspiration was pin-pointed by the experiment with Metastasis.
+    note: The experiment was drawing its glissandi as ruled surfaces.
 influenced_by:
 - work: metastaseis
   support:
-  - evidence: reported
-    source: wp-philips-pavilion
+  - evidence: maker
+    said_by: iannis-xenakis
+    source: xenakis-formalized-music
+    quote: my inspiration was pin-pointed by the experiment with Metastasis.
   elements:
   - concept: ruled-surface
     support:
-    - evidence: reported
-      source: wp-philips-pavilion
+    - evidence: maker
+      said_by: iannis-xenakis
+      source: xenakis-formalized-music
+      quote: my inspiration was pin-pointed by the experiment with Metastasis.
+      note: The experiment was drawing its glissandi as ruled surfaces.

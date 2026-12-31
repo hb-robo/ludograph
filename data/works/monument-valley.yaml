@@ -7,18 +7,28 @@ makers:
 - maker: ustwo
   support:
   - evidence: reported
-    source: wp-monument-valley
+    source: creative-bloq-monument-valley
+- maker: ken-wong
+  role: designer and lead artist
+  support:
+  - evidence: reported
+    source: creative-bloq-monument-valley
 versions:
 - id: original
   date: '2014-04-03'
 uses:
 - concept: impossible-geometry
   support:
-  - evidence: reported
-    source: wp-monument-valley
+  - evidence: inferred
+    source: creative-bloq-monument-valley
+    quote: A surreal journey through fantastical architecture and impossible geometry.
+    note: The editors' summary.
 influenced_by:
 - maker: m-c-escher
   support:
-  - evidence: reported
-    source: wp-monument-valley
+  - evidence: team
+    said_by: ken-wong
+    source: creative-bloq-monument-valley
+    quote: I've always wanted to make a game about architecture, and during these sessions I came across
+      Ascending and Descending by MC Escher.
     note: Development began with concept art drawn in his style.

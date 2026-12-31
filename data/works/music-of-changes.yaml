@@ -7,13 +7,19 @@ makers:
 - maker: john-cage
   concepts: all
   support:
-  - evidence: reported
-    source: wp-music-of-changes
+  - evidence: maker
+    said_by: john-cage
+    source: cage-silence
+    quote: My recent work (Imaginary Landscape No. IV for twelve radios and the Music of Changes for piano)
+      is structurally similar to my earlier work
 versions:
 - id: original
   date: '1951'
 uses:
 - concept: chance-determined-form
   support:
-  - evidence: reported
-    source: wp-music-of-changes
+  - evidence: maker
+    said_by: john-cage
+    source: cage-silence
+    quote: What brings about this unpredictability is the use of the method established in the I-Ching
+      (Book of Changes) for the obtaining of oracles, that of tossing three coins six times.

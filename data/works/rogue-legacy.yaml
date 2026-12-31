@@ -7,7 +7,20 @@ makers:
 - maker: cellar-door-games
   support:
   - evidence: reported
-    source: wp-rogue-legacy
+    source: psls-rogue-legacy
+    quote: the programmer and co-founder of Cellar Door Games
+    note: Introducing Kenny Lee.
+- maker: kenny-lee
+  role: programmer
+  support:
+  - evidence: reported
+    source: psls-rogue-legacy
+    quote: the programmer and co-founder of Cellar Door Games
+- maker: teddy-lee
+  support:
+  - evidence: reported
+    source: shacknews-rogue-legacy
+    note: Interviewed as one of the developers.
 versions:
 - id: original
   date: '2013-06-27'
@@ -17,16 +30,22 @@ historical_genres:
 uses:
 - concept: procedural-generation
   support:
-  - evidence: reported
-    source: wp-rogue-legacy
+  - evidence: team
+    said_by: teddy-lee
+    source: shacknews-rogue-legacy
+    quote: we changed gears and turned it into the procedurally-generated game that it is now
 - concept: persistent-upgrades
   support:
-  - evidence: reported
-    source: wp-rogue-legacy
+  - evidence: team
+    said_by: teddy-lee
+    source: shacknews-rogue-legacy
+    quote: money/XP is carried over to the start
 - concept: heir-succession
   support:
-  - evidence: reported
-    source: wp-rogue-legacy
+  - evidence: team
+    said_by: teddy-lee
+    source: shacknews-rogue-legacy
+    quote: When you die, your children take over your cause, and each child is unique.
 - concept: run-reset
   support:
   - evidence: inferred
@@ -44,7 +63,11 @@ influenced_by:
   support:
   - evidence: reported
     source: wp-rogue-legacy
+    note: Wikipedia cites nothing for this. Kenny Lee's interview only names Dark Souls.
 - work: dark-souls
   support:
-  - evidence: reported
-    source: wp-rogue-legacy
+  - evidence: team
+    said_by: kenny-lee
+    source: psls-rogue-legacy
+    quote: The big inspiration for us was Dark Souls and the way it handled death in a very unique way
+      with the soul system.

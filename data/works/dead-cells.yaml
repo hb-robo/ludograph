@@ -7,7 +7,22 @@ makers:
 - maker: motion-twin
   support:
   - evidence: reported
-    source: wp-dead-cells
+    source: gamedeveloper-dead-cells-weapons
+    quote: producer at Motion Twin, developers of Dead Cells
+    note: Introducing Steve Filby.
+- maker: sebastien-benard
+  role: lead designer
+  led: true
+  support:
+  - evidence: reported
+    source: gamedeveloper-dead-cells-weapons
+    note: Named as lead developer and designer.
+- maker: steve-filby
+  role: producer
+  support:
+  - evidence: reported
+    source: gamedeveloper-dead-cells-weapons
+    quote: producer at Motion Twin, developers of Dead Cells
 versions:
 - id: early-access
   date: '2017-05-10'
@@ -19,16 +34,29 @@ historical_genres:
 uses:
 - concept: run-reset
   support:
-  - evidence: reported
-    source: wp-dead-cells
+  - evidence: maker
+    said_by: sebastien-benard
+    source: playstation-blog-dead-cells
+    quote: permadeath, randomness and challenging combat are at the core of the experience
 - concept: template-assembly
   support:
-  - evidence: reported
-    source: wp-dead-cells
+  - evidence: maker
+    said_by: sebastien-benard
+    source: gamedeveloper-dead-cells-levels
+    quote: For each node, the algorithm tries a random room, among the ones dedicated for this particular
+      biome
+    note: The rooms are designed by hand.
 - concept: persistent-upgrades
   support:
-  - evidence: reported
-    source: wp-dead-cells
+  - evidence: inferred
+    source: game-informer-benard
+    quote: power boosts that make subsequent runs easier
+  - evidence: maker
+    disputes: true
+    said_by: sebastien-benard
+    source: playstation-blog-dead-cells
+    quote: the strength of your character being equal to the extent of your skills
+    note: He says that what carries over is new weapons, levels and perks to try, not power.
 - concept: platforming
   support:
   - evidence: inferred
@@ -40,11 +68,15 @@ uses:
 influenced_by:
 - work: binding-of-isaac
   support:
-  - evidence: reported
-    source: wp-dead-cells
-    note: Item-driven gameplay.
+  - evidence: team
+    said_by: steve-filby
+    source: gamedeveloper-dead-cells-weapons
+    quote: One of the big inspirations for Dead Cells is the Binding of Isaac
+    note: He points to its choice of items.
 - work: team-fortress-2
   support:
-  - evidence: reported
-    source: wp-dead-cells
-    note: The Engineer class.
+  - evidence: maker
+    said_by: sebastien-benard
+    source: gamedeveloper-dead-cells-weapons
+    quote: You know what I love as gameplay? The Engineer of Team Fortress 2.
+    note: As retold by Steve Filby.

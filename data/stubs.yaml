@@ -150,7 +150,8 @@
   - maker: el-greco
     support:
     - evidence: reported
-      source: wp-demoiselles
+      source: richardson-demoiselles
+      quote: El Greco had been commissioned in 1608 to paint a number of works
   versions:
   - id: original
     date: 1608/1614

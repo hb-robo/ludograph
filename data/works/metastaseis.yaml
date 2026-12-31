@@ -7,14 +7,20 @@ makers:
 - maker: iannis-xenakis
   concepts: all
   support:
-  - evidence: reported
-    source: wp-metastaseis
+  - evidence: maker
+    said_by: iannis-xenakis
+    source: xenakis-formalized-music
+    quote: It is possible to produce ruled surfaces by drawing the glissandi as straight lines. I performed
+      this experiment with Metastasis
 versions:
 - id: original
   date: 1953/1954
 uses:
 - concept: ruled-surface
   support:
-  - evidence: reported
-    source: wp-metastaseis
+  - evidence: maker
+    said_by: iannis-xenakis
+    source: xenakis-formalized-music
+    quote: It is possible to produce ruled surfaces by drawing the glissandi as straight lines. I performed
+      this experiment with Metastasis
     note: The string glissandi.
