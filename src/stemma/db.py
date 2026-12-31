@@ -32,7 +32,7 @@ CREATE TABLE source_compares (
                       source TEXT NOT NULL REFERENCES source, comparison INTEGER NOT NULL,
                       work TEXT NOT NULL REFERENCES work, PRIMARY KEY (source, comparison, work));
 CREATE TABLE maker   (id TEXT PRIMARY KEY, name TEXT NOT NULL);
--- Every claim is a row in one of the next four tables, and shares its id with `claim`.
+-- Every claim is a row in one of the next five tables, and shares its id with `claim`.
 -- `evidence` is its best grade. The sources for and against it are in `support`.
 CREATE TABLE claim   (id INTEGER PRIMARY KEY, evidence TEXT NOT NULL REFERENCES grade,
                       disputed INTEGER NOT NULL);
@@ -44,6 +44,12 @@ CREATE TABLE made_by (claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
                       maker TEXT NOT NULL REFERENCES maker, role TEXT,
                       led INTEGER NOT NULL);
+-- A list of names as a source gives them. They are text, not makers: the same name on two
+-- works may be two people.
+CREATE TABLE crew    (claim INTEGER PRIMARY KEY REFERENCES claim,
+                      work TEXT NOT NULL REFERENCES work, role TEXT);
+CREATE TABLE crew_name (
+                      crew INTEGER NOT NULL REFERENCES crew, name TEXT NOT NULL);
 -- Which concepts of a work each maker is credited with, "all" and variants spelled out.
 CREATE TABLE made_concept (
                       work TEXT NOT NULL REFERENCES work,
@@ -123,6 +129,10 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
             for c in w.makers:
                 db.execute("INSERT INTO made_by VALUES (?,?,?,?,?)",
                            (_claim(db, c), w.id, c.maker, c.role, c.led))
+            for c in w.crew:
+                row = _claim(db, c)
+                db.execute("INSERT INTO crew VALUES (?,?,?)", (row, w.id, c.role))
+                db.executemany("INSERT INTO crew_name VALUES (?,?)", [(row, n) for n in c.names])
             for u in w.uses:
                 db.execute("INSERT INTO uses VALUES (?,?,?,?)",
                            (_claim(db, u), w.id, u.concept, u.since))

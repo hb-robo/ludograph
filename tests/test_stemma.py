@@ -543,7 +543,8 @@ def test_plain_graph_draws_each_claim_as_one_line():
     g = load(DATA)
     plain = view.plain_graph(g)
     ids = [n["id"] for n in plain["nodes"]]
-    assert len(ids) == len(set(ids)) == len(g.works) + len(g.concepts) + len(g.makers)
+    assert len(ids) == len(set(ids)) == (
+        len(g.works) + len(g.concepts) + len(g.makers) + sum(bool(w.crew) for w in g.works.values()))
     assert all(line["from"] in ids and line["to"] in ids for line in plain["lines"])
     drawn = [(x["from"], x["to"]) for x in plain["lines"] if x["type"] == "influence"]
     assert len(drawn) == sum(len(w.influenced_by) for w in g.works.values())
@@ -606,3 +607,31 @@ def test_makers_who_share_a_name_stay_apart():
     assert g.namesakes() == [["smith-1", "smith-2"]]
     made = [x for x in view.plain_graph(g)["lines"] if x["type"] == "made"]
     assert [x["claims"][0]["support"][0]["speaker"] for x in made] == [x["to"] for x in made]
+
+
+def test_a_crew_is_one_node_and_its_names_are_not_people():
+    listed = {"names": ["Jo Smith", "Al Jones"], "support": [says("credits")]}
+    games = [work(w, "c", crew=[listed, {**listed, "names": ["Jo Smith"], "role": "art"}])
+             for w in "ab"]
+    g = graph(games, [concept("c")])
+    assert problems(g) == [] and g.namesakes() == []
+    plain = view.plain_graph(g)
+    crews = [n for n in plain["nodes"] if n.get("crew")]
+    assert [(n["id"], n["name"]) for n in crews] == [("crew-a", "Crew of 2"), ("crew-b", "Crew of 2")]
+    assert not any({x["from"], x["to"]} == {"work-a", "work-b"} for x in plain["lines"])
+
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    named = "SELECT DISTINCT work FROM crew JOIN crew_name ON crew = claim WHERE name = 'Jo Smith'"
+    assert connection.execute(named).fetchall() == [("a",), ("b",)]
+    assert connection.execute("SELECT count(*) FROM maker").fetchone() == (0,)
+
+
+def test_a_crew_needs_a_source_and_rules_out_a_sole_author():
+    for grade in (GUESS, [says("maker", "m")]):
+        with pytest.raises(ValidationError):
+            work("a", crew=[{"names": ["Jo"], "support": grade}])
+    g = graph([work("a", "c", crew=[{"names": ["Jo"], "support": [says("credits")]}],
+                    makers=[{"maker": "m", "concepts": "all", "support": REPORTED}])],
+              [concept("c")], ["m"])
+    assert "sole author" in problems(g)[0]

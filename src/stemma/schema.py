@@ -306,12 +306,31 @@ class Credit(Claim):
         return self
 
 
+class Crew(Claim):
+    """Names a source lists for a work, kept as text exactly as it spells them.
+
+    A name is not a known person: the same one on two works may be two people. Someone
+    becomes a `Maker` once a source says enough about them to tell.
+    """
+
+    names: list[Annotated[str, Field(min_length=1)]] = Field(min_length=1)
+    role: str | None = None  # the heading they are listed under, if there is one
+
+    @model_validator(mode="after")
+    def evidence_fits(self):
+        self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not a crew")
+        self._refuse(Evidence.INFERRED, "who made something cannot be inferred")
+        self._refuse(Evidence.MAKER, "nobody speaks for a whole crew as its maker, so use 'team'")
+        return self
+
+
 class Work(Record):
     id: Id
     name: str
     media: list[Medium] = Field(min_length=1)
     description: str | None = None
     makers: list[Credit] = []
+    crew: list[Crew] = []  # everyone else, when there are too many to record one by one
     versions: list[Version] = Field(min_length=1)  # oldest first
     # Nobody has tagged its concepts yet, so it is left out of similarity. It can
     # still have influences.
@@ -324,7 +343,7 @@ class Work(Record):
     def claims(self) -> list[Claim]:
         """Every claim on this work, including the ones inside its influences."""
         elements = [e for i in self.influenced_by for e in i.elements]
-        return [*self.makers, *self.uses, *self.influenced_by, *elements]
+        return [*self.makers, *self.crew, *self.uses, *self.influenced_by, *elements]
 
 
 class Concept(Record):

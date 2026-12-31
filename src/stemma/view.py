@@ -56,6 +56,13 @@ def plain_graph(graph: Graph) -> dict:
                    "credited": names(graph.made(maker, work.id)),
                    "claims": [claim(c, work) for c in held]}
                   for maker, held in credits.items()]
+        if work.crew:
+            # One node however many there are, so a cast of thousands stays readable.
+            total = len({n for c in work.crew for n in c.names})
+            nodes.append({"id": f"crew-{work.id}", "kind": "maker", "name": f"Crew of {total:,}",
+                          "crew": [{"role": c.role, "names": c.names, **claim(c, work)}
+                                   for c in work.crew]})
+            lines.append({"from": here, "to": f"crew-{work.id}", "type": "made"})
         lines += [{"from": here, "to": f"concept-{use.concept}", "type": "uses",
                    "claims": [claim(use, work)]}
                   for use in work.uses]

@@ -301,7 +301,8 @@ def problems(graph: Graph) -> list[str]:
 
         found += [f"{where}: unknown maker '{c.maker}'"
                   for c in work.makers if c.maker not in graph.makers]
-        if any(c.concepts == "all" for c in work.makers) and len({c.maker for c in work.makers}) > 1:
+        if any(c.concepts == "all" for c in work.makers) and (
+                work.crew or len({c.maker for c in work.makers}) > 1):
             found.append(f"{where}: 'concepts: all' is for a sole author, but others are credited")
         for claim in work.uses:
             if claim.concept not in graph.concepts:

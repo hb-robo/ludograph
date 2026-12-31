@@ -127,6 +127,17 @@ When a later work takes `oversized-weapon` from this one, the influence leads ba
 - **A traced influence is as strong as its weaker step:** that the later work took it, and that this person made it.
 - **If a source is vague, it leads to a person only when it can't mean anyone else.** "They took the giant weapons" leads to whoever made the sword, unless somebody else made a hammer.
 - **A matching name is not a matching person.** Reuse a maker only when a source ties them to both works; otherwise add a new one with an id that tells them apart. `stemma check` lists makers who share a name.
+- **Long lists of names go in `crew`,** which the graph draws as one square however many there are:
+  ```yaml
+  crew:
+  - names: [Viktor Antonov, Ted Backman, Kelly Bailey]
+    role: artists             # the heading they are listed under; leave it out if there is none
+    support:
+    - evidence: credits
+      source: hl2-credits
+  ```
+  They are text, not makers, so nobody has to know who each one is. Search finds them, and `stemma` never links two works through them.
+- **Move someone from `crew` to `makers` when a source says what they did or ties them to another work.** They can stay in the list as well. A role that only comes from the heading of a long list isn't enough.
 - **Credits may list names without roles.** Leave `role` out, and the page says that the credits give none.
 - **A studio credit means somebody there, but we don't know who.** Someone from the studio speaks as `team` until they are credited by name. A statement the studio signs itself is `maker`.
 

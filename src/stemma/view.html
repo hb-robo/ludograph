@@ -291,7 +291,7 @@ function zoomBy(f, x = svg.clientWidth / 2, y = svg.clientHeight / 2) {
 
 // ---- Side panel
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const facts = n => n.kind === 'work' ? [...n.media, n.year].join(', ') : n.kind;
+const facts = n => n.kind === 'work' ? [...n.media, n.year].join(', ') : n.crew ? 'a list of names' : n.kind;
 const link = (url, text) => /^https?:/.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 // Who is speaking and how close they were to the work, which is how strong it is.
 const untraced = c => c.secondhand || sources[c.source]?.kind === 'encyclopedia';
@@ -367,7 +367,10 @@ const rows = (lines, node, detail = () => '') => {
 };
 // Credits often list names alone. That is a fact about them, not a gap in the data.
 const unsaid = l => !l.led && !l.detail && l.claims.some(c => c.support.some(s => s.evidence === 'credits' && !s.disputes));
-const role = l => unsaid(l) ? 'the credits give no role' : [l.led, l.detail].filter(Boolean).join(', ');
+// A crew is a list of names, not of known people, so none of them is a link.
+const crewText = n => '<p class="meta">Spelled as the source has them. The same name on another work may be someone else.</p>'
+  + n.crew.map(c => (c.role ? `<h3>${esc(c.role[0].toUpperCase() + c.role.slice(1))}</h3>` : '') + `${cites([c])}<p>${c.names.map(esc).join(', ')}</p>`).join('');
+const role = l => l.b.crew ? facts(l.b) : unsaid(l) ? 'the credits give no role' : [l.led, l.detail].filter(Boolean).join(', ');
 const took = l => l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : '';
 const mediaOf = set => [...new Set(set.flatMap(n => n.media || []))];
 
@@ -378,6 +381,7 @@ function showNode(n) {
   const fed = l => row(l.a, [facts(l.a), took(l)].filter(Boolean).join(' · '), l.claims, l.elements);
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${esc(n.name)}</h2><p class="meta">${esc(facts(n))}</p>`
     + (n.text ? `<p>${esc(n.text)}</p>` : '')
+    + (n.crew ? crewText(n) : '')
     + (n.stub ? '<p class="meta">Nobody has tagged this work’s concepts yet.</p>' : '')
     + Object.entries(says).map(([how, [out, back]]) =>
         list(out, from('influence').filter(l => l.how === how).map(drew))
@@ -394,12 +398,12 @@ function showLine(l) {
   const name = n => `<a href="#${esc(n.id)}">${esc(n.name)}</a>`;
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${name(l.a)} ${says[l.how][0].toLowerCase()} ${name(l.b)}</h2>`
     + (l.how === 'influence' && !l.took.length && !l.claims.some(c => c.support.some(s => s.quote || s.note)) ? '<p class="meta">What it took is not recorded yet.</p>' : '')
-    + (unsaid(l) ? '<p>The credits give no role.</p>' : role(l) ? `<p>Role: ${esc(role(l))}.</p>` : '')
+    + (unsaid(l) ? '<p>The credits give no role.</p>' : role(l) && !l.b.crew ? `<p>Role: ${esc(role(l))}.</p>` : '')
     + (l.credited?.length ? `<p>Credited with ${esc(l.credited.join(', ').toLowerCase())}.</p>` : '')
-    + cites(l.claims, l.elements);
+    + (l.b.crew ? crewText(l.b) : cites(l.claims, l.elements));
 }
 function showStart() {
-  const count = k => nodes.filter(n => n.kind === k).length;
+  const count = k => nodes.filter(n => n.kind === k && !n.crew).length;
   // A work that uses a variant also uses the concept above it.
   const users = c => c.lines.filter(l => l.b === c)
     .flatMap(l => l.type === 'uses' ? [l.a] : l.type === 'variant' ? users(l.a) : []);
@@ -416,9 +420,13 @@ function showStart() {
 }
 function showFound(q) {
   const hits = nodes.filter(n => `${n.name} ${(n.media || []).join(' ')} ${n.kind}`.toLowerCase().includes(q));
-  found = new Set(hits);
-  panel.innerHTML = `<h2>${hits.length ? `${hits.length} found` : 'No matches'}</h2>`
-    + (hits.length ? `<ul>${hits.map(n => row(n, facts(n))).join('')}</ul>` : '<p>Try part of a name, or a medium such as “music”.</p>');
+  // Names in a crew are found through their work, a few at a time.
+  const crews = nodes.filter(n => n.crew).map(n => [n, [...new Set(n.crew.flatMap(c => c.names))].filter(x => x.toLowerCase().includes(q))])
+    .filter(([n, names]) => names.length && !hits.includes(n));
+  const some = names => names.slice(0, 3).join(', ') + (names.length > 3 ? ` and ${names.length - 3} more` : '');
+  found = new Set([...hits, ...crews.map(([n]) => n)]);
+  panel.innerHTML = `<h2>${found.size ? `${found.size} found` : 'No matches'}</h2>`
+    + (found.size ? `<ul>${hits.map(n => row(n, facts(n))).join('')}</ul>` + list('Named in a crew', crews.map(([n, names]) => row(n, `${n.lines[0].a.name} · ${some(names)}`))) : '<p>Try part of a name, or a medium such as “music”.</p>');
 }
 
 // ---- Navigation. The address holds the chosen node, so Back retraces a walk.
