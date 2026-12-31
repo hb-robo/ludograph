@@ -1,6 +1,7 @@
 """Work out the plain graph from the evidence, and write it as a clickable page.
 
-The records keep who said what and where. Here an influence is one line again.
+The drawing has one line per claim. What each claim rests on goes along with it,
+for the side panel.
 """
 
 import json
@@ -22,25 +23,40 @@ def plain_graph(graph: Graph) -> dict:
     def names(concepts):
         return sorted(graph.concepts[c].name for c in concepts)
 
+    def claim(record, work):
+        """What a claim rests on. Credits have a source but no grade."""
+        said_by = getattr(record, "said_by", None)
+        since = getattr(record, "since", None)
+        return {"evidence": getattr(record, "evidence", None),
+                "said_by": graph.makers[said_by].name if said_by else None,
+                "since": next((years(v.date) for v in work.versions if v.id == since), None),
+                "source": record.source, "quote": getattr(record, "quote", None),
+                "note": getattr(record, "note", None)}
+
     for work in graph.works.values():
         here = f"work-{work.id}"
         nodes.append({"id": here, "kind": "work", "name": work.name, "medium": work.medium,
                       "year": years(work.versions[0].date), "text": work.description,
                       "stub": work.stub})
         # A credit can be repeated for a second role, but it is still one line.
-        roles = {}
+        credits = {}
         for credit in work.makers:
-            roles.setdefault(credit.maker, []).append(credit.role)
+            credits.setdefault(credit.maker, []).append(credit)
         lines += [{"from": here, "to": f"maker-{maker}", "type": "made",
-                   "detail": ", ".join(filter(None, held))} for maker, held in roles.items()]
-        lines += [{"from": here, "to": f"concept-{use.concept}", "type": "uses"}
+                   "detail": ", ".join(c.role for c in held if c.role),
+                   "credited": names(graph.made(maker, work.id)),
+                   "claims": [claim(c, work) for c in held if c.source]}
+                  for maker, held in credits.items()]
+        lines += [{"from": here, "to": f"concept-{use.concept}", "type": "uses",
+                   "claims": [claim(use, work)]}
                   for use in work.uses]
         for link in work.influenced_by:
             target = f"work-{link.work}" if link.work else f"maker-{link.maker}"
             lines.append({"from": here, "to": target, "type": "influence", "how": link.kind,
                           "took": names(e.concept for e in link.elements),
-                          "quote": link.quote, "note": link.note,
-                          "source": graph.sources[link.source].url})
+                          "claims": [claim(link, work)],
+                          "elements": [{"name": graph.concepts[e.concept].name,
+                                        **claim(e, work)} for e in link.elements]})
     for concept in graph.concepts.values():
         here = f"concept-{concept.id}"
         nodes.append({"id": here, "kind": "concept", "name": concept.name,
@@ -55,7 +71,11 @@ def plain_graph(graph: Graph) -> dict:
                  for work, link, concepts in graph.reach(maker.id) if link.work]
         nodes.append({"id": f"maker-{maker.id}", "kind": "maker", "name": maker.name,
                       "reach": reach})
-    return {"nodes": nodes, "lines": lines}
+    sources = {s.id: s.model_dump(include={"title", "url", "archived", "paywalled", "kind",
+                                           "author"})
+               | {"published": years(s.published) if s.published else None}
+               for s in graph.sources.values()}
+    return {"nodes": nodes, "lines": lines, "sources": sources}
 
 
 def build(graph: Graph, out: Path) -> None:

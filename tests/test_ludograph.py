@@ -398,3 +398,14 @@ def test_code_can_only_show_a_fork():
 def test_nethack_is_a_fork_of_hack():
     rows = db.lineage(load(DATA), "nethack", Evidence.CODE)
     assert [(r[1], r[4], r[6]) for r in rows] == [("Hack", "fork", "code")]
+
+
+def test_every_line_says_what_it_rests_on():
+    plain = view.plain_graph(load(DATA))
+    claims = {(x["from"], x["to"]): x.get("claims") for x in plain["lines"]}
+    fork, = claims["work-nethack", "work-hack"]
+    assert fork["evidence"] == "code" and "merged these" in fork["quote"]
+    assert plain["sources"][fork["source"]]["kind"] == "code"
+    dance, = claims["work-suite-by-chance", "concept-chance-determined-form"]
+    assert dance["said_by"] == "Merce Cunningham"
+    assert claims["work-nier", "maker-yoko-taro"] == []  # a credit with no source
