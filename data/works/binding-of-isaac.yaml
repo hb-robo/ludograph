@@ -34,18 +34,21 @@ uses:
     said_by: edmund-mcmillen
     source: venturebeat-mcmillen
     quote: When you die in Isaac, that game is 100 percent over
+    checked: '2026-12-31'
 - concept: template-assembly
   support:
   - evidence: maker
     said_by: edmund-mcmillen
     source: venturebeat-mcmillen
     quote: The 10 to 20 rooms are randomly picked from a set of 200 plus custom designed rooms (per chapter)
+    checked: '2026-12-31'
 - concept: unlockable-options
   support:
   - evidence: maker
     said_by: edmund-mcmillen
     source: venturebeat-mcmillen
     quote: the more you play, the more the game unfolds and unlocks new bosses, items, and levels.
+    checked: '2026-12-31'
 - concept: stacking-item-effects
   support:
   - evidence: maker

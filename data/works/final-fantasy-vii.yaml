@@ -44,6 +44,7 @@ uses:
   - evidence: inferred
     source: gamespot-yoko-taro
     quote: maybe like a Cloud [from Final Fantasy 7].
+    checked: '2026-12-31'
     note: Yoko Taro, naming him as an example of a younger protagonist.
 - concept: oversized-weapon
   support:
