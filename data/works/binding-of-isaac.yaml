@@ -1,12 +1,17 @@
 id: binding-of-isaac
 name: The Binding of Isaac
-medium: game
+media:
+- game
 description: Fight through generated rooms, collecting items that change how Isaac attacks.
 makers:
 - maker: edmund-mcmillen
-  source: wp-isaac
+  support:
+  - evidence: reported
+    source: wp-isaac
 - maker: florian-himsl
-  source: wp-florian-himsl
+  support:
+  - evidence: reported
+    source: wp-florian-himsl
 versions:
 - id: original
   date: '2011-09-28'
@@ -15,39 +20,50 @@ historical_genres:
 - twin-stick shooter
 uses:
 - concept: run-reset
-  evidence: reported
-  source: wp-isaac
+  support:
+  - evidence: reported
+    source: wp-isaac
 - concept: template-assembly
-  evidence: reported
-  source: wp-isaac
+  support:
+  - evidence: reported
+    source: wp-isaac
 - concept: unlockable-options
-  evidence: reported
-  source: wp-isaac
+  support:
+  - evidence: reported
+    source: wp-isaac
 - concept: stacking-item-effects
-  evidence: reported
-  source: wp-isaac
+  support:
+  - evidence: reported
+    source: wp-isaac
 - concept: real-time-combat
-  evidence: inferred
-  note: Enemies act continuously.
+  support:
+  - evidence: inferred
+    note: Enemies act continuously.
 - concept: unidentified-items
-  evidence: inferred
-  note: Pill effects are reshuffled each run.
+  support:
+  - evidence: inferred
+    note: Pill effects are reshuffled each run.
 influenced_by:
 - work: legend-of-zelda
-  evidence: reported
-  source: wp-isaac
-  note: Dungeon structure.
+  support:
+  - evidence: reported
+    source: wp-isaac
+    note: Dungeon structure.
 - work: spelunky
-  evidence: reported
-  source: wp-isaac
+  support:
+  - evidence: reported
+    source: wp-isaac
   elements:
   - concept: procedural-generation
-    evidence: reported
-    source: wp-isaac
+    support:
+    - evidence: reported
+      source: wp-isaac
 - work: desktop-dungeons
-  evidence: reported
-  source: wp-isaac
+  support:
+  - evidence: reported
+    source: wp-isaac
   elements:
   - concept: procedural-generation
-    evidence: reported
-    source: wp-isaac
+    support:
+    - evidence: reported
+      source: wp-isaac

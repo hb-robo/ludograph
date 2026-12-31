@@ -1,10 +1,13 @@
 id: slay-the-spire
 name: Slay the Spire
-medium: game
+media:
+- game
 description: Climb a tower by winning card battles with a deck built along the way.
 makers:
 - maker: mega-crit
-  source: wp-slay-the-spire
+  support:
+  - evidence: reported
+    source: wp-slay-the-spire
 versions:
 - id: early-access
   date: '2017'
@@ -14,47 +17,61 @@ historical_genres:
 - roguelike deck-builder
 uses:
 - concept: run-reset
-  evidence: reported
-  source: wp-slay-the-spire
+  support:
+  - evidence: reported
+    source: wp-slay-the-spire
 - concept: deck-building
-  evidence: reported
-  source: wp-slay-the-spire
+  support:
+  - evidence: reported
+    source: wp-slay-the-spire
 - concept: enemy-intent
-  evidence: reported
-  source: wp-slay-the-spire
+  support:
+  - evidence: reported
+    source: wp-slay-the-spire
 - concept: branching-route
-  evidence: reported
-  source: wp-slay-the-spire
+  support:
+  - evidence: reported
+    source: wp-slay-the-spire
 - concept: procedural-generation
-  evidence: inferred
-  note: The map and encounters differ in each run.
+  support:
+  - evidence: inferred
+    note: The map and encounters differ in each run.
 - concept: turn-based-play
-  evidence: inferred
-  note: The player and the enemies alternate turns.
+  support:
+  - evidence: inferred
+    note: The player and the enemies alternate turns.
 - concept: pick-one-reward
-  evidence: inferred
-  note: Card rewards after a battle.
+  support:
+  - evidence: inferred
+    note: Card rewards after a battle.
 - concept: stacking-item-effects
-  evidence: inferred
-  note: Relics.
+  support:
+  - evidence: inferred
+    note: Relics.
 - concept: unlockable-options
-  evidence: inferred
-  note: Cards, relics and characters.
+  support:
+  - evidence: inferred
+    note: Cards, relics and characters.
 influenced_by:
 - work: dominion
-  evidence: reported
-  source: wp-slay-the-spire
+  support:
+  - evidence: reported
+    source: wp-slay-the-spire
   elements:
   - concept: deck-building
-    evidence: reported
-    source: wp-slay-the-spire
+    support:
+    - evidence: reported
+      source: wp-slay-the-spire
 - work: netrunner
-  evidence: reported
-  source: wp-slay-the-spire
+  support:
+  - evidence: reported
+    source: wp-slay-the-spire
 - work: ftl
-  evidence: reported
-  source: wp-slay-the-spire
+  support:
+  - evidence: reported
+    source: wp-slay-the-spire
   elements:
   - concept: branching-route
-    evidence: reported
-    source: wp-slay-the-spire
+    support:
+    - evidence: reported
+      source: wp-slay-the-spire

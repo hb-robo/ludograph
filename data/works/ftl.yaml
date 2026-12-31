@@ -1,10 +1,13 @@
 id: ftl
 name: 'FTL: Faster Than Light'
-medium: game
+media:
+- game
 description: Command a spaceship and its crew across generated sectors.
 makers:
 - maker: subset-games
-  source: wp-ftl
+  support:
+  - evidence: reported
+    source: wp-ftl
 versions:
 - id: original
   date: '2012-09-14'
@@ -12,34 +15,44 @@ historical_genres:
 - roguelite
 uses:
 - concept: run-reset
-  evidence: reported
-  source: wp-ftl
+  support:
+  - evidence: reported
+    source: wp-ftl
 - concept: procedural-generation
-  evidence: reported
-  source: wp-ftl
+  support:
+  - evidence: reported
+    source: wp-ftl
 - concept: pausable-combat
-  evidence: reported
-  source: wp-ftl
+  support:
+  - evidence: reported
+    source: wp-ftl
 - concept: unlockable-options
-  evidence: reported
-  source: wp-ftl
+  support:
+  - evidence: reported
+    source: wp-ftl
 - concept: power-routing
-  evidence: reported
-  source: wp-ftl
+  support:
+  - evidence: reported
+    source: wp-ftl
 - concept: branching-route
-  evidence: inferred
-  note: The player picks the next beacon on the sector map.
+  support:
+  - evidence: inferred
+    note: The player picks the next beacon on the sector map.
 influenced_by:
 - work: battlestar-galactica-board-game
-  evidence: reported
-  source: wp-ftl
+  support:
+  - evidence: reported
+    source: wp-ftl
 - work: weird-worlds
-  evidence: reported
-  source: wp-ftl
+  support:
+  - evidence: reported
+    source: wp-ftl
 - work: star-wars-x-wing
-  evidence: reported
-  source: wp-ftl
+  support:
+  - evidence: reported
+    source: wp-ftl
   elements:
   - concept: power-routing
-    evidence: reported
-    source: wp-ftl
+    support:
+    - evidence: reported
+      source: wp-ftl

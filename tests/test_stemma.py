@@ -1,4 +1,5 @@
 import json
+import shutil
 import sqlite3
 from pathlib import Path
 
@@ -7,8 +8,8 @@ from pydantic import ValidationError
 
 from stemma import db, view
 from stemma.cli import years
-from stemma.graph import Graph, load, problems
-from stemma.schema import Concept, Evidence, Influence, Maker, Medium, Source, Uses, Work
+from stemma.graph import DataError, Graph, load, problems
+from stemma.schema import Concept, Credit, Evidence, Influence, Maker, Medium, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -17,14 +18,26 @@ def source(id, **fields):
     return Source(id=id, title=id, url=id, kind="review", **fields)
 
 
-def concept(id, variant_of=None, media="any"):
-    return Concept(id=id, name=id, definition=id, variant_of=variant_of, media=media)
+def concept(id, variant_of=None):
+    return Concept(id=id, name=id, definition=id, variant_of=variant_of)
+
+
+def says(evidence, said_by=None, source="s", **fields):
+    """One source behind a claim, with a quote where the grade needs one."""
+    if said_by:
+        fields.setdefault("quote", "I did.")
+    return {"evidence": evidence, "said_by": said_by,
+            "source": None if evidence == "inferred" else source, **fields}
+
+
+GUESS = [says("inferred")]
+REPORTED = [says("reported")]
 
 
 def work(id, *concepts, date="2000", medium="game", **fields):
-    uses = [Uses(concept=c, evidence="inferred") for c in concepts]
-    return Work(id=id, name=id, medium=medium, versions=[{"id": "original", "date": date}],
-                uses=uses, **fields)
+    uses = [c if isinstance(c, Uses) else Uses(concept=c, support=GUESS) for c in concepts]
+    return Work(id=id, name=id, media=[medium], uses=uses,
+                versions=[{"id": f"v{n}", "date": d} for n, d in enumerate(date.split())], **fields)
 
 
 def graph(works, concepts, makers=()):
@@ -33,14 +46,16 @@ def graph(works, concepts, makers=()):
 
 
 def influence(target, **fields):
-    return Influence(work=target, evidence="reported", source="s", **fields)
+    return Influence(work=target, **{"support": REPORTED, **fields})
 
 
 def test_influence_needs_a_source():
     with pytest.raises(ValidationError):
-        Influence(work="a", evidence="inferred")
+        influence("a", support=GUESS)
     with pytest.raises(ValidationError):
-        Influence(work="a", evidence="reported")
+        influence("a", support=[says("reported", source=None)])
+    with pytest.raises(ValidationError):
+        influence("a", support=[])
 
 
 def test_rare_concepts_outweigh_common_ones():
@@ -67,12 +82,8 @@ def test_influence_cannot_come_from_the_future():
 
 
 def test_a_later_version_can_have_later_influences():
-    old = Work(
-        id="old", name="old", medium="game",
-        versions=[{"id": "original", "date": "1990"}, {"id": "remake", "date": "2000"}],
-        uses=[Uses(concept="x", evidence="inferred", since="remake")],
-        influenced_by=[influence("new", since="remake")],
-    )
+    old = work("old", Uses(concept="x", support=GUESS, since="v1"), date="1990 2000",
+               influenced_by=[influence("new", since="v1")])
     assert problems(graph([old, work("new", "x", date="1995")], [concept("x")])) == []
 
 
@@ -98,23 +109,29 @@ def test_seed_data_builds(tmp_path):
 
 
 def test_lineage_is_transitive():
-    parents = {row[1] for row in db.lineage(load(DATA), "dead-cells")}
-    assert {"The Binding of Isaac", "Spelunky", "NetHack", "Hack"} <= parents
+    parents = {row[1] for row in lineage(load(DATA), "dead-cells")}
+    assert {"binding-of-isaac", "spelunky", "nethack", "hack"} <= parents
 
 
-def test_other_media_do_not_change_how_games_compare():
-    games = [work("a", "fork", "jump"), work("b", "fork"), work("c", "jump"), work("d", "run")]
-    films = [work(f"film-{n}", "choice", medium="film") for n in range(5)]
-    mechanics = [concept("jump", media=["game"]), concept("run", media=["game"])]
+def test_other_media_leave_the_order_of_games_alone():
+    games = [work("a", "fork", "jump", "run"), work("b", "fork", "jump"), work("c", "fork"),
+             work("d", "swim")]
+    films = [work(f"film-{n}", "cut", medium="film") for n in range(50)]
+    concepts = [concept(c) for c in ("fork", "jump", "run", "swim", "cut")]
 
-    def scores(works, concepts):
-        return [n[:2] for n in graph(works, concepts).neighbors("a", "game")]
+    def order(works):
+        return [n[0] for n in graph(works, concepts).neighbors("a", "game")]
 
-    # The second graph also puts a shared parent above one of the game concepts.
-    before = scores(games, [concept("fork", media=["game"]), *mechanics])
-    after = scores(games + films,
-                   [concept("choice"), concept("fork", "choice", media=["game"]), *mechanics])
-    assert after == before
+    assert order(games) == order(games + films) == ["b", "c", "d"]
+
+
+def test_a_work_can_have_several_media():
+    opera = work("opera", "x")
+    opera.media = [Medium.THEATRE, Medium.MUSIC]
+    g = graph([work("a", "x"), opera, work("c", "y")], [concept("x"), concept("y")])
+    assert [n[0] for n in g.neighbors("a", "music")] == ["opera"]
+    opera.media = [Medium.MUSIC, Medium.MUSIC]
+    assert "medium twice" in problems(g)[0]
 
 
 def test_the_most_specific_shared_concept_is_named():
@@ -128,21 +145,6 @@ def test_works_in_different_media_can_be_neighbors():
               [concept("x"), concept("y")])
     assert [n[0] for n in g.neighbors("a")] == ["b", "c"]
     assert [n[0] for n in g.neighbors("a", "film")] == ["b"]
-
-
-def test_concepts_stay_inside_their_media():
-    g = graph([work("a", "jump", medium="painting")], [concept("jump", media=["game"])])
-    assert "does not apply to painting" in problems(g)[0]
-
-
-def test_variants_cannot_reach_past_their_parent():
-    g = graph([], [concept("wide", "narrow"), concept("narrow", media=["game"])])
-    assert "applies to media" in problems(g)[0]
-
-
-def test_concepts_seen_in_one_medium_are_listed():
-    g = graph([work("a", "x", "y"), work("b", "y", medium="film")], [concept("x"), concept("y")])
-    assert g.single_medium_concepts() == [("x", "game")]
 
 
 @pytest.mark.parametrize("earlier, later", [
@@ -164,7 +166,7 @@ def test_overlapping_date_ranges_are_not_guessed():
     assert problems(graph([a, work("b", "x", date="1510/1520")], [concept("x")])) == []
 
 
-@pytest.mark.parametrize("date", ["1512/1508", "1990-13", "800 BCE"])
+@pytest.mark.parametrize("date", ["1512/1508", "1990-13", "800 BCE", "1990-02-30", "2023-02-29", "-0000"])
 def test_bad_dates_are_rejected(date):
     with pytest.raises(ValidationError):
         work("a", "x", date=date)
@@ -175,15 +177,25 @@ def test_dates_are_shown_as_years():
         "1986", "1953-1954", "800 BCE"]
 
 
+def test_leap_days_are_real_in_any_era():
+    for date in ("2024-02-29", "0000-02-29", "-0004-02-29"):
+        work("a", "x", date=date)
+
+
 def test_seed_covers_every_medium():
-    assert {w.medium for w in load(DATA).works.values() if not w.stub} == set(Medium)
+    assert {m for w in load(DATA).works.values() if not w.stub for m in w.media} == set(Medium)
 
 
-def credit(maker, concepts):
-    return {"maker": maker, "concepts": concepts, "source": "s"}
+def credit(maker, concepts=None, support=REPORTED, **fields):
+    return {"maker": maker, "concepts": concepts, "support": support, **fields}
 
 
-GUESS = [{"concept": "x", "evidence": "inferred"}]
+def took(concept="x", support=REPORTED, **fields):
+    return {"concept": concept, "support": support, **fields}
+
+
+def lineage(g, work_id, weakest=Evidence.REPORTED):
+    return [(w.id, i.target) for w, i in g.lineage(work_id, weakest)]
 
 
 def test_a_sourced_link_stands_without_elements():
@@ -193,17 +205,16 @@ def test_a_sourced_link_stands_without_elements():
 
 def test_an_inferred_element_must_be_in_both_works():
     def found(a_uses, b_uses):
-        a = work("a", a_uses, date="2001", influenced_by=[influence("b", elements=GUESS)])
+        a = work("a", a_uses, date="2001", influenced_by=[influence("b", elements=[took(support=GUESS)])])
         return problems(graph([a, work("b", b_uses)], [concept("x"), concept("y")]))
 
     assert found("x", "x") == []
     assert "own 'uses'" in found("y", "x")[0]
-    assert "credit it there too" in found("x", "y")[0]
+    assert "there too" in found("x", "y")[0]
 
 
 def test_a_sourced_element_does_not_wait_for_the_origin_to_be_tagged():
-    cited = [{"concept": "x", "evidence": "reported", "source": "s"}]
-    a = work("a", "x", date="2001", influenced_by=[influence("b", elements=cited)])
+    a = work("a", "x", date="2001", influenced_by=[influence("b", elements=[took()])])
     assert problems(graph([a, work("b", stub=True)], [concept("x")])) == []
 
 
@@ -213,7 +224,7 @@ def test_one_link_per_origin():
 
 
 def test_influence_has_exactly_one_target():
-    link = {"evidence": "reported", "source": "s"}
+    link = {"support": REPORTED}
     for target in ({}, {"work": "a", "maker": "m"}, {"maker": "m", "kind": "adaptation"}):
         with pytest.raises(ValidationError):
             Influence(**link, **target)
@@ -221,23 +232,33 @@ def test_influence_has_exactly_one_target():
 
 def test_an_element_from_a_maker_must_be_in_an_earlier_work_of_theirs():
     def found(date):
-        link = Influence(maker="m", evidence="reported", source="s", elements=GUESS)
+        link = Influence(maker="m", support=REPORTED, elements=[took(support=GUESS)])
         b = work("b", "x", date=date, makers=[credit("m", ["x"])])
         return problems(graph([work("a", "x", date="2000", influenced_by=[link]), b],
                               [concept("x")], ["m"]))
 
     assert found("1990") == []
-    assert "credit it there too" in found("2010")[0]
+    assert "there too" in found("2010")[0]
 
 
 def test_a_maker_ends_the_lineage():
-    rows = db.lineage(load(DATA), "monument-valley")
-    assert [(r[1], r[2]) for r in rows] == [("M. C. Escher", None)]
+    assert lineage(load(DATA), "monument-valley") == [("monument-valley", "m-c-escher")]
 
 
-def test_credit_for_concepts_needs_a_source():
-    with pytest.raises(ValidationError):
-        work("a", "x", makers=[{"maker": "m", "concepts": ["x"]}])
+def test_credits_need_support_that_fits():
+    def refused(support, **fields):
+        with pytest.raises(ValidationError):
+            Credit(**credit("m", support=support, **fields))
+
+    refused([])
+    refused(GUESS)
+    refused([says("code")])
+    refused([says("credits")], concepts=["x"])  # a list of names does not show who thought of it
+    refused([says("maker", "other")])  # speaking about somebody else
+    refused([says("team", "m")])  # speaking about themselves
+    assert Credit(**credit("m", support=[says("credits")])).evidence == "credits"
+    both = credit("m", ["x"], [says("credits"), says("reported")])
+    assert Credit(**both).evidence == "reported"
 
 
 def test_credit_must_match_what_the_work_uses():
@@ -246,22 +267,21 @@ def test_credit_must_match_what_the_work_uses():
 
 
 def test_influence_only_reaches_the_maker_of_what_was_taken():
-    took_face = [{"concept": "face", "evidence": "reported", "source": "s"}]
     old = work("old", "face", "battle", date="1997",
-               makers=[credit("artist", ["face"]), credit("designer", ["battle"]), {"maker": "crew"}])
-    new = work("new", "face", influenced_by=[influence("old", elements=took_face)])
+               makers=[credit("artist", ["face"]), credit("designer", ["battle"]), credit("crew")])
+    new = work("new", "face", influenced_by=[influence("old", elements=[took("face")])])
     vague = work("vague", "face", influenced_by=[influence("old")])
     g = graph([old, new, vague], [concept("face"), concept("battle")],
               ["artist", "designer", "crew"])
     assert problems(g) == []
-    assert [(w.id, c) for w, _, c in g.reach("artist")] == [("new", {"face"})]
+    assert [(r.work.id, r.took) for r in g.reach("artist")] == [("new", {"face": "reported"})]
     assert g.reach("designer") == g.reach("crew") == []
 
 
 def test_a_sole_author_gets_links_that_do_not_say_what_was_taken():
     old = work("old", "x", date="1922", makers=[credit("author", "all")])
     g = graph([old, work("new", "x", influenced_by=[influence("old")])], [concept("x")], ["author"])
-    assert [w.id for w, _, _ in g.reach("author")] == ["new"]
+    assert [r.work.id for r in g.reach("author")] == ["new"]
 
 
 def test_credit_covers_variants():
@@ -270,25 +290,56 @@ def test_credit_covers_variants():
     assert g.made("artist", "old") == {"weapon", "sword"}
 
 
-def test_first_hand_evidence_names_the_speaker():
+def test_first_hand_evidence_is_named_and_quoted():
+    for fields in ({}, {"said_by": "m"}, {"quote": "I did."}):
+        with pytest.raises(ValidationError):
+            Uses(concept="x", support=[{"evidence": "maker", "source": "s", **fields}])
     with pytest.raises(ValidationError):
-        Uses(concept="x", evidence="maker", source="s")
-    with pytest.raises(ValidationError):
-        Uses(concept="x", evidence="reported", source="s", said_by="m")
+        Uses(concept="x", support=[says("reported", "m")])
 
 
 def said(who, evidence, *credits):
-    claim = Uses(concept="x", evidence=evidence, source="s", said_by=who)
-    a = Work(id="a", name="a", medium="game", versions=[{"id": "original", "date": "2000"}],
-             makers=credits, uses=[claim])
-    return problems(graph([a], [concept("x")], ["artist", "director"]))
+    a = work("a", Uses(concept="x", support=[says(evidence, who)]), makers=credits)
+    return problems(graph([a], [concept("x")], ["artist", "director", "studio"]))
 
 
 def test_a_teammate_cannot_speak_as_the_maker_of_someone_elses_part():
-    credits = [credit("artist", ["x"]), {"maker": "director"}]
+    credits = [credit("artist", ["x"]), credit("director", led=True)]
     assert said("artist", "maker", *credits) == []
     assert "'team'" in said("director", "maker", *credits)[0]
     assert said("director", "team", *credits) == []
+
+
+def test_a_lead_speaks_for_parts_nobody_is_credited_with():
+    assert said("director", "maker", credit("director", led=True)) == []
+    assert "'team'" in said("director", "maker", credit("director"))[0]
+
+
+def test_a_studio_credit_does_not_say_who_it_was():
+    assert "'team'" in said("artist", "maker", credit("studio", ["x"]), credit("artist"))[0]
+    assert said("studio", "maker", credit("studio", ["x"]), credit("artist")) == []
+
+
+def test_only_a_lead_or_sole_author_speaks_for_the_whole_work():
+    def found(maker, **fields):
+        link = influence("b", support=[says("maker", "m")], **fields)
+        a = work("a", "x", date="2001", makers=[maker], influenced_by=[link])
+        return problems(graph([a, work("b", "x")], [concept("x")], ["m"]))
+
+    assert "a lead" in found(credit("m"))[0]
+    assert "a lead" in found(credit("m", ["x"]))[0]
+    assert found(credit("m", led=True)) == found(credit("m", "all")) == []
+    assert found(credit("m", ["x"]), elements=[took()]) == []  # it is about their part
+
+
+def test_a_flat_team_can_share_the_lead():
+    link = influence("b", support=[says("maker", "n")])
+    team = work("a", "x", date="2001", makers=[credit("m", led=True), credit("n", led=True)],
+                influenced_by=[link])
+    g = graph([team, work("b", "x")], [concept("x")], ["m", "n"])
+    assert problems(g) == []
+    led = [x["led"] for x in view.plain_graph(g)["lines"] if x["type"] == "made"]
+    assert led == ["shared the lead"] * 2
 
 
 def test_someone_outside_the_work_is_only_reporting():
@@ -296,21 +347,154 @@ def test_someone_outside_the_work_is_only_reporting():
 
 
 def test_lineage_can_stop_at_a_grade():
-    first_hand = Influence(work="b", evidence="maker", said_by="m", source="s")
-    works = [work("a", "x", date="2002", makers=[{"maker": "m"}], influenced_by=[first_hand]),
+    works = [work("a", "x", date="2002", makers=[credit("m", led=True)],
+                  influenced_by=[influence("b", support=[says("maker", "m")])]),
              work("b", "x", date="2001", influenced_by=[influence("c")]),
              work("c", "x", date="2000")]
     g = graph(works, [concept("x")], ["m"])
-    g.sources = {"s": source("s")}
     assert problems(g) == []
-    assert [r[1] for r in db.lineage(g, "a")] == ["b", "c"]
-    assert [r[1] for r in db.lineage(g, "a", "maker")] == ["b"]
+    assert lineage(g, "a") == [("a", "b"), ("b", "c")]
+    assert lineage(g, "a", Evidence.MAKER) == [("a", "b")]
+
+
+def test_the_best_source_sets_the_grade():
+    claim = Uses(concept="x", support=[says("inferred"), *REPORTED * 5, says("team", "m")])
+    assert claim.evidence == "team"
+    # Saying what was taken also says that something was.
+    assert influence("a", elements=[took(support=[says("maker", "m")])]).evidence == "maker"
+
+
+def test_a_dispute_is_kept_and_does_not_decide():
+    against = says("team", "m", disputes=True)
+    claim = Uses(concept="x", support=[*REPORTED, against])
+    assert claim.disputed and claim.evidence == "reported"
+    with pytest.raises(ValidationError):
+        Uses(concept="x", support=[against])
+
+    old = work("old", "x", makers=[credit("n", ["x"], [*REPORTED, against]), credit("m")])
+    new = work("new", "x", date="2001", influenced_by=[influence("old", elements=[took()])])
+    g = graph([old, new], [concept("x")], ["m", "n"])
+    assert problems(g) == []
+    assert [r.disputed for r in g.reach("n")] == [True]
+
+
+def test_a_traced_influence_is_as_weak_as_its_weakest_step():
+    old = work("old", "x", makers=[credit("artist", ["x"])])
+    taken = took(support=[says("maker", "m")])
+    new = work("new", "x", date="2001", makers=[credit("m", led=True)],
+               influenced_by=[influence("old", elements=[taken])])
+    g = graph([old, new], [concept("x")], ["artist", "m"])
+    assert problems(g) == []
+    reach, = g.reach("artist")
+    assert (reach.evidence, reach.took) == ("reported", {"x": "reported"})
+
+
+def test_a_broad_idea_is_theirs_only_if_every_kind_is():
+    def reached(*kinds):
+        old = work("old", *kinds, makers=[credit("artist", ["sword"])])
+        new = work("new", "weapon", date="2001",
+                   influenced_by=[influence("old", elements=[took("weapon")])])
+        g = graph([old, new], [concept("weapon"), concept("sword", "weapon"),
+                               concept("hammer", "weapon")], ["artist"])
+        assert problems(g) == []
+        return [r.work.id for r in g.reach("artist")]
+
+    assert reached("sword") == ["new"]
+    assert reached("sword", "hammer") == []  # nobody can say which was meant
+
+
+def test_an_idea_can_change_on_the_way():
+    def found(origin, here):
+        a = work("a", here, date="2001", influenced_by=[
+            influence("b", elements=[took("sword", GUESS, became="hammer")])])
+        return problems(graph([a, work("b", origin)], [concept("sword"), concept("hammer")]))
+
+    assert found("sword", "hammer") == []
+    assert "own 'uses'" in found("sword", "sword")[0]
+    assert "'sword' there too" in found("hammer", "hammer")[0]
+    with pytest.raises(ValidationError):
+        influence("b", elements=[took("sword", became="sword")])
+
+
+def test_a_stub_can_have_influences_but_not_concepts():
+    linked = work("a", date="2001", stub=True, influenced_by=[influence("b")])
+    g = graph([linked, work("b", "x")], [concept("x")])
+    assert problems(g) == []
+    assert lineage(g, "a") == [("a", "b")]
+    assert "remove 'stub'" in problems(graph([work("a", "x", stub=True)], [concept("x")]))[0]
+
+
+def test_lineage_does_not_run_forward_in_time():
+    b = work("b", "x", date="1990 2010", influenced_by=[influence("c", since="v1")])
+    c = work("c", "x", date="2005")
+    works = [work("early", "x", date="2000", influenced_by=[influence("b")]),
+             work("late", "x", date="2015", influenced_by=[influence("b"), influence("early")]), b, c]
+    g = graph(works, [concept("x")])
+    assert problems(g) == []
+    assert lineage(g, "early") == [("early", "b")]
+    assert lineage(g, "b") == [("b", "c")]
+    # Reached by two paths, b shows what the later one could have seen.
+    assert ("b", "c") in lineage(g, "late")
+    b.influenced_by[0].since = None  # nobody says which version, but c is still too late
+    assert problems(g) == [] and lineage(g, "early") == [("early", "b")]
+
+
+def test_a_version_only_passes_on_what_it_had():
+    guess = [took(support=GUESS)]
+    added = Uses(concept="x", support=GUESS, since="v1")
+
+    def found(a, b):
+        return problems(graph([a, b], [concept("x"), concept("y")], ["m"]))
+
+    a = work("a", "x", date="2000", influenced_by=[influence("b", elements=guess)])
+    assert "by the time" in found(a, work("b", "y", added, date="1990 2010"))[0]
+    assert found(a, work("b", "y", added, date="1990 1995")) == []
+    # The concept arrived here after the version that is said to have taken it.
+    a = work("a", "y", added, date="2000 2010",
+             influenced_by=[influence("b", since="v0", elements=guess)])
+    assert "only came in after" in found(a, work("b", "x", date="1990"))[0]
+    # The same holds when the origin is a person.
+    link = Influence(maker="m", support=REPORTED, since="v0", elements=guess)
+    a = work("a", "x", date="2000 2010", influenced_by=[link])
+    assert "by the time" in found(a, work("b", "x", date="2005", makers=[credit("m", ["x"])]))[0]
+
+
+def test_one_thing_is_said_once():
+    twice = work("a", "x", date="2001", influenced_by=[influence("b", elements=[took(), took()])])
+    assert "takes 'x' from 'b' twice" in problems(graph([twice, work("b", "x")], [concept("x")]))[0]
+    shared = work("a", "x", makers=[credit("m", "all"), credit("n")])
+    assert "sole author" in problems(graph([shared], [concept("x")], ["m", "n"]))[0]
+
+
+@pytest.mark.parametrize("name, text, message", [
+    ("a.yaml", "id: a\nid: b\n", "appears twice"),
+    ("wrong.yaml", (DATA / "works/hades.yaml").read_text(encoding="utf-8"), "with the id 'wrong'"),
+    ("a.yml", "id: a\n", ".yaml files only"),
+])
+def test_file_mistakes_are_caught(tmp_path, name, text, message):
+    shutil.copytree(DATA, tmp_path / "data")
+    (tmp_path / "data/works" / name).write_text(text, encoding="utf-8")
+    with pytest.raises(DataError, match=message):
+        load(tmp_path / "data")
+
+
+def test_encyclopedias_are_listed_until_the_original_is_cited():
+    def found(*support):
+        g = graph([work("a", Uses(concept="x", support=support))], [concept("x")])
+        g.sources["wp"] = Source(id="wp", title="wp", url="wp", kind="encyclopedia")
+        return g.untraced()
+
+    wiki = says("reported", source="wp")
+    assert found(wiki) == {"wp": 1}
+    assert found(wiki, says("reported")) == {}
+    assert found(says("reported", secondhand=True)) == {"s": 1}
 
 
 def test_a_critic_can_support_a_concept_but_not_an_influence():
-    assert Uses(concept="x", evidence="inferred", source="review").source == "review"
+    review = [{"evidence": "inferred", "source": "review"}]
+    assert Uses(concept="x", support=review).evidence == "inferred"
     with pytest.raises(ValidationError):
-        Influence(work="a", evidence="inferred", source="review")
+        influence("a", support=review)
 
 
 def test_an_empty_comparison_is_kept_but_changes_nothing():
@@ -319,7 +503,7 @@ def test_an_empty_comparison_is_kept_but_changes_nothing():
     g.sources["review"] = source("review", compares=[["a", "b"]])
     assert problems(g) == []
     assert g.neighbors("a") == before
-    assert db.lineage(g, "a") == []
+    assert lineage(g, "a") == []
     assert [s.id for s in g.sources_for("b")] == ["review"]
 
 
@@ -336,10 +520,8 @@ def test_a_source_about_an_influence_covers_both_works():
 
 def test_a_paywalled_source_needs_a_quote_or_a_saved_copy():
     def found(quote=None, **fields):
-        claim = Uses(concept="x", evidence="inferred", source="s", quote=quote)
-        a = Work(id="a", name="a", medium="game", uses=[claim],
-                 versions=[{"id": "original", "date": "2000"}])
-        g = graph([a], [concept("x")])
+        claim = Uses(concept="x", support=[{"evidence": "inferred", "source": "s", "quote": quote}])
+        g = graph([work("a", claim)], [concept("x")])
         g.sources["s"] = source("s", **fields)
         return g.unquoted_paywalls()
 
@@ -350,10 +532,10 @@ def test_a_paywalled_source_needs_a_quote_or_a_saved_copy():
 
 
 def test_quotes_are_short_and_sourced():
-    with pytest.raises(ValidationError):
-        Uses(concept="x", evidence="inferred", quote="It loops.")
-    with pytest.raises(ValidationError):
-        Uses(concept="x", evidence="reported", source="s", quote="x" * 301)
+    for bad in ({"evidence": "inferred", "quote": "It loops."}, says("reported", quote="x" * 301),
+                says("reported", translation="It loops.")):
+        with pytest.raises(ValidationError):
+            Uses(concept="x", support=[bad])
 
 
 def test_plain_graph_draws_each_claim_as_one_line():
@@ -379,15 +561,16 @@ def test_view_page_survives_awkward_names(tmp_path):
 
 
 def test_code_can_only_show_a_fork():
-    fork = Influence(work="a", kind="fork", evidence="code", source="s")
+    code = [says("code")]
+    fork = influence("a", kind="fork", support=code)
     with pytest.raises(ValidationError, match="for a fork"):
-        Influence(work="a", evidence="code", source="s")
+        influence("a", support=code)
     with pytest.raises(ValidationError, match="for a fork"):
-        Uses(concept="x", evidence="code", source="s")
+        Uses(concept="x", support=code)
     with pytest.raises(ValidationError, match="needs a source"):
-        Influence(work="a", kind="fork", evidence="code")
+        influence("a", kind="fork", support=[says("code", source=None)])
     with pytest.raises(ValidationError, match="needs a work"):
-        Influence(maker="m", kind="fork", evidence="reported", source="s")
+        Influence(maker="m", kind="fork", support=REPORTED)
 
     g = graph([work("a", "x", date="1990"), work("b", "x", influenced_by=[fork])], [concept("x")])
     assert "needs a source of kind 'code'" in problems(g)[0]  # "s" is a review
@@ -396,20 +579,18 @@ def test_code_can_only_show_a_fork():
 
 
 def test_nethack_is_a_fork_of_hack():
-    rows = db.lineage(load(DATA), "nethack", Evidence.CODE)
-    assert [(r[1], r[4], r[6]) for r in rows] == [("Hack", "fork", "code")]
+    assert lineage(load(DATA), "nethack", Evidence.CODE) == [("nethack", "hack")]
 
 
 def test_every_line_says_what_it_rests_on():
     plain = view.plain_graph(load(DATA))
     claims = {(x["from"], x["to"]): x.get("claims") for x in plain["lines"]}
     fork, = claims["work-nethack", "work-hack"]
-    assert fork["evidence"] == "code" and "merged these" in fork["quote"]
-    assert plain["sources"][fork["source"]]["kind"] == "code"
+    assert fork["evidence"] == "code"
+    assert [s["evidence"] for s in fork["support"]] == ["code", "code", "maker"]
+    assert "merged these" in fork["support"][2]["quote"]
+    assert plain["sources"][fork["support"][0]["source"]]["kind"] == "code"
     dance, = claims["work-suite-by-chance", "concept-chance-determined-form"]
-    assert dance["said_by"] == "Merce Cunningham"
-    credit, = claims["work-nier", "maker-yoko-taro"]
-    assert credit["evidence"] is None and credit["source"] == "wp-protagonist-of-nier"
-    g = graph([work("a", "c", makers=[{"maker": "m"}])], [concept("c")], ["m"])
-    made = next(x for x in view.plain_graph(g)["lines"] if x["type"] == "made")
-    assert made["claims"] == []  # a credit with no source
+    assert dance["support"][0]["said_by"] == "Merce Cunningham"
+    led, = [x for x in plain["lines"] if (x["from"], x["to"]) == ("work-nier", "maker-yoko-taro")]
+    assert led["led"] == "led the work" and led["claims"][0]["evidence"] == "reported"

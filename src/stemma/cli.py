@@ -3,8 +3,37 @@ import sys
 from pathlib import Path
 
 from . import db, view
-from .graph import DataError, load
-from .schema import Evidence, Medium, years
+from .graph import DataError, Graph, load
+from .schema import Claim, Element, Evidence, Influence, Medium, Work, years
+
+
+def media(work: Work) -> str:
+    return ", ".join(work.media)
+
+
+def graded(claim: Claim) -> str:
+    return f"{claim.evidence}{', disputed' if claim.disputed else ''}"
+
+
+def best_url(graph: Graph, claim: Claim) -> str:
+    """Where to read the best source for a claim."""
+    best = min((s for s in claim.support if not s.disputes), key=lambda s: s.evidence.rank)
+    return graph.sources[best.source].url
+
+
+def taken(graph: Graph, link: Influence, element: Element) -> str:
+    """One thing an influence passed on, whose it was, and its grade if that differs."""
+    text = graph.concepts[element.concept].name.lower()
+    if element.became:
+        text += f", which became {graph.concepts[element.became].name.lower()}"
+    if element.evidence is not link.evidence or element.disputed:
+        text += f" ({graded(element)})"
+    if link.work:
+        crew = dict.fromkeys(c.maker for c in graph.works[link.work].makers)
+        if by := [graph.makers[m].name for m in crew
+                  if graph.credits_for(link.work, m, element.concept)]:
+            text += f" by {' and '.join(by)}"
+    return text
 
 
 def main() -> None:
@@ -24,7 +53,7 @@ def main() -> None:
             command.add_argument("--medium", type=Medium, choices=list(Medium),
                                  metavar="MEDIUM", help="only compare with this medium")
         elif name == "lineage":
-            grades = Evidence.REPORTED.at_least()  # an influence is never inferred
+            grades = [Evidence.CODE, Evidence.MAKER, Evidence.TEAM, Evidence.REPORTED]
             command.add_argument("--evidence", type=Evidence, choices=grades,
                                  default=Evidence.REPORTED, metavar="GRADE",
                                  help="weakest grade to follow: code, maker, team or reported")
@@ -45,10 +74,16 @@ def main() -> None:
                   f"{len(graph.sources)} sources")
             for group in graph.merge_candidates():
                 print(f"not yet told apart by any work: {', '.join(group)}")
-            for concept, medium in graph.single_medium_concepts():
-                print(f"meant for several media, only seen in {medium}: {concept}")
             for work, source in graph.unquoted_paywalls():
                 print(f"paywalled, so add a quote or a saved copy: {source} in {work}")
+            if untraced := graph.untraced():
+                print(f"not traced yet: {sum(untraced.values())} claims rest only on a source that "
+                      "repeats others, so open and cite the original")
+                for source, count in untraced.items():
+                    print(f"  {source}: {count}")
+            for work in graph.works.values():
+                if disputed := sum(c.disputed for c in work.claims):
+                    print(f"disputed: {disputed} in {work.id}")
             unsaved = sum(s.archived is None for s in graph.sources.values())
             if unsaved:
                 print(f"no saved copy: {unsaved} of {len(graph.sources)} sources")
@@ -61,14 +96,19 @@ def main() -> None:
         elif args.command == "neighbors":
             for work_id, score, shared in graph.neighbors(args.work, args.medium):
                 work = graph.works[work_id]
-                label = f"{work.name} ({work.medium})"
-                print(f"{score:.2f}  {label:<44} {', '.join(sorted(shared))}")
+                doubted = {c for w in (args.work, work_id) for u in graph.works[w].uses if u.disputed
+                           for c in graph.ancestors(u.concept)}
+                names = [f"{c} (disputed)" if c in doubted else c for c in sorted(shared)]
+                label = f"{work.name} ({media(work)})"
+                print(f"{score:.2f}  {label:<44} {', '.join(names)}")
         elif args.command == "lineage":
-            for row in db.lineage(graph, args.work, args.evidence):
-                child, parent, medium, date, kind, elements, evidence, url = row
-                what = f"{medium}, {years(date)}" if medium else "maker"
-                via = f" for {elements}" if elements else ""
-                print(f"{child} <- {parent} ({what}){via} [{kind}, {evidence}] {url}")
+            for work, link in graph.lineage(args.work, args.evidence):
+                origin = graph.works.get(link.work)
+                parent = origin.name if origin else graph.makers[link.maker].name
+                what = f"{media(origin)}, {years(origin.versions[0].date)}" if origin else "maker"
+                via = f" for {', '.join(taken(graph, link, e) for e in link.elements)}"
+                print(f"{work.name} <- {parent} ({what}){via if link.elements else ''} "
+                      f"[{link.kind}, {graded(link)}] {best_url(graph, link)}")
         elif args.command == "sources":
             for source in graph.sources_for(args.work):
                 details = ", ".join(filter(None, [
@@ -83,11 +123,13 @@ def main() -> None:
                     made = ", ".join(sorted(graph.made(args.maker, work.id)))
                     print(f"made {work.name}{f' as {roles}' if roles else ''}: "
                           f"{made or 'concepts not credited yet'}")
-            for work, link, concepts in graph.reach(args.maker):
+            for found in graph.reach(args.maker):
+                link = found.link
                 origin = f" via {graph.works[link.work].name}" if link.work else ""
-                via = f" for {', '.join(sorted(concepts))}" if concepts else ""
-                print(f"influenced {work.name} ({work.medium}){origin}{via} "
-                      f"[{link.kind}, {link.evidence}] {graph.sources[link.source].url}")
+                via = ", ".join(f"{c} ({grade})" for c, grade in sorted(found.took.items()))
+                print(f"influenced {found.work.name} ({media(found.work)}){origin}"
+                      f"{f' for {via}' if via else ''} [{link.kind}, {found.evidence}"
+                      f"{', disputed' if found.disputed else ''}] {best_url(graph, link)}")
     except DataError as error:
         sys.exit(str(error))
 

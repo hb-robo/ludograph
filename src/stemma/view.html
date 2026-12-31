@@ -280,30 +280,40 @@ function zoomBy(f, x = svg.clientWidth / 2, y = svg.clientHeight / 2) {
 
 // ---- Side panel
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const facts = n => n.kind === 'work' ? [n.medium, n.year].join(', ') : n.kind;
+const facts = n => n.kind === 'work' ? [...n.media, n.year].join(', ') : n.kind;
 const link = (url, text) => /^https?:/.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 const grade = c => ({
   code: 'Shown by the code itself',
+  credits: 'Shown by the work’s own credits',
   maker: `Said by ${c.said_by}, who made it`,
   team: `Said by ${c.said_by}, who worked on it`,
   reported: 'Reported from outside the work',
   inferred: c.source ? 'Read from the work by a critic' : 'Read from the work by a contributor',
-})[c.evidence] || 'Credit with a source';
-// Everything recorded about one claim: its grade, the words, and where they are from.
-const cite = (c, title = grade(c)) => {
+})[c.evidence];
+const lower = s => s[0].toLowerCase() + s.slice(1);
+// One source behind a claim or against it: its grade, the words, and where they are from.
+const cite = c => {
   const s = sources[c.source];
-  return `<div class="cite">${title ? `<b>${esc(title)}</b>` : ''}`
+  return `<div class="cite"><b>${c.disputes ? 'Disputed: ' + esc(lower(grade(c))) : esc(grade(c))}</b>`
     + (c.quote ? `<blockquote>“${esc(c.quote)}”</blockquote>` : '')
+    + (c.translation ? `<p>In English: “${esc(c.translation)}”</p>` : '')
     + (c.note ? `<p>${esc(c.note)}</p>` : '')
-    + (c.since ? `<p>Since the ${esc(c.since)} version.</p>` : '')
-    + (s ? `<p>${link(s.url, s.title)}<br>${esc([s.kind, s.author, s.published, s.paywalled && 'paywalled'].filter(Boolean).join(', '))}${s.archived ? ` · ${link(s.archived, 'saved copy')}` : ''}</p>` : '<p>No source.</p>')
+    + (s ? `<p>${link(s.url, s.title)}<br>${esc([s.kind, s.author, s.published, s.paywalled && 'paywalled', (c.secondhand || s.kind === 'encyclopedia') && 'not traced to the original yet'].filter(Boolean).join(', '))}${s.archived ? ` · ${link(s.archived, 'saved copy')}` : ''}</p>` : '<p>No source.</p>')
     + '</div>';
 };
-const proof = claims => claims.length ? `<details><summary>${esc(grade(claims[0]))}${sources[claims[0].source] ? `: ${esc(sources[claims[0].source].title)}` : ''}</summary>${claims.map((c, i) => cite(c, i === 0 ? '' : c.name ? `${c.name}: ${grade(c)[0].toLowerCase()}${grade(c).slice(1)}` : grade(c))).join('')}</details>` : '';
+const cites = c => (c.since ? `<p>Since the ${esc(c.since)} version.</p>` : '') + c.support.map(cite).join('');
+const best = c => c.support.find(s => !s.disputes && s.evidence === c.evidence) || c.support.find(s => !s.disputes);
+const proof = claims => {
+  if (!claims.length) return '';
+  const top = best(claims[0]), more = claims[0].support.length - 1;
+  const mark = claims.some(c => c.disputed) ? 'Disputed. ' : '';
+  return `<details><summary>${mark}${esc(grade(top))}${sources[top.source] ? `: ${esc(sources[top.source].title)}` : ''}${more ? `, and ${more} more` : ''}</summary>${claims.map(c => (c.name ? `<p>For ${esc(c.name.toLowerCase())}:</p>` : '') + cites(c)).join('')}</details>`;
+};
 const row = (n, detail, claims) => `<li><button data-go="${n.id}">${icon(n.kind, n.stub ? 'stub' : '')}<span>${esc(n.name)}</span>${detail ? `<small>${esc(detail)}</small>` : ''}</button>${claims ? proof(claims) : ''}</li>`;
 const list = (title, rows) => rows.length ? `<h3>${title}</h3><ul>${rows.join('')}</ul>` : '';
+const role = l => [l.led, l.detail].filter(Boolean).join(', ');
 const took = l => l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : '';
-const mediaOf = set => [...new Set(set.filter(n => n.medium).map(n => n.medium))];
+const mediaOf = set => [...new Set(set.flatMap(n => n.media || []))];
 
 function showNode(n) {
   const from = t => n.lines.filter(l => l.type === t && l.a === n);
@@ -312,26 +322,26 @@ function showNode(n) {
   const fed = l => row(l.a, [facts(l.a), took(l)].filter(Boolean).join(' · '), [...l.claims, ...l.elements]);
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${esc(n.name)}</h2><p class="meta">${esc(facts(n))}</p>`
     + (n.text ? `<p>${esc(n.text)}</p>` : '')
-    + (n.stub ? '<p class="meta">Nobody has broken this work down yet. It is here because other works point to it.</p>' : '')
+    + (n.stub ? '<p class="meta">Nobody has tagged this work’s concepts yet.</p>' : '')
     + Object.entries(says).map(([how, [out, back]]) =>
         list(out, from('influence').filter(l => l.how === how).map(drew))
         + list(back, to('influence').filter(l => l.how === how).map(fed))).join('')
-    + list('Influenced through their work', (n.reach || []).map(r => row(byId.get(r.to), `via ${r.via}${r.took.length ? ` · took ${r.took.join(', ').toLowerCase()}` : ''}`)))
+    + list('Influenced through their work', (n.reach || []).map(r => row(byId.get(r.to), `via ${r.via}${r.took.length ? ` · took ${r.took.join(', ').toLowerCase()}` : ''} · ${r.disputed ? 'disputed' : r.evidence}`)))
     + list('Concepts it uses', from('uses').map(l => row(l.b, '', l.claims)))
     + list('A kind of', from('variant').map(l => row(l.b)))
     + list('Kinds of this', to('variant').map(l => row(l.a)))
     + list('Works that use it', to('uses').map(l => row(l.a, facts(l.a), l.claims)))
-    + list('Made by', from('made').map(l => row(l.b, l.detail, l.claims)))
-    + list('Made', to('made').map(l => row(l.a, [facts(l.a), l.detail].filter(Boolean).join(' · '), l.claims)));
+    + list('Made by', from('made').map(l => row(l.b, role(l), l.claims)))
+    + list('Made', to('made').map(l => row(l.a, [facts(l.a), role(l)].filter(Boolean).join(' · '), l.claims)));
 }
 function showLine(l) {
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${esc(l.a.name)} ${says[l.how][0].toLowerCase()} ${esc(l.b.name)}</h2>`
     + (l.took.length ? `<p>It took ${esc(l.took.join(', ').toLowerCase())}.</p>`
       : l.how === 'influence' ? '<p>The source does not say what was taken, or nobody has recorded it yet.</p>' : '')
-    + (l.detail ? `<p>Role: ${esc(l.detail)}.</p>` : '')
+    + (role(l) ? `<p>Role: ${esc(role(l))}.</p>` : '')
     + (l.credited?.length ? `<p>Credited with ${esc(l.credited.join(', ').toLowerCase())}.</p>` : '')
-    + (l.type === 'variant' ? '' : `<h3>What this rests on</h3>${l.claims.map(c => cite(c)).join('') || '<p>Nobody has recorded a source for this credit.</p>'}`)
-    + l.elements.map(e => `<h3>For ${esc(e.name.toLowerCase())}</h3>${cite(e)}`).join('')
+    + (l.type === 'variant' ? '' : `<h3>What this rests on</h3>${l.claims.map(cites).join('')}`)
+    + l.elements.map(e => `<h3>For ${esc(e.name.toLowerCase())}</h3>${cites(e)}`).join('')
     + `<h3>Between</h3><ul>${row(l.a, facts(l.a))}${row(l.b, facts(l.b))}</ul>`;
 }
 function showStart() {
@@ -344,14 +354,14 @@ function showStart() {
   const hub = p => p.reduce((a, b) => b.lines.length > a.lines.length ? b : a);
   panel.innerHTML = `<h2>${plural(count('work'), 'work')}, ${plural(count('concept'), 'concept')}, ${plural(count('maker'), 'maker')}</h2>`
     + `<p>${plural(lines.length, 'line')} between them. Click anything to see what it touches, then keep walking.</p>`
-    + `<p class="meta">Arrows point from a work to what it drew from, adapted or forked, and you can click any line to see what it rests on. Dashed lines join a concept to the broader one above it. Hollow circles are works nobody has broken down yet.</p>`
+    + `<p class="meta">Arrows point from a work to what it drew from, adapted or forked, and you can click any line to see what it rests on. Dashed lines join a concept to the broader one above it. Hollow circles are works whose concepts nobody has tagged yet.</p>`
     + `<p class="meta">Stemma is an open project. ${link('https://github.com/hb-robo/stemma', 'See the data and code, or suggest a change')}.</p>`
     + list('Concepts that cross media', bridges.map(([n, m]) => row(n, m.join(', '))))
     + list(pieces.length === 1 ? 'Best connected' : `${pieces.length} separate pieces, by their best-connected node`,
         pieces.map(p => row(hub(p), `${plural(p.length, 'node')} · ${mediaOf(p).join(', ') || 'no works'}`)));
 }
 function showFound(q) {
-  const hits = nodes.filter(n => `${n.name} ${n.medium || ''} ${n.kind}`.toLowerCase().includes(q));
+  const hits = nodes.filter(n => `${n.name} ${(n.media || []).join(' ')} ${n.kind}`.toLowerCase().includes(q));
   found = new Set(hits);
   panel.innerHTML = `<h2>${hits.length ? `${hits.length} found` : 'No matches'}</h2>`
     + (hits.length ? `<ul>${hits.map(n => row(n, facts(n))).join('')}</ul>` : '<p>Try part of a name, or a medium such as “music”.</p>');

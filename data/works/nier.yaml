@@ -1,30 +1,23 @@
 id: nier
 name: Nier
-medium: game
+media:
+- game
 description: A man searches a ruined world for a way to cure a girl in his family.
 makers:
 - maker: yoko-taro
   role: director
-  source: wp-protagonist-of-nier
+  led: true
+  support:
+  - evidence: reported
+    source: wp-protagonist-of-nier
 versions:
 - id: original
   date: '2010-04-22'
-- id: ver-1-22
-  date: '2021-04-22'
 historical_genres:
 - action role-playing
 uses:
 - concept: young-lead
-  evidence: reported
-  source: wp-protagonist-of-nier
-  note: The brother, at first only in the Japanese PlayStation 3 version.
-influenced_by:
-- work: final-fantasy-vii
-  since: ver-1-22
-  evidence: reported
-  source: wp-protagonist-of-nier
-  elements:
-  - concept: young-lead
-    evidence: reported
+  support:
+  - evidence: reported
     source: wp-protagonist-of-nier
-    note: Yoko Taro cited Cloud when choosing the brother for the worldwide release.
+    note: The brother, at first only in the Japanese PlayStation 3 version.

@@ -1,10 +1,14 @@
 id: nethack
 name: NetHack
-medium: game
+media:
+- game
 description: A fork of Hack with many more items, creatures and interactions between them.
 makers:
 - maker: nethack-devteam
-  source: wp-nethack
+  led: true
+  support:
+  - evidence: reported
+    source: wp-nethack
 versions:
 - id: original
   date: '1987-07-28'
@@ -12,31 +16,43 @@ historical_genres:
 - roguelike
 uses:
 - concept: run-reset
-  evidence: reported
-  source: wp-nethack
+  support:
+  - evidence: reported
+    source: wp-nethack
 - concept: procedural-generation
-  evidence: reported
-  source: wp-nethack
+  support:
+  - evidence: reported
+    source: wp-nethack
 - concept: turn-based-play
-  evidence: reported
-  source: wp-nethack
+  support:
+  - evidence: reported
+    source: wp-nethack
 - concept: grid-movement
-  evidence: reported
-  source: wp-nethack
+  support:
+  - evidence: reported
+    source: wp-nethack
 - concept: unidentified-items
-  evidence: reported
-  source: wp-nethack
+  support:
+  - evidence: reported
+    source: wp-nethack
 - concept: bones-levels
-  evidence: reported
-  source: wp-nethack
+  support:
+  - evidence: reported
+    source: wp-nethack
 influenced_by:
 - work: hack
   kind: fork
-  evidence: code
-  source: nethack-343-code
-  quote: Mike Stephenson merged these various versions back together, incorporating many
-    of the added features, and produced NetHack version 1.4.
-  note: The quote is from the history file, and "these various versions" are ports of Hack.
-    In a line-by-line comparison, 846 of the 4,718 code lines of 20 or more characters in Hack 1.0.3
-    (source hack-103-code) are still in NetHack 3.4.3. For a separate Rogue, it was
-    10 of 2,612.
+  support:
+  - evidence: code
+    source: nethack-343-code
+    note: In a line-by-line comparison, 846 of the 4,718 code lines of 20 or more characters
+      in Hack 1.0.3 are still in NetHack 3.4.3. For a separate Rogue, it was 10 of 2,612.
+  - evidence: code
+    source: hack-103-code
+    note: The other side of the same comparison.
+  - evidence: maker
+    said_by: nethack-devteam
+    source: nethack-343-code
+    quote: Mike Stephenson merged these various versions back together, incorporating many
+      of the added features, and produced NetHack version 1.4.
+    note: From the history file. "These various versions" are ports of Hack.

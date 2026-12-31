@@ -1,18 +1,24 @@
 id: the-affair
 name: The Affair
-medium: television
+media:
+- television
 description: An affair remembered differently by the people in it.
 makers:
 - maker: sarah-treem
   role: creator
-  source: wp-the-affair
+  support:
+  - evidence: reported
+    source: wp-the-affair
 - maker: hagai-levi
   role: creator
-  source: wp-the-affair
+  support:
+  - evidence: reported
+    source: wp-the-affair
 versions:
 - id: original
   date: '2014-10-12'
 uses:
 - concept: conflicting-accounts
-  evidence: reported
-  source: wp-the-affair
+  support:
+  - evidence: reported
+    source: wp-the-affair

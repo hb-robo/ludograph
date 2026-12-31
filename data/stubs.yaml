@@ -1,135 +1,156 @@
 - id: star-trek-1971
   name: Star Trek (1971 text game)
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '1971'
   stub: true
 - id: dungeons-and-dragons
   name: Dungeons & Dragons
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '1974'
   stub: true
 - id: colossal-cave-adventure
   name: Colossal Cave Adventure
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '1976'
   stub: true
 - id: spelunker
   name: Spelunker
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '1983'
   stub: true
 - id: hack
   name: Hack
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '1984'
   stub: true
 - id: super-mario
   name: Super Mario (series)
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '1985'
   stub: true
 - id: legend-of-zelda
   name: The Legend of Zelda
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '1986'
   stub: true
 - id: rick-dangerous
   name: Rick Dangerous
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '1989'
   stub: true
 - id: star-wars-x-wing
   name: 'Star Wars: X-Wing'
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '1993'
   stub: true
 - id: netrunner
   name: Netrunner
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '1996'
   stub: true
 - id: la-mulana
   name: La-Mulana
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '2005'
   stub: true
 - id: weird-worlds
   name: 'Weird Worlds: Return to Infinite Space'
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '2005'
   stub: true
 - id: team-fortress-2
   name: Team Fortress 2
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '2007'
   stub: true
 - id: battlestar-galactica-board-game
   name: 'Battlestar Galactica: The Board Game'
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '2008'
   stub: true
 - id: dominion
   name: Dominion
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '2008'
   stub: true
 - id: demons-souls
   name: Demon's Souls
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '2009'
   stub: true
 - id: desktop-dungeons
   name: Desktop Dungeons
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '2010'
   stub: true
 - id: dark-souls
   name: Dark Souls
-  medium: game
+  media:
+  - game
   versions:
   - id: original
     date: '2011'
   stub: true
 - id: opening-of-the-fifth-seal
   name: Opening of the Fifth Seal
-  medium: painting
+  media:
+  - painting
   makers:
   - maker: el-greco
-    source: wp-demoiselles
+    support:
+    - evidence: reported
+      source: wp-demoiselles
   versions:
   - id: original
     date: 1608/1614
