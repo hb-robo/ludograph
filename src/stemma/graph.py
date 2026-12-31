@@ -7,8 +7,8 @@ from pathlib import Path
 
 import yaml
 
-from .schema import (Claim, Concept, Credit, Element, Evidence, Influence, Maker, Medium, Source,
-                     SourceKind, Uses, Work, date_bounds)
+from .schema import (Claim, Concept, Credit, Element, Evidence, Influence, InfluenceKind, Maker,
+                     Medium, PartLink, Source, SourceKind, Uses, Work, date_bounds)
 
 
 class DataError(Exception):
@@ -89,6 +89,8 @@ class Graph:
         found = []
         for work in self.works.values():
             for link in work.influenced_by:
+                if link.kind is InfluenceKind.RELEASE:
+                    continue
                 took, disputed = {}, link.disputed
                 for element in link.elements:
                     credits = []
@@ -122,7 +124,8 @@ class Graph:
         """
         def visible(work: Work, by: float) -> list[Influence]:
             return [i for i in work.influenced_by
-                    if i.evidence.rank <= weakest.rank and earliest(work, i.since) <= by
+                    if i.kind is not InfluenceKind.RELEASE
+                    and i.evidence.rank <= weakest.rank and earliest(work, i.since) <= by
                     and (i.work is None or earliest(self.works[i.work]) <= by)]
 
         cutoff = {work_id: math.inf}
@@ -170,7 +173,7 @@ class Graph:
         cited = {s.source for c in self.works[work_id].claims for s in c.support}
         # A source about someone's influences is about both works.
         cited |= {s.source for w in self.works.values() for i in w.influenced_by
-                  if i.work == work_id for c in [i, *i.elements] for s in c.support}
+                  if i.work == work_id for c in [i, *i.elements, *i.parts] for s in c.support}
         found = [s for s in self.sources.values()
                  if s.id in cited or work_id in s.about or any(work_id in c for c in s.compares)]
         return sorted(found, key=lambda s: (s.published is None,
@@ -290,6 +293,8 @@ def problems(graph: Graph) -> list[str]:
         for earlier, later in zip(work.versions, work.versions[1:]):
             if _is_after(earlier.date, later.date):
                 found.append(f"{where}: versions must be oldest first")
+        found += [f"{where}: duplicate part id '{p}'"
+                  for p, n in Counter(p.id for p in work.parts).items() if n > 1]
         if len(set(work.media)) < len(work.media):
             found.append(f"{where}: lists a medium twice")
         if work.stub and work.uses:
@@ -338,7 +343,15 @@ def problems(graph: Graph) -> list[str]:
                 continue
             if target.id == work.id:
                 found.append(f"{where}: cannot influence itself")
-            if earliest(target) > latest(work, claim.since):
+            for owner, ids in ((target, [p.part for p in claim.parts]),
+                               (work, [p.became for p in claim.parts if p.became])):
+                known = {p.id for p in owner.parts}
+                found += [f"{where}: '{owner.id}' has no part '{p}'" for p in ids if p not in known]
+            pairs = Counter((p.part, p.became) for p in claim.parts)
+            found += [f"{where}: takes part '{p}' from '{target.id}' twice"
+                      for (p, _), n in pairs.items() if n > 1]
+            # A soundtrack can come out before its film, so a release has no order.
+            if claim.kind is not InfluenceKind.RELEASE and earliest(target) > latest(work, claim.since):
                 found.append(f"{where}: '{target.id}' is later, so it cannot be an influence")
 
     # Following variant_of is only safe once every concept is known to exist.
@@ -366,6 +379,8 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
             return is_maker(who, claim.concept), f"who '{claim.concept}' is credited to"
         if isinstance(claim, Element):
             return is_maker(who, claim.here), f"who '{claim.here}' is credited to"
+        if isinstance(claim, PartLink):
+            return who in leads, "its sole author or a lead"
         return (who in leads or any(is_maker(who, e.here) for e in claim.elements),
                 "its sole author or a lead")
 

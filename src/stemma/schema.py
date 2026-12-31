@@ -193,6 +193,9 @@ class InfluenceKind(StrEnum):
     ADAPTATION = "adaptation"  # retells or remakes it: film of a novel, cover, remake
     QUOTATION = "quotation"  # contains a recognisable piece of it: sample, collage
     FORK = "fork"  # built from a copy of its code or files, then changed
+    # Publishes material made for it: a soundtrack album, art book or script. The
+    # same material came out again, so this is a link but never an influence.
+    RELEASE = "release"
 
 
 class Element(ConceptClaim):
@@ -215,6 +218,32 @@ class Element(ConceptClaim):
         return self
 
 
+class Change(StrEnum):
+    """What happened to a part on its way into another work. A new title is not a change."""
+
+    UNCHANGED = "unchanged"
+    EDITED = "edited"  # cut, extended, slowed down
+    REMIXED = "remixed"  # rebuilt from the same recording
+    REMADE = "remade"  # recorded, drawn or written again
+
+
+class PartLink(Claim):
+    """One part of the origin that this work reuses, such as a track.
+
+    Named like an element: `part` is what the origin has, `became` what it is here.
+    """
+
+    part: Id
+    became: Id | None = None  # left out if it is not a listed part of this work
+    change: Change | None = None  # left out if nobody says
+
+    @model_validator(mode="after")
+    def evidence_fits(self):
+        self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not a part")
+        self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not a part")
+        return self
+
+
 class Influence(Claim):
     """Work -> earlier Work or Maker, in any medium. Never inferred from shared concepts.
 
@@ -227,6 +256,7 @@ class Influence(Claim):
     kind: InfluenceKind = InfluenceKind.INFLUENCE
     since: Id | None = None  # version that drew from it; left out if nobody says
     elements: list[Element] = []
+    parts: list[PartLink] = []
 
     @property
     def target(self) -> str:
@@ -235,7 +265,7 @@ class Influence(Claim):
     @property
     def evidence(self) -> Evidence:
         """Whoever says what was taken also says that something was."""
-        grades = [super().evidence, *(e.evidence for e in self.elements)]
+        grades = [super().evidence, *(e.evidence for e in [*self.elements, *self.parts])]
         return min(grades, key=lambda e: e.rank)
 
     @model_validator(mode="after")
@@ -244,6 +274,10 @@ class Influence(Claim):
             raise ValueError("influence needs either a work or a maker")
         if self.maker is not None and self.kind is not InfluenceKind.INFLUENCE:
             raise ValueError(f"'{self.kind}' needs a work, not a maker")
+        if self.maker is not None and self.parts:
+            raise ValueError("a maker has no parts, so name the work they are from")
+        if self.kind is InfluenceKind.RELEASE and self.elements:
+            raise ValueError("a release passes on no ideas, so it has no 'elements'")
         return self
 
     @model_validator(mode="after")
@@ -260,6 +294,17 @@ class Version(Record):
 
     id: Id
     date: PartialDate
+
+
+class Part(Record):
+    """A piece of a work with a name of its own: a track, chapter or episode.
+
+    It belongs to the first work that had it. Later works reach it through a link.
+    """
+
+    id: Id  # unique within its work
+    name: str
+    medium: Medium | None = None  # if it differs from the work's, like music in a game
 
 
 class Maker(Record):
@@ -332,6 +377,7 @@ class Work(Record):
     makers: list[Credit] = []
     crew: list[Crew] = []  # everyone else, when there are too many to record one by one
     versions: list[Version] = Field(min_length=1)  # oldest first
+    parts: list[Part] = []  # in order
     # Nobody has tagged its concepts yet, so it is left out of similarity. It can
     # still have influences.
     stub: bool = False
@@ -342,7 +388,7 @@ class Work(Record):
     @property
     def claims(self) -> list[Claim]:
         """Every claim on this work, including the ones inside its influences."""
-        elements = [e for i in self.influenced_by for e in i.elements]
+        elements = [e for i in self.influenced_by for e in [*i.elements, *i.parts]]
         return [*self.makers, *self.crew, *self.uses, *self.influenced_by, *elements]
 
 

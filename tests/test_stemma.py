@@ -635,3 +635,36 @@ def test_a_crew_needs_a_source_and_rules_out_a_sole_author():
                     makers=[{"maker": "m", "concepts": "all", "support": REPORTED}])],
               [concept("c")], ["m"])
     assert "sole author" in problems(g)[0]
+
+
+def test_a_release_is_a_link_but_not_an_influence():
+    album = {"kind": "release", "support": REPORTED}
+    g = graph([work("film", "c", date="1990", makers=[
+                   {"maker": "m", "concepts": "all", "support": REPORTED}]),
+               work("ost", date="1989", stub=True, influenced_by=[influence("film", **album)])],
+              [concept("c")], ["m"])
+    assert problems(g) == []  # a soundtrack can come out first
+    assert g.lineage("ost") == [] and g.reach("m") == []
+    with pytest.raises(ValidationError, match="no ideas"):
+        influence("film", **album, elements=[{"concept": "c", "support": GUESS}])
+
+
+def test_parts_link_to_parts():
+    def ost(*pairs):
+        links = [{"part": p, "became": b, "support": REPORTED} for p, b in pairs]
+        return graph([work("one", stub=True, parts=[{"id": "x", "name": "Theme"}]),
+                      work("two", date="2001", stub=True, parts=[{"id": "y", "name": "New theme"}],
+                           influenced_by=[influence("one", kind="quotation", parts=links)])], [])
+    g = ost(("x", "y"))
+    assert problems(g) == []
+    line, = [x for x in view.plain_graph(g)["lines"] if x["type"] == "influence"]
+    assert (line["parts"][0]["part"], line["parts"][0]["became"]) == ("x", "y")
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    assert connection.execute("SELECT origin, part, work, became FROM influence_part").fetchall() \
+        == [("one", "x", "two", "y")]
+    assert "'one' has no part 'y'" in problems(ost(("y", None)))[0]
+    assert "'two' has no part 'x'" in problems(ost(("x", "x")))[0]
+    assert "twice" in problems(ost(("x", "y"), ("x", "y")))[0]
+    with pytest.raises(ValidationError, match="no parts"):
+        Influence(maker="m", support=REPORTED, parts=[{"part": "x", "support": REPORTED}])

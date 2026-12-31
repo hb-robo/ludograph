@@ -27,8 +27,8 @@ A work has one or more `media`: architecture, comics, dance, film, game, literat
 
 - **Medium is only a label.** It's there to read and to filter by, and no score depends on it. A hybrid can have several: opera is theatre and music.
 - **Use `variant_of` to connect a specific idea to the broader one.** Procedural generation in games and coin tosses in dance are both chance-determined form. A work with the specific one has the broader one too, so tag it only once.
-- **Tag an album or a series as one work** until parts are modelled.
 - **`influenced_by` has a `kind`:** `influence` (the default), `adaptation` (retells or remakes it), `quotation` (contains a piece of it, like a sample) or `fork` (built from a copy of its code or files, as NetHack was from Hack).
+- **A soundtrack, art book or script is a `release`** of the work it was made for: `kind: release`. It publishes the same material again, so it's a link but never an influence, and it has no `elements`. It can come out before the work does.
 - **Dates can be ranges or BCE:** `1508/1512`, or `'-0799/-0700'` for roughly the 8th century BCE. Year 0 is 1 BCE, as in ISO 8601.
 
 ## versions and remakes
@@ -56,6 +56,26 @@ influenced_by:
 ```
 - **An idea can change on the way.** `concept` is what the origin had, and `became` is what this work turned it into. If a game takes another's giant sword and makes it a hammer, write `concept: giant-sword` and `became: giant-hammer`.
 - **A work can have influences before anyone has tagged its concepts.** Mark it `stub: true`, which leaves it out of similarity.
+
+### parts
+A track, chapter or episode is a part of a work. A link can say exactly which parts were reused:
+```yaml
+id: half-life-2-soundtrack
+parts:
+- id: hazardous-environments
+  name: Hazardous Environments
+influenced_by:
+- work: half-life
+  kind: quotation
+  support: [...]
+  parts:
+  - part: valve-theme-extended      # what the origin has
+    became: hazardous-environments  # what it is here
+    change: unchanged               # or edited, remixed, remade
+    support: [...]
+```
+- **A new title is not a change.** If a track was only renamed, it is `unchanged`. `remade` means recorded, drawn or written again. Leave `change` out if nobody says.
+- **A part belongs to the first work that had it.** Half-Life's music was on the game's disc in 1998 and only became an album in 2014, so its tracks belong to the game. Give a part a `medium` when it differs from the work's.
 
 `lineage` marks inferred elements, and stops at a maker because their name alone doesn't say which works mattered.
 

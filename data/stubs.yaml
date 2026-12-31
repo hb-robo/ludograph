@@ -156,3 +156,23 @@
   - id: original
     date: 1608/1614
   stub: true
+- id: half-life-soundtrack
+  name: Half-Life Soundtrack
+  media:
+  - music
+  makers:
+  - maker: kelly-bailey
+    role: composer
+    support:
+    - evidence: reported
+      source: vgmdb-half-life
+  versions:
+  - id: original
+    date: '2014-09-24'
+  stub: true
+  influenced_by:
+  - work: half-life
+    kind: release
+    support:
+    - evidence: reported
+      source: steam-half-life-soundtrack

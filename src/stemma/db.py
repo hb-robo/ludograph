@@ -20,6 +20,9 @@ CREATE TABLE work    (id TEXT PRIMARY KEY, name TEXT NOT NULL,
 CREATE TABLE work_medium (
                       work TEXT NOT NULL REFERENCES work, medium TEXT NOT NULL,
                       PRIMARY KEY (work, medium));
+CREATE TABLE part    (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
+                      position INTEGER NOT NULL, name TEXT NOT NULL, medium TEXT,
+                      PRIMARY KEY (work, id));
 -- Dates can be ranges or BCE, which do not sort as text. earliest and latest do.
 CREATE TABLE version (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
                       date TEXT NOT NULL, earliest INTEGER NOT NULL,
@@ -32,7 +35,7 @@ CREATE TABLE source_compares (
                       source TEXT NOT NULL REFERENCES source, comparison INTEGER NOT NULL,
                       work TEXT NOT NULL REFERENCES work, PRIMARY KEY (source, comparison, work));
 CREATE TABLE maker   (id TEXT PRIMARY KEY, name TEXT NOT NULL);
--- Every claim is a row in one of the next five tables, and shares its id with `claim`.
+-- Every claim is a row in one of the next tables, and shares its id with `claim`.
 -- `evidence` is its best grade. The sources for and against it are in `support`.
 CREATE TABLE claim   (id INTEGER PRIMARY KEY, evidence TEXT NOT NULL REFERENCES grade,
                       disputed INTEGER NOT NULL);
@@ -62,6 +65,7 @@ CREATE TABLE uses    (claim INTEGER PRIMARY KEY REFERENCES claim,
                       concept TEXT NOT NULL REFERENCES concept, since TEXT,
                       UNIQUE (work, concept),
                       FOREIGN KEY (work, since) REFERENCES version (work, id));
+-- Kind 'release' only publishes another work's material, so leave it out of influence.
 CREATE TABLE influenced_by (
                       claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
@@ -76,6 +80,14 @@ CREATE TABLE influence_element (
                       link INTEGER NOT NULL REFERENCES influenced_by,
                       concept TEXT NOT NULL REFERENCES concept,
                       became TEXT REFERENCES concept);
+-- `part` belongs to `origin`, and `became` is what it is in `work`, if that is listed.
+CREATE TABLE influence_part (
+                      claim INTEGER PRIMARY KEY REFERENCES claim,
+                      link INTEGER NOT NULL REFERENCES influenced_by,
+                      origin TEXT NOT NULL, part TEXT NOT NULL,
+                      work TEXT NOT NULL, became TEXT, change TEXT,
+                      FOREIGN KEY (origin, part) REFERENCES part (work, id),
+                      FOREIGN KEY (work, became) REFERENCES part (work, id));
 CREATE INDEX support_claim ON support (claim);
 CREATE INDEX influence_element_link ON influence_element (link);
 CREATE INDEX uses_concept ON uses (concept);
@@ -115,6 +127,9 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
         db.executemany("INSERT INTO version VALUES (?,?,?,?,?)",
                        [(w.id, v.id, v.date, *date_bounds(v.date))
                         for w in works for v in w.versions])
+        db.executemany("INSERT INTO part VALUES (?,?,?,?,?)",
+                       [(w.id, p.id, n, p.name, p.medium)
+                        for w in works for n, p in enumerate(w.parts, 1)])
         db.executemany("INSERT INTO source_about VALUES (?,?)",
                        [(s.id, w) for s in graph.sources.values() for w in dict.fromkeys(s.about)])
         db.executemany("INSERT INTO source_compares VALUES (?,?,?)",
@@ -143,6 +158,9 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                 for e in i.elements:
                     db.execute("INSERT INTO influence_element VALUES (?,?,?,?)",
                                (_claim(db, e), link, e.concept, e.became))
+                for p in i.parts:
+                    db.execute("INSERT INTO influence_part VALUES (?,?,?,?,?,?,?)",
+                               (_claim(db, p), link, i.work, p.part, w.id, p.became, p.change))
 
 
 def build(graph: Graph, path: Path) -> None:

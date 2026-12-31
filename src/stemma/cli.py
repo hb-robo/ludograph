@@ -109,6 +109,8 @@ def main() -> None:
                 parent = origin.name if origin else graph.makers[link.maker].name
                 what = f"{media(origin)}, {years(origin.versions[0].date)}" if origin else "maker"
                 via = f" for {', '.join(taken(graph, link, e) for e in link.elements)}"
+                if link.parts:
+                    what += f", {len(link.parts)} part{'s' if len(link.parts) > 1 else ''} reused"
                 print(f"{work.name} <- {parent} ({what}){via if link.elements else ''} "
                       f"[{link.kind}, {graded(link)}] {best_url(graph, link)}")
         elif args.command == "sources":

@@ -37,6 +37,7 @@ input{flex:1 1 180px;max-width:320px;height:44px;padding:0 12px;background:var(-
 #panel ul{list-style:none;margin:0;padding:0}
 #panel li{border-top:1px solid var(--rule)}
 #panel li.more{border:0}
+#panel ol li,#panel .pairs li{border:0}
 #panel li button{display:grid;grid-template-columns:18px minmax(0,1fr);gap:0 8px;align-items:center;width:100%;min-height:44px;padding:7px 4px;text-align:start;border-radius:0}
 #panel li button:hover{background:var(--fill)}
 #panel li svg{grid-row:1}
@@ -52,6 +53,10 @@ input{flex:1 1 180px;max-width:320px;height:44px;padding:0 12px;background:var(-
 .cite p.who{color:var(--ink);font-weight:600;margin-bottom:0}
 .cite p.who+p{margin-top:0}
 .cite a{color:inherit}
+ol{margin:0;padding-left:30px}
+ol li,.pairs li{padding:5px 0}
+ol a{color:inherit}
+.pairs+.cite{margin-top:8px}
 blockquote{margin:6px 0;font-size:17px;line-height:1.4}
 small,.meta{font-size:14px;color:var(--soft)}
 #home{min-height:44px;margin:-8px 0 6px;padding:0;text-decoration:underline;text-underline-offset:3px}
@@ -107,13 +112,21 @@ for (const l of lines) {
   l.a.lines.push(l); l.b.lines.push(l);
 }
 // What an arrow says, read from the work it leaves to what it points at, and back.
-const says = {influence: ['Drew from', 'Influenced'], adaptation: ['Adapted', 'Adapted by'], quotation: ['Quotes', 'Quoted by'], fork: ['Forked', 'Forked by'], uses: ['Uses'], made: ['Was made by'], variant: ['Is a kind of']};
+const says = {influence: ['Drew from', 'Influenced'], adaptation: ['Adapted', 'Adapted by'], quotation: ['Quotes', 'Quoted by'], fork: ['Forked', 'Forked by'], release: ['Is a release of', 'Released as'], uses: ['Uses'], made: ['Was made by'], variant: ['Is a kind of']};
 // Influence is drawn last, so that its arrows are the easiest lines to hit.
 lines.sort((a, b) => (a.type === 'influence') - (b.type === 'influence'));
 for (const l of lines) {
-  l.how ??= l.type; l.took ??= []; l.claims ??= []; l.elements ??= [];
+  l.how ??= l.type; l.took ??= []; l.claims ??= []; l.elements ??= []; l.parts ??= [];
   // A credit can come from the person credited. "Who made it" would only repeat the claim.
   if (l.type === 'made') for (const c of l.claims) for (const s of c.support) s.own = s.evidence === 'maker' && s.speaker === l.b.id;
+  // A reused part goes by what it is called here, then what it was.
+  const called = (n, id) => n.parts.find(p => p.id === id)?.name;
+  for (const p of l.parts) {
+    const was = called(l.b, p.part);
+    p.name = called(l.a, p.became) ?? was;
+    p.pair = [p.name !== was && `was ${was}`, p.change].filter(Boolean).join(' · ') || 'same title';
+  }
+  l.bits = [...l.elements, ...l.parts];
   l.id = `${l.how}-${l.from}--${l.to}`;
   l.verb = l.how === 'influence' && l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : says[l.how][0].toLowerCase();
 }
@@ -322,22 +335,23 @@ const cite = (c, i, all) => {
 // share one entry, headed by the concepts. A note is about its own claim, so
 // claims with different notes stay apart.
 const gather = (claims, elements) => {
-  const same = (a, b, notes) => a.since === b.since
+  const same = (a, b, notes) => a.since === b.since && (b.pair === undefined || a.pair !== undefined)
     && JSON.stringify(a.support, notes) === JSON.stringify(b.support, notes);
   const bare = (key, value) => key === 'note' ? null : value;
   const groups = [];
   for (const c of elements) {
     const g = groups.find(g => same(g, c));
-    g ? g.names.includes(c.name) || g.names.push(c.name) : groups.push({...c, names: [c.name]});
+    g ? g.names.includes(c.name) || g.names.push(c.name) : groups.push({...c, names: [c.name], pairs: []});
+    if (c.pair) (g || groups.at(-1)).pairs.push(c);
   }
   const whole = claims.filter((c, i) => claims.findIndex(d => same(c, d)) === i
     && !groups.some(g => same(g, c, c.support.some(s => s.note) ? undefined : bare)));
   return [...whole.map(c => ({...c, names: []})), ...groups];
 };
 const cites = (claims, elements = []) => gather(claims, elements).map(g => {
-  const names = g.names.join(', ') || (elements.length ? 'The link as a whole' : '');
+  const names = g.pairs?.length ? plural(g.pairs.length, 'reused part') : g.names.join(', ') || (elements.length ? 'The link as a whole' : '');
   const title = [names, g.since && `since the ${g.since} version`, g.disputed && 'disputed'].filter(Boolean).join(', ');
-  return `<div class="cites">${title ? `<h3>${esc(title[0].toUpperCase() + title.slice(1))}</h3>` : ''}${g.support.map(cite).join('')}</div>`;
+  return `<div class="cites">${title ? `<h3>${esc(title[0].toUpperCase() + title.slice(1))}</h3>` : ''}${g.pairs?.length ? `<ul class="pairs">${g.pairs.map(p => `<li>${esc(p.name)}<br><small>${esc(p.pair)}</small></li>`).join('')}</ul>` : ''}${g.support.map(cite).join('')}</div>`;
 }).join('');
 const fold = (summary, claims, elements) => `<details><summary>${esc(summary)}</summary>${cites(claims, elements)}</details>`;
 const best = c => c.support.find(s => !s.disputes && s.evidence === c.evidence) || c.support.find(s => !s.disputes);
@@ -372,13 +386,24 @@ const crewText = n => '<p class="meta">Spelled as the source has them. The same 
   + n.crew.map(c => (c.role ? `<h3>${esc(c.role[0].toUpperCase() + c.role.slice(1))}</h3>` : '') + `${cites([c])}<p>${c.names.map(esc).join(', ')}</p>`).join('');
 const role = l => l.b.crew ? facts(l.b) : unsaid(l) ? 'the credits give no role' : [l.led, l.detail].filter(Boolean).join(', ');
 const took = l => l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : '';
+const reused = l => l.parts.length ? `${plural(l.parts.length, 'part')} reused` : '';
+// Each part of a work, with where it came from and where it went.
+const partList = n => {
+  if (!n.parts?.length) return '';
+  const word = n.parts.every(p => (p.medium || n.media[0]) === 'music') ? 'track' : 'part';
+  const trail = p => n.lines.flatMap(l => l.parts.filter(q => (l.a === n ? q.became : q.part) === p.id).map(q => {
+    const o = other(l, n), name = o.parts.find(x => x.id === (l.a === n ? q.part : q.became))?.name;
+    return `<br><small>${l.a === n ? 'from' : 'reused in'} <a href="#${esc(l.id)}">${esc(name ? `${name}, ${o.name}` : o.name)}</a></small>`;
+  })).join('');
+  return `<h3>${plural(n.parts.length, word)}</h3><ol>${n.parts.map(p => `<li>${esc(p.name)}${trail(p)}</li>`).join('')}</ol>`;
+};
 const mediaOf = set => [...new Set(set.flatMap(n => n.media || []))];
 
 function showNode(n) {
   const from = t => n.lines.filter(l => l.type === t && l.a === n);
   const to = t => n.lines.filter(l => l.type === t && l.b === n);
-  const drew = l => row(l.b, [facts(l.b), took(l)].filter(Boolean).join(' · '), l.claims, l.elements);
-  const fed = l => row(l.a, [facts(l.a), took(l)].filter(Boolean).join(' · '), l.claims, l.elements);
+  const drew = l => row(l.b, [facts(l.b), took(l), reused(l)].filter(Boolean).join(' · '), l.claims, l.bits);
+  const fed = l => row(l.a, [facts(l.a), took(l), reused(l)].filter(Boolean).join(' · '), l.claims, l.bits);
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${esc(n.name)}</h2><p class="meta">${esc(facts(n))}</p>`
     + (n.text ? `<p>${esc(n.text)}</p>` : '')
     + (n.crew ? crewText(n) : '')
@@ -392,15 +417,16 @@ function showNode(n) {
     + list('Kinds of this', to('variant').map(l => row(l.a)))
     + list('Works that use it', rows(to('uses'), l => l.a, l => facts(l.a)))
     + list('Made by', rows(from('made'), l => l.b, role))
+    + partList(n)
     + list('Made', rows(to('made'), l => l.a, l => [facts(l.a), role(l)].filter(Boolean).join(' · ')));
 }
 function showLine(l) {
   const name = n => `<a href="#${esc(n.id)}">${esc(n.name)}</a>`;
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${name(l.a)} ${says[l.how][0].toLowerCase()} ${name(l.b)}</h2>`
-    + (l.how === 'influence' && !l.took.length && !l.claims.some(c => c.support.some(s => s.quote || s.note)) ? '<p class="meta">What it took is not recorded yet.</p>' : '')
+    + (l.how === 'influence' && !l.took.length && !l.parts.length && !l.claims.some(c => c.support.some(s => s.quote || s.note)) ? '<p class="meta">What it took is not recorded yet.</p>' : '')
     + (unsaid(l) ? '<p>The credits give no role.</p>' : role(l) && !l.b.crew ? `<p>Role: ${esc(role(l))}.</p>` : '')
     + (l.credited?.length ? `<p>Credited with ${esc(l.credited.join(', ').toLowerCase())}.</p>` : '')
-    + (l.b.crew ? crewText(l.b) : cites(l.claims, l.elements));
+    + (l.b.crew ? crewText(l.b) : cites(l.claims, l.bits));
 }
 function showStart() {
   const count = k => nodes.filter(n => n.kind === k && !n.crew).length;
@@ -423,10 +449,12 @@ function showFound(q) {
   // Names in a crew are found through their work, a few at a time.
   const crews = nodes.filter(n => n.crew).map(n => [n, [...new Set(n.crew.flatMap(c => c.names))].filter(x => x.toLowerCase().includes(q))])
     .filter(([n, names]) => names.length && !hits.includes(n));
+  const tracks = nodes.map(n => [n, (n.parts || []).map(p => p.name).filter(x => x.toLowerCase().includes(q))])
+    .filter(([n, names]) => names.length && !hits.includes(n));
   const some = names => names.slice(0, 3).join(', ') + (names.length > 3 ? ` and ${names.length - 3} more` : '');
-  found = new Set([...hits, ...crews.map(([n]) => n)]);
+  found = new Set([...hits, ...[...crews, ...tracks].map(([n]) => n)]);
   panel.innerHTML = `<h2>${found.size ? `${found.size} found` : 'No matches'}</h2>`
-    + (found.size ? `<ul>${hits.map(n => row(n, facts(n))).join('')}</ul>` + list('Named in a crew', crews.map(([n, names]) => row(n, `${n.lines[0].a.name} · ${some(names)}`))) : '<p>Try part of a name, or a medium such as “music”.</p>');
+    + (found.size ? `<ul>${hits.map(n => row(n, facts(n))).join('')}</ul>` + list('Has a part called', tracks.map(([n, names]) => row(n, some(names)))) + list('Named in a crew', crews.map(([n, names]) => row(n, `${n.lines[0].a.name} · ${some(names)}`))) : '<p>Try part of a name, or a medium such as “music”.</p>');
 }
 
 // ---- Navigation. The address holds the chosen node, so Back retraces a walk.
@@ -450,7 +478,7 @@ function arrive() {
 }
 addEventListener('hashchange', arrive);
 panel.addEventListener('click', e => {
-  const b = e.target.closest('button,h2 a');
+  const b = e.target.closest('button,a[href^="#"]');
   if (!b) return;
   e.preventDefault();
   go(b.dataset.go || b.hash?.slice(1) || '');

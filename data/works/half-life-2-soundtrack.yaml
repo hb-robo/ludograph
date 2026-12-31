@@ -1,0 +1,229 @@
+id: half-life-2-soundtrack
+name: The Soundtrack of Half-Life 2
+media:
+- music
+makers:
+- maker: kelly-bailey
+  role: composer
+  support:
+  - evidence: reported
+    source: vgmdb-half-life-2
+versions:
+- id: original
+  date: '2004-11-16'
+stub: true
+parts:
+- id: hazardous-environments
+  name: Hazardous Environments
+- id: cp-violation
+  name: CP Violation
+- id: the-innsbruck-experiment
+  name: The Innsbruck Experiment
+- id: brane-scan
+  name: Brane Scan
+- id: dark-energy
+  name: Dark Energy
+- id: requiem-for-ravenholm
+  name: Requiem for Ravenholm
+- id: pulse-phase
+  name: Pulse Phase
+- id: ravenholm-reprise
+  name: Ravenholm Reprise
+- id: probably-not-a-problem
+  name: Probably Not A Problem
+- id: calabi-yau-model
+  name: Calabi-Yau Model
+- id: slow-light
+  name: Slow Light
+- id: apprehension-and-evasion
+  name: Apprehension and Evasion
+- id: hunter-down
+  name: Hunter Down
+- id: our-resurrected-teleport
+  name: Our Resurrected Teleport
+- id: miscount-detected
+  name: Miscount Detected
+- id: headhumper
+  name: Headhumper
+- id: triage-at-dawn
+  name: Triage at Dawn
+- id: combine-harvester
+  name: Combine Harvester
+- id: lab-practicum
+  name: Lab Practicum
+- id: nova-prospekt
+  name: Nova Prospekt
+- id: broken-symmetry
+  name: Broken Symmetry
+- id: lg-orbifold
+  name: LG Orbifold
+- id: kaon
+  name: Kaon
+- id: youre-not-supposed-to-be-here
+  name: You're Not Supposed to Be Here
+- id: suppression-field
+  name: Suppression Field
+- id: hard-fought
+  name: Hard Fought
+- id: particle-ghost
+  name: Particle Ghost
+- id: shadows-fore-and-aft
+  name: Shadows Fore and Aft
+- id: neutrino-trap
+  name: Neutrino Trap
+- id: zero-point-energy-field
+  name: Zero Point Energy Field
+- id: echoes-of-a-resonance-cascade
+  name: Echoes of a Resonance Cascade
+- id: black-mesa-inbound
+  name: Black Mesa Inbound
+- id: xen-relay
+  name: Xen Relay
+- id: tracking-device
+  name: Tracking Device
+- id: singularity
+  name: Singularity
+- id: dirac-shore
+  name: Dirac Shore
+- id: escape-array
+  name: Escape Array
+- id: negative-pressure
+  name: Negative Pressure
+- id: tau-9
+  name: Tau-9
+- id: something-secret-steers-us
+  name: Something Secret Steers Us
+- id: triple-entanglement
+  name: Triple Entanglement
+- id: biozeminade-fragment
+  name: Biozeminade Fragment
+- id: lambda-core
+  name: Lambda Core
+influenced_by:
+- work: half-life-2
+  kind: release
+  support:
+  - evidence: reported
+    source: vgmdb-half-life-2
+- work: half-life
+  kind: quotation
+  support:
+  - evidence: reported
+    source: vdc-half-life-music
+  parts:
+  - part: valve-theme-extended
+    became: hazardous-environments
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+    - evidence: reported
+      source: fandom-hl2-soundtrack
+  - part: cavern-ambience
+    became: zero-point-energy-field
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+    - evidence: reported
+      source: fandom-hl2-soundtrack
+  - part: vague-voices
+    became: black-mesa-inbound
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+    - evidence: reported
+      source: fandom-hl2-soundtrack
+  - part: traveling-through-limbo
+    became: singularity
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+    - evidence: reported
+      source: fandom-hl2-soundtrack
+  - part: space-ocean
+    became: echoes-of-a-resonance-cascade
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+    - evidence: reported
+      source: fandom-hl2-soundtrack
+  - part: nuclear-mission-jam
+    became: something-secret-steers-us
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+    - evidence: reported
+      source: fandom-hl2-soundtrack
+  - part: drums-riffs
+    became: tau-9
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+    - evidence: reported
+      source: fandom-hl2-soundtrack
+  - part: hurricane-strings
+    became: neutrino-trap
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+  - part: steam-in-the-pipes
+    became: negative-pressure
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+  - part: electric-guitar-ambience
+    became: escape-array
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+  - part: dimensionless-deepness
+    became: dirac-shore
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+  - part: threatening-short
+    became: xen-relay
+    change: unchanged
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+  - part: alien-shock
+    became: biozeminade-fragment
+    change: remixed
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+    - evidence: reported
+      source: fandom-hl2-soundtrack
+  - part: credits-closing-theme
+    became: tracking-device
+    change: remixed
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+    - evidence: reported
+      source: fandom-hl2-soundtrack
+  - part: diabolical-adrenaline-guitar
+    became: lambda-core
+    change: remixed
+    support:
+    - evidence: reported
+      source: vdc-half-life-music
+    - evidence: reported
+      source: fandom-hl2-soundtrack
+  - part: sirens-in-the-distance
+    became: triple-entanglement
+    change: remixed
+    support:
+    - evidence: reported
+      source: vdc-half-life-music

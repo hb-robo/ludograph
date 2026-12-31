@@ -43,7 +43,8 @@ def plain_graph(graph: Graph) -> dict:
         here = f"work-{work.id}"
         nodes.append({"id": here, "kind": "work", "name": work.name, "media": work.media,
                       "year": years(work.versions[0].date), "text": work.description,
-                      "stub": work.stub})
+                      "stub": work.stub,
+                      "parts": [p.model_dump(exclude_none=True) for p in work.parts]})
         leads = {c.maker for c in work.makers if c.led}
         lead = "shared the lead" if len(leads) > 1 else "led the work"
         # A credit can be repeated for a second role, but it is still one line.
@@ -72,7 +73,9 @@ def plain_graph(graph: Graph) -> dict:
                           "took": [took(e) for e in link.elements],
                           "claims": [claim(link, work)],
                           "elements": [{"name": took(e),
-                                        **claim(e, work)} for e in link.elements]})
+                                        **claim(e, work)} for e in link.elements],
+                          "parts": [{"part": p.part, "became": p.became, "change": p.change,
+                                     **claim(p, work)} for p in link.parts]})
     for concept in graph.concepts.values():
         here = f"concept-{concept.id}"
         nodes.append({"id": here, "kind": "concept", "name": concept.name,
