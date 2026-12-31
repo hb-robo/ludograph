@@ -112,6 +112,8 @@ const says = {influence: ['Drew from', 'Influenced'], adaptation: ['Adapted', 'A
 lines.sort((a, b) => (a.type === 'influence') - (b.type === 'influence'));
 for (const l of lines) {
   l.how ??= l.type; l.took ??= []; l.claims ??= []; l.elements ??= [];
+  // A credit can come from the person credited. "Who made it" would only repeat the claim.
+  if (l.type === 'made') for (const c of l.claims) for (const s of c.support) s.own = s.evidence === 'maker' && s.said_by === l.b.name;
   l.id = `${l.how}-${l.from}--${l.to}`;
   l.verb = l.how === 'influence' && l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : says[l.how][0].toLowerCase();
 }
@@ -296,7 +298,7 @@ const untraced = c => c.secondhand || sources[c.source]?.kind === 'encyclopedia'
 const grade = c => ({
   code: 'Shown by the code itself',
   credits: 'Shown by the work’s own credits',
-  maker: `${c.said_by}, who made it`,
+  maker: c.own ? 'In their own words' : `${c.said_by}, who made it`,
   team: `${c.said_by}, who worked on it`,
   reported: 'Reported from outside the work',
   inferred: c.source ? 'Read from the work by a critic' : 'Read from the work by a contributor',
