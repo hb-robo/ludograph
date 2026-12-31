@@ -71,6 +71,7 @@ def main() -> None:
             stubs = sum(g.stub for g in graph.works.values())
             print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "
                   f"{len(graph.makers)} makers, {len(graph.concepts)} concepts, "
+                  f"{len(graph.entities)} entities, "
                   f"{len(graph.sources)} sources")
             for group in graph.merge_candidates():
                 print(f"not yet told apart by any work: {', '.join(group)}")

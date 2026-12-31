@@ -188,6 +188,23 @@ class Uses(ConceptClaim):
     since: Id | None = None  # version that introduced it; left out if nobody says
 
 
+class Depiction(Claim):
+    """Work -> Entity: this work's own version of a character, place or thing.
+
+    What is true of it here stays here. Another work's version is a separate claim.
+    """
+
+    entity: Id
+    description: str | None = None  # what it is like in this work
+    since: Id | None = None  # version that introduced it; left out if nobody says
+
+    @model_validator(mode="after")
+    def evidence_fits(self):
+        self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not an entity")
+        self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not an entity")
+        return self
+
+
 class InfluenceKind(StrEnum):
     INFLUENCE = "influence"  # took something from it
     ADAPTATION = "adaptation"  # retells or remakes it: film of a novel, cover, remake
@@ -378,6 +395,7 @@ class Work(Record):
     crew: list[Crew] = []  # everyone else, when there are too many to record one by one
     versions: list[Version] = Field(min_length=1)  # oldest first
     parts: list[Part] = []  # in order
+    depicts: list[Depiction] = []
     # Nobody has tagged its concepts yet, so it is left out of similarity. It can
     # still have influences.
     stub: bool = False
@@ -389,7 +407,27 @@ class Work(Record):
     def claims(self) -> list[Claim]:
         """Every claim on this work, including the ones inside its influences."""
         elements = [e for i in self.influenced_by for e in [*i.elements, *i.parts]]
-        return [*self.makers, *self.crew, *self.uses, *self.influenced_by, *elements]
+        return [*self.makers, *self.crew, *self.uses, *self.depicts, *self.influenced_by, *elements]
+
+
+class EntityKind(StrEnum):
+    CHARACTER = "character"
+    GROUP = "group"
+    PLACE = "place"
+    OBJECT = "object"
+
+
+class Entity(Record):
+    """Someone or something that works depict, the same one each time.
+
+    It only holds what lets a reader recognise it. How it looks or behaves belongs to
+    each work's `depicts`. A type anyone can use, like the silent hero, is a Concept.
+    """
+
+    id: Id
+    name: str
+    kind: EntityKind
+    description: str | None = None
 
 
 class Concept(Record):

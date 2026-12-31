@@ -474,3 +474,7 @@
   title: 'Wikipedia: Half-Life'
   url: https://en.wikipedia.org/wiki/Half-Life_(video_game)
   kind: encyclopedia
+- id: wp-gordon-freeman
+  title: 'Wikipedia: Gordon Freeman'
+  url: https://en.wikipedia.org/wiki/Gordon_Freeman
+  kind: encyclopedia

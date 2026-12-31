@@ -100,3 +100,9 @@ parts:
 - id: sharp-fear-short
   name: Sharp Fear Short
   medium: music
+depicts:
+- entity: gordon-freeman
+  description: Wears the Mark IV suit, which can take a long-jump module.
+  support:
+  - evidence: reported
+    source: wp-gordon-freeman

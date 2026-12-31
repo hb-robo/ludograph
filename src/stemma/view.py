@@ -14,7 +14,7 @@ TEMPLATE = Path(__file__).with_name("view.html")
 
 
 def plain_graph(graph: Graph) -> dict:
-    """Works, concepts and makers as nodes, and each claim as one line between two.
+    """Works, concepts, entities and makers as nodes, and each claim as one line between two.
 
     Lines point the way the data does: from a work to what it uses or drew from.
     """
@@ -67,6 +67,9 @@ def plain_graph(graph: Graph) -> dict:
         lines += [{"from": here, "to": f"concept-{use.concept}", "type": "uses",
                    "claims": [claim(use, work)]}
                   for use in work.uses]
+        lines += [{"from": here, "to": f"entity-{d.entity}", "type": "depicts",
+                   "detail": d.description, "claims": [claim(d, work)]}
+                  for d in work.depicts]
         for link in work.influenced_by:
             target = f"work-{link.work}" if link.work else f"maker-{link.maker}"
             lines.append({"from": here, "to": target, "type": "influence", "how": link.kind,
@@ -83,6 +86,8 @@ def plain_graph(graph: Graph) -> dict:
         if concept.variant_of:
             lines.append({"from": here, "to": f"concept-{concept.variant_of}",
                           "type": "variant"})
+    nodes += [{"id": f"entity-{e.id}", "kind": "entity", "name": e.name, "sort": e.kind,
+               "text": e.description} for e in graph.entities.values()]
     for maker in graph.makers.values():
         # Worked out from credits, so it is listed but not drawn as a line.
         reach = [{"to": f"work-{r.work.id}", "via": graph.works[r.link.work].name,

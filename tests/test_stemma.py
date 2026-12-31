@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from stemma import db, view
 from stemma.cli import years
 from stemma.graph import DataError, Graph, load, problems
-from stemma.schema import Concept, Credit, Evidence, Influence, Maker, Medium, Source, Uses, Work
+from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -544,7 +544,8 @@ def test_plain_graph_draws_each_claim_as_one_line():
     plain = view.plain_graph(g)
     ids = [n["id"] for n in plain["nodes"]]
     assert len(ids) == len(set(ids)) == (
-        len(g.works) + len(g.concepts) + len(g.makers) + sum(bool(w.crew) for w in g.works.values()))
+        len(g.works) + len(g.concepts) + len(g.makers) + len(g.entities)
+        + sum(bool(w.crew) for w in g.works.values()))
     assert all(line["from"] in ids and line["to"] in ids for line in plain["lines"])
     drawn = [(x["from"], x["to"]) for x in plain["lines"] if x["type"] == "influence"]
     assert len(drawn) == sum(len(w.influenced_by) for w in g.works.values())
@@ -668,3 +669,22 @@ def test_parts_link_to_parts():
     assert "twice" in problems(ost(("x", "y"), ("x", "y")))[0]
     with pytest.raises(ValidationError, match="no parts"):
         Influence(maker="m", support=REPORTED, parts=[{"part": "x", "support": REPORTED}])
+
+
+def test_each_work_has_its_own_version_of_an_entity():
+    def shows(text):
+        return {"entity": "hero", "description": text, "support": GUESS}
+    g = graph([work("a", stub=True, depicts=[shows("jumps")]),
+               work("b", stub=True, depicts=[shows("sprints")])], [])
+    assert "unknown entity 'hero'" in problems(g)[0]
+    g.entities["hero"] = Entity(id="hero", name="Hero", kind="character")
+    assert problems(g) == [] and g.lineage("b") == []
+    lines = view.plain_graph(g)["lines"]
+    assert [(x["from"], x["to"], x["detail"]) for x in lines] == [
+        ("work-a", "entity-hero", "jumps"), ("work-b", "entity-hero", "sprints")]
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    assert connection.execute("SELECT work, description FROM depicts").fetchall() \
+        == [("a", "jumps"), ("b", "sprints")]
+    g.works["a"].depicts *= 2
+    assert "twice" in problems(g)[0]

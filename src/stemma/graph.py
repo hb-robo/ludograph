@@ -2,13 +2,13 @@
 
 import math
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
 
-from .schema import (Claim, Concept, Credit, Element, Evidence, Influence, InfluenceKind, Maker,
-                     Medium, PartLink, Source, SourceKind, Uses, Work, date_bounds)
+from .schema import (Claim, Concept, Credit, Depiction, Element, Entity, Evidence, Influence,
+                     InfluenceKind, Maker, Medium, PartLink, Source, SourceKind, Uses, Work, date_bounds)
 
 
 class DataError(Exception):
@@ -40,6 +40,7 @@ class Graph:
     concepts: dict[str, Concept]
     sources: dict[str, Source]
     makers: dict[str, Maker]
+    entities: dict[str, Entity] = field(default_factory=dict)
 
     def ancestors(self, concept_id: str) -> list[str]:
         """The concept followed by everything it is a variant of."""
@@ -325,7 +326,10 @@ def problems(graph: Graph) -> list[str]:
             if support.evidence is Evidence.CODE and source and source.kind is not SourceKind.CODE:
                 found.append(f"{where}: evidence 'code' needs a source of kind 'code', "
                              f"not '{source.id}'")
-        for claim in [*work.uses, *work.influenced_by]:
+        shown = Counter(d.entity for d in work.depicts)
+        found += [f"{where}: unknown entity '{e}'" for e in shown if e not in graph.entities]
+        found += [f"{where}: depicts '{e}' twice" for e, n in shown.items() if n > 1]
+        for claim in [*work.uses, *work.depicts, *work.influenced_by]:
             if claim.since is not None and claim.since not in versions:
                 found.append(f"{where}: unknown version '{claim.since}'")
 
@@ -379,7 +383,7 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
             return is_maker(who, claim.concept), f"who '{claim.concept}' is credited to"
         if isinstance(claim, Element):
             return is_maker(who, claim.here), f"who '{claim.here}' is credited to"
-        if isinstance(claim, PartLink):
+        if isinstance(claim, (PartLink, Depiction)):
             return who in leads, "its sole author or a lead"
         return (who in leads or any(is_maker(who, e.here) for e in claim.elements),
                 "its sole author or a lead")
@@ -477,6 +481,7 @@ def load(root: Path) -> Graph:
         concepts=_index(records(root / "concepts.yaml", Concept), "concept"),
         sources=_index(records(root / "sources.yaml", Source), "source"),
         makers=_index(records(root / "makers.yaml", Maker), "maker"),
+        entities=_index(records(root / "entities.yaml", Entity), "entity"),
     )
     if found := problems(graph):
         raise DataError("\n".join(found))

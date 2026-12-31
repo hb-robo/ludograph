@@ -35,6 +35,8 @@ CREATE TABLE source_compares (
                       source TEXT NOT NULL REFERENCES source, comparison INTEGER NOT NULL,
                       work TEXT NOT NULL REFERENCES work, PRIMARY KEY (source, comparison, work));
 CREATE TABLE maker   (id TEXT PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE entity  (id TEXT PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL,
+                      description TEXT);
 -- Every claim is a row in one of the next tables, and shares its id with `claim`.
 -- `evidence` is its best grade. The sources for and against it are in `support`.
 CREATE TABLE claim   (id INTEGER PRIMARY KEY, evidence TEXT NOT NULL REFERENCES grade,
@@ -64,6 +66,12 @@ CREATE TABLE uses    (claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
                       concept TEXT NOT NULL REFERENCES concept, since TEXT,
                       UNIQUE (work, concept),
+                      FOREIGN KEY (work, since) REFERENCES version (work, id));
+-- One work's own version of an entity. `description` is only true in that work.
+CREATE TABLE depicts (claim INTEGER PRIMARY KEY REFERENCES claim,
+                      work TEXT NOT NULL REFERENCES work,
+                      entity TEXT NOT NULL REFERENCES entity, description TEXT, since TEXT,
+                      UNIQUE (work, entity),
                       FOREIGN KEY (work, since) REFERENCES version (work, id));
 -- Kind 'release' only publishes another work's material, so leave it out of influence.
 CREATE TABLE influenced_by (
@@ -137,6 +145,8 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                         for n, group in enumerate(s.compares) for w in group])
         db.executemany("INSERT INTO maker VALUES (?,?)",
                        [(m.id, m.name) for m in graph.makers.values()])
+        db.executemany("INSERT INTO entity VALUES (?,?,?,?)",
+                       [(e.id, e.name, e.kind, e.description) for e in graph.entities.values()])
         db.executemany("INSERT INTO made_concept VALUES (?,?,?)",
                        [(w.id, m, c) for w in works for m in {c.maker for c in w.makers}
                         for c in graph.made(m, w.id)])
@@ -151,6 +161,9 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
             for u in w.uses:
                 db.execute("INSERT INTO uses VALUES (?,?,?,?)",
                            (_claim(db, u), w.id, u.concept, u.since))
+            for d in w.depicts:
+                db.execute("INSERT INTO depicts VALUES (?,?,?,?,?)",
+                           (_claim(db, d), w.id, d.entity, d.description, d.since))
             for i in w.influenced_by:
                 link = _claim(db, i)
                 db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?)",

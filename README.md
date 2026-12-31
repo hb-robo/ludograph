@@ -77,6 +77,19 @@ influenced_by:
 - **A new title is not a change.** If a track was only renamed, it is `unchanged`. `remade` means recorded, drawn or written again. Leave `change` out if nobody says.
 - **A part belongs to the first work that had it.** Half-Life's music was on the game's disc in 1998 and only became an album in 2014, so its tracks belong to the game. Give a part a `medium` when it differs from the work's.
 
+### entities
+A character, place or thing that works share is an entity in `data/entities.yaml`. It holds only what lets a reader recognise it. Each work has its own version, with its own sources:
+```yaml
+id: half-life-2
+depicts:
+- entity: gordon-freeman
+  description: Wears the Mark V suit, with zoom and sprint but no long jump.
+  support: [...]
+```
+- **What is true in one work stays there.** Half-Life's Gordon can long jump and Half-Life 2's can't, and neither statement touches the other.
+- **Sharing an entity isn't influence.** Record who drew from whom under `influenced_by`.
+- **A type anyone can use is a concept.** Gordon Freeman is an entity. The silent hero is a concept.
+
 `lineage` marks inferred elements, and stops at a maker because their name alone doesn't say which works mattered.
 
 ## grading evidence
@@ -168,6 +181,7 @@ The YAML in `data/` is the source of truth. Python validates it and compiles it 
 | --- | --- |
 | `data/works/*.yaml` | One work per file, named after its id: media, versions, concepts used, influences |
 | `data/stubs.yaml` | Works whose concepts nobody has tagged yet |
+| `data/entities.yaml` | Characters, groups, places and objects that works depict |
 | `data/makers.yaml` | People, groups and studios, credited by works or named as influences |
 | `data/concepts.yaml` | Concepts and their definitions; `variant_of` makes a hierarchy |
 | `data/sources.yaml` | Interviews, reviews and other writing about works, whether or not a claim cites them yet |
