@@ -1,15 +1,19 @@
 id: in-a-grove
 name: In a Grove
-medium: literature
+media:
+- literature
 description: A killing in a wood, told through testimonies that cannot all be true.
 makers:
 - maker: ryunosuke-akutagawa
   concepts: all
-  source: wp-in-a-grove
+  support:
+  - evidence: reported
+    source: wp-in-a-grove
 versions:
 - id: original
   date: '1922'
 uses:
 - concept: conflicting-accounts
-  evidence: reported
-  source: wp-in-a-grove
+  support:
+  - evidence: reported
+    source: wp-in-a-grove

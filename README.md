@@ -8,7 +8,7 @@ An open-source graph database that rips games and other art into tiny pieces, so
     - Two concepts are separate only if some work has one without the other. `stemma check` lists the ones no work has told apart yet.
 - Similarity comes from shared concepts, weighted by how rare they are
     - Plain graph distance can't do this: any two works that share anything are two hops apart.
-    - Two works in the same medium are weighed against that medium alone, so adding films never changes how games compare.
+    - Medium doesn't count. Two games come out close when they share the kind of concepts games have, not because both are games.
 - Using an idea and being influenced by a work are different claims
     - Two makers can reach the same idea independently, so influence always needs a source and is never inferred from overlap.
     - "My film is inspired by that book" is a whole claim. It doesn't have to say what was taken.
@@ -17,49 +17,76 @@ An open-source graph database that rips games and other art into tiny pieces, so
     - A work points to its influences, and never forward in time
     - Every claim is graded by who is speaking: see [grading evidence](#grading-evidence)
     - Works change after release, so a claim can name the version it starts from
+    - Sources are often vague. Record what they say, and leave out what they don't
 - Genres are not real - or rather, they have to be proven with specific mutual concepts
     - Sort of like unsupervised machine learning, we’re going to inadvertently “create” the likeness groups by way of their atomic parts, not shuffle games into pre-existing labels.
     - Historical nomenclature for genre ideas is included as footnotes (`historical_genres`)
 
 ## media
-Every work has one `medium`: architecture, comics, dance, film, game, literature, music, painting, photography, sculpture, television or theatre. They all share one graph, so a pavilion can point to the piece of music it came from.
+A work has one or more `media`: architecture, comics, dance, film, game, literature, music, painting, photography, sculpture, television or theatre. They all share one graph, so a pavilion can point to the piece of music it came from.
 
-- **Hybrids take the closest medium.** Opera is theatre and animation is film. What makes them hybrids belongs in their concepts.
-- **A concept says which media it can apply to**, as a list or `any`. Define it without naming a medium if it is meant to cross them. `stemma check` lists the ones that have only been seen in one.
-- **Use `variant_of` to connect a medium's own version of an idea to the shared one.** Procedural generation in games and coin tosses in dance are both chance-determined form.
-- **A performance, recording or production is a new work only if it has claims of its own.** Link it to the original with `kind: adaptation`. Otherwise it is a version.
+- **Medium is only a label.** It's there to read and to filter by, and no score depends on it. A hybrid can have several: opera is theatre and music.
+- **Use `variant_of` to connect a specific idea to the broader one.** Procedural generation in games and coin tosses in dance are both chance-determined form. A work with the specific one has the broader one too, so tag it only once.
 - **Tag an album or a series as one work** until parts are modelled.
 - **`influenced_by` has a `kind`:** `influence` (the default), `adaptation` (retells or remakes it), `quotation` (contains a piece of it, like a sample) or `fork` (built from a copy of its code or files, as NetHack was from Hack).
 - **Dates can be ranges or BCE:** `1508/1512`, or `'-0799/-0700'` for roughly the 8th century BCE. Year 0 is 1 BCE, as in ISO 8601.
+
+## versions and remakes
+Ask two questions, in this order:
+1. **Was it made again, or is it the same thing carried on?** Patches, ports, early access, new editions and added content are always versions.
+2. **If it was made again, is there a claim that isn't true of the original?** Then it is a new work, linked with `kind: adaptation`. Until then, list it as a version. This covers remakes, new productions, performances and recordings.
+
+- **`since` names the version a claim starts from.** Leave it out if the source doesn't say.
+- **A work only passes on what it had by the time the later one drew from it.** `check` and `stemma lineage` both hold to this. Only something certainly later is ruled out.
+- **If a source just says "Nier", link to the original,** read as "Nier, in some form". Link to a remake only when the source clearly means it.
 
 ## recording an influence
 ```yaml
 influenced_by:
 - work: rashomon            # or `maker: akira-kurosawa`, if that is all the source says
   kind: adaptation
-  evidence: reported        # the link itself always needs a source
-  source: wp-rashomon-play
+  support:                  # the link itself always needs a source
+  - evidence: reported
+    source: wp-rashomon-play
   elements:                 # optional: what was taken
   - concept: conflicting-accounts
-    evidence: inferred      # allowed here, because the link above is sourced
+    support:
+    - evidence: inferred    # allowed here, because the link above is sourced
 ```
+- **An idea can change on the way.** `concept` is what the origin had, and `became` is what this work turned it into. If a game takes another's giant sword and makes it a hammer, write `concept: giant-sword` and `became: giant-hammer`.
+- **A work can have influences before anyone has tagged its concepts.** Mark it `stub: true`, which leaves it out of similarity.
+
 `lineage` marks inferred elements, and stops at a maker because their name alone doesn't say which works mattered.
 
 ## grading evidence
+Every claim has a `support` list with one entry per source. The best grade counts, and more sources of the same grade add nothing: five articles repeating one interview are still one interview.
+
 | Grade | Who is speaking |
 | --- | --- |
 | `code` | Nobody has to: the works' own code or files show it. For forks only |
+| `credits` | Nobody has to: the work's own credits show it. For who worked on it and their role, not for who made a specific part |
 | `maker` | Whoever made that part of the work |
 | `team` | Someone else on the work: in the room, but it wasn't their part |
-| `reported` | Someone outside the work, passing on how it was made: a journalist, historian or Wikipedia |
+| `reported` | Someone outside the work, passing on how it was made: a journalist or historian |
 | `inferred` | Someone outside, reading it off the finished work: a critic (cite the review as `source`) or you (no source) |
 
 - **Grade the speaker, not the publication.** A maker quoted in a magazine is `maker`. A paraphrase is `reported` until somebody finds the quote.
-- **`code` needs a source of kind `code`.** Compare both works' files and put what you found in `note`. A fork can also rest on what somebody says, graded as usual.
-- **`maker` and `team` need `said_by`,** and that person has to be credited on the work. If the credits give the concept to someone else, `check` only accepts `team`.
+- **`maker` and `team` need `said_by` and a `quote`.** Keep the quote in its own language and put the English in `translation`. The speaker has to be credited on the work.
+- **Only whoever made a part speaks as its `maker`.** For the work as a whole, that is a sole author or someone whose credit says `led: true`, such as a director. They also speak for parts nobody is credited with, but on someone else's part they are `team`.
+- **`code` needs a source of kind `code`.** Cite both works' files and put what you found in `note`. A fork can also rest on what somebody says, graded as usual.
 - **`reported` or `inferred`?** Ask whether the speaker is passing on something they learned about the making, or describing what they see in the work.
 - **An inferred claim can't establish an influence**, whoever makes it. A critic who says two works are alike, and why, supports tagging both with that concept.
 - `stemma lineage --evidence team` follows first-hand claims only.
+
+**When sources disagree,** add the one that objects to the same list with `disputes: true`. Stemma keeps both sides, marks the claim as disputed, and doesn't pick a winner.
+
+## tracing sources
+Wikipedia shows where to look, but it isn't the source.
+1. Open what it cites and read it. Don't copy the citation unread, because the original may not say what Wikipedia says it does.
+2. Cite that instead, graded by who is speaking.
+3. If you can't find or open the original, leave Wikipedia as the source. `stemma check` lists it as not traced yet.
+
+Wikipedia has the source kind `encyclopedia`, which does this by itself. For any other article that only repeats another, add `secondhand: true` to the support entry.
 
 ## collecting sources
 Interviews and reviews are worth adding on their own, before anyone has pulled claims out of them.
@@ -70,7 +97,7 @@ Interviews and reviews are worth adding on their own, before anyone has pulled c
   url: https://example.com/review
   archived: https://web.archive.org/web/20200501000000/https://example.com/review
   paywalled: false
-  kind: review              # or interview, article, book, code, reference
+  kind: review              # or interview, article, book, code, reference, encyclopedia
   author: A. Critic
   published: '2020-05'
   about: [hades]
@@ -88,19 +115,26 @@ makers:
 - maker: tetsuya-nomura
   role: character designer
   concepts: [oversized-weapon]  # the parts that are theirs, or `all` for a sole author
-  source: wp-buster-sword   # required once `concepts` is given
+  support:
+  - evidence: reported
+    source: wp-buster-sword
 ```
 When a later work takes `oversized-weapon` from this one, the influence leads back to Nomura and not to whoever wrote the music. Credit only what the source says they decided: designing Cloud is not the same as choosing how old Cloud is. `stemma maker` works that out, so nobody records it twice. A credit without `concepts` attributes nothing.
+
+- **Credits are graded like any other claim.** Here `maker` means that they are speaking about themselves, and `team` that a colleague is speaking about them. Who made something can't be inferred.
+- **A traced influence is as strong as its weaker step:** that the later work took it, and that this person made it.
+- **If a source is vague, it leads to a person only when it can't mean anyone else.** "They took the giant weapons" leads to whoever made the sword, unless somebody else made a hammer.
+- **A studio credit means somebody there, but we don't know who.** Someone from the studio speaks as `team` until they are credited by name. A statement the studio signs itself is `maker`.
 
 ## how it works
 The YAML in `data/` is the source of truth. Python validates it and compiles it to SQLite, which can be deleted and rebuilt at any time.
 
 | Path | Contents |
 | --- | --- |
-| `data/works/*.yaml` | One work per file: medium, versions, concepts used, influences |
-| `data/stubs.yaml` | Works that others point to but nobody has broken down yet |
+| `data/works/*.yaml` | One work per file, named after its id: media, versions, concepts used, influences |
+| `data/stubs.yaml` | Works whose concepts nobody has tagged yet |
 | `data/makers.yaml` | People, groups and studios, credited by works or named as influences |
-| `data/concepts.yaml` | Concepts, their definitions and the media they apply to; `variant_of` makes a hierarchy |
+| `data/concepts.yaml` | Concepts and their definitions; `variant_of` makes a hierarchy |
 | `data/sources.yaml` | Interviews, reviews and other writing about works, whether or not a claim cites them yet |
 | `src/stemma/schema.py` | The ontology |
 | `src/stemma/view.py`, `view.html` | The clickable graph |

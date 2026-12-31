@@ -1,0 +1,30 @@
+id: nier-replicant-ver-1-22
+name: Nier Replicant ver.1.22474487139...
+media:
+- game
+description: A remake of Nier with redone art and voices and a new ending.
+versions:
+- id: original
+  date: '2021-04-22'
+uses:
+- concept: young-lead
+  support:
+  - evidence: reported
+    source: wp-protagonist-of-nier
+    note: The brother, now in every region.
+influenced_by:
+- work: nier
+  kind: adaptation
+  support:
+  - evidence: reported
+    source: wp-protagonist-of-nier
+- work: final-fantasy-vii
+  support:
+  - evidence: reported
+    source: wp-protagonist-of-nier
+  elements:
+  - concept: young-lead
+    support:
+    - evidence: reported
+      source: wp-protagonist-of-nier
+      note: Yoko Taro cited Cloud when choosing the brother for the worldwide release.

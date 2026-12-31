@@ -1,10 +1,13 @@
 id: dead-cells
 name: Dead Cells
-medium: game
+media:
+- game
 description: Fight through a changing castle with weapons found on the way.
 makers:
 - maker: motion-twin
-  source: wp-dead-cells
+  support:
+  - evidence: reported
+    source: wp-dead-cells
 versions:
 - id: early-access
   date: '2017-05-10'
@@ -15,26 +18,33 @@ historical_genres:
 - metroidvania
 uses:
 - concept: run-reset
-  evidence: reported
-  source: wp-dead-cells
+  support:
+  - evidence: reported
+    source: wp-dead-cells
 - concept: template-assembly
-  evidence: reported
-  source: wp-dead-cells
+  support:
+  - evidence: reported
+    source: wp-dead-cells
 - concept: persistent-upgrades
-  evidence: reported
-  source: wp-dead-cells
+  support:
+  - evidence: reported
+    source: wp-dead-cells
 - concept: platforming
-  evidence: inferred
-  note: Core movement of the game.
+  support:
+  - evidence: inferred
+    note: Core movement of the game.
 - concept: real-time-combat
-  evidence: inferred
-  note: Enemies act continuously.
+  support:
+  - evidence: inferred
+    note: Enemies act continuously.
 influenced_by:
 - work: binding-of-isaac
-  evidence: reported
-  source: wp-dead-cells
-  note: Item-driven gameplay.
+  support:
+  - evidence: reported
+    source: wp-dead-cells
+    note: Item-driven gameplay.
 - work: team-fortress-2
-  evidence: reported
-  source: wp-dead-cells
-  note: The Engineer class.
+  support:
+  - evidence: reported
+    source: wp-dead-cells
+    note: The Engineer class.

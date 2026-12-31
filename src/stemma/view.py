@@ -23,19 +23,23 @@ def plain_graph(graph: Graph) -> dict:
     def names(concepts):
         return sorted(graph.concepts[c].name for c in concepts)
 
+    def took(element):
+        name = graph.concepts[element.concept].name
+        after = f" (became {graph.concepts[element.became].name})" if element.became else ""
+        return name + after
+
     def claim(record, work):
-        """What a claim rests on. Credits have a source but no grade."""
-        said_by = getattr(record, "said_by", None)
+        """What a claim rests on: every source for it and against it."""
         since = getattr(record, "since", None)
-        return {"evidence": getattr(record, "evidence", None),
-                "said_by": graph.makers[said_by].name if said_by else None,
+        return {"evidence": record.evidence, "disputed": record.disputed,
                 "since": next((years(v.date) for v in work.versions if v.id == since), None),
-                "source": record.source, "quote": getattr(record, "quote", None),
-                "note": getattr(record, "note", None)}
+                "support": [s.model_dump(exclude={"said_by"})
+                            | {"said_by": graph.makers[s.said_by].name if s.said_by else None}
+                            for s in record.support]}
 
     for work in graph.works.values():
         here = f"work-{work.id}"
-        nodes.append({"id": here, "kind": "work", "name": work.name, "medium": work.medium,
+        nodes.append({"id": here, "kind": "work", "name": work.name, "media": work.media,
                       "year": years(work.versions[0].date), "text": work.description,
                       "stub": work.stub})
         # A credit can be repeated for a second role, but it is still one line.
@@ -44,8 +48,9 @@ def plain_graph(graph: Graph) -> dict:
             credits.setdefault(credit.maker, []).append(credit)
         lines += [{"from": here, "to": f"maker-{maker}", "type": "made",
                    "detail": ", ".join(c.role for c in held if c.role),
+                   "led": any(c.led for c in held),
                    "credited": names(graph.made(maker, work.id)),
-                   "claims": [claim(c, work) for c in held if c.source]}
+                   "claims": [claim(c, work) for c in held]}
                   for maker, held in credits.items()]
         lines += [{"from": here, "to": f"concept-{use.concept}", "type": "uses",
                    "claims": [claim(use, work)]}
@@ -53,9 +58,9 @@ def plain_graph(graph: Graph) -> dict:
         for link in work.influenced_by:
             target = f"work-{link.work}" if link.work else f"maker-{link.maker}"
             lines.append({"from": here, "to": target, "type": "influence", "how": link.kind,
-                          "took": names(e.concept for e in link.elements),
+                          "took": [took(e) for e in link.elements],
                           "claims": [claim(link, work)],
-                          "elements": [{"name": graph.concepts[e.concept].name,
+                          "elements": [{"name": took(e),
                                         **claim(e, work)} for e in link.elements]})
     for concept in graph.concepts.values():
         here = f"concept-{concept.id}"
@@ -66,9 +71,9 @@ def plain_graph(graph: Graph) -> dict:
                           "type": "variant"})
     for maker in graph.makers.values():
         # Worked out from credits, so it is listed but not drawn as a line.
-        reach = [{"to": f"work-{work.id}", "via": graph.works[link.work].name,
-                  "took": names(concepts)}
-                 for work, link, concepts in graph.reach(maker.id) if link.work]
+        reach = [{"to": f"work-{r.work.id}", "via": graph.works[r.link.work].name,
+                  "took": names(r.took), "evidence": r.evidence, "disputed": r.disputed}
+                 for r in graph.reach(maker.id) if r.link.work]
         nodes.append({"id": f"maker-{maker.id}", "kind": "maker", "name": maker.name,
                       "reach": reach})
     sources = {s.id: s.model_dump(include={"title", "url", "archived", "paywalled", "kind",

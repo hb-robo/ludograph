@@ -1,29 +1,38 @@
 id: rashomon-play
 name: Rashomon (play)
-medium: theatre
+media:
+- theatre
 description: A Broadway staging of the Rashomon stories.
 makers:
 - maker: fay-kanin
-  source: wp-rashomon-play
+  support:
+  - evidence: reported
+    source: wp-rashomon-play
 - maker: michael-kanin
-  source: wp-rashomon-play
+  support:
+  - evidence: reported
+    source: wp-rashomon-play
 versions:
 - id: original
   date: 1959-01
 uses:
 - concept: conflicting-accounts
-  evidence: inferred
-  note: Carried over from the story and the film.
+  support:
+  - evidence: inferred
+    note: Carried over from the story and the film.
 influenced_by:
 - work: in-a-grove
   kind: adaptation
-  evidence: reported
-  source: wp-rashomon-play
+  support:
+  - evidence: reported
+    source: wp-rashomon-play
 - work: rashomon
   kind: adaptation
-  evidence: reported
-  source: wp-rashomon-play
-  note: The script stays close to the film.
+  support:
+  - evidence: reported
+    source: wp-rashomon-play
+    note: The script stays close to the film.
   elements:
   - concept: conflicting-accounts
-    evidence: inferred
+    support:
+    - evidence: inferred

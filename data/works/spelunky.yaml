@@ -1,10 +1,13 @@
 id: spelunky
 name: Spelunky
-medium: game
+media:
+- game
 description: Platform through generated caves, collecting treasure and avoiding traps.
 makers:
 - maker: derek-yu
-  source: wp-spelunky
+  support:
+  - evidence: reported
+    source: wp-spelunky
 versions:
 - id: original
   date: '2008-12-21'
@@ -15,43 +18,55 @@ historical_genres:
 - roguelike
 uses:
 - concept: run-reset
-  evidence: reported
-  source: wp-spelunky
+  support:
+  - evidence: reported
+    source: wp-spelunky
 - concept: procedural-generation
-  evidence: reported
-  source: wp-spelunky
+  support:
+  - evidence: reported
+    source: wp-spelunky
 - concept: destructible-terrain
-  evidence: reported
-  source: wp-spelunky
+  support:
+  - evidence: reported
+    source: wp-spelunky
 - concept: platforming
-  evidence: inferred
-  note: Core movement of the game.
+  support:
+  - evidence: inferred
+    note: Core movement of the game.
 - concept: real-time-combat
-  evidence: inferred
-  note: Enemies and traps act without waiting for the player.
+  support:
+  - evidence: inferred
+    note: Enemies and traps act without waiting for the player.
 influenced_by:
 - work: nethack
-  evidence: reported
-  source: wp-spelunky
+  support:
+  - evidence: reported
+    source: wp-spelunky
   elements:
   - concept: destructible-terrain
-    evidence: reported
-    source: wp-spelunky
-    note: The abilities of NetHack's pickaxe.
+    support:
+    - evidence: reported
+      source: wp-spelunky
+      note: The abilities of NetHack's pickaxe.
 - work: super-mario
-  evidence: reported
-  source: wp-spelunky
+  support:
+  - evidence: reported
+    source: wp-spelunky
   elements:
   - concept: platforming
-    evidence: reported
-    source: wp-spelunky
-    note: Feel and physics.
+    support:
+    - evidence: reported
+      source: wp-spelunky
+      note: Feel and physics.
 - work: la-mulana
-  evidence: reported
-  source: wp-spelunky
+  support:
+  - evidence: reported
+    source: wp-spelunky
 - work: rick-dangerous
-  evidence: reported
-  source: wp-spelunky
+  support:
+  - evidence: reported
+    source: wp-spelunky
 - work: spelunker
-  evidence: reported
-  source: wp-spelunky
+  support:
+  - evidence: reported
+    source: wp-spelunky

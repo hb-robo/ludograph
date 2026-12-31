@@ -1,5 +1,6 @@
 """The Stemma ontology. Every record in data/ is validated against these models."""
 
+from datetime import date as Date
 from enum import StrEnum
 from typing import Annotated, Literal
 
@@ -31,6 +32,14 @@ def years(date: str) -> str:
 
 
 def _in_order(date: str) -> str:
+    for part in date.split("/"):
+        year, *rest = part.lstrip("-").split("-")
+        if part.startswith("-0000"):
+            raise ValueError("write 1 BCE as '0000'")
+        if len(rest) == 2:
+            sign = -1 if part.startswith("-") else 1
+            # Same leap years, moved into the range that Python's dates cover.
+            Date(2000 + sign * int(year) % 400, *map(int, rest))
     earliest, latest = date_bounds(date)
     if earliest > latest:
         raise ValueError("a date range must run from earlier to later")
@@ -46,7 +55,7 @@ PartialDate = Annotated[
 
 
 class Medium(StrEnum):
-    """The form a work is presented in. Hybrids take the closest one."""
+    """The form a work is presented in. A label: no rule or score depends on it."""
 
     ARCHITECTURE = "architecture"
     COMICS = "comics"
@@ -69,14 +78,15 @@ class Record(BaseModel):
 class Evidence(StrEnum):
     """What a claim rests on, strongest first. The order is the grade.
 
-    Code can show that one work was built from another without anybody saying so.
-    Every other grade is about who is speaking.
+    A work can show some things itself, without anybody saying so. Every other
+    grade is about who is speaking.
 
     It grades the speaker, not the publication: an interview quoted in a magazine
     is still the maker, but a paraphrase of one is only reported.
     """
 
     CODE = "code"  # the works' own code or files show it; for forks only
+    CREDITS = "credits"  # the work's own credits show it; for who made it only
     MAKER = "maker"  # whoever made this part of the work says so
     TEAM = "team"  # someone else on the work says so: in the room, but not their part
     REPORTED = "reported"  # someone outside passes on how the work was made
@@ -84,53 +94,98 @@ class Evidence(StrEnum):
     # or the contributor, with no source.
     INFERRED = "inferred"
 
-    def at_least(self) -> list["Evidence"]:
-        """This grade and everything stronger."""
-        grades = list(Evidence)
-        return grades[: grades.index(self) + 1]
+    @property
+    def rank(self) -> int:
+        """0 is the strongest."""
+        return list(Evidence).index(self)
 
 
-class Claim(Record):
-    """An edge that somebody asserts, so it has to say why we believe it."""
+FIRST_HAND = (Evidence.MAKER, Evidence.TEAM)
+
+
+class Support(Record):
+    """One source behind a claim, or against it."""
 
     evidence: Evidence
-    said_by: Id | None = None  # the maker speaking, for the top two grades
+    # Stemma keeps both sides of a disagreement and does not pick a winner.
+    disputes: bool = False
+    said_by: Id | None = None  # the person speaking, for `maker` and `team`
     source: Id | None = None
-    # The sentence that supports this, word for word. The only thing a reader can
-    # check when the source is paywalled or gone. Short, because it is their text.
+    # The source repeats another one that nobody has opened yet. Always true of an
+    # encyclopedia, so it only needs writing for other kinds.
+    secondhand: bool = False
+    # The sentence that supports this, word for word and in its own language. The
+    # only thing a reader can check when the source is paywalled or gone. Short,
+    # because it is their text.
     quote: Annotated[str, Field(max_length=300)] | None = None
+    translation: str | None = None  # of the quote, into English
     note: str | None = None
 
     @model_validator(mode="after")
     def cited_unless_inferred(self):
-        if self.quote is not None and self.source is None:
-            raise ValueError("a quote needs a source")
-        if self.evidence is not Evidence.INFERRED and self.source is None:
-            raise ValueError(f"evidence '{self.evidence}' needs a source")
+        if self.source is None:
+            if self.quote is not None:
+                raise ValueError("a quote needs a source")
+            if self.evidence is not Evidence.INFERRED:
+                raise ValueError(f"evidence '{self.evidence}' needs a source")
+            if self.secondhand:
+                raise ValueError("'secondhand' describes a source, and there is none")
+        if self.translation is not None and self.quote is None:
+            raise ValueError("a translation needs the quote it translates")
         return self
 
     @model_validator(mode="after")
-    def speaker_is_named(self):
-        first_hand = self.evidence in (Evidence.MAKER, Evidence.TEAM)
-        if first_hand and self.said_by is None:
-            raise ValueError(f"evidence '{self.evidence}' needs 'said_by'")
-        if not first_hand and self.said_by is not None:
+    def speaker_is_named_and_quoted(self):
+        if self.evidence in FIRST_HAND:
+            if self.said_by is None:
+                raise ValueError(f"evidence '{self.evidence}' needs 'said_by'")
+            if self.quote is None:
+                raise ValueError(f"evidence '{self.evidence}' needs their words in 'quote'; "
+                                 "without them it is 'reported'")
+        elif self.said_by is not None:
             raise ValueError(f"'said_by' is for people on the work, not '{self.evidence}'")
         return self
 
 
-def _not_code(claim: Claim) -> Claim:
-    if claim.evidence is Evidence.CODE:
-        raise ValueError("evidence 'code' is for a fork, not a concept")
-    return claim
+class Claim(Record):
+    """Something somebody asserts, so it has to say why we believe it."""
+
+    support: list[Support] = Field(min_length=1)
+
+    @property
+    def evidence(self) -> Evidence:
+        """The best grade behind it. More sources of one grade add nothing."""
+        return min((s.evidence for s in self.support if not s.disputes), key=lambda e: e.rank)
+
+    @property
+    def disputed(self) -> bool:
+        return any(s.disputes for s in self.support)
+
+    @model_validator(mode="after")
+    def someone_backs_it(self):
+        if all(s.disputes for s in self.support):
+            raise ValueError("a claim needs support, not only disputes")
+        return self
+
+    def _refuse(self, evidence: Evidence, why: str) -> None:
+        if any(s.evidence is evidence for s in self.support):
+            raise ValueError(why)
 
 
-class Uses(Claim):
+class ConceptClaim(Claim):
+    concept: Id
+
+    @model_validator(mode="after")
+    def spoken_or_read(self):
+        self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not a concept")
+        self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not a concept")
+        return self
+
+
+class Uses(ConceptClaim):
     """Work -> Concept. Says nothing about where the work got the idea."""
 
-    concept: Id
-    since: Id | None = None  # version that introduced it; default is the first
-    _no_code = model_validator(mode="after")(_not_code)
+    since: Id | None = None  # version that introduced it; left out if nobody says
 
 
 class InfluenceKind(StrEnum):
@@ -140,32 +195,48 @@ class InfluenceKind(StrEnum):
     FORK = "fork"  # built from a copy of its code or files, then changed
 
 
-class Element(Claim):
+class Element(ConceptClaim):
     """One concept that an influence passed on.
 
     It rests on the link it sits under, so unlike the link it can be inferred.
     """
 
-    concept: Id
-    _no_code = model_validator(mode="after")(_not_code)
+    became: Id | None = None  # what it turned into here, if it changed on the way
+
+    @property
+    def here(self) -> str:
+        """The concept as this work has it. `concept` is what the origin had."""
+        return self.became or self.concept
+
+    @model_validator(mode="after")
+    def changed(self):
+        if self.became == self.concept:
+            raise ValueError("leave out 'became' if the concept did not change")
+        return self
 
 
 class Influence(Claim):
     """Work -> earlier Work or Maker, in any medium. Never inferred from shared concepts.
 
     "My film is inspired by that book" is complete without saying what was taken.
-    `elements` adds that, each with evidence of its own.
+    `elements` adds that, each with support of its own.
     """
 
     work: Id | None = None
     maker: Id | None = None  # when the source names a person, not a work
     kind: InfluenceKind = InfluenceKind.INFLUENCE
-    since: Id | None = None
+    since: Id | None = None  # version that drew from it; left out if nobody says
     elements: list[Element] = []
 
     @property
     def target(self) -> str:
         return self.work or self.maker
+
+    @property
+    def evidence(self) -> Evidence:
+        """Whoever says what was taken also says that something was."""
+        grades = [super().evidence, *(e.evidence for e in self.elements)]
+        return min(grades, key=lambda e: e.rank)
 
     @model_validator(mode="after")
     def one_target(self):
@@ -176,15 +247,11 @@ class Influence(Claim):
         return self
 
     @model_validator(mode="after")
-    def code_shows_forks(self):
-        if self.evidence is Evidence.CODE and self.kind is not InfluenceKind.FORK:
-            raise ValueError(f"evidence 'code' is for a fork, not '{self.kind}'")
-        return self
-
-    @model_validator(mode="after")
-    def never_inferred(self):
-        if self.evidence is Evidence.INFERRED:
-            raise ValueError("influence cannot be inferred, even by a critic")
+    def evidence_fits(self):
+        if self.kind is not InfluenceKind.FORK:
+            self._refuse(Evidence.CODE, f"evidence 'code' is for a fork, not '{self.kind}'")
+        self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not an influence")
+        self._refuse(Evidence.INFERRED, "influence cannot be inferred, even by a critic")
         return self
 
 
@@ -202,49 +269,67 @@ class Maker(Record):
     name: str
 
 
-class Credit(Record):
-    """Who made a work, and which of its concepts are theirs."""
+class Credit(Claim):
+    """Who made a work, and which of its concepts are theirs.
+
+    Here `maker` means that they are speaking about themselves.
+    """
 
     maker: Id
     role: str | None = None
+    led: bool = False  # led the whole work, as a director does, so can speak for it
     # "all" is for a sole author. Left out means nobody has said, and then nothing
     # is attributed: a designer does not get the credit for the music.
     concepts: Literal["all"] | Annotated[list[Id], Field(min_length=1)] | None = None
-    source: Id | None = None
+
+    @property
+    def evidence(self) -> Evidence:
+        """A list of names cannot show who thought of what, so it does not count for that."""
+        return min((s.evidence for s in self.support if not s.disputes
+                    and not (self.concepts and s.evidence is Evidence.CREDITS)),
+                   key=lambda e: e.rank)
 
     @model_validator(mode="after")
-    def cited_if_specific(self):
-        if self.concepts is not None and self.source is None:
-            raise ValueError("a credit for concepts needs a source")
+    def evidence_fits(self):
+        self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not a credit")
+        self._refuse(Evidence.INFERRED, "who made something cannot be inferred")
+        if self.concepts and not any(s.evidence is not Evidence.CREDITS and not s.disputes
+                                     for s in self.support):
+            raise ValueError("evidence 'credits' does not show who made a specific part")
+        for s in self.support:
+            if s.evidence in FIRST_HAND:
+                right = Evidence.MAKER if s.said_by == self.maker else Evidence.TEAM
+                if s.evidence is not right:
+                    raise ValueError(f"'{s.said_by}' speaking about '{self.maker}' is '{right}'")
         return self
 
 
 class Work(Record):
     id: Id
     name: str
-    medium: Medium
+    media: list[Medium] = Field(min_length=1)
     description: str | None = None
     makers: list[Credit] = []
     versions: list[Version] = Field(min_length=1)  # oldest first
-    # A stub is only here to be pointed at. It has no concepts yet, so it is
-    # left out of similarity.
+    # Nobody has tagged its concepts yet, so it is left out of similarity. It can
+    # still have influences.
     stub: bool = False
     historical_genres: list[str] = []  # footnote only, never used in queries
     uses: list[Uses] = []
     influenced_by: list[Influence] = []
+
+    @property
+    def claims(self) -> list[Claim]:
+        """Every claim on this work, including the ones inside its influences."""
+        elements = [e for i in self.influenced_by for e in i.elements]
+        return [*self.makers, *self.uses, *self.influenced_by, *elements]
 
 
 class Concept(Record):
     id: Id
     name: str
     definition: str
-    # Where the concept could apply at all. Required, so that reaching across media
-    # is a decision and not a default.
-    media: Literal["any"] | Annotated[list[Medium], Field(min_length=1)]
     variant_of: Id | None = None  # a work using the variant also uses the parent
-
-    def applies_to(self, medium: Medium) -> bool:
-        return self.media == "any" or medium in self.media
 
 
 class SourceKind(StrEnum):
@@ -253,7 +338,9 @@ class SourceKind(StrEnum):
     ARTICLE = "article"
     BOOK = "book"
     CODE = "code"  # source code or other files of a work
-    REFERENCE = "reference"  # encyclopedias, museum and archive pages
+    REFERENCE = "reference"  # museum and archive pages
+    # Wikipedia and the like. It repeats other sources, so it only shows where to look.
+    ENCYCLOPEDIA = "encyclopedia"
 
 
 class Source(Record):
