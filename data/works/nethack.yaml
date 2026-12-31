@@ -4,6 +4,7 @@ medium: game
 description: A fork of Hack with many more items, creatures and interactions between them.
 makers:
 - maker: nethack-devteam
+  source: wp-nethack
 versions:
 - id: original
   date: '1987-07-28'

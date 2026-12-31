@@ -4,8 +4,11 @@ medium: game
 description: Explore a generated dungeon, drawn in text characters, one turn at a time.
 makers:
 - maker: michael-toy
+  source: wp-rogue
 - maker: glenn-wichman
+  source: wp-rogue
 - maker: ken-arnold
+  source: wp-rogue
 versions:
 - id: original
   date: '1980'

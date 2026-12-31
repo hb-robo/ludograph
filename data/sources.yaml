@@ -133,6 +133,7 @@
 - id: nethack-343-code
   title: NetHack 3.4.3 source code
   url: http://archive.ubuntu.com/ubuntu/pool/universe/n/nethack/nethack_3.4.3.orig.tar.gz
+  archived: https://web.archive.org/web/20220303141619/http://archive.ubuntu.com/ubuntu/pool/universe/n/nethack/nethack_3.4.3.orig.tar.gz
   kind: code
   author: NetHack DevTeam
   published: '2003-12'
@@ -142,3 +143,9 @@
   url: http://old-releases.ubuntu.com/ubuntu/pool/universe/b/bsdgames/bsdgames_2.17.orig.tar.gz
   kind: code
   about: [hack]
+- id: wp-florian-himsl
+  title: 'Wikipedia: Florian Himsl'
+  url: https://en.wikipedia.org/wiki/Florian_Himsl
+  archived: https://web.archive.org/web/20260705002109/https://en.wikipedia.org/wiki/Florian_Himsl
+  kind: reference
+  about: [binding-of-isaac]

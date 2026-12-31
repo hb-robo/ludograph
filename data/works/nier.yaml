@@ -5,6 +5,7 @@ description: A man searches a ruined world for a way to cure a girl in his famil
 makers:
 - maker: yoko-taro
   role: director
+  source: wp-protagonist-of-nier
 versions:
 - id: original
   date: '2010-04-22'

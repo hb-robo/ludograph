@@ -4,6 +4,7 @@ medium: game
 description: Platform through generated caves, collecting treasure and avoiding traps.
 makers:
 - maker: derek-yu
+  source: wp-spelunky
 versions:
 - id: original
   date: '2008-12-21'

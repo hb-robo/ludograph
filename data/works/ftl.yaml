@@ -4,6 +4,7 @@ medium: game
 description: Command a spaceship and its crew across generated sectors.
 makers:
 - maker: subset-games
+  source: wp-ftl
 versions:
 - id: original
   date: '2012-09-14'

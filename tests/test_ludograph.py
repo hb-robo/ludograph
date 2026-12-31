@@ -408,4 +408,8 @@ def test_every_line_says_what_it_rests_on():
     assert plain["sources"][fork["source"]]["kind"] == "code"
     dance, = claims["work-suite-by-chance", "concept-chance-determined-form"]
     assert dance["said_by"] == "Merce Cunningham"
-    assert claims["work-nier", "maker-yoko-taro"] == []  # a credit with no source
+    credit, = claims["work-nier", "maker-yoko-taro"]
+    assert credit["evidence"] is None and credit["source"] == "wp-protagonist-of-nier"
+    g = graph([work("a", "c", makers=[{"maker": "m"}])], [concept("c")], ["m"])
+    made = next(x for x in view.plain_graph(g)["lines"] if x["type"] == "made")
+    assert made["claims"] == []  # a credit with no source

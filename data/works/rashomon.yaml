@@ -5,6 +5,7 @@ description: Four witnesses give incompatible accounts of the same crime.
 makers:
 - maker: akira-kurosawa
   role: director
+  source: wp-rashomon
 versions:
 - id: original
   date: '1950-08-25'

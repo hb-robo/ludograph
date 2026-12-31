@@ -5,8 +5,10 @@ description: A temporary concrete pavilion for the 1958 Brussels World's Fair.
 makers:
 - maker: iannis-xenakis
   role: architect
+  source: wp-philips-pavilion
 - maker: le-corbusier
-  role: architect
+  role: architecture firm
+  source: wp-philips-pavilion
 versions:
 - id: original
   date: '1958'
