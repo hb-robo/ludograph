@@ -129,6 +129,7 @@
   medium: painting
   makers:
   - maker: el-greco
+    source: wp-demoiselles
   versions:
   - id: original
     date: 1608/1614

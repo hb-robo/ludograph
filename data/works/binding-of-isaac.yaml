@@ -4,7 +4,9 @@ medium: game
 description: Fight through generated rooms, collecting items that change how Isaac attacks.
 makers:
 - maker: edmund-mcmillen
+  source: wp-isaac
 - maker: florian-himsl
+  source: wp-florian-himsl
 versions:
 - id: original
   date: '2011-09-28'

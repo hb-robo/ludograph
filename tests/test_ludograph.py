@@ -1,13 +1,14 @@
+import json
 import sqlite3
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from ludograph import db
+from ludograph import db, view
 from ludograph.cli import years
 from ludograph.graph import Graph, load, problems
-from ludograph.schema import Concept, Influence, Maker, Medium, Source, Uses, Work
+from ludograph.schema import Concept, Evidence, Influence, Maker, Medium, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -353,3 +354,62 @@ def test_quotes_are_short_and_sourced():
         Uses(concept="x", evidence="inferred", quote="It loops.")
     with pytest.raises(ValidationError):
         Uses(concept="x", evidence="reported", source="s", quote="x" * 301)
+
+
+def test_plain_graph_draws_each_claim_as_one_line():
+    g = load(DATA)
+    plain = view.plain_graph(g)
+    ids = [n["id"] for n in plain["nodes"]]
+    assert len(ids) == len(set(ids)) == len(g.works) + len(g.concepts) + len(g.makers)
+    assert all(line["from"] in ids and line["to"] in ids for line in plain["lines"])
+    drawn = [(x["from"], x["to"]) for x in plain["lines"] if x["type"] == "influence"]
+    assert len(drawn) == sum(len(w.influenced_by) for w in g.works.values())
+    assert ("work-philips-pavilion", "work-metastaseis") in drawn
+    assert ("work-monument-valley", "maker-m-c-escher") in drawn
+
+
+def test_view_page_survives_awkward_names(tmp_path):
+    g = graph([work("a", "c")], [concept("c")])
+    g.works["a"].name = "</script><b>"
+    view.build(g, tmp_path / "out" / "page.html")
+    page = (tmp_path / "out" / "page.html").read_text(encoding="utf-8")
+    assert "</script><b>" not in page
+    data = page.split('id="data">')[1].split("</script>")[0]
+    assert json.loads(data)["nodes"][0]["name"] == "</script><b>"
+
+
+def test_code_can_only_show_a_fork():
+    fork = Influence(work="a", kind="fork", evidence="code", source="s")
+    with pytest.raises(ValidationError, match="for a fork"):
+        Influence(work="a", evidence="code", source="s")
+    with pytest.raises(ValidationError, match="for a fork"):
+        Uses(concept="x", evidence="code", source="s")
+    with pytest.raises(ValidationError, match="needs a source"):
+        Influence(work="a", kind="fork", evidence="code")
+    with pytest.raises(ValidationError, match="needs a work"):
+        Influence(maker="m", kind="fork", evidence="reported", source="s")
+
+    g = graph([work("a", "x", date="1990"), work("b", "x", influenced_by=[fork])], [concept("x")])
+    assert "needs a source of kind 'code'" in problems(g)[0]  # "s" is a review
+    g.sources["s"] = Source(id="s", title="s", url="s", kind="code")
+    assert problems(g) == []
+
+
+def test_nethack_is_a_fork_of_hack():
+    rows = db.lineage(load(DATA), "nethack", Evidence.CODE)
+    assert [(r[1], r[4], r[6]) for r in rows] == [("Hack", "fork", "code")]
+
+
+def test_every_line_says_what_it_rests_on():
+    plain = view.plain_graph(load(DATA))
+    claims = {(x["from"], x["to"]): x.get("claims") for x in plain["lines"]}
+    fork, = claims["work-nethack", "work-hack"]
+    assert fork["evidence"] == "code" and "merged these" in fork["quote"]
+    assert plain["sources"][fork["source"]]["kind"] == "code"
+    dance, = claims["work-suite-by-chance", "concept-chance-determined-form"]
+    assert dance["said_by"] == "Merce Cunningham"
+    credit, = claims["work-nier", "maker-yoko-taro"]
+    assert credit["evidence"] is None and credit["source"] == "wp-protagonist-of-nier"
+    g = graph([work("a", "c", makers=[{"maker": "m"}])], [concept("c")], ["m"])
+    made = next(x for x in view.plain_graph(g)["lines"] if x["type"] == "made")
+    assert made["claims"] == []  # a credit with no source

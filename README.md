@@ -27,7 +27,7 @@ Every work has one `medium`: architecture, comics, dance, film, game, literature
 - **Use `variant_of` to connect a medium's own version of an idea to the shared one.** Procedural generation in games and coin tosses in dance are both chance-determined form.
 - **A performance, recording or production is a new work only if it has claims of its own.** Link it to the original with `kind: adaptation`. Otherwise it is a version.
 - **Tag an album or a series as one work** until parts are modelled.
-- **`influenced_by` has a `kind`:** `influence` (the default), `adaptation` (retells or remakes it) or `quotation` (contains a piece of it, like a sample).
+- **`influenced_by` has a `kind`:** `influence` (the default), `adaptation` (retells or remakes it), `quotation` (contains a piece of it, like a sample) or `fork` (built from a copy of its code or files, as NetHack was from Hack).
 - **Dates can be ranges or BCE:** `1508/1512`, or `'-0799/-0700'` for roughly the 8th century BCE. Year 0 is 1 BCE, as in ISO 8601.
 
 ## recording an influence
@@ -46,12 +46,14 @@ influenced_by:
 ## grading evidence
 | Grade | Who is speaking |
 | --- | --- |
+| `code` | Nobody has to: the works' own code or files show it. For forks only |
 | `maker` | Whoever made that part of the work |
 | `team` | Someone else on the work: in the room, but it wasn't their part |
 | `reported` | Someone outside the work, passing on how it was made: a journalist, historian or Wikipedia |
 | `inferred` | Someone outside, reading it off the finished work: a critic (cite the review as `source`) or you (no source) |
 
 - **Grade the speaker, not the publication.** A maker quoted in a magazine is `maker`. A paraphrase is `reported` until somebody finds the quote.
+- **`code` needs a source of kind `code`.** Compare both works' files and put what you found in `note`. A fork can also rest on what somebody says, graded as usual.
 - **`maker` and `team` need `said_by`,** and that person has to be credited on the work. If the credits give the concept to someone else, `check` only accepts `team`.
 - **`reported` or `inferred`?** Ask whether the speaker is passing on something they learned about the making, or describing what they see in the work.
 - **An inferred claim can't establish an influence**, whoever makes it. A critic who says two works are alike, and why, supports tagging both with that concept.
@@ -66,7 +68,7 @@ Interviews and reviews are worth adding on their own, before anyone has pulled c
   url: https://example.com/review
   archived: https://web.archive.org/web/20200501000000/https://example.com/review
   paywalled: false
-  kind: review              # or interview, article, book, reference
+  kind: review              # or interview, article, book, code, reference
   author: A. Critic
   published: '2020-05'
   about: [hades]
@@ -99,6 +101,7 @@ The YAML in `data/` is the source of truth. Python validates it and compiles it 
 | `data/concepts.yaml` | Concepts, their definitions and the media they apply to; `variant_of` makes a hierarchy |
 | `data/sources.yaml` | Interviews, reviews and other writing about works, whether or not a claim cites them yet |
 | `src/ludograph/schema.py` | The ontology |
+| `src/ludograph/view.py`, `view.html` | The clickable graph |
 
 ```sh
 uv sync
@@ -108,11 +111,15 @@ uv run ludograph neighbors slay-the-spire --medium comics
 uv run ludograph lineage slay-the-spire   # sourced influences, all the way back
 uv run ludograph maker tetsuya-nomura     # what someone made, and what it influenced
 uv run ludograph sources meanwhile        # everything written about a work
+uv run ludograph view                     # write build/ludograph.html, the clickable graph
 uv run ludograph build                    # write build/ludograph.db
 uv run pytest
 ```
 
 The nine roguelikes in `data/` are an example to exercise the schema, tagged by one contributor from Wikipedia. They are not a finding about the genre. The other works are there to show that each medium fits. Most have a single concept, so their similarity scores mean little: two works that share their only concept score 1.00.
+
+## the plain graph
+The records keep the evidence, and `ludograph view` works out a simple graph from it: works, concepts and makers, with one line per claim. An influence is one arrow from a work to what it drew from, however much evidence sits behind it. The page is a single file that opens in any browser. Click a node to see what it touches, or a line to see the evidence and source behind it, and use Back to retrace your steps.
 
 ## project goals
 - [x] design a graph ontology for representing the medium of games (first version)
@@ -121,6 +128,7 @@ The nine roguelikes in `data/` are an example to exercise the schema, tagged by 
 - [ ] repeat that across media, where concepts are more abstract and harder to agree on
 - [ ] model games within games: modes, minigames and disjoint gameplay styles, treated like a compilation. The same goes for tracks, episodes and chapters
 - [ ] add series, characters and tools
+- [x] draw the graph as a page you can click through
 - [ ] create a suitable web interface for browsing and querying the database
 - [ ] open up contributions (pull requests against `data/` work today)
 - [ ] make the contents accessible through an API

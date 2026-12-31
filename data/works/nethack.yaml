@@ -4,6 +4,7 @@ medium: game
 description: A fork of Hack with many more items, creatures and interactions between them.
 makers:
 - maker: nethack-devteam
+  source: wp-nethack
 versions:
 - id: original
   date: '1987-07-28'
@@ -30,6 +31,12 @@ uses:
   source: wp-nethack
 influenced_by:
 - work: hack
-  evidence: reported
-  source: wp-nethack
-  note: NetHack is a fork of Hack.
+  kind: fork
+  evidence: code
+  source: nethack-343-code
+  quote: Mike Stephenson merged these various versions back together, incorporating many
+    of the added features, and produced NetHack version 1.4.
+  note: The quote is from the history file, and "these various versions" are ports of Hack.
+    In a line-by-line comparison, 846 of the 4,718 code lines of 20 or more characters in Hack 1.0.3
+    (source hack-103-code) are still in NetHack 3.4.3. For a separate Rogue, it was
+    10 of 2,612.

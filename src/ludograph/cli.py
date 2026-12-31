@@ -2,16 +2,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import db
+from . import db, view
 from .graph import DataError, load
-from .schema import Evidence, Medium
-
-
-def years(date: str) -> str:
-    """'1953-04/1954' -> '1953-1954', '-0799' -> '800 BCE'."""
-    numbers = [int(part[:5] if part[0] == "-" else part[:4]) for part in date.split("/")]
-    labels = [str(n) if n > 0 else f"{1 - n} BCE" for n in numbers]
-    return "-".join(dict.fromkeys(labels))
+from .schema import Evidence, Medium, years
 
 
 def main() -> None:
@@ -21,6 +14,8 @@ def main() -> None:
     commands.add_parser("check", help="validate data/")
     build = commands.add_parser("build", help="compile data/ into SQLite")
     build.add_argument("--out", type=Path, default=Path("build/ludograph.db"))
+    page = commands.add_parser("view", help="draw the graph as a clickable page")
+    page.add_argument("--out", type=Path, default=Path("build/ludograph.html"))
     for name, text in [("neighbors", "most similar works"), ("lineage", "sourced influences"),
                        ("sources", "every source about a work")]:
         command = commands.add_parser(name, help=text)
@@ -32,7 +27,7 @@ def main() -> None:
             grades = Evidence.REPORTED.at_least()  # an influence is never inferred
             command.add_argument("--evidence", type=Evidence, choices=grades,
                                  default=Evidence.REPORTED, metavar="GRADE",
-                                 help="weakest grade to follow: maker, team or reported")
+                                 help="weakest grade to follow: code, maker, team or reported")
     commands.add_parser("maker", help="what someone made, and what it influenced"
                         ).add_argument("maker")
     args = parser.parse_args()
@@ -59,6 +54,9 @@ def main() -> None:
                 print(f"no saved copy: {unsaved} of {len(graph.sources)} sources")
         elif args.command == "build":
             db.build(graph, args.out)
+            print(f"wrote {args.out}")
+        elif args.command == "view":
+            view.build(graph, args.out)
             print(f"wrote {args.out}")
         elif args.command == "neighbors":
             for work_id, score, shared in graph.neighbors(args.work, args.medium):

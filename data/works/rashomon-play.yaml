@@ -4,7 +4,9 @@ medium: theatre
 description: A Broadway staging of the Rashomon stories.
 makers:
 - maker: fay-kanin
+  source: wp-rashomon-play
 - maker: michael-kanin
+  source: wp-rashomon-play
 versions:
 - id: original
   date: 1959-01

@@ -4,6 +4,7 @@ medium: game
 description: Climb a tower by winning card battles with a deck built along the way.
 makers:
 - maker: mega-crit
+  source: wp-slay-the-spire
 versions:
 - id: early-access
   date: '2017'
