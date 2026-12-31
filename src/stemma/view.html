@@ -16,6 +16,8 @@ body{margin:0;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 360px;
 header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 16px;border-bottom:2px solid var(--ink)}
 h1{margin:0;font-size:26px;font-weight:800;line-height:1.05}
 h2{margin:0;font-size:26px;font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+h2 a{color:inherit;text-decoration-thickness:2px;text-decoration-color:var(--rule);text-underline-offset:4px}
+h2 a:hover{text-decoration-color:currentColor}
 h3{margin:22px 0 4px;font-size:15px;font-weight:600;color:var(--soft)}
 p{margin:8px 0}
 button,input{font:inherit;color:inherit;background:none;border:0;border-radius:6px}
@@ -40,9 +42,15 @@ input{flex:1 1 180px;max-width:320px;height:44px;padding:0 12px;background:var(-
 #panel li small{grid-column:2}
 #panel details{margin:0 0 9px 30px;font-size:14px}
 #panel summary{color:var(--soft);cursor:pointer;padding:3px 0;overflow-wrap:anywhere}
-.cite{margin:8px 0 14px;font-size:15px;overflow-wrap:anywhere}
-.cite p{margin:5px 0;color:var(--soft)}
-.cite a{color:var(--ink)}
+.cites{margin-top:20px}
+#panel details .cites{margin:8px 0 14px}
+.cites h3{margin:0 0 4px}
+.cite{font-size:15px;overflow-wrap:anywhere}
+.cite+.cite{margin-top:14px}
+.cite p{margin:4px 0;color:var(--soft)}
+.cite p.who{color:var(--ink);font-weight:600;margin-bottom:0}
+.cite p.who+p{margin-top:0}
+.cite a{color:inherit}
 blockquote{margin:6px 0;font-size:17px;line-height:1.4}
 small,.meta{font-size:14px;color:var(--soft)}
 #home{min-height:44px;margin:-8px 0 6px;padding:0;text-decoration:underline;text-underline-offset:3px}
@@ -282,34 +290,56 @@ function zoomBy(f, x = svg.clientWidth / 2, y = svg.clientHeight / 2) {
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const facts = n => n.kind === 'work' ? [...n.media, n.year].join(', ') : n.kind;
 const link = (url, text) => /^https?:/.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+// Who is speaking and how close they were to the work, which is how strong it is.
+const untraced = c => c.secondhand || sources[c.source]?.kind === 'encyclopedia';
 const grade = c => ({
   code: 'Shown by the code itself',
   credits: 'Shown by the work’s own credits',
-  maker: `Said by ${c.said_by}, who made it`,
-  team: `Said by ${c.said_by}, who worked on it`,
+  maker: `${c.said_by}, who made it`,
+  team: `${c.said_by}, who worked on it`,
   reported: 'Reported from outside the work',
   inferred: c.source ? 'Read from the work by a critic' : 'Read from the work by a contributor',
-})[c.evidence];
-const lower = s => s[0].toLowerCase() + s.slice(1);
-// One source behind a claim or against it: its grade, the words, and where they are from.
+})[c.evidence] + (untraced(c) ? ', not traced yet' : '');
+// One source behind a claim or against it: the words, who says so, and where.
 const cite = c => {
   const s = sources[c.source];
-  return `<div class="cite"><b>${c.disputes ? 'Disputed: ' + esc(lower(grade(c))) : esc(grade(c))}</b>`
+  return '<div class="cite">'
     + (c.quote ? `<blockquote>“${esc(c.quote)}”</blockquote>` : '')
     + (c.translation ? `<p>In English: “${esc(c.translation)}”</p>` : '')
+    + `<p class="who">${c.disputes ? 'Disputed: ' : ''}${esc(grade(c))}</p>`
+    + (s ? `<p>${[link(s.url, s.title), ...[s.kind, s.author !== c.said_by && s.author, s.published, s.paywalled && 'paywalled'].filter(Boolean).map(esc), s.archived && link(s.archived, 'saved copy')].filter(Boolean).join(', ')}</p>` : '')
     + (c.note ? `<p>${esc(c.note)}</p>` : '')
-    + (s ? `<p>${link(s.url, s.title)}<br>${esc([s.kind, s.author, s.published, s.paywalled && 'paywalled', (c.secondhand || s.kind === 'encyclopedia') && 'not traced to the original yet'].filter(Boolean).join(', '))}${s.archived ? ` · ${link(s.archived, 'saved copy')}` : ''}</p>` : '<p>No source.</p>')
     + '</div>';
 };
-const cites = c => (c.since ? `<p>Since the ${esc(c.since)} version.</p>` : '') + c.support.map(cite).join('');
-const best = c => c.support.find(s => !s.disputes && s.evidence === c.evidence) || c.support.find(s => !s.disputes);
-const proof = claims => {
-  if (!claims.length) return '';
-  const top = best(claims[0]), more = claims[0].support.length - 1;
-  const mark = claims.some(c => c.disputed) ? 'Disputed. ' : '';
-  return `<details><summary>${mark}${esc(grade(top))}${sources[top.source] ? `: ${esc(sources[top.source].title)}` : ''}${more ? `, and ${more} more` : ''}</summary>${claims.map(c => (c.name ? `<p>For ${esc(c.name.toLowerCase())}:</p>` : '') + cites(c)).join('')}</details>`;
+// The same words often back a link and a concept taken through it. Those claims
+// share one entry, headed by the concepts. A note is about its own claim, so
+// claims with different notes stay apart.
+const gather = (claims, elements) => {
+  const same = (a, b, notes) => a.since === b.since
+    && JSON.stringify(a.support, notes) === JSON.stringify(b.support, notes);
+  const bare = (key, value) => key === 'note' ? null : value;
+  const groups = [];
+  for (const c of elements) {
+    const g = groups.find(g => same(g, c));
+    g ? g.names.push(c.name) : groups.push({...c, names: [c.name]});
+  }
+  const whole = claims.filter((c, i) => claims.findIndex(d => same(c, d)) === i
+    && !groups.some(g => same(g, c, c.support.some(s => s.note) ? undefined : bare)));
+  return [...whole.map(c => ({...c, names: []})), ...groups];
 };
-const row = (n, detail, claims) => `<li><button data-go="${n.id}">${icon(n.kind, n.stub ? 'stub' : '')}<span>${esc(n.name)}</span>${detail ? `<small>${esc(detail)}</small>` : ''}</button>${claims ? proof(claims) : ''}</li>`;
+const cites = (claims, elements = []) => gather(claims, elements).map(g => {
+  const names = g.names.join(', ') || (elements.length ? 'The link as a whole' : '');
+  const title = [names, g.since && `since the ${g.since} version`, g.disputed && 'disputed'].filter(Boolean).join(', ');
+  return `<div class="cites">${title ? `<h3>${esc(title[0].toUpperCase() + title.slice(1))}</h3>` : ''}${g.support.map(cite).join('')}</div>`;
+}).join('');
+const best = c => c.support.find(s => !s.disputes && s.evidence === c.evidence) || c.support.find(s => !s.disputes);
+const proof = (claims, elements = []) => {
+  const all = [...claims, ...elements];
+  if (!all.length) return '';
+  const more = gather(claims, elements).reduce((n, g) => n + g.support.length, 0) - 1;
+  return `<details><summary>${all.some(c => c.disputed) ? 'Disputed. ' : ''}${esc(grade(best(all[0])))}${more ? `, and ${more} more` : ''}</summary>${cites(claims, elements)}</details>`;
+};
+const row = (n, detail, claims, elements) => `<li><button data-go="${n.id}">${icon(n.kind, n.stub ? 'stub' : '')}<span>${esc(n.name)}</span>${detail ? `<small>${esc(detail)}</small>` : ''}</button>${claims ? proof(claims, elements) : ''}</li>`;
 const list = (title, rows) => rows.length ? `<h3>${title}</h3><ul>${rows.join('')}</ul>` : '';
 const role = l => [l.led, l.detail].filter(Boolean).join(', ');
 const took = l => l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : '';
@@ -318,8 +348,8 @@ const mediaOf = set => [...new Set(set.flatMap(n => n.media || []))];
 function showNode(n) {
   const from = t => n.lines.filter(l => l.type === t && l.a === n);
   const to = t => n.lines.filter(l => l.type === t && l.b === n);
-  const drew = l => row(l.b, [facts(l.b), took(l)].filter(Boolean).join(' · '), [...l.claims, ...l.elements]);
-  const fed = l => row(l.a, [facts(l.a), took(l)].filter(Boolean).join(' · '), [...l.claims, ...l.elements]);
+  const drew = l => row(l.b, [facts(l.b), took(l)].filter(Boolean).join(' · '), l.claims, l.elements);
+  const fed = l => row(l.a, [facts(l.a), took(l)].filter(Boolean).join(' · '), l.claims, l.elements);
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${esc(n.name)}</h2><p class="meta">${esc(facts(n))}</p>`
     + (n.text ? `<p>${esc(n.text)}</p>` : '')
     + (n.stub ? '<p class="meta">Nobody has tagged this work’s concepts yet.</p>' : '')
@@ -335,14 +365,12 @@ function showNode(n) {
     + list('Made', to('made').map(l => row(l.a, [facts(l.a), role(l)].filter(Boolean).join(' · '), l.claims)));
 }
 function showLine(l) {
-  panel.innerHTML = `<button id="home">Whole graph</button><h2>${esc(l.a.name)} ${says[l.how][0].toLowerCase()} ${esc(l.b.name)}</h2>`
-    + (l.took.length ? `<p>It took ${esc(l.took.join(', ').toLowerCase())}.</p>`
-      : l.how === 'influence' ? '<p>The source does not say what was taken, or nobody has recorded it yet.</p>' : '')
+  const name = n => `<a href="#${esc(n.id)}">${esc(n.name)}</a>`;
+  panel.innerHTML = `<button id="home">Whole graph</button><h2>${name(l.a)} ${says[l.how][0].toLowerCase()} ${name(l.b)}</h2>`
+    + (l.how === 'influence' && !l.took.length ? '<p class="meta">The source does not say what was taken, or nobody has recorded it yet.</p>' : '')
     + (role(l) ? `<p>Role: ${esc(role(l))}.</p>` : '')
     + (l.credited?.length ? `<p>Credited with ${esc(l.credited.join(', ').toLowerCase())}.</p>` : '')
-    + (l.type === 'variant' ? '' : `<h3>What this rests on</h3>${l.claims.map(cites).join('')}`)
-    + l.elements.map(e => `<h3>For ${esc(e.name.toLowerCase())}</h3>${cites(e)}`).join('')
-    + `<h3>Between</h3><ul>${row(l.a, facts(l.a))}${row(l.b, facts(l.b))}</ul>`;
+    + cites(l.claims, l.elements);
 }
 function showStart() {
   const count = k => nodes.filter(n => n.kind === k).length;
@@ -388,9 +416,10 @@ function arrive() {
 }
 addEventListener('hashchange', arrive);
 panel.addEventListener('click', e => {
-  const b = e.target.closest('button');
+  const b = e.target.closest('button,h2 a');
   if (!b) return;
-  go(b.dataset.go || '');
+  e.preventDefault();
+  go(b.dataset.go || b.hash?.slice(1) || '');
   panel.focus({preventScroll: true});
 });
 search.addEventListener('input', () => {
