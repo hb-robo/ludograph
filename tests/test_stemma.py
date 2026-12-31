@@ -804,6 +804,8 @@ def test_a_copy_is_only_confirmed_if_it_shows_the_quotes(monkeypatch, capsys):
     assert f"confirmed {copy(2)}" in run(copy(1), copy(2))
     assert "confirmed" not in run(copy(1))
     assert f"confirmed {copy(3)}" in run(copy(1), key="a:b")
-    # A recorded copy that still works is not looked for again.
+    # A recorded copy is tried first, and once its quotes are checked it is left alone.
     g.sources["s"].archived = copy(2)
     assert f"confirmed {copy(2)}" in run(copy(3))
+    g.works["a"].uses[0].support[0].checked = "2026-01-01"
+    assert run(copy(3)) == ""

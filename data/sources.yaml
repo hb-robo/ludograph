@@ -139,6 +139,7 @@
 - id: igf-ftl
   title: 'Road to the IGF: Subset Games'' FTL'
   url: https://www.gamedeveloper.com/design/road-to-the-igf-subset-games-i-ftl-i-
+  archived: https://web.archive.org/web/20210827181202/https://www.gamedeveloper.com/design/road-to-the-igf-subset-games-i-ftl-i-
   kind: interview
   author: Kris Graft
   published: '2013-02-13'
@@ -484,18 +485,22 @@
 - id: vdc-half-life-2-credits
   title: 'Valve Developer Community: Half-Life 2 credits'
   url: https://developer.valvesoftware.com/wiki/Half-Life_2_Credits
+  archived: https://web.archive.org/web/20261031183044/https://developer.valvesoftware.com/wiki/Half-Life_2_Credits
   kind: reference
 - id: vdc-half-life-music
   title: 'Valve Developer Community: List of Half-Life 1 music'
   url: https://developer.valvesoftware.com/wiki/List_of_Half-Life_1_music
+  archived: https://web.archive.org/web/20260706071326/https://developer.valvesoftware.com/wiki/List_of_Half-Life_1_music
   kind: encyclopedia
 - id: fandom-hl2-soundtrack
   title: 'Half-Life Wiki: Half-Life 2 Soundtrack'
   url: https://half-life.fandom.com/wiki/Half-Life_2_Soundtrack
+  archived: https://web.archive.org/web/20260725003152/https://half-life.fandom.com/wiki/Half-Life_2_soundtrack
   kind: encyclopedia
 - id: vgmdb-half-life-2
   title: 'VGMdb: The Soundtrack of Half-Life 2'
   url: https://vgmdb.net/album/911
+  archived: https://web.archive.org/web/20261106133307/https://vgmdb.net/album/911
   kind: reference
 - id: vgmdb-half-life
   title: 'VGMdb: Half-Life Soundtrack'
@@ -504,18 +509,22 @@
 - id: steam-half-life-soundtrack
   title: 'Steam: Half-Life Soundtrack'
   url: https://store.steampowered.com/app/323130
+  archived: https://web.archive.org/web/20261217143048/https://store.steampowered.com/app/323130/
   kind: reference
 - id: wp-half-life-2
   title: 'Wikipedia: Half-Life 2'
   url: https://en.wikipedia.org/wiki/Half-Life_2
+  archived: https://web.archive.org/web/20261231151009/https://en.wikipedia.org/wiki/Half-Life_2
   kind: encyclopedia
 - id: wp-half-life
   title: 'Wikipedia: Half-Life'
   url: https://en.wikipedia.org/wiki/Half-Life_(video_game)
+  archived: https://web.archive.org/web/20261223172840/https://en.wikipedia.org/wiki/Half-Life_(video_game)
   kind: encyclopedia
 - id: wp-gordon-freeman
   title: 'Wikipedia: Gordon Freeman'
   url: https://en.wikipedia.org/wiki/Gordon_Freeman
+  archived: https://web.archive.org/web/20261121114208/https://en.wikipedia.org/wiki/Gordon_Freeman
   kind: encyclopedia
 - id: gamesradar-jak
   title: 'GamesRadar: The making of Jak and Daxter: The Precursor Legacy'
@@ -527,8 +536,10 @@
 - id: wp-jak-1
   title: 'Wikipedia: Jak and Daxter: The Precursor Legacy'
   url: https://en.wikipedia.org/wiki/Jak_and_Daxter:_The_Precursor_Legacy
+  archived: https://web.archive.org/web/20261112225811/https://en.wikipedia.org/wiki/Jak_and_Daxter:_The_Precursor_Legacy
   kind: encyclopedia
 - id: wp-jak-2
   title: 'Wikipedia: Jak II'
   url: https://en.wikipedia.org/wiki/Jak_II
+  archived: https://web.archive.org/web/20261123063406/https://en.wikipedia.org/wiki/Jak_II
   kind: encyclopedia

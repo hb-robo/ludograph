@@ -76,7 +76,7 @@ def read(graph: Graph, source: Source, copy: str) -> tuple[str, list[tuple[str, 
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "page"
         path.write_bytes(raw)
-        return page_text(path)[:100], match(graph, source.id, path)
+        return page_text(path)[:100], match(graph, source.id, path, before=700)
 
 
 def copies(source: Source, key: str | None):
@@ -114,7 +114,10 @@ def run(graph: Graph) -> None:
                 return f"confirmed {copy}"
         return "no copy that will do"
 
+    waiting = {source for source, _ in unread}
     for source in graph.sources.values():
+        if source.archived and source.id not in waiting:
+            continue  # settled already
         if urlsplit(source.url).hostname == "archive.org":
             say(source, "already kept by archive.org")
             continue
