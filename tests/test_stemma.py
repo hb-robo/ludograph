@@ -688,3 +688,29 @@ def test_each_work_has_its_own_version_of_an_entity():
         == [("a", "jumps"), ("b", "sprints")]
     g.works["a"].depicts *= 2
     assert "twice" in problems(g)[0]
+
+
+def test_an_archival_release_counts_from_when_it_was_made():
+    def albums(created=None, track=None):
+        link = influence("old", kind="quotation", parts=[{"part": "x", "support": REPORTED}])
+        return graph([work("old", date="2014", created=created, stub=True,
+                           parts=[{"id": "x", "name": "Theme", "created": track}]),
+                      work("new", date="2004", stub=True, influenced_by=[link])], [])
+    assert "is later" in problems(albums())[0]
+    assert "is later" in problems(albums("1998", track="2013"))[0]  # a new bonus track
+    for g in (albums("1998"), albums(track="1998")):
+        assert problems(g) == []
+        assert [w.id for w, _ in g.lineage("new")] == ["new"]
+    assert "created after" in problems(albums("2020"))[0]
+
+
+def test_a_concept_can_be_seen_through_an_entity():
+    use = Uses(concept="c", through=["hero"], support=GUESS)
+    g = graph([work("a", use, depicts=[{"entity": "hero", "support": GUESS}])], [concept("c")])
+    g.entities["hero"] = Entity(id="hero", name="Hero", kind="character")
+    assert problems(g) == []
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    assert connection.execute("SELECT entity FROM uses_through").fetchall() == [("hero",)]
+    g.works["a"].depicts.clear()
+    assert "does not depict" in problems(g)[0]

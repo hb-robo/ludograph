@@ -186,6 +186,8 @@ class Uses(ConceptClaim):
     """Work -> Concept. Says nothing about where the work got the idea."""
 
     since: Id | None = None  # version that introduced it; left out if nobody says
+    # The entities that show it here: this work's Gordon is silent, whatever others do.
+    through: list[Id] = []
 
 
 class Depiction(Claim):
@@ -316,12 +318,13 @@ class Version(Record):
 class Part(Record):
     """A piece of a work with a name of its own: a track, chapter or episode.
 
-    It belongs to the first work that had it. Later works reach it through a link.
+    It belongs to the first work that gives it a name. Later works reach it through a link.
     """
 
     id: Id  # unique within its work
     name: str
     medium: Medium | None = None  # if it differs from the work's, like music in a game
+    created: PartialDate | None = None  # if it differs from the work's
 
 
 class Maker(Record):
@@ -394,6 +397,9 @@ class Work(Record):
     makers: list[Credit] = []
     crew: list[Crew] = []  # everyone else, when there are too many to record one by one
     versions: list[Version] = Field(min_length=1)  # oldest first
+    # When it was made, if it came out much later: an archival album, a posthumous novel.
+    # Others could have drawn from it since then.
+    created: PartialDate | None = None
     parts: list[Part] = []  # in order
     depicts: list[Depiction] = []
     # Nobody has tagged its concepts yet, so it is left out of similarity. It can

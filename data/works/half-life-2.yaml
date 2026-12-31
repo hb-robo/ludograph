@@ -120,7 +120,6 @@ crew:
 versions:
 - id: original
   date: '2004-11-16'
-stub: true
 influenced_by:
 - work: half-life
   kind: quotation
@@ -134,4 +133,12 @@ depicts:
   support:
   - evidence: reported
     source: wp-gordon-freeman
-    note: 'Wikipedia cites nothing for the suits. For the face, it cites the book Raising the Bar: Valve combined references from four people.'
+    note: 'Wikipedia cites nothing for the suits. For the face, it cites the book Raising the Bar: Valve
+      combined references from four people.'
+uses:
+- concept: silent-hero
+  through:
+  - gordon-freeman
+  support:
+  - evidence: reported
+    source: wp-gordon-freeman

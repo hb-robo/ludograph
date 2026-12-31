@@ -65,7 +65,7 @@ parts:
 - id: hazardous-environments
   name: Hazardous Environments
 influenced_by:
-- work: half-life
+- work: half-life-soundtrack
   kind: quotation
   support: [...]
   parts:
@@ -75,7 +75,8 @@ influenced_by:
     support: [...]
 ```
 - **A new title is not a change.** If a track was only renamed, it is `unchanged`. `remade` means recorded, drawn or written again. Leave `change` out if nobody says.
-- **A part belongs to the first work that had it.** Half-Life's music was on the game's disc in 1998 and only became an album in 2014, so its tracks belong to the game. Give a part a `medium` when it differs from the work's.
+- **A part belongs to the first work that gives it a name.** Give it a `medium` when it differs from the work's.
+- **Coming out isn't being made.** Half-Life's album is from 2014 but its music is from 1998, so the album says `created: '1998'`. Half-Life 2's 2004 album can then link to it without pointing forward in time. Archival releases and posthumous works do the same, and one part can have a `created` of its own.
 
 ### entities
 A character, place or thing that works share is an entity in `data/entities.yaml`. It holds only what lets a reader recognise it. Each work has its own version, with its own sources:
@@ -87,6 +88,13 @@ depicts:
   support: [...]
 ```
 - **What is true in one work stays there.** Half-Life's Gordon can long jump and Half-Life 2's can't, and neither statement touches the other.
+- **A concept can say which entity shows it.** The claim stays on the work, so it counts towards similarity once, however many characters show it:
+  ```yaml
+  uses:
+  - concept: silent-hero
+    through: [gordon-freeman]
+    support: [...]
+  ```
 - **Sharing an entity isn't influence.** Record who drew from whom under `influenced_by`.
 - **A type anyone can use is a concept.** Gordon Freeman is an entity. The silent hero is a concept.
 

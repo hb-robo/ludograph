@@ -16,12 +16,14 @@ CREATE TABLE concept (id TEXT PRIMARY KEY, name TEXT NOT NULL, definition TEXT N
                       variant_of TEXT REFERENCES concept DEFERRABLE INITIALLY DEFERRED);
 CREATE TABLE work    (id TEXT PRIMARY KEY, name TEXT NOT NULL,
                       description TEXT, stub INTEGER NOT NULL,
-                      date TEXT NOT NULL, earliest INTEGER NOT NULL);
+                      date TEXT NOT NULL, earliest INTEGER NOT NULL,
+                      created TEXT);  -- if it was made well before it came out
 CREATE TABLE work_medium (
                       work TEXT NOT NULL REFERENCES work, medium TEXT NOT NULL,
                       PRIMARY KEY (work, medium));
 CREATE TABLE part    (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
                       position INTEGER NOT NULL, name TEXT NOT NULL, medium TEXT,
+                      created TEXT,
                       PRIMARY KEY (work, id));
 -- Dates can be ranges or BCE, which do not sort as text. earliest and latest do.
 CREATE TABLE version (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
@@ -73,6 +75,10 @@ CREATE TABLE depicts (claim INTEGER PRIMARY KEY REFERENCES claim,
                       entity TEXT NOT NULL REFERENCES entity, description TEXT, since TEXT,
                       UNIQUE (work, entity),
                       FOREIGN KEY (work, since) REFERENCES version (work, id));
+-- Which of its entities a work shows a concept through.
+CREATE TABLE uses_through (
+                      claim INTEGER NOT NULL REFERENCES uses,
+                      entity TEXT NOT NULL REFERENCES entity, PRIMARY KEY (claim, entity));
 -- Kind 'release' only publishes another work's material, so leave it out of influence.
 CREATE TABLE influenced_by (
                       claim INTEGER PRIMARY KEY REFERENCES claim,
@@ -127,16 +133,16 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                        [(c.id, c.name, c.definition, c.variant_of)
                         for c in graph.concepts.values()])
         works = graph.works.values()
-        db.executemany("INSERT INTO work VALUES (?,?,?,?,?,?)",
+        db.executemany("INSERT INTO work VALUES (?,?,?,?,?,?,?)",
                        [(w.id, w.name, w.description, w.stub, w.versions[0].date,
-                         date_bounds(w.versions[0].date)[0]) for w in works])
+                         date_bounds(w.versions[0].date)[0], w.created) for w in works])
         db.executemany("INSERT INTO work_medium VALUES (?,?)",
                        [(w.id, m) for w in works for m in w.media])
         db.executemany("INSERT INTO version VALUES (?,?,?,?,?)",
                        [(w.id, v.id, v.date, *date_bounds(v.date))
                         for w in works for v in w.versions])
-        db.executemany("INSERT INTO part VALUES (?,?,?,?,?)",
-                       [(w.id, p.id, n, p.name, p.medium)
+        db.executemany("INSERT INTO part VALUES (?,?,?,?,?,?)",
+                       [(w.id, p.id, n, p.name, p.medium, p.created)
                         for w in works for n, p in enumerate(w.parts, 1)])
         db.executemany("INSERT INTO source_about VALUES (?,?)",
                        [(s.id, w) for s in graph.sources.values() for w in dict.fromkeys(s.about)])
@@ -159,8 +165,10 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                 db.execute("INSERT INTO crew VALUES (?,?,?)", (row, w.id, c.role))
                 db.executemany("INSERT INTO crew_name VALUES (?,?)", [(row, n) for n in c.names])
             for u in w.uses:
-                db.execute("INSERT INTO uses VALUES (?,?,?,?)",
-                           (_claim(db, u), w.id, u.concept, u.since))
+                row = _claim(db, u)
+                db.execute("INSERT INTO uses VALUES (?,?,?,?)", (row, w.id, u.concept, u.since))
+                db.executemany("INSERT INTO uses_through VALUES (?,?)",
+                               [(row, e) for e in dict.fromkeys(u.through)])
             for d in w.depicts:
                 db.execute("INSERT INTO depicts VALUES (?,?,?,?,?)",
                            (_claim(db, d), w.id, d.entity, d.description, d.since))

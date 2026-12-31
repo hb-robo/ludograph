@@ -17,92 +17,16 @@ makers:
 versions:
 - id: original
   date: '1998-11-19'
-stub: true
-parts:
-- id: adrenaline-horror
-  name: Adrenaline Horror
-  medium: music
-- id: vague-voices
-  name: Vague Voices
-  medium: music
-- id: klaxon-beat
-  name: Klaxon Beat
-  medium: music
-- id: space-ocean
-  name: Space Ocean
-  medium: music
-- id: cavern-ambience
-  name: Cavern Ambience
-  medium: music
-- id: apprehensive
-  name: Apprehensive
-  medium: music
-- id: bass-string
-  name: Bass String
-  medium: music
-- id: hurricane-strings
-  name: Hurricane Strings
-  medium: music
-- id: diabolical-adrenaline-guitar
-  name: Diabolical Adrenaline Guitar
-  medium: music
-- id: valve-theme-extended
-  name: Valve Theme [Extended]
-  medium: music
-- id: nepal-monastery
-  name: Nepal Monastery
-  medium: music
-- id: alien-shock
-  name: Alien Shock
-  medium: music
-- id: sirens-in-the-distance
-  name: Sirens In The Distance
-  medium: music
-- id: nuclear-mission-jam
-  name: Nuclear Mission Jam
-  medium: music
-- id: scared-confused-short
-  name: Scared Confused Short
-  medium: music
-- id: drums-riffs
-  name: Drums & Riffs
-  medium: music
-- id: hard-technology-rock
-  name: Hard Technology Rock
-  medium: music
-- id: steam-in-the-pipes
-  name: Steam In The Pipes
-  medium: music
-- id: electric-guitar-ambience
-  name: Electric Guitar Ambience
-  medium: music
-- id: dimensionless-deepness
-  name: Dimensionless Deepness
-  medium: music
-- id: military-precision
-  name: Military Precision
-  medium: music
-- id: jungle-drums
-  name: Jungle Drums
-  medium: music
-- id: traveling-through-limbo
-  name: Traveling Through Limbo
-  medium: music
-- id: credits-closing-theme
-  name: Credits Closing Theme
-  medium: music
-- id: threatening-short
-  name: Threatening Short
-  medium: music
-- id: dark-piano-short
-  name: Dark Piano Short
-  medium: music
-- id: sharp-fear-short
-  name: Sharp Fear Short
-  medium: music
 depicts:
 - entity: gordon-freeman
   description: Wears the Mark IV suit, which can take a long-jump module.
+  support:
+  - evidence: reported
+    source: wp-gordon-freeman
+uses:
+- concept: silent-hero
+  through:
+  - gordon-freeman
   support:
   - evidence: reported
     source: wp-gordon-freeman

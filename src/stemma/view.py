@@ -42,7 +42,8 @@ def plain_graph(graph: Graph) -> dict:
     for work in graph.works.values():
         here = f"work-{work.id}"
         nodes.append({"id": here, "kind": "work", "name": work.name, "media": work.media,
-                      "year": years(work.versions[0].date), "text": work.description,
+                      "year": years(work.versions[0].date),
+                      "created": years(work.created) if work.created else None, "text": work.description,
                       "stub": work.stub,
                       "parts": [p.model_dump(exclude_none=True) for p in work.parts]})
         leads = {c.maker for c in work.makers if c.led}
@@ -65,6 +66,7 @@ def plain_graph(graph: Graph) -> dict:
                                    for c in work.crew]})
             lines.append({"from": here, "to": f"crew-{work.id}", "type": "made"})
         lines += [{"from": here, "to": f"concept-{use.concept}", "type": "uses",
+                   "through": [f"entity-{e}" for e in use.through],
                    "claims": [claim(use, work)]}
                   for use in work.uses]
         lines += [{"from": here, "to": f"entity-{d.entity}", "type": "depicts",

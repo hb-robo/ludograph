@@ -127,7 +127,7 @@ class Graph:
             return [i for i in work.influenced_by
                     if i.kind is not InfluenceKind.RELEASE
                     and i.evidence.rank <= weakest.rank and earliest(work, i.since) <= by
-                    and (i.work is None or earliest(self.works[i.work]) <= by)]
+                    and (i.work is None or reachable(self.works[i.work], i) <= by)]
 
         cutoff = {work_id: math.inf}
         queue = [work_id]
@@ -248,7 +248,8 @@ class Graph:
 
 def _version_dates(work: Work, since: str | None) -> list[str]:
     """The dates a claim could start from: one version, or any if nobody says which."""
-    return [v.date for v in work.versions if since in (None, v.id)] or [work.versions[0].date]
+    made = [work.created] if work.created and since is None else []
+    return made + [v.date for v in work.versions if since in (None, v.id)] or [work.versions[0].date]
 
 
 def earliest(work: Work, since: str | None = None) -> int:
@@ -257,6 +258,13 @@ def earliest(work: Work, since: str | None = None) -> int:
 
 def latest(work: Work, since: str | None = None) -> int:
     return max(date_bounds(d)[1] for d in _version_dates(work, since))
+
+
+def reachable(origin: Work, link: Influence) -> int:
+    """The first day this link could have been made: when what it took existed."""
+    made = {p.id: p.created for p in origin.parts}
+    return max((date_bounds(made[p.part])[0] if made.get(p.part) else earliest(origin)
+                for p in link.parts), default=earliest(origin))
 
 
 def _is_after(a: str, b: str) -> bool:
@@ -294,6 +302,9 @@ def problems(graph: Graph) -> list[str]:
         for earlier, later in zip(work.versions, work.versions[1:]):
             if _is_after(earlier.date, later.date):
                 found.append(f"{where}: versions must be oldest first")
+        for what, made in [("it", work.created), *((f"part '{p.id}'", p.created) for p in work.parts)]:
+            if made and _is_after(made, work.versions[-1].date):
+                found.append(f"{where}: {what} was created after it came out")
         found += [f"{where}: duplicate part id '{p}'"
                   for p, n in Counter(p.id for p in work.parts).items() if n > 1]
         if len(set(work.media)) < len(work.media):
@@ -329,6 +340,8 @@ def problems(graph: Graph) -> list[str]:
         shown = Counter(d.entity for d in work.depicts)
         found += [f"{where}: unknown entity '{e}'" for e in shown if e not in graph.entities]
         found += [f"{where}: depicts '{e}' twice" for e, n in shown.items() if n > 1]
+        found += [f"{where}: '{u.concept}' is seen through '{e}', which it does not depict"
+                  for u in work.uses for e in u.through if e not in shown]
         for claim in [*work.uses, *work.depicts, *work.influenced_by]:
             if claim.since is not None and claim.since not in versions:
                 found.append(f"{where}: unknown version '{claim.since}'")
@@ -355,7 +368,8 @@ def problems(graph: Graph) -> list[str]:
             found += [f"{where}: takes part '{p}' from '{target.id}' twice"
                       for (p, _), n in pairs.items() if n > 1]
             # A soundtrack can come out before its film, so a release has no order.
-            if claim.kind is not InfluenceKind.RELEASE and earliest(target) > latest(work, claim.since):
+            too_late = reachable(target, claim) > latest(work, claim.since)
+            if claim.kind is not InfluenceKind.RELEASE and too_late:
                 found.append(f"{where}: '{target.id}' is later, so it cannot be an influence")
 
     # Following variant_of is only safe once every concept is known to exist.

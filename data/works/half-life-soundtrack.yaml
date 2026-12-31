@@ -1,0 +1,76 @@
+id: half-life-soundtrack
+name: Half-Life Soundtrack
+media:
+- music
+makers:
+- maker: kelly-bailey
+  role: composer
+  support:
+  - evidence: reported
+    source: vgmdb-half-life
+versions:
+- id: original
+  date: '2014-09-24'
+stub: true
+influenced_by:
+- work: half-life
+  kind: release
+  support:
+  - evidence: reported
+    source: steam-half-life-soundtrack
+created: '1998'
+parts:
+- id: adrenaline-horror
+  name: Adrenaline Horror
+- id: vague-voices
+  name: Vague Voices
+- id: klaxon-beat
+  name: Klaxon Beat
+- id: space-ocean
+  name: Space Ocean
+- id: cavern-ambience
+  name: Cavern Ambience
+- id: apprehensive
+  name: Apprehensive
+- id: bass-string
+  name: Bass String
+- id: hurricane-strings
+  name: Hurricane Strings
+- id: diabolical-adrenaline-guitar
+  name: Diabolical Adrenaline Guitar
+- id: valve-theme-extended
+  name: Valve Theme [Extended]
+- id: nepal-monastery
+  name: Nepal Monastery
+- id: alien-shock
+  name: Alien Shock
+- id: sirens-in-the-distance
+  name: Sirens In The Distance
+- id: nuclear-mission-jam
+  name: Nuclear Mission Jam
+- id: scared-confused-short
+  name: Scared Confused Short
+- id: drums-riffs
+  name: Drums & Riffs
+- id: hard-technology-rock
+  name: Hard Technology Rock
+- id: steam-in-the-pipes
+  name: Steam In The Pipes
+- id: electric-guitar-ambience
+  name: Electric Guitar Ambience
+- id: dimensionless-deepness
+  name: Dimensionless Deepness
+- id: military-precision
+  name: Military Precision
+- id: jungle-drums
+  name: Jungle Drums
+- id: traveling-through-limbo
+  name: Traveling Through Limbo
+- id: credits-closing-theme
+  name: Credits Closing Theme
+- id: threatening-short
+  name: Threatening Short
+- id: dark-piano-short
+  name: Dark Piano Short
+- id: sharp-fear-short
+  name: Sharp Fear Short
