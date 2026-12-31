@@ -2,13 +2,13 @@
 
 import math
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
 
-from .schema import (Claim, Concept, Credit, Element, Evidence, Influence, Maker, Medium, Source,
-                     SourceKind, Uses, Work, date_bounds)
+from .schema import (Claim, Concept, Credit, Depiction, Element, Entity, Evidence, Influence,
+                     InfluenceKind, Maker, Medium, PartLink, Source, SourceKind, Uses, Work, date_bounds)
 
 
 class DataError(Exception):
@@ -40,6 +40,7 @@ class Graph:
     concepts: dict[str, Concept]
     sources: dict[str, Source]
     makers: dict[str, Maker]
+    entities: dict[str, Entity] = field(default_factory=dict)
 
     def ancestors(self, concept_id: str) -> list[str]:
         """The concept followed by everything it is a variant of."""
@@ -53,8 +54,14 @@ class Graph:
     def concepts_of(self, work_id: str, by: float = math.inf) -> set[str]:
         """What the work has, variants included, leaving out what it certainly got after `by`."""
         work = self.works[work_id]
-        return {c for u in work.uses if earliest(work, u.since) <= by
+        return {c for u in work.tagged if earliest(work, u.since) <= by
                 for c in self.ancestors(u.concept)}
+
+    def shown_by(self, entity_id: str, concept_id: str, besides: str) -> list[str]:
+        """Other works whose version of an entity has a concept."""
+        return [w.id for w in self.works.values() if w.id != besides
+                for d in w.depicts if d.entity == entity_id
+                for u in d.uses if concept_id in self.ancestors(u.concept)]
 
     def credits_for(self, work_id: str, maker_id: str, concept_id: str) -> list[Credit]:
         """The credits that make a concept of a work this maker's.
@@ -63,7 +70,7 @@ class Graph:
         every kind is, because otherwise nobody can say whose was meant.
         """
         work = self.works[work_id]
-        kinds = {u.concept for u in work.uses if concept_id in self.ancestors(u.concept)}
+        kinds = {u.concept for u in work.tagged if concept_id in self.ancestors(u.concept)}
         held = [c for c in work.makers if c.maker == maker_id and c.concepts]
         found = []
         for kind in kinds:
@@ -89,6 +96,8 @@ class Graph:
         found = []
         for work in self.works.values():
             for link in work.influenced_by:
+                if link.kind is InfluenceKind.RELEASE:
+                    continue
                 took, disputed = {}, link.disputed
                 for element in link.elements:
                     credits = []
@@ -122,8 +131,9 @@ class Graph:
         """
         def visible(work: Work, by: float) -> list[Influence]:
             return [i for i in work.influenced_by
-                    if i.evidence.rank <= weakest.rank and earliest(work, i.since) <= by
-                    and (i.work is None or earliest(self.works[i.work]) <= by)]
+                    if i.kind is not InfluenceKind.RELEASE
+                    and i.evidence.rank <= weakest.rank and earliest(work, i.since) <= by
+                    and (i.work is None or reachable(self.works[i.work], i) <= by)]
 
         cutoff = {work_id: math.inf}
         queue = [work_id]
@@ -170,7 +180,7 @@ class Graph:
         cited = {s.source for c in self.works[work_id].claims for s in c.support}
         # A source about someone's influences is about both works.
         cited |= {s.source for w in self.works.values() for i in w.influenced_by
-                  if i.work == work_id for c in [i, *i.elements] for s in c.support}
+                  if i.work == work_id for c in [i, *i.elements, *i.parts] for s in c.support}
         found = [s for s in self.sources.values()
                  if s.id in cited or work_id in s.about or any(work_id in c for c in s.compares)]
         return sorted(found, key=lambda s: (s.published is None,
@@ -218,6 +228,13 @@ class Graph:
             result.append((other.id, score, reasons))
         return sorted(result, key=lambda r: (-r[1], r[0]))
 
+    def namesakes(self) -> list[list[str]]:
+        """Makers who share a name: one person entered twice, or two who need telling apart."""
+        same = defaultdict(list)
+        for maker in self.makers.values():
+            same[" ".join(maker.name.casefold().split())].append(maker.id)
+        return [ids for ids in same.values() if len(ids) > 1]
+
     def merge_candidates(self) -> list[list[str]]:
         """Concepts used by exactly the same works (two or more).
 
@@ -237,7 +254,8 @@ class Graph:
 
 def _version_dates(work: Work, since: str | None) -> list[str]:
     """The dates a claim could start from: one version, or any if nobody says which."""
-    return [v.date for v in work.versions if since in (None, v.id)] or [work.versions[0].date]
+    made = [work.created] if work.created and since is None else []
+    return made + [v.date for v in work.versions if since in (None, v.id)] or [work.versions[0].date]
 
 
 def earliest(work: Work, since: str | None = None) -> int:
@@ -246,6 +264,13 @@ def earliest(work: Work, since: str | None = None) -> int:
 
 def latest(work: Work, since: str | None = None) -> int:
     return max(date_bounds(d)[1] for d in _version_dates(work, since))
+
+
+def reachable(origin: Work, link: Influence) -> int:
+    """The first day this link could have been made: when what it took existed."""
+    made = {p.id: p.created for p in origin.parts}
+    return max((date_bounds(made[p.part])[0] if made.get(p.part) else earliest(origin)
+                for p in link.parts), default=earliest(origin))
 
 
 def _is_after(a: str, b: str) -> bool:
@@ -283,20 +308,26 @@ def problems(graph: Graph) -> list[str]:
         for earlier, later in zip(work.versions, work.versions[1:]):
             if _is_after(earlier.date, later.date):
                 found.append(f"{where}: versions must be oldest first")
+        for what, made in [("it", work.created), *((f"part '{p.id}'", p.created) for p in work.parts)]:
+            if made and _is_after(made, work.versions[-1].date):
+                found.append(f"{where}: {what} was created after it came out")
+        found += [f"{where}: duplicate part id '{p}'"
+                  for p, n in Counter(p.id for p in work.parts).items() if n > 1]
         if len(set(work.media)) < len(work.media):
             found.append(f"{where}: lists a medium twice")
-        if work.stub and work.uses:
+        if work.stub and work.tagged:
             found.append(f"{where}: has concepts, so remove 'stub'")
-        if not work.stub and not work.uses:
+        if not work.stub and not work.tagged:
             found.append(f"{where}: needs at least one concept, or 'stub: true'")
         used = Counter(u.concept for u in work.uses)
         found += [f"{where}: uses '{c}' twice" for c, n in used.items() if n > 1]
 
         found += [f"{where}: unknown maker '{c.maker}'"
                   for c in work.makers if c.maker not in graph.makers]
-        if any(c.concepts == "all" for c in work.makers) and len({c.maker for c in work.makers}) > 1:
+        if any(c.concepts == "all" for c in work.makers) and (
+                work.crew or len({c.maker for c in work.makers}) > 1):
             found.append(f"{where}: 'concepts: all' is for a sole author, but others are credited")
-        for claim in work.uses:
+        for claim in [*work.tagged, *(u for d in work.depicts for u in d.lacks)]:
             if claim.concept not in graph.concepts:
                 found.append(f"{where}: unknown concept '{claim.concept}'")
         for link in work.influenced_by:
@@ -312,7 +343,20 @@ def problems(graph: Graph) -> list[str]:
             if support.evidence is Evidence.CODE and source and source.kind is not SourceKind.CODE:
                 found.append(f"{where}: evidence 'code' needs a source of kind 'code', "
                              f"not '{source.id}'")
-        for claim in [*work.uses, *work.influenced_by]:
+        shown = Counter(d.entity for d in work.depicts)
+        found += [f"{where}: unknown entity '{e}'" for e in shown if e not in graph.entities]
+        found += [f"{where}: depicts '{e}' twice" for e, n in shown.items() if n > 1]
+        for d in work.depicts:
+            who = f"{where}: '{d.entity}'"
+            listed = Counter(u.concept for u in [*d.uses, *d.lacks])
+            found += [f"{who} lists '{c}' twice" for c, n in listed.items() if n > 1]
+            found += [f"{who} already has '{u.concept}', so remove it from the work's 'uses'"
+                      for u in d.uses if u.concept in used]
+            if all(c in graph.concepts for c in listed):
+                found += [f"{who} lacks '{u.concept}', but no other work's version has it"
+                          for u in d.lacks if not graph.shown_by(d.entity, u.concept, work.id)]
+        lacks = [u for d in work.depicts for u in d.lacks]
+        for claim in [*work.tagged, *work.depicts, *lacks, *work.influenced_by]:
             if claim.since is not None and claim.since not in versions:
                 found.append(f"{where}: unknown version '{claim.since}'")
 
@@ -330,7 +374,16 @@ def problems(graph: Graph) -> list[str]:
                 continue
             if target.id == work.id:
                 found.append(f"{where}: cannot influence itself")
-            if earliest(target) > latest(work, claim.since):
+            for owner, ids in ((target, [p.part for p in claim.parts]),
+                               (work, [p.became for p in claim.parts if p.became])):
+                known = {p.id for p in owner.parts}
+                found += [f"{where}: '{owner.id}' has no part '{p}'" for p in ids if p not in known]
+            pairs = Counter((p.part, p.became) for p in claim.parts)
+            found += [f"{where}: takes part '{p}' from '{target.id}' twice"
+                      for (p, _), n in pairs.items() if n > 1]
+            # A soundtrack can come out before its film, so a release has no order.
+            too_late = reachable(target, claim) > latest(work, claim.since)
+            if claim.kind is not InfluenceKind.RELEASE and too_late:
                 found.append(f"{where}: '{target.id}' is later, so it cannot be an influence")
 
     # Following variant_of is only safe once every concept is known to exist.
@@ -347,7 +400,7 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
     leads = {c.maker for c in work.makers if c.led or c.concepts == "all"}
 
     def is_maker(who: str, concept: str) -> bool:
-        kinds = {u.concept for u in work.uses if concept in graph.ancestors(u.concept)}
+        kinds = {u.concept for u in work.tagged if concept in graph.ancestors(u.concept)}
         taken = any(graph.made(m, work.id) & kinds for m in crew)
         return bool(graph.credits_for(work.id, who, concept)) or (not taken and who in leads)
 
@@ -358,6 +411,8 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
             return is_maker(who, claim.concept), f"who '{claim.concept}' is credited to"
         if isinstance(claim, Element):
             return is_maker(who, claim.here), f"who '{claim.here}' is credited to"
+        if isinstance(claim, (PartLink, Depiction)):
+            return who in leads, "its sole author or a lead"
         return (who in leads or any(is_maker(who, e.here) for e in claim.elements),
                 "its sole author or a lead")
 
@@ -454,6 +509,7 @@ def load(root: Path) -> Graph:
         concepts=_index(records(root / "concepts.yaml", Concept), "concept"),
         sources=_index(records(root / "sources.yaml", Source), "source"),
         makers=_index(records(root / "makers.yaml", Maker), "maker"),
+        entities=_index(records(root / "entities.yaml", Entity), "entity"),
     )
     if found := problems(graph):
         raise DataError("\n".join(found))

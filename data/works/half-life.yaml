@@ -1,0 +1,40 @@
+id: half-life
+name: Half-Life
+media:
+- game
+description: A scientist fights out of a research lab after an experiment opens a way in for aliens.
+makers:
+- maker: valve
+  role: developer
+  support:
+  - evidence: reported
+    source: wp-half-life
+- maker: kelly-bailey
+  role: composer
+  support:
+  - evidence: reported
+    source: vgmdb-half-life
+versions:
+- id: original
+  date: '1998-11-19'
+depicts:
+- entity: gordon-freeman
+  description: Wears the Mark IV suit.
+  support:
+  - evidence: reported
+    source: wp-gordon-freeman
+  uses:
+  - concept: silent-hero
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+  - concept: long-jump
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+  lacks:
+  - concept: limited-sprint
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+      note: It came with the later suit.

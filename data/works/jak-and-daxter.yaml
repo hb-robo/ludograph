@@ -1,0 +1,30 @@
+id: jak-and-daxter
+name: 'Jak and Daxter: The Precursor Legacy'
+media:
+- game
+makers:
+- maker: naughty-dog
+  role: developer
+  support:
+  - evidence: reported
+    source: wp-jak-1
+- maker: jason-rubin
+  role: director
+  led: true
+  support:
+  - evidence: reported
+    source: wp-jak-1
+versions:
+- id: original
+  date: '2001-12-04'
+depicts:
+- entity: jak
+  support:
+  - evidence: reported
+    source: gamesradar-jak
+  uses:
+  - concept: silent-hero
+    support:
+    - evidence: reported
+      source: gamesradar-jak
+      note: Jason Rubin told GamesRadar that he pushed for this.

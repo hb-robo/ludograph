@@ -14,7 +14,7 @@ TEMPLATE = Path(__file__).with_name("view.html")
 
 
 def plain_graph(graph: Graph) -> dict:
-    """Works, concepts and makers as nodes, and each claim as one line between two.
+    """Works, concepts, entities and makers as nodes, and each claim as one line between two.
 
     Lines point the way the data does: from a work to what it uses or drew from.
     """
@@ -34,14 +34,18 @@ def plain_graph(graph: Graph) -> dict:
         return {"evidence": record.evidence, "disputed": record.disputed,
                 "since": next((years(v.date) for v in work.versions if v.id == since), None),
                 "support": [s.model_dump(exclude={"said_by"})
-                            | {"said_by": graph.makers[s.said_by].name if s.said_by else None}
+                            | {"said_by": graph.makers[s.said_by].name if s.said_by else None,
+                               # Two people can share a name, so only this says who it was.
+                               "speaker": f"maker-{s.said_by}" if s.said_by else None}
                             for s in record.support]}
 
     for work in graph.works.values():
         here = f"work-{work.id}"
         nodes.append({"id": here, "kind": "work", "name": work.name, "media": work.media,
-                      "year": years(work.versions[0].date), "text": work.description,
-                      "stub": work.stub})
+                      "year": years(work.versions[0].date),
+                      "created": years(work.created) if work.created else None, "text": work.description,
+                      "stub": work.stub,
+                      "parts": [p.model_dump(exclude_none=True) for p in work.parts]})
         leads = {c.maker for c in work.makers if c.led}
         lead = "shared the lead" if len(leads) > 1 else "led the work"
         # A credit can be repeated for a second role, but it is still one line.
@@ -54,16 +58,37 @@ def plain_graph(graph: Graph) -> dict:
                    "credited": names(graph.made(maker, work.id)),
                    "claims": [claim(c, work) for c in held]}
                   for maker, held in credits.items()]
-        lines += [{"from": here, "to": f"concept-{use.concept}", "type": "uses",
-                   "claims": [claim(use, work)]}
-                  for use in work.uses]
+        if work.crew:
+            # One node however many there are, so a cast of thousands stays readable.
+            total = len({n for c in work.crew for n in c.names})
+            nodes.append({"id": f"crew-{work.id}", "kind": "maker", "name": f"Crew of {total:,}",
+                          "crew": [{"role": c.role, "names": c.names, **claim(c, work)}
+                                   for c in work.crew]})
+            lines.append({"from": here, "to": f"crew-{work.id}", "type": "made"})
+        # A concept can be the whole work's or one entity's, but it is one line either way.
+        holders = {}
+        for use, entity in [*((u, None) for u in work.uses),
+                            *((u, d.entity) for d in work.depicts for u in d.uses)]:
+            holders.setdefault(use.concept, []).append((use, entity))
+        lines += [{"from": here, "to": f"concept-{concept}", "type": "uses",
+                   "through": [f"entity-{e}" for _, e in held if e],
+                   "claims": [claim(u, work) | ({"name": graph.entities[e].name}
+                                                if e and len(held) > 1 else {}) for u, e in held]}
+                  for concept, held in holders.items()]
+        lines += [{"from": here, "to": f"entity-{d.entity}", "type": "depicts",
+                   "detail": d.description, "claims": [claim(d, work)],
+                   **{key: [{"concept": f"concept-{u.concept}", **claim(u, work)} for u in held]
+                      for key, held in (("has", d.uses), ("lacks", d.lacks))}}
+                  for d in work.depicts]
         for link in work.influenced_by:
             target = f"work-{link.work}" if link.work else f"maker-{link.maker}"
             lines.append({"from": here, "to": target, "type": "influence", "how": link.kind,
                           "took": [took(e) for e in link.elements],
                           "claims": [claim(link, work)],
                           "elements": [{"name": took(e),
-                                        **claim(e, work)} for e in link.elements]})
+                                        **claim(e, work)} for e in link.elements],
+                          "parts": [{"part": p.part, "became": p.became, "change": p.change,
+                                     **claim(p, work)} for p in link.parts]})
     for concept in graph.concepts.values():
         here = f"concept-{concept.id}"
         nodes.append({"id": here, "kind": "concept", "name": concept.name,
@@ -71,6 +96,8 @@ def plain_graph(graph: Graph) -> dict:
         if concept.variant_of:
             lines.append({"from": here, "to": f"concept-{concept.variant_of}",
                           "type": "variant"})
+    nodes += [{"id": f"entity-{e.id}", "kind": "entity", "name": e.name, "sort": e.kind,
+               "text": e.description} for e in graph.entities.values()]
     for maker in graph.makers.values():
         # Worked out from credits, so it is listed but not drawn as a line.
         reach = [{"to": f"work-{r.work.id}", "via": graph.works[r.link.work].name,

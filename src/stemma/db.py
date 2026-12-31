@@ -16,10 +16,15 @@ CREATE TABLE concept (id TEXT PRIMARY KEY, name TEXT NOT NULL, definition TEXT N
                       variant_of TEXT REFERENCES concept DEFERRABLE INITIALLY DEFERRED);
 CREATE TABLE work    (id TEXT PRIMARY KEY, name TEXT NOT NULL,
                       description TEXT, stub INTEGER NOT NULL,
-                      date TEXT NOT NULL, earliest INTEGER NOT NULL);
+                      date TEXT NOT NULL, earliest INTEGER NOT NULL,
+                      created TEXT);  -- if it was made well before it came out
 CREATE TABLE work_medium (
                       work TEXT NOT NULL REFERENCES work, medium TEXT NOT NULL,
                       PRIMARY KEY (work, medium));
+CREATE TABLE part    (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
+                      position INTEGER NOT NULL, name TEXT NOT NULL, medium TEXT,
+                      created TEXT,
+                      PRIMARY KEY (work, id));
 -- Dates can be ranges or BCE, which do not sort as text. earliest and latest do.
 CREATE TABLE version (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
                       date TEXT NOT NULL, earliest INTEGER NOT NULL,
@@ -32,7 +37,9 @@ CREATE TABLE source_compares (
                       source TEXT NOT NULL REFERENCES source, comparison INTEGER NOT NULL,
                       work TEXT NOT NULL REFERENCES work, PRIMARY KEY (source, comparison, work));
 CREATE TABLE maker   (id TEXT PRIMARY KEY, name TEXT NOT NULL);
--- Every claim is a row in one of the next four tables, and shares its id with `claim`.
+CREATE TABLE entity  (id TEXT PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL,
+                      description TEXT);
+-- Every claim is a row in one of the next tables, and shares its id with `claim`.
 -- `evidence` is its best grade. The sources for and against it are in `support`.
 CREATE TABLE claim   (id INTEGER PRIMARY KEY, evidence TEXT NOT NULL REFERENCES grade,
                       disputed INTEGER NOT NULL);
@@ -44,6 +51,12 @@ CREATE TABLE made_by (claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
                       maker TEXT NOT NULL REFERENCES maker, role TEXT,
                       led INTEGER NOT NULL);
+-- A list of names as a source gives them. They are text, not makers: the same name on two
+-- works may be two people.
+CREATE TABLE crew    (claim INTEGER PRIMARY KEY REFERENCES claim,
+                      work TEXT NOT NULL REFERENCES work, role TEXT);
+CREATE TABLE crew_name (
+                      crew INTEGER NOT NULL REFERENCES crew, name TEXT NOT NULL);
 -- Which concepts of a work each maker is credited with, "all" and variants spelled out.
 CREATE TABLE made_concept (
                       work TEXT NOT NULL REFERENCES work,
@@ -54,8 +67,19 @@ CREATE TABLE made_concept (
 CREATE TABLE uses    (claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
                       concept TEXT NOT NULL REFERENCES concept, since TEXT,
-                      UNIQUE (work, concept),
+                      depicts INTEGER REFERENCES depicts,  -- the entity that has it, if one does
                       FOREIGN KEY (work, since) REFERENCES version (work, id));
+-- One work's own version of an entity. `description` is only true in that work.
+CREATE TABLE depicts (claim INTEGER PRIMARY KEY REFERENCES claim,
+                      work TEXT NOT NULL REFERENCES work,
+                      entity TEXT NOT NULL REFERENCES entity, description TEXT, since TEXT,
+                      UNIQUE (work, entity),
+                      FOREIGN KEY (work, since) REFERENCES version (work, id));
+-- What one work's version of an entity does not have, though another's does.
+CREATE TABLE lacks   (claim INTEGER PRIMARY KEY REFERENCES claim,
+                      depicts INTEGER NOT NULL REFERENCES depicts,
+                      concept TEXT NOT NULL REFERENCES concept, since TEXT);
+-- Kind 'release' only publishes another work's material, so leave it out of influence.
 CREATE TABLE influenced_by (
                       claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
@@ -70,6 +94,14 @@ CREATE TABLE influence_element (
                       link INTEGER NOT NULL REFERENCES influenced_by,
                       concept TEXT NOT NULL REFERENCES concept,
                       became TEXT REFERENCES concept);
+-- `part` belongs to `origin`, and `became` is what it is in `work`, if that is listed.
+CREATE TABLE influence_part (
+                      claim INTEGER PRIMARY KEY REFERENCES claim,
+                      link INTEGER NOT NULL REFERENCES influenced_by,
+                      origin TEXT NOT NULL, part TEXT NOT NULL,
+                      work TEXT NOT NULL, became TEXT, change TEXT,
+                      FOREIGN KEY (origin, part) REFERENCES part (work, id),
+                      FOREIGN KEY (work, became) REFERENCES part (work, id));
 CREATE INDEX support_claim ON support (claim);
 CREATE INDEX influence_element_link ON influence_element (link);
 CREATE INDEX uses_concept ON uses (concept);
@@ -101,14 +133,17 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                        [(c.id, c.name, c.definition, c.variant_of)
                         for c in graph.concepts.values()])
         works = graph.works.values()
-        db.executemany("INSERT INTO work VALUES (?,?,?,?,?,?)",
+        db.executemany("INSERT INTO work VALUES (?,?,?,?,?,?,?)",
                        [(w.id, w.name, w.description, w.stub, w.versions[0].date,
-                         date_bounds(w.versions[0].date)[0]) for w in works])
+                         date_bounds(w.versions[0].date)[0], w.created) for w in works])
         db.executemany("INSERT INTO work_medium VALUES (?,?)",
                        [(w.id, m) for w in works for m in w.media])
         db.executemany("INSERT INTO version VALUES (?,?,?,?,?)",
                        [(w.id, v.id, v.date, *date_bounds(v.date))
                         for w in works for v in w.versions])
+        db.executemany("INSERT INTO part VALUES (?,?,?,?,?,?)",
+                       [(w.id, p.id, n, p.name, p.medium, p.created)
+                        for w in works for n, p in enumerate(w.parts, 1)])
         db.executemany("INSERT INTO source_about VALUES (?,?)",
                        [(s.id, w) for s in graph.sources.values() for w in dict.fromkeys(s.about)])
         db.executemany("INSERT INTO source_compares VALUES (?,?,?)",
@@ -116,6 +151,8 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                         for n, group in enumerate(s.compares) for w in group])
         db.executemany("INSERT INTO maker VALUES (?,?)",
                        [(m.id, m.name) for m in graph.makers.values()])
+        db.executemany("INSERT INTO entity VALUES (?,?,?,?)",
+                       [(e.id, e.name, e.kind, e.description) for e in graph.entities.values()])
         db.executemany("INSERT INTO made_concept VALUES (?,?,?)",
                        [(w.id, m, c) for w in works for m in {c.maker for c in w.makers}
                         for c in graph.made(m, w.id)])
@@ -123,9 +160,23 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
             for c in w.makers:
                 db.execute("INSERT INTO made_by VALUES (?,?,?,?,?)",
                            (_claim(db, c), w.id, c.maker, c.role, c.led))
+            for c in w.crew:
+                row = _claim(db, c)
+                db.execute("INSERT INTO crew VALUES (?,?,?)", (row, w.id, c.role))
+                db.executemany("INSERT INTO crew_name VALUES (?,?)", [(row, n) for n in c.names])
             for u in w.uses:
-                db.execute("INSERT INTO uses VALUES (?,?,?,?)",
+                db.execute("INSERT INTO uses VALUES (?,?,?,?,NULL)",
                            (_claim(db, u), w.id, u.concept, u.since))
+            for d in w.depicts:
+                row = _claim(db, d)
+                db.execute("INSERT INTO depicts VALUES (?,?,?,?,?)",
+                           (row, w.id, d.entity, d.description, d.since))
+                for u in d.uses:
+                    db.execute("INSERT INTO uses VALUES (?,?,?,?,?)",
+                               (_claim(db, u), w.id, u.concept, u.since, row))
+                for u in d.lacks:
+                    db.execute("INSERT INTO lacks VALUES (?,?,?,?)",
+                               (_claim(db, u), row, u.concept, u.since))
             for i in w.influenced_by:
                 link = _claim(db, i)
                 db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?)",
@@ -133,6 +184,9 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                 for e in i.elements:
                     db.execute("INSERT INTO influence_element VALUES (?,?,?,?)",
                                (_claim(db, e), link, e.concept, e.became))
+                for p in i.parts:
+                    db.execute("INSERT INTO influence_part VALUES (?,?,?,?,?,?,?)",
+                               (_claim(db, p), link, i.work, p.part, w.id, p.became, p.change))
 
 
 def build(graph: Graph, path: Path) -> None:

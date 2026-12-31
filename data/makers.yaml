@@ -28,12 +28,16 @@
   name: Hironobu Sakaguchi
 - id: iannis-xenakis
   name: Iannis Xenakis
+- id: jason-rubin
+  name: Jason Rubin
 - id: jason-shiga
   name: Jason Shiga
 - id: john-cage
   name: John Cage
 - id: justin-ma
   name: Justin Ma
+- id: kelly-bailey
+  name: Kelly Bailey
 - id: ken-arnold
   name: Ken Arnold
 - id: ken-wong
@@ -44,6 +48,8 @@
   name: Le Corbusier
 - id: m-c-escher
   name: M. C. Escher
+- id: marc-laidlaw
+  name: Marc Laidlaw
 - id: marcel-duchamp
   name: Marcel Duchamp
 - id: matthew-davis
@@ -58,6 +64,8 @@
   name: Michael Toy
 - id: motion-twin
   name: Motion Twin
+- id: naughty-dog
+  name: Naughty Dog
 - id: nethack-devteam
   name: NetHack DevTeam
 - id: pablo-picasso
@@ -84,6 +92,10 @@
   name: Tetsuya Nomura
 - id: ustwo
   name: ustwo
+- id: valve
+  name: Valve
+- id: viktor-antonov
+  name: Viktor Antonov
 - id: yoko-taro
   name: Yoko Taro
 - id: yoshinori-kitase

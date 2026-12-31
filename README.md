@@ -27,8 +27,8 @@ A work has one or more `media`: architecture, comics, dance, film, game, literat
 
 - **Medium is only a label.** It's there to read and to filter by, and no score depends on it. A hybrid can have several: opera is theatre and music.
 - **Use `variant_of` to connect a specific idea to the broader one.** Procedural generation in games and coin tosses in dance are both chance-determined form. A work with the specific one has the broader one too, so tag it only once.
-- **Tag an album or a series as one work** until parts are modelled.
 - **`influenced_by` has a `kind`:** `influence` (the default), `adaptation` (retells or remakes it), `quotation` (contains a piece of it, like a sample) or `fork` (built from a copy of its code or files, as NetHack was from Hack).
+- **A soundtrack, art book or script is a `release`** of the work it was made for: `kind: release`. It publishes the same material again, so it's a link but never an influence, and it has no `elements`. It can come out before the work does.
 - **Dates can be ranges or BCE:** `1508/1512`, or `'-0799/-0700'` for roughly the 8th century BCE. Year 0 is 1 BCE, as in ISO 8601.
 
 ## versions and remakes
@@ -56,6 +56,51 @@ influenced_by:
 ```
 - **An idea can change on the way.** `concept` is what the origin had, and `became` is what this work turned it into. If a game takes another's giant sword and makes it a hammer, write `concept: giant-sword` and `became: giant-hammer`.
 - **A work can have influences before anyone has tagged its concepts.** Mark it `stub: true`, which leaves it out of similarity.
+
+### parts
+A track, chapter or episode is a part of a work. A link can say exactly which parts were reused:
+```yaml
+id: half-life-2-soundtrack
+parts:
+- id: hazardous-environments
+  name: Hazardous Environments
+influenced_by:
+- work: half-life-soundtrack
+  kind: quotation
+  support: [...]
+  parts:
+  - part: valve-theme-extended      # what the origin has
+    became: hazardous-environments  # what it is here
+    change: unchanged               # or edited, remixed, remade
+    support: [...]
+```
+- **A new title is not a change.** If a track was only renamed, it is `unchanged`. `remade` means recorded, drawn or written again. Leave `change` out if nobody says.
+- **A part belongs to the first work that gives it a name.** Give it a `medium` when it differs from the work's.
+- **Coming out isn't being made.** Half-Life's album is from 2014 but its music is from 1998, so the album says `created: '1998'`. Half-Life 2's 2004 album can then link to it without pointing forward in time. Archival releases and posthumous works do the same, and one part can have a `created` of its own.
+
+### entities
+A character, place or thing that works share is an entity in `data/entities.yaml`. It holds only what lets a reader recognise it. Each work has its own version, with its own sources:
+```yaml
+id: half-life-2
+depicts:
+- entity: gordon-freeman
+  description: Wears the Mark V suit, with zoom and sprint but no long jump.
+  support: [...]
+```
+- **What is true in one work stays there.** Half-Life's Gordon can long jump and Half-Life 2's can't, and neither statement touches the other.
+- **A concept can belong to one work's version.** Put it under that `depicts` entry, not under the work's own `uses`. The work still has it, and it counts towards similarity once.
+- **`lacks` records what a version doesn't have, though another version does.** Leaving a concept out only means that nobody has recorded it. Jak is silent in his first game and speaks in the second:
+  ```yaml
+  # jak-and-daxter             # jak-2
+  depicts:                     depicts:
+  - entity: jak                - entity: jak
+    support: [...]               support: [...]
+    uses:                        lacks:
+    - concept: silent-hero       - concept: silent-hero
+      support: [...]               support: [...]
+  ```
+- **Sharing an entity isn't influence.** Record who drew from whom under `influenced_by`.
+- **A type anyone can use is a concept.** Gordon Freeman is an entity. The silent hero is a concept.
 
 `lineage` marks inferred elements, and stops at a maker because their name alone doesn't say which works mattered.
 
@@ -126,6 +171,19 @@ When a later work takes `oversized-weapon` from this one, the influence leads ba
 - **Credits are graded like any other claim.** Here `maker` means that they are speaking about themselves, and `team` that a colleague is speaking about them. Who made something can't be inferred.
 - **A traced influence is as strong as its weaker step:** that the later work took it, and that this person made it.
 - **If a source is vague, it leads to a person only when it can't mean anyone else.** "They took the giant weapons" leads to whoever made the sword, unless somebody else made a hammer.
+- **A matching name is not a matching person.** Reuse a maker only when a source ties them to both works; otherwise add a new one with an id that tells them apart. `stemma check` lists makers who share a name.
+- **Long lists of names go in `crew`,** which the graph draws as one square however many there are:
+  ```yaml
+  crew:
+  - names: [Viktor Antonov, Ted Backman, Kelly Bailey]
+    role: artists             # the heading they are listed under; leave it out if there is none
+    support:
+    - evidence: credits
+      source: hl2-credits
+  ```
+  They are text, not makers, so nobody has to know who each one is. Search finds them, and `stemma` never links two works through them.
+- **Move someone from `crew` to `makers` when a source says what they did or ties them to another work.** They can stay in the list as well. A role that only comes from the heading of a long list isn't enough.
+- **Credits may list names without roles.** Leave `role` out, and the page says that the credits give none.
 - **A studio credit means somebody there, but we don't know who.** Someone from the studio speaks as `team` until they are credited by name. A statement the studio signs itself is `maker`.
 
 ## how it works
@@ -135,6 +193,7 @@ The YAML in `data/` is the source of truth. Python validates it and compiles it 
 | --- | --- |
 | `data/works/*.yaml` | One work per file, named after its id: media, versions, concepts used, influences |
 | `data/stubs.yaml` | Works whose concepts nobody has tagged yet |
+| `data/entities.yaml` | Characters, groups, places and objects that works depict |
 | `data/makers.yaml` | People, groups and studios, credited by works or named as influences |
 | `data/concepts.yaml` | Concepts and their definitions; `variant_of` makes a hierarchy |
 | `data/sources.yaml` | Interviews, reviews and other writing about works, whether or not a claim cites them yet |

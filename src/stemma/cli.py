@@ -71,9 +71,12 @@ def main() -> None:
             stubs = sum(g.stub for g in graph.works.values())
             print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "
                   f"{len(graph.makers)} makers, {len(graph.concepts)} concepts, "
+                  f"{len(graph.entities)} entities, "
                   f"{len(graph.sources)} sources")
             for group in graph.merge_candidates():
                 print(f"not yet told apart by any work: {', '.join(group)}")
+            for group in graph.namesakes():
+                print(f"same name, so check whether they are one person: {', '.join(group)}")
             for work, source in graph.unquoted_paywalls():
                 print(f"paywalled, so add a quote or a saved copy: {source} in {work}")
             if untraced := graph.untraced():
@@ -96,7 +99,7 @@ def main() -> None:
         elif args.command == "neighbors":
             for work_id, score, shared in graph.neighbors(args.work, args.medium):
                 work = graph.works[work_id]
-                doubted = {c for w in (args.work, work_id) for u in graph.works[w].uses if u.disputed
+                doubted = {c for w in (args.work, work_id) for u in graph.works[w].tagged if u.disputed
                            for c in graph.ancestors(u.concept)}
                 names = [f"{c} (disputed)" if c in doubted else c for c in sorted(shared)]
                 label = f"{work.name} ({media(work)})"
@@ -107,6 +110,8 @@ def main() -> None:
                 parent = origin.name if origin else graph.makers[link.maker].name
                 what = f"{media(origin)}, {years(origin.versions[0].date)}" if origin else "maker"
                 via = f" for {', '.join(taken(graph, link, e) for e in link.elements)}"
+                if link.parts:
+                    what += f", {len(link.parts)} part{'s' if len(link.parts) > 1 else ''} reused"
                 print(f"{work.name} <- {parent} ({what}){via if link.elements else ''} "
                       f"[{link.kind}, {graded(link)}] {best_url(graph, link)}")
         elif args.command == "sources":

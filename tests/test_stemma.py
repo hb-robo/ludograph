@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from stemma import db, view
 from stemma.cli import years
 from stemma.graph import DataError, Graph, load, problems
-from stemma.schema import Concept, Credit, Evidence, Influence, Maker, Medium, Source, Uses, Work
+from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -543,7 +543,9 @@ def test_plain_graph_draws_each_claim_as_one_line():
     g = load(DATA)
     plain = view.plain_graph(g)
     ids = [n["id"] for n in plain["nodes"]]
-    assert len(ids) == len(set(ids)) == len(g.works) + len(g.concepts) + len(g.makers)
+    assert len(ids) == len(set(ids)) == (
+        len(g.works) + len(g.concepts) + len(g.makers) + len(g.entities)
+        + sum(bool(w.crew) for w in g.works.values()))
     assert all(line["from"] in ids and line["to"] in ids for line in plain["lines"])
     drawn = [(x["from"], x["to"]) for x in plain["lines"] if x["type"] == "influence"]
     assert len(drawn) == sum(len(w.influenced_by) for w in g.works.values())
@@ -595,3 +597,134 @@ def test_every_line_says_what_it_rests_on():
     assert dance["support"][0]["said_by"] == "Merce Cunningham"
     led, = [x for x in plain["lines"] if (x["from"], x["to"]) == ("work-nier", "maker-yoko-taro")]
     assert led["led"] == "led the work" and led["claims"][0]["evidence"] == "reported"
+
+
+def test_makers_who_share_a_name_stay_apart():
+    said = [work(w, "c", makers=[{"maker": m, "support": [says("maker", m)]}])
+            for w, m in (("a", "smith-1"), ("b", "smith-2"))]
+    g = graph(said, [concept("c")], ["smith-1", "smith-2", "jones"])
+    assert g.namesakes() == []
+    g.makers["smith-1"].name, g.makers["smith-2"].name = "Jo Smith", "jo  smith"
+    assert g.namesakes() == [["smith-1", "smith-2"]]
+    made = [x for x in view.plain_graph(g)["lines"] if x["type"] == "made"]
+    assert [x["claims"][0]["support"][0]["speaker"] for x in made] == [x["to"] for x in made]
+
+
+def test_a_crew_is_one_node_and_its_names_are_not_people():
+    listed = {"names": ["Jo Smith", "Al Jones"], "support": [says("credits")]}
+    games = [work(w, "c", crew=[listed, {**listed, "names": ["Jo Smith"], "role": "art"}])
+             for w in "ab"]
+    g = graph(games, [concept("c")])
+    assert problems(g) == [] and g.namesakes() == []
+    plain = view.plain_graph(g)
+    crews = [n for n in plain["nodes"] if n.get("crew")]
+    assert [(n["id"], n["name"]) for n in crews] == [("crew-a", "Crew of 2"), ("crew-b", "Crew of 2")]
+    assert not any({x["from"], x["to"]} == {"work-a", "work-b"} for x in plain["lines"])
+
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    named = "SELECT DISTINCT work FROM crew JOIN crew_name ON crew = claim WHERE name = 'Jo Smith'"
+    assert connection.execute(named).fetchall() == [("a",), ("b",)]
+    assert connection.execute("SELECT count(*) FROM maker").fetchone() == (0,)
+
+
+def test_a_crew_needs_a_source_and_rules_out_a_sole_author():
+    for grade in (GUESS, [says("maker", "m")]):
+        with pytest.raises(ValidationError):
+            work("a", crew=[{"names": ["Jo"], "support": grade}])
+    g = graph([work("a", "c", crew=[{"names": ["Jo"], "support": [says("credits")]}],
+                    makers=[{"maker": "m", "concepts": "all", "support": REPORTED}])],
+              [concept("c")], ["m"])
+    assert "sole author" in problems(g)[0]
+
+
+def test_a_release_is_a_link_but_not_an_influence():
+    album = {"kind": "release", "support": REPORTED}
+    g = graph([work("film", "c", date="1990", makers=[
+                   {"maker": "m", "concepts": "all", "support": REPORTED}]),
+               work("ost", date="1989", stub=True, influenced_by=[influence("film", **album)])],
+              [concept("c")], ["m"])
+    assert problems(g) == []  # a soundtrack can come out first
+    assert g.lineage("ost") == [] and g.reach("m") == []
+    with pytest.raises(ValidationError, match="no ideas"):
+        influence("film", **album, elements=[{"concept": "c", "support": GUESS}])
+
+
+def test_parts_link_to_parts():
+    def ost(*pairs):
+        links = [{"part": p, "became": b, "support": REPORTED} for p, b in pairs]
+        return graph([work("one", stub=True, parts=[{"id": "x", "name": "Theme"}]),
+                      work("two", date="2001", stub=True, parts=[{"id": "y", "name": "New theme"}],
+                           influenced_by=[influence("one", kind="quotation", parts=links)])], [])
+    g = ost(("x", "y"))
+    assert problems(g) == []
+    line, = [x for x in view.plain_graph(g)["lines"] if x["type"] == "influence"]
+    assert (line["parts"][0]["part"], line["parts"][0]["became"]) == ("x", "y")
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    assert connection.execute("SELECT origin, part, work, became FROM influence_part").fetchall() \
+        == [("one", "x", "two", "y")]
+    assert "'one' has no part 'y'" in problems(ost(("y", None)))[0]
+    assert "'two' has no part 'x'" in problems(ost(("x", "x")))[0]
+    assert "twice" in problems(ost(("x", "y"), ("x", "y")))[0]
+    with pytest.raises(ValidationError, match="no parts"):
+        Influence(maker="m", support=REPORTED, parts=[{"part": "x", "support": REPORTED}])
+
+
+def test_each_work_has_its_own_version_of_an_entity():
+    def shows(text):
+        return {"entity": "hero", "description": text, "support": GUESS}
+    g = graph([work("a", stub=True, depicts=[shows("jumps")]),
+               work("b", stub=True, depicts=[shows("sprints")])], [])
+    assert "unknown entity 'hero'" in problems(g)[0]
+    g.entities["hero"] = Entity(id="hero", name="Hero", kind="character")
+    assert problems(g) == [] and g.lineage("b") == []
+    lines = view.plain_graph(g)["lines"]
+    assert [(x["from"], x["to"], x["detail"]) for x in lines] == [
+        ("work-a", "entity-hero", "jumps"), ("work-b", "entity-hero", "sprints")]
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    assert connection.execute("SELECT work, description FROM depicts").fetchall() \
+        == [("a", "jumps"), ("b", "sprints")]
+    g.works["a"].depicts *= 2
+    assert "twice" in problems(g)[0]
+
+
+def test_an_archival_release_counts_from_when_it_was_made():
+    def albums(created=None, track=None):
+        link = influence("old", kind="quotation", parts=[{"part": "x", "support": REPORTED}])
+        return graph([work("old", date="2014", created=created, stub=True,
+                           parts=[{"id": "x", "name": "Theme", "created": track}]),
+                      work("new", date="2004", stub=True, influenced_by=[link])], [])
+    assert "is later" in problems(albums())[0]
+    assert "is later" in problems(albums("1998", track="2013"))[0]  # a new bonus track
+    for g in (albums("1998"), albums(track="1998")):
+        assert problems(g) == []
+        assert [w.id for w, _ in g.lineage("new")] == ["new"]
+    assert "created after" in problems(albums("2020"))[0]
+
+
+def test_versions_of_an_entity_keep_their_own_concepts():
+    silent = {"concept": "c", "support": GUESS}
+
+    def jak(**fields):
+        return [{"entity": "jak", "support": GUESS, **fields}]
+    one = work("one", depicts=jak(uses=[silent]))
+    two = work("two", stub=True, depicts=jak(lacks=[silent]))
+    g = graph([one, two], [concept("c"), concept("d")])
+    g.entities["jak"] = Entity(id="jak", name="Jak", kind="character")
+    assert problems(g) == []
+    assert (g.concepts_of("one"), g.concepts_of("two")) == ({"c"}, set())
+    line, = [x for x in view.plain_graph(g)["lines"] if x["type"] == "uses"]
+    assert (line["from"], line["through"]) == ("work-one", ["entity-jak"])
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    has, lacks = (connection.execute(
+        f"SELECT d.work, x.concept FROM {t} x JOIN depicts d ON d.claim = x.depicts").fetchall()
+        for t in ("uses", "lacks"))
+    assert (has, lacks) == ([("one", "c")], [("two", "c")])
+
+    two.depicts[0].lacks[0].concept = "d"
+    assert "no other work's version has it" in problems(g)[0]
+    one.uses.append(Uses(**silent))
+    assert "already has 'c'" in problems(g)[0]

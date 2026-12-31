@@ -1,0 +1,152 @@
+id: half-life-2
+name: Half-Life 2
+media:
+- game
+description: Gordon Freeman returns to an Earth under alien rule and joins the resistance.
+makers:
+- maker: valve
+  role: developer
+  support:
+  - evidence: reported
+    source: wp-half-life-2
+- maker: viktor-antonov
+  role: art director
+  support:
+  - evidence: reported
+    source: wp-half-life-2
+- maker: marc-laidlaw
+  role: writer
+  support:
+  - evidence: reported
+    source: wp-half-life-2
+- maker: kelly-bailey
+  role: composer
+  support:
+  - evidence: reported
+    source: vgmdb-half-life-2
+  - evidence: reported
+    source: wp-half-life-2
+crew:
+- names:
+  - Viktor Antonov
+  - Ted Backman
+  - Kelly Bailey
+  - Jeff Ballinger
+  - Matt Bamberger
+  - Aaron Barber
+  - Yahn Bernier
+  - Ken Birdwell
+  - Derrick Birum
+  - Chris Bokitch
+  - Steve Bond
+  - Matt Boone
+  - Charlie Brown
+  - Julie Caldwell
+  - Dario Casali
+  - Yvan Charpentier
+  - Jess Cliffe
+  - John Cook
+  - Greg Coomer
+  - Kellie Cosner
+  - Scott Dalton
+  - Kerry Davis
+  - Jason Deakins
+  - Ariel Diaz
+  - Quintin Doroquez
+  - Martha Draves
+  - Laura Dubuk
+  - Mike Dunkle
+  - Mike Dussault
+  - Rick Ellis
+  - Dhabih Eng
+  - Miles Estes
+  - Adrian Finol
+  - Bill Fletcher
+  - Moby Francke
+  - Pat Goodwin
+  - Chris Green
+  - Chris Grinstead
+  - John Guthrie
+  - Leslie Hall
+  - Damarcus Holbrook
+  - Tim Holt
+  - Brian Jacobson
+  - Erik Johnson
+  - Jakob Jungels
+  - Iikka Keranen
+  - Eric Kirchmer
+  - Marc Laidlaw
+  - Jeff Lane
+  - Tom Leonard
+  - Doug Lombardi
+  - Randy Lundeen
+  - Scott Lynch
+  - Ido Magal
+  - Gary McTaggart
+  - John Morello II
+  - Bryn Moslow
+  - Gabe Newell
+  - Tri Nguyen
+  - Jake Nicholson
+  - Martin Otten
+  - Kristen Perry
+  - Bay Raitt
+  - Alfred Reynolds
+  - Dave Riller
+  - Danika Rogers
+  - David Sawyer
+  - Aaron Seeler
+  - Nick Shaffner
+  - Taylor Sherman
+  - Eric Smith
+  - David Speyrer
+  - Jay Stelly
+  - Jeremy Stone
+  - Mikel Thompson
+  - Kelly Thornton
+  - Carl Uhlman
+  - Bill Van Buren
+  - KayLee Vogt
+  - Robin Walker
+  - Josh Weier
+  - Doug Wood
+  - Matt T. Wood
+  - Matt Wright
+  support:
+  - evidence: credits
+    source: vdc-half-life-2-credits
+    secondhand: true
+    note: A wiki's copy of the credits as released, in the same order. They give no roles.
+versions:
+- id: original
+  date: '2004-11-16'
+influenced_by:
+- work: half-life
+  kind: quotation
+  support:
+  - evidence: reported
+    source: fandom-hl2-soundtrack
+    note: Music from the first game plays again in this one. The soundtrack lists which tracks.
+depicts:
+- entity: gordon-freeman
+  description: Wears the Mark V suit, which adds zoom.
+  support:
+  - evidence: reported
+    source: wp-gordon-freeman
+    note: 'Wikipedia cites nothing for the suits. For the face, it cites the book Raising the Bar: Valve
+      combined references from four people.'
+  uses:
+  - concept: silent-hero
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+  - concept: limited-sprint
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+  lacks:
+  - concept: long-jump
+    support:
+    - evidence: reported
+      source: wp-gordon-freeman
+      note: The later suit dropped it.

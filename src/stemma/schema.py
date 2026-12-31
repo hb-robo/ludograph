@@ -188,11 +188,36 @@ class Uses(ConceptClaim):
     since: Id | None = None  # version that introduced it; left out if nobody says
 
 
+class Depiction(Claim):
+    """Work -> Entity: this work's own version of a character, place or thing.
+
+    What is true of it here stays here, concepts included. Jak is silent in his first
+    game and speaks in the second, so the concept belongs to the first game's Jak.
+    """
+
+    entity: Id
+    description: str | None = None  # what it is like in this work
+    since: Id | None = None  # version that introduced it; left out if nobody says
+    uses: list[Uses] = []  # the work has these too, without tagging them again
+    # What it does not have, though another work's version does. Leaving a concept out
+    # of both lists only means that nobody has recorded it.
+    lacks: list[Uses] = []
+
+    @model_validator(mode="after")
+    def evidence_fits(self):
+        self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not an entity")
+        self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not an entity")
+        return self
+
+
 class InfluenceKind(StrEnum):
     INFLUENCE = "influence"  # took something from it
     ADAPTATION = "adaptation"  # retells or remakes it: film of a novel, cover, remake
     QUOTATION = "quotation"  # contains a recognisable piece of it: sample, collage
     FORK = "fork"  # built from a copy of its code or files, then changed
+    # Publishes material made for it: a soundtrack album, art book or script. The
+    # same material came out again, so this is a link but never an influence.
+    RELEASE = "release"
 
 
 class Element(ConceptClaim):
@@ -215,6 +240,32 @@ class Element(ConceptClaim):
         return self
 
 
+class Change(StrEnum):
+    """What happened to a part on its way into another work. A new title is not a change."""
+
+    UNCHANGED = "unchanged"
+    EDITED = "edited"  # cut, extended, slowed down
+    REMIXED = "remixed"  # rebuilt from the same recording
+    REMADE = "remade"  # recorded, drawn or written again
+
+
+class PartLink(Claim):
+    """One part of the origin that this work reuses, such as a track.
+
+    Named like an element: `part` is what the origin has, `became` what it is here.
+    """
+
+    part: Id
+    became: Id | None = None  # left out if it is not a listed part of this work
+    change: Change | None = None  # left out if nobody says
+
+    @model_validator(mode="after")
+    def evidence_fits(self):
+        self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not a part")
+        self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not a part")
+        return self
+
+
 class Influence(Claim):
     """Work -> earlier Work or Maker, in any medium. Never inferred from shared concepts.
 
@@ -227,6 +278,7 @@ class Influence(Claim):
     kind: InfluenceKind = InfluenceKind.INFLUENCE
     since: Id | None = None  # version that drew from it; left out if nobody says
     elements: list[Element] = []
+    parts: list[PartLink] = []
 
     @property
     def target(self) -> str:
@@ -235,7 +287,7 @@ class Influence(Claim):
     @property
     def evidence(self) -> Evidence:
         """Whoever says what was taken also says that something was."""
-        grades = [super().evidence, *(e.evidence for e in self.elements)]
+        grades = [super().evidence, *(e.evidence for e in [*self.elements, *self.parts])]
         return min(grades, key=lambda e: e.rank)
 
     @model_validator(mode="after")
@@ -244,6 +296,10 @@ class Influence(Claim):
             raise ValueError("influence needs either a work or a maker")
         if self.maker is not None and self.kind is not InfluenceKind.INFLUENCE:
             raise ValueError(f"'{self.kind}' needs a work, not a maker")
+        if self.maker is not None and self.parts:
+            raise ValueError("a maker has no parts, so name the work they are from")
+        if self.kind is InfluenceKind.RELEASE and self.elements:
+            raise ValueError("a release passes on no ideas, so it has no 'elements'")
         return self
 
     @model_validator(mode="after")
@@ -260,6 +316,18 @@ class Version(Record):
 
     id: Id
     date: PartialDate
+
+
+class Part(Record):
+    """A piece of a work with a name of its own: a track, chapter or episode.
+
+    It belongs to the first work that gives it a name. Later works reach it through a link.
+    """
+
+    id: Id  # unique within its work
+    name: str
+    medium: Medium | None = None  # if it differs from the work's, like music in a game
+    created: PartialDate | None = None  # if it differs from the work's
 
 
 class Maker(Record):
@@ -306,13 +374,37 @@ class Credit(Claim):
         return self
 
 
+class Crew(Claim):
+    """Names a source lists for a work, kept as text exactly as it spells them.
+
+    A name is not a known person: the same one on two works may be two people. Someone
+    becomes a `Maker` once a source says enough about them to tell.
+    """
+
+    names: list[Annotated[str, Field(min_length=1)]] = Field(min_length=1)
+    role: str | None = None  # the heading they are listed under, if there is one
+
+    @model_validator(mode="after")
+    def evidence_fits(self):
+        self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not a crew")
+        self._refuse(Evidence.INFERRED, "who made something cannot be inferred")
+        self._refuse(Evidence.MAKER, "nobody speaks for a whole crew as its maker, so use 'team'")
+        return self
+
+
 class Work(Record):
     id: Id
     name: str
     media: list[Medium] = Field(min_length=1)
     description: str | None = None
     makers: list[Credit] = []
+    crew: list[Crew] = []  # everyone else, when there are too many to record one by one
     versions: list[Version] = Field(min_length=1)  # oldest first
+    # When it was made, if it came out much later: an archival album, a posthumous novel.
+    # Others could have drawn from it since then.
+    created: PartialDate | None = None
+    parts: list[Part] = []  # in order
+    depicts: list[Depiction] = []
     # Nobody has tagged its concepts yet, so it is left out of similarity. It can
     # still have influences.
     stub: bool = False
@@ -321,10 +413,37 @@ class Work(Record):
     influenced_by: list[Influence] = []
 
     @property
+    def tagged(self) -> list[Uses]:
+        """Every concept here, whether the whole work has it or one of its entities."""
+        return [*self.uses, *(u for d in self.depicts for u in d.uses)]
+
+    @property
     def claims(self) -> list[Claim]:
         """Every claim on this work, including the ones inside its influences."""
-        elements = [e for i in self.influenced_by for e in i.elements]
-        return [*self.makers, *self.uses, *self.influenced_by, *elements]
+        elements = [e for i in self.influenced_by for e in [*i.elements, *i.parts]]
+        lacks = [u for d in self.depicts for u in d.lacks]
+        return [*self.makers, *self.crew, *self.tagged, *self.depicts, *lacks,
+                *self.influenced_by, *elements]
+
+
+class EntityKind(StrEnum):
+    CHARACTER = "character"
+    GROUP = "group"
+    PLACE = "place"
+    OBJECT = "object"
+
+
+class Entity(Record):
+    """Someone or something that works depict, the same one each time.
+
+    It only holds what lets a reader recognise it. How it looks or behaves belongs to
+    each work's `depicts`. A type anyone can use, like the silent hero, is a Concept.
+    """
+
+    id: Id
+    name: str
+    kind: EntityKind
+    description: str | None = None
 
 
 class Concept(Record):

@@ -442,3 +442,53 @@
   published: '2012-07-02'
   about:
   - spelunky
+- id: vdc-half-life-2-credits
+  title: 'Valve Developer Community: Half-Life 2 credits'
+  url: https://developer.valvesoftware.com/wiki/Half-Life_2_Credits
+  kind: reference
+- id: vdc-half-life-music
+  title: 'Valve Developer Community: List of Half-Life 1 music'
+  url: https://developer.valvesoftware.com/wiki/List_of_Half-Life_1_music
+  kind: encyclopedia
+- id: fandom-hl2-soundtrack
+  title: 'Half-Life Wiki: Half-Life 2 Soundtrack'
+  url: https://half-life.fandom.com/wiki/Half-Life_2_Soundtrack
+  kind: encyclopedia
+- id: vgmdb-half-life-2
+  title: 'VGMdb: The Soundtrack of Half-Life 2'
+  url: https://vgmdb.net/album/911
+  kind: reference
+- id: vgmdb-half-life
+  title: 'VGMdb: Half-Life Soundtrack'
+  url: https://vgmdb.net/album/48630
+  kind: reference
+- id: steam-half-life-soundtrack
+  title: 'Steam: Half-Life Soundtrack'
+  url: https://store.steampowered.com/app/323130
+  kind: reference
+- id: wp-half-life-2
+  title: 'Wikipedia: Half-Life 2'
+  url: https://en.wikipedia.org/wiki/Half-Life_2
+  kind: encyclopedia
+- id: wp-half-life
+  title: 'Wikipedia: Half-Life'
+  url: https://en.wikipedia.org/wiki/Half-Life_(video_game)
+  kind: encyclopedia
+- id: wp-gordon-freeman
+  title: 'Wikipedia: Gordon Freeman'
+  url: https://en.wikipedia.org/wiki/Gordon_Freeman
+  kind: encyclopedia
+- id: gamesradar-jak
+  title: 'GamesRadar: The making of Jak and Daxter: The Precursor Legacy'
+  url: https://gamesradar.com/jak-and-daxter-the-precursor-legacy-anniversary-making-of
+  kind: article
+  author: Alex Avard
+  published: '2021-03-12'
+- id: wp-jak-1
+  title: 'Wikipedia: Jak and Daxter: The Precursor Legacy'
+  url: https://en.wikipedia.org/wiki/Jak_and_Daxter:_The_Precursor_Legacy
+  kind: encyclopedia
+- id: wp-jak-2
+  title: 'Wikipedia: Jak II'
+  url: https://en.wikipedia.org/wiki/Jak_II
+  kind: encyclopedia
