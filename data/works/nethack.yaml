@@ -81,4 +81,5 @@ influenced_by:
     source: nethack-343-code
     quote: Mike Stephenson merged these various versions back together, incorporating many of the added
       features, and produced NetHack version 1.4.
+    checked: '2026-12-31'
     note: From the history file. "These various versions" are ports of Hack.

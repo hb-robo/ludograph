@@ -28,6 +28,7 @@ influenced_by:
   - evidence: reported
     source: game-informer-nier
     quote: a re-release of the original with an array of interesting updates
+    checked: '2026-12-31'
 - work: final-fantasy-vii
   support:
   - evidence: team

@@ -10,6 +10,7 @@ makers:
   - evidence: reported
     source: richardson-demoiselles
     quote: had a special stretcher made of almost the same awkward size and format as The Fifth Seal
+    checked: '2026-12-31'
 versions:
 - id: original
   date: '1907'
@@ -19,10 +20,12 @@ uses:
   - evidence: inferred
     source: uvu-demoiselles
     quote: one object or figure from two different points of view
+    checked: '2026-12-31'
 influenced_by:
 - work: opening-of-the-fifth-seal
   support:
   - evidence: reported
     source: richardson-demoiselles
     quote: had a special stretcher made of almost the same awkward size and format as The Fifth Seal
+    checked: '2026-12-31'
     note: He says the enveloping draperies are borrowed from it too.

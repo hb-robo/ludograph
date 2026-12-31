@@ -10,8 +10,9 @@ makers:
   - evidence: maker
     said_by: john-cage
     source: cage-silence
-    quote: My recent work (Imaginary Landscape No. IV for twelve radios and the Music of Changes for piano)
-      is structurally similar to my earlier work
+    quote: the Music of Changes for piano) is structurally similar to my earlier work
+    checked: '2026-12-31'
+    note: The sentence opens "My recent work".
 versions:
 - id: original
   date: '1951'

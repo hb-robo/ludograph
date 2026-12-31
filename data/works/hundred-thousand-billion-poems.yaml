@@ -9,7 +9,8 @@ makers:
   support:
   - evidence: reported
     source: grolier-queneau
-    quote: Queneau's ten sonnets are printed so that every line exists on its own cut strip of paper.
+    quote: Queneau's ten sonnets are printed so that every line exists on its own cut strip of paper
+    checked: '2026-12-31'
 versions:
 - id: original
   date: '1961'
@@ -18,7 +19,8 @@ uses:
   support:
   - evidence: inferred
     source: grolier-queneau
-    quote: Queneau's ten sonnets are printed so that every line exists on its own cut strip of paper.
+    quote: Queneau's ten sonnets are printed so that every line exists on its own cut strip of paper
+    checked: '2026-12-31'
 - concept: audience-chosen-path
   support:
   - evidence: inferred

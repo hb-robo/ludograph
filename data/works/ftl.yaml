@@ -31,10 +31,6 @@ historical_genres:
 uses:
 - concept: run-reset
   support:
-  - evidence: maker
-    said_by: justin-ma
-    source: igf-ftl
-    quote: mistakes being punished brutally (with permadeath)
   - evidence: inferred
     source: gamespot-ftl
     quote: this lone save is wiped out as soon as your ship is destroyed.
@@ -44,6 +40,7 @@ uses:
     said_by: justin-ma
     source: joystiq-ftl
     quote: explore a randomized galaxy
+    checked: '2026-12-31'
 - concept: pausable-combat
   support:
   - evidence: maker
@@ -76,6 +73,7 @@ influenced_by:
     source: joystiq-ftl
     quote: Battlestar Galactica, and Space Alert demonstrated to us how awesome the subject matter could
       be.
+    checked: '2026-12-31'
     note: On board games about running a ship from the inside.
 - work: weird-worlds
   support:
