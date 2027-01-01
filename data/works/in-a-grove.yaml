@@ -18,3 +18,4 @@ uses:
   - evidence: inferred
     source: hibbett-akutagawa
     quote: converts an old melodramatic tale into a series of conflicting statements
+    checked: '2026-12-31'

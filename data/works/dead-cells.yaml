@@ -9,6 +9,7 @@ makers:
   - evidence: reported
     source: gamedeveloper-dead-cells-weapons
     quote: producer at Motion Twin, developers of Dead Cells
+    checked: '2026-12-31'
     note: Introducing Steve Filby.
 - maker: sebastien-benard
   role: lead designer
@@ -23,6 +24,7 @@ makers:
   - evidence: reported
     source: gamedeveloper-dead-cells-weapons
     quote: producer at Motion Twin, developers of Dead Cells
+    checked: '2026-12-31'
 versions:
 - id: early-access
   date: '2017-05-10'
@@ -38,6 +40,7 @@ uses:
     said_by: sebastien-benard
     source: playstation-blog-dead-cells
     quote: permadeath, randomness and challenging combat are at the core of the experience
+    checked: '2026-12-31'
 - concept: template-assembly
   support:
   - evidence: maker
@@ -45,17 +48,20 @@ uses:
     source: gamedeveloper-dead-cells-levels
     quote: For each node, the algorithm tries a random room, among the ones dedicated for this particular
       biome
+    checked: '2026-12-31'
     note: The rooms are designed by hand.
 - concept: persistent-upgrades
   support:
   - evidence: inferred
     source: game-informer-benard
     quote: power boosts that make subsequent runs easier
+    checked: '2026-12-31'
   - evidence: maker
     disputes: true
     said_by: sebastien-benard
     source: playstation-blog-dead-cells
     quote: the strength of your character being equal to the extent of your skills
+    checked: '2026-12-31'
     note: He says that what carries over is new weapons, levels and perks to try, not power.
 - concept: platforming
   support:
@@ -72,11 +78,13 @@ influenced_by:
     said_by: steve-filby
     source: gamedeveloper-dead-cells-weapons
     quote: One of the big inspirations for Dead Cells is the Binding of Isaac
+    checked: '2026-12-31'
     note: He points to its choice of items.
 - work: team-fortress-2
   support:
-  - evidence: maker
-    said_by: sebastien-benard
+  - evidence: team
+    said_by: steve-filby
     source: gamedeveloper-dead-cells-weapons
     quote: You know what I love as gameplay? The Engineer of Team Fortress 2.
-    note: As retold by Steve Filby.
+    checked: '2026-12-31'
+    note: Filby retelling what Sébastien Bénard, the lead developer, said to the team.

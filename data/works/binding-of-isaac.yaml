@@ -12,6 +12,7 @@ makers:
     said_by: edmund-mcmillen
     source: isaac-postmortem
     quote: when I started designing Isaac
+    checked: '2026-12-31'
 - maker: florian-himsl
   role: programmer
   support:
@@ -19,6 +20,7 @@ makers:
     said_by: edmund-mcmillen
     source: isaac-postmortem
     quote: I decided to do the game jam with Florian Himsl
+    checked: '2026-12-31'
 versions:
 - id: original
   date: '2011-09-28'
@@ -32,24 +34,28 @@ uses:
     said_by: edmund-mcmillen
     source: venturebeat-mcmillen
     quote: When you die in Isaac, that game is 100 percent over
+    checked: '2026-12-31'
 - concept: template-assembly
   support:
   - evidence: maker
     said_by: edmund-mcmillen
     source: venturebeat-mcmillen
-    quote: The 10 to 20 rooms are randomly picked from a set of 200 plus custom designed rooms (per chapter).
+    quote: The 10 to 20 rooms are randomly picked from a set of 200 plus custom designed rooms (per chapter)
+    checked: '2026-12-31'
 - concept: unlockable-options
   support:
   - evidence: maker
     said_by: edmund-mcmillen
     source: venturebeat-mcmillen
     quote: the more you play, the more the game unfolds and unlocks new bosses, items, and levels.
+    checked: '2026-12-31'
 - concept: stacking-item-effects
   support:
   - evidence: maker
     said_by: edmund-mcmillen
     source: isaac-postmortem
     quote: 70 percent of the items in Isaac stack
+    checked: '2026-12-31'
 - concept: real-time-combat
   support:
   - evidence: inferred
@@ -65,6 +71,7 @@ influenced_by:
     said_by: edmund-mcmillen
     source: isaac-postmortem
     quote: I wanted to make a roguelike game using the Legend of Zelda dungeon structure
+    checked: '2026-12-31'
     note: Dungeon structure.
 - work: spelunky
   support:
@@ -72,6 +79,7 @@ influenced_by:
     said_by: edmund-mcmillen
     source: isaac-postmortem
     quote: I wanted to combine the roguelike formula with some kind of real-time experience, like Spelunky
+    checked: '2026-12-31'
   elements:
   - concept: procedural-generation
     support:
@@ -85,6 +93,7 @@ influenced_by:
       said_by: edmund-mcmillen
       source: isaac-postmortem
       quote: I wanted to combine the roguelike formula with some kind of real-time experience, like Spelunky
+      checked: '2026-12-31'
 - work: desktop-dungeons
   support:
   - evidence: reported

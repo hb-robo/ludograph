@@ -11,6 +11,7 @@ makers:
     source: rogue-guide
     quote: Rogue was originally conceived of by Glenn Wichman and Michael Toy. Ken Arnold and Michael
       Toy then smoothed out the user interface, and added jillions of new features.
+    checked: '2026-12-31'
     note: Toy and Arnold wrote the guide together.
 - maker: glenn-wichman
   support:
@@ -19,11 +20,13 @@ makers:
     source: rogue-guide
     quote: Rogue was originally conceived of by Glenn Wichman and Michael Toy. Ken Arnold and Michael
       Toy then smoothed out the user interface, and added jillions of new features.
+    checked: '2026-12-31'
     note: Toy and Arnold wrote the guide together.
   - evidence: maker
     said_by: glenn-wichman
     source: wichman-rogue-history
     quote: The ideas in the game came from both of us.
+    checked: '2026-12-31'
     note: Himself and Toy.
 - maker: ken-arnold
   support:
@@ -32,6 +35,7 @@ makers:
     source: rogue-guide
     quote: Rogue was originally conceived of by Glenn Wichman and Michael Toy. Ken Arnold and Michael
       Toy then smoothed out the user interface, and added jillions of new features.
+    checked: '2026-12-31'
     note: Toy and Arnold wrote the guide together.
 versions:
 - id: original
@@ -46,6 +50,7 @@ uses:
     source: rogue-guide
     quote: This is to prevent people from saving a game just before a dangerous position and then restarting
       it if they die.
+    checked: '2026-12-31'
     note: Why the game deletes a save file once it is loaded. Toy and Arnold wrote the guide together.
 - concept: procedural-generation
   support:
@@ -54,18 +59,21 @@ uses:
     source: wichman-rogue-history
     quote: We decided that with Rogue, the program itself should "build the dungeon", giving you a new
       adventure every time you played
+    checked: '2026-12-31'
 - concept: turn-based-play
   support:
   - evidence: team
     said_by: glenn-wichman
     source: spillhistorie-rogue
     quote: you need to treat it as a turn-based puzzle game to survive.
+    checked: '2026-12-31'
 - concept: grid-movement
   support:
   - evidence: team
     said_by: michael-toy
     source: rogue-guide
     quote: You move one space to the left.
+    checked: '2026-12-31'
     note: Toy and Arnold wrote the guide together.
 - concept: unidentified-items
   support:
@@ -74,6 +82,7 @@ uses:
     source: rogue-guide
     quote: any two of the same kind of object with the same label are the same type. However, the labels
       will vary from game to game.
+    checked: '2026-12-31'
     note: On scrolls and potions. Toy and Arnold wrote the guide together.
 influenced_by:
 - work: star-trek-1971
@@ -88,6 +97,7 @@ influenced_by:
     said_by: glenn-wichman
     source: spillhistorie-rogue
     quote: Our main inspiration was absolutely Dungeons and Dragons.
+    checked: '2026-12-31'
     note: High fantasy setting.
 - work: colossal-cave-adventure
   support:
@@ -95,3 +105,4 @@ influenced_by:
     said_by: glenn-wichman
     source: spillhistorie-rogue
     quote: Colossal Cave Adventure and other similar text-based RPGs were also an inspiration.
+    checked: '2026-12-31'

@@ -16,6 +16,7 @@ makers:
     said_by: anthony-giovannetti
     source: igf-slay-the-spire
     quote: I led the design effort and did programming on Slay the Spire.
+    checked: '2026-12-31'
 versions:
 - id: early-access
   date: '2017'
@@ -30,23 +31,27 @@ uses:
     said_by: anthony-giovannetti
     source: pcgamer-giovannetti
     quote: In a roguelike you're always restarting from ground zero
+    checked: '2026-12-31'
 - concept: deck-building
   support:
   - evidence: maker
     said_by: anthony-giovannetti
     source: pcgamer-giovannetti
     quote: I thought that roguelikes would pair really well with deck building games.
+    checked: '2026-12-31'
 - concept: enemy-intent
   support:
   - evidence: inferred
     source: pcgamer-slay-the-spire-early-access
     quote: Monsters show their next move as an icon above them
+    checked: '2026-12-31'
 - concept: branching-route
   support:
   - evidence: maker
     said_by: anthony-giovannetti
     source: igf-slay-the-spire
     quote: The paths that the player can take were inspired by FTL.
+    checked: '2026-12-31'
 - concept: procedural-generation
   support:
   - evidence: inferred
@@ -75,6 +80,7 @@ influenced_by:
     source: screenhype-slay-the-spire
     quote: We had so many inspirations for Slay the Spire, but especially deckbuilding physical games
       like Dominion and Ascension.
+    checked: '2026-12-31'
   elements:
   - concept: deck-building
     support:
@@ -83,12 +89,14 @@ influenced_by:
       source: screenhype-slay-the-spire
       quote: We had so many inspirations for Slay the Spire, but especially deckbuilding physical games
         like Dominion and Ascension.
+      checked: '2026-12-31'
 - work: netrunner
   support:
   - evidence: maker
     said_by: anthony-giovannetti
     source: pcgamer-giovannetti
     quote: I've played a lot of Magic growing up, a lot of Netrunner
+    checked: '2026-12-31'
     note: His answer when asked about broader design inspirations. He does not say what it gave the game.
 - work: ftl
   support:
@@ -96,6 +104,7 @@ influenced_by:
     said_by: anthony-giovannetti
     source: igf-slay-the-spire
     quote: The paths that the player can take were inspired by FTL.
+    checked: '2026-12-31'
   elements:
   - concept: branching-route
     support:
@@ -103,3 +112,4 @@ influenced_by:
       said_by: anthony-giovannetti
       source: igf-slay-the-spire
       quote: The paths that the player can take were inspired by FTL.
+      checked: '2026-12-31'

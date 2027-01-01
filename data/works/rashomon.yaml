@@ -11,6 +11,7 @@ makers:
   - evidence: reported
     source: bfi-rashomon
     quote: introduced the name of director Akira Kurosawa to overseas audiences
+    checked: '2026-12-31'
 versions:
 - id: original
   date: '1950-08-25'
@@ -21,6 +22,7 @@ uses:
     source: bfi-rashomon
     quote: the different versions of the events in the forest aggrandize or protect the egos of the persons
       who related them
+    checked: '2026-12-31'
     note: Henry Hart in Films in Review, January 1952, as quoted here.
 influenced_by:
 - work: in-a-grove
@@ -29,6 +31,7 @@ influenced_by:
   - evidence: reported
     source: bfi-rashomon
     quote: derived from the 1922 story ‘In a Grove’
+    checked: '2026-12-31'
     note: On the main incident.
   elements:
   - concept: conflicting-accounts

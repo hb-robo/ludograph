@@ -9,6 +9,7 @@ makers:
   - evidence: reported
     source: psls-rogue-legacy
     quote: the programmer and co-founder of Cellar Door Games
+    checked: '2026-12-31'
     note: Introducing Kenny Lee.
 - maker: kenny-lee
   role: programmer
@@ -16,6 +17,7 @@ makers:
   - evidence: reported
     source: psls-rogue-legacy
     quote: the programmer and co-founder of Cellar Door Games
+    checked: '2026-12-31'
 - maker: teddy-lee
   support:
   - evidence: reported
@@ -34,18 +36,21 @@ uses:
     said_by: teddy-lee
     source: shacknews-rogue-legacy
     quote: we changed gears and turned it into the procedurally-generated game that it is now
+    checked: '2026-12-31'
 - concept: persistent-upgrades
   support:
   - evidence: team
     said_by: teddy-lee
     source: shacknews-rogue-legacy
     quote: money/XP is carried over to the start
+    checked: '2026-12-31'
 - concept: heir-succession
   support:
   - evidence: team
     said_by: teddy-lee
     source: shacknews-rogue-legacy
     quote: When you die, your children take over your cause, and each child is unique.
+    checked: '2026-12-31'
 - concept: run-reset
   support:
   - evidence: inferred
@@ -71,3 +76,4 @@ influenced_by:
     source: psls-rogue-legacy
     quote: The big inspiration for us was Dark Souls and the way it handled death in a very unique way
       with the soul system.
+    checked: '2026-12-31'

@@ -20,6 +20,7 @@ uses:
     source: gamespot-yoko-taro
     quote: I thought next time, I will make sure to have a younger protagonist. So, here we are with Brother
       Nier.
+    checked: '2026-12-31'
     note: The brother, now in every region.
 influenced_by:
 - work: nier
@@ -28,12 +29,14 @@ influenced_by:
   - evidence: reported
     source: game-informer-nier
     quote: a re-release of the original with an array of interesting updates
+    checked: '2026-12-31'
 - work: final-fantasy-vii
   support:
   - evidence: team
     said_by: yoko-taro
     source: gamespot-yoko-taro
     quote: maybe like a Cloud [from Final Fantasy 7].
+    checked: '2026-12-31'
     note: Cloud was not his own example. Square Enix's team named him when they told Yoko that Western
       fans prefer a younger lead.
   elements:
@@ -43,5 +46,6 @@ influenced_by:
       said_by: yoko-taro
       source: gamespot-yoko-taro
       quote: maybe like a Cloud [from Final Fantasy 7].
+      checked: '2026-12-31'
       note: Cloud was not his own example. Square Enix's team named him when they told Yoko that Western
         fans prefer a younger lead.

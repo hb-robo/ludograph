@@ -21,7 +21,8 @@ uses:
   support:
   - evidence: inferred
     source: creative-bloq-monument-valley
-    quote: A surreal journey through fantastical architecture and impossible geometry.
+    quote: A surreal journey through fantastical architecture and impossible geometry
+    checked: '2026-12-31'
     note: The editors' summary.
 influenced_by:
 - maker: m-c-escher
@@ -31,4 +32,5 @@ influenced_by:
     source: creative-bloq-monument-valley
     quote: I've always wanted to make a game about architecture, and during these sessions I came across
       Ascending and Descending by MC Escher.
+    checked: '2026-12-31'
     note: Development began with concept art drawn in his style.

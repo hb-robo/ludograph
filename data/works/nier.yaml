@@ -11,6 +11,7 @@ makers:
   - evidence: reported
     source: inside-games-nier
     quote: ディレクターとして"横尾ワールド"を今回も展開。
+    checked: '2026-12-31'
     translation: As director, he unfolds his "Yokoo world" once again.
 versions:
 - id: original
@@ -23,4 +24,5 @@ uses:
   - evidence: inferred
     source: kotaku-nier-macho
     quote: the slender, younger hero
+    checked: '2026-12-31'
     note: The hero of the Japanese PlayStation 3 version, against the older one sold abroad.

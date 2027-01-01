@@ -44,6 +44,7 @@ uses:
   - evidence: inferred
     source: gamespot-yoko-taro
     quote: maybe like a Cloud [from Final Fantasy 7].
+    checked: '2026-12-31'
     note: Yoko Taro, naming him as an example of a younger protagonist.
 - concept: oversized-weapon
   support:
@@ -51,6 +52,7 @@ uses:
     said_by: square
     source: final-fantasy-vii-manual
     quote: His enormous sword can cut almost anything in two.
+    checked: '2026-12-31'
     note: On Cloud, in the North American manual.
 - concept: socketed-abilities
   support:
@@ -58,4 +60,5 @@ uses:
     said_by: square
     source: final-fantasy-vii-manual
     quote: If Materia orbs are inserted into slots in weapons or armor, various abilities become available.
+    checked: '2026-12-31'
     note: Materia.

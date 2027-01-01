@@ -23,6 +23,7 @@ uses:
     source: nethack-guidebook
     quote: mode that enables you to keep old save files and cheat death, at the paltry cost of not getting
       on the high score list
+    checked: '2026-12-31'
     note: On explore mode, the exception to the normal rules.
 - concept: procedural-generation
   support:
@@ -30,12 +31,14 @@ uses:
     said_by: nethack-devteam
     source: nethack-guidebook
     quote: NetHack generates a new dungeon every time you play it
+    checked: '2026-12-31'
 - concept: turn-based-play
   support:
   - evidence: maker
     said_by: nethack-devteam
     source: nethack-guidebook
     quote: Rest, do nothing for one turn.
+    checked: '2026-12-31'
     note: The wait command.
 - concept: grid-movement
   support:
@@ -43,6 +46,7 @@ uses:
     said_by: nethack-devteam
     source: nethack-guidebook
     quote: Go one step in the direction indicated
+    checked: '2026-12-31'
     note: The movement keys, in eight directions.
 - concept: unidentified-items
   support:
@@ -51,6 +55,7 @@ uses:
     source: nethack-guidebook
     quote: any two objects with the same description are the same type. However, the descriptions will
       vary from game to game.
+    checked: '2026-12-31'
     note: On scrolls and potions.
 - concept: bones-levels
   support:
@@ -59,6 +64,7 @@ uses:
     source: nethack-guidebook
     quote: You may encounter the shades and corpses of other adventurers (or even former incarnations
       of yourself!) and their personal effects.
+    checked: '2026-12-31'
 influenced_by:
 - work: hack
   kind: fork
@@ -75,4 +81,5 @@ influenced_by:
     source: nethack-343-code
     quote: Mike Stephenson merged these various versions back together, incorporating many of the added
       features, and produced NetHack version 1.4.
+    checked: '2026-12-31'
     note: From the history file. "These various versions" are ports of Hack.

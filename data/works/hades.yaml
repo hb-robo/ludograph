@@ -15,6 +15,7 @@ makers:
   - evidence: reported
     source: tomsguide-kasavin
     quote: creative director and writer of Hades
+    checked: '2026-12-31'
 - maker: ed-gorinstein
   role: designer
   support:
@@ -37,6 +38,8 @@ uses:
     source: gamedeveloper-hades-death
     quote: It was an explicit goal of our early development, to take the pain out of dying and having
       to restart
+    checked: '2026-12-31'
+    note: Repeated from his Rock Paper Shotgun interview, which has not been read.
 - concept: template-assembly
   support:
   - evidence: team
@@ -44,10 +47,12 @@ uses:
     source: digipen-gorinstein
     quote: We found that it was actually more effort to try and make a room modular versus just making
       more rooms
+    checked: '2026-12-31'
     note: Why whole rooms are made by hand.
   - evidence: inferred
     source: kotaku-hades-levels
     quote: combined and recombined each time you play
+    checked: '2026-12-31'
     note: On the game's rooms.
 - concept: persistent-upgrades
   support:
@@ -55,11 +60,13 @@ uses:
     said_by: greg-kasavin
     source: tomsguide-kasavin
     quote: We specifically decided that we would have many channels of permanent progression
+    checked: '2026-12-31'
 - concept: pick-one-reward
   support:
   - evidence: inferred
     source: gameskinny-hades
     quote: which ability you receive is random, and each time you have three to choose from.
+    checked: '2026-12-31'
 - concept: real-time-combat
   support:
   - evidence: inferred

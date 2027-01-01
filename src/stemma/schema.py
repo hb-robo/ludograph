@@ -118,8 +118,18 @@ class Support(Record):
     # only thing a reader can check when the source is paywalled or gone. Short,
     # because it is their text.
     quote: Annotated[str, Field(max_length=300)] | None = None
+    # The day the quote was found, word for word, in the page's own text. Until then it
+    # may be a paraphrase, so it cannot show that a maker or colleague said it.
+    checked: Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")] | None = None
     translation: str | None = None  # of the quote, into English
     note: str | None = None
+
+    @property
+    def grade(self) -> Evidence:
+        """What it counts as. First-hand words count as a report until they are checked."""
+        if self.evidence in FIRST_HAND and self.checked is None:
+            return Evidence.REPORTED
+        return self.evidence
 
     @model_validator(mode="after")
     def cited_unless_inferred(self):
@@ -130,6 +140,8 @@ class Support(Record):
                 raise ValueError(f"evidence '{self.evidence}' needs a source")
             if self.secondhand:
                 raise ValueError("'secondhand' describes a source, and there is none")
+        if self.checked is not None and self.quote is None:
+            raise ValueError("'checked' is for a quote, and there is none")
         if self.translation is not None and self.quote is None:
             raise ValueError("a translation needs the quote it translates")
         return self
@@ -155,7 +167,7 @@ class Claim(Record):
     @property
     def evidence(self) -> Evidence:
         """The best grade behind it. More sources of one grade add nothing."""
-        return min((s.evidence for s in self.support if not s.disputes), key=lambda e: e.rank)
+        return min((s.grade for s in self.support if not s.disputes), key=lambda e: e.rank)
 
     @property
     def disputed(self) -> bool:
@@ -355,7 +367,7 @@ class Credit(Claim):
     @property
     def evidence(self) -> Evidence:
         """A list of names cannot show who thought of what, so it does not count for that."""
-        return min((s.evidence for s in self.support if not s.disputes
+        return min((s.grade for s in self.support if not s.disputes
                     and not (self.concepts and s.evidence is Evidence.CREDITS)),
                    key=lambda e: e.rank)
 

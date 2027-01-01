@@ -12,6 +12,7 @@ makers:
     said_by: derek-yu
     source: gamereactor-derek-yu
     quote: to make a little freeware game to relax
+    checked: '2026-12-31'
     note: What he set out to do after Aquaria.
 versions:
 - id: original
@@ -27,12 +28,14 @@ uses:
   - evidence: inferred
     source: game-informer-spelunky
     quote: Dying means starting over from scratch (unless you manage to unlock the area-skipping shortcuts)
+    checked: '2026-12-31'
 - concept: procedural-generation
   support:
   - evidence: maker
     said_by: derek-yu
     source: gamereactor-derek-yu
     quote: Spelunky is a platformer where every level is randomly-generated.
+    checked: '2026-12-31'
 - concept: destructible-terrain
   support:
   - evidence: maker
@@ -40,6 +43,7 @@ uses:
     source: igf-spelunky
     quote: I was also interested in destructible terrain, at the time, and that turned out to be an important
       part of Spelunky, as well.
+    checked: '2026-12-31'
 - concept: platforming
   support:
   - evidence: inferred

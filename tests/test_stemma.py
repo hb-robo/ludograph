@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from stemma import db, view
+from stemma import archive, db, quotes, view
 from stemma.cli import years
 from stemma.graph import DataError, Graph, load, problems
 from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Source, Uses, Work
@@ -26,6 +26,7 @@ def says(evidence, said_by=None, source="s", **fields):
     """One source behind a claim, with a quote where the grade needs one."""
     if said_by:
         fields.setdefault("quote", "I did.")
+        fields.setdefault("checked", "2026-01-01")
     return {"evidence": evidence, "said_by": said_by,
             "source": None if evidence == "inferred" else source, **fields}
 
@@ -728,3 +729,83 @@ def test_versions_of_an_entity_keep_their_own_concepts():
     assert "no other work's version has it" in problems(g)[0]
     one.uses.append(Uses(**silent))
     assert "already has 'c'" in problems(g)[0]
+
+
+def test_a_first_hand_quote_counts_once_it_is_checked():
+    use = Uses(concept="c", support=[says("maker", "m", checked=None)])
+    assert use.evidence == "reported"
+    g = graph([work("a", use, makers=[{"maker": "m", "led": True, "support": REPORTED}])],
+              [concept("c")], ["m"])
+    assert problems(g) == [] and g.unchecked() == {"s": 1}
+    use.support[0].checked = "2026-01-01"
+    assert use.evidence == "maker" and g.unchecked() == {}
+    with pytest.raises(ValidationError, match="there is none"):
+        Uses(concept="c", support=[says("reported", checked="2026-01-01")])
+
+
+def test_quotes_are_matched_to_the_page_word_for_word(tmp_path):
+    def found(quote, page):
+        g = graph([work("a", Uses(concept="c", support=[says("reported", quote=quote)]))],
+                  [concept("c")])
+        (tmp_path / "page").write_text(page, encoding="utf-8")
+        return quotes.match(g, "s", tmp_path / "page")[0][1:]
+    page = "<p>It’s <a href='x'>a big\n game</a>, he said.</p><script>It was small</script>"
+    assert found("It's a big game", page)[0]
+    assert found("It's a great game", page) == (False, "It's a big game, ")
+    assert not found("It was small", page)[0]
+    assert found("an adventurer", "an adven-\nturer")[0]  # split at the end of a line
+
+
+def test_only_an_outside_claim_needs_a_second_independent_source():
+    def lone(*support, **sources):
+        g = graph([], [concept("c")])
+        g.sources |= {id: source(id, **fields) for id, fields in sources.items()}
+        return g.lone_source(Uses(concept="c", support=support))
+    critic, report = says("inferred") | {"source": "s"}, says("reported", source="t")
+    assert lone(critic) == "s"
+    assert lone(critic, report, t={}) is None
+    assert lone(says("maker", "m")) is None and lone(says("maker", "m", checked=None)) is None
+    assert lone(*GUESS) is None  # there is no source at all, which is listed by itself
+    # None of these is somebody else agreeing.
+    s = says("reported")
+    assert lone(s, report | {"secondhand": True}, t={}) == "s"
+    assert lone(s, report | {"disputes": True}, t={}) == "s"
+    assert lone(s | {"source": "u"}, report, t={"author": "A"}, u={"author": "A"}) == "u"
+
+
+def test_a_link_can_rest_on_what_its_elements_cite():
+    g = graph([], [concept("x")])
+    g.sources["t"] = source("t")
+    assert g.lone_source(influence("a")) == "s"
+    assert g.lone_source(influence("a", elements=[took(support=[says("inferred") | {"source": "t"}])])) == "s"
+    assert g.lone_source(influence("a", elements=[took(support=[says("reported", source="t")])])) is None
+    assert g.lone_source(influence("a", elements=[took(support=[says("maker", "m")])])) is None
+
+
+def test_a_copy_is_only_confirmed_if_it_shows_the_quotes(monkeypatch, capsys):
+    g = graph([work("a", Uses(concept="c", support=[says("reported", quote="big game")]))],
+              [concept("c")])
+    pages = {"1": b"please log in", "2": b"a big game", "3": b"a big game"}
+    copy = "https://web.archive.org/web/{}/s".format
+
+    def fetch(url, data=None, headers=None, tries=3):
+        if "/save" in url:
+            done = {"status": "success", "timestamp": "3", "original_url": "s"}
+            return json.dumps(done if "/status/" in url else {"job_id": "j"}).encode()
+        return pages[url.split("/web/")[1].split("id_")[0]]
+    monkeypatch.setattr(archive, "fetch", fetch)
+    monkeypatch.setattr(archive.time, "sleep", lambda _: None)
+
+    def run(*copies, key=""):
+        monkeypatch.setattr(archive, "existing", lambda _: list(copies))
+        monkeypatch.setenv("WAYBACK_KEY", key)
+        archive.run(g)
+        return capsys.readouterr().out
+    assert f"confirmed {copy(2)}" in run(copy(1), copy(2))
+    assert "confirmed" not in run(copy(1))
+    assert f"confirmed {copy(3)}" in run(copy(1), key="a:b")
+    # A recorded copy is tried first, and once its quotes are checked it is left alone.
+    g.sources["s"].archived = copy(2)
+    assert f"confirmed {copy(2)}" in run(copy(3))
+    g.works["a"].uses[0].support[0].checked = "2026-01-01"
+    assert run(copy(3)) == ""
