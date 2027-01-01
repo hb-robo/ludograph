@@ -37,11 +37,12 @@ Stop when you have looked in all five and the last two sources you read added no
 ## 6. Add the influences
 - Record each work or maker that a source says this one drew from, following [recording an influence](README.md#recording-an-influence). Similarity is never enough.
 - If a source says that one character drew from something, name that character as the link's `entity`.
-- If the origin isn't in the data, add it as a stub with its name, medium and first version. Don't research it further.
+- If the earlier work isn't in the data, add it as a stub with its name, medium and first version. Don't research it further.
+- If a source says which character or versions of the earlier work it drew from, put that in [`origin`](README.md#what-exactly-it-drew-from). The earlier work has to list them first, so add that one `depicts` entry or version to it, with a source, even if it is a stub.
 - Only look backwards. What this work influenced is recorded when the later work is added.
 
 ## 7. Add characters and places, if needed
-Add an [entity](README.md#entities) only if another work in the data depicts it too, or a source gives a concept or an influence to it and not to the whole work. Don't list the cast.
+Add an [entity](README.md#entities) only if another work in the data depicts it too, or a source gives a concept or an influence to it and not to the whole work, or a later work drew from it in particular. Don't list the cast.
 
 ## 8. Verify
 1. Match every quote with `stemma quotes`, then read the text around it to confirm who is speaking and about what. A match alone doesn't show either. Add `checked` only then.
