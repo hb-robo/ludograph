@@ -62,7 +62,9 @@ def main() -> None:
     quoted = commands.add_parser("quotes", help="match a source's quotes to its saved page")
     quoted.add_argument("source")
     quoted.add_argument("page", type=Path, help="the page as downloaded, HTML or plain text")
-    commands.add_parser("archive", help="find or make a saved copy of each source")
+    commands.add_parser("archive", help="find or make a saved copy of each source"
+                        ).add_argument("--memory", type=Path, metavar="FILE",
+                                       help="keep what was settled here, and don't ask for it again")
     args = parser.parse_args()
 
     try:
@@ -77,7 +79,7 @@ def main() -> None:
             for quote, found, near in quotes.match(graph, args.source, args.page):
                 print(f"{'found   ' if found else 'MISSING '} {quote}\n  {'within' if found else 'nearest'}: {near}")
         elif args.command == "archive":
-            archive.run(graph)
+            archive.run(graph, args.memory)
         elif args.command == "check":
             stubs = sum(g.stub for g in graph.works.values())
             print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "

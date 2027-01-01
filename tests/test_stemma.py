@@ -1,7 +1,10 @@
+import gzip
 import json
 import shutil
 import sqlite3
+from collections import Counter
 from pathlib import Path
+from urllib.error import HTTPError
 
 import pytest
 from pydantic import ValidationError
@@ -840,33 +843,125 @@ def test_a_link_can_rest_on_what_its_elements_cite():
     assert g.lone_source(influence("a", elements=[took(support=[says("maker", "m")])])) is None
 
 
-def test_a_copy_is_only_confirmed_if_it_shows_the_quotes(monkeypatch, capsys):
+COPY = "https://web.archive.org/web/{}/s".format
+
+
+@pytest.fixture
+def wayback(monkeypatch, capsys):
+    """A made-up Wayback Machine: one source with one quote, and copies 1 to 3 of it."""
     g = graph([work("a", Uses(concept="c", support=[says("reported", quote="big game")]))],
               [concept("c")])
     pages = {"1": b"please log in", "2": b"a big game", "3": b"a big game"}
-    copy = "https://web.archive.org/web/{}/s".format
+    requests = []
 
-    def fetch(url, data=None, headers=None, tries=3):
+    def fetch(url, data=None, headers=None, retry=True):
+        requests.append(url)
         if "/save" in url:
+            if "good" not in headers["Authorization"]:
+                raise HTTPError(url, 401, "UNAUTHORIZED", None, None)
             done = {"status": "success", "timestamp": "3", "original_url": "s"}
             return json.dumps(done if "/status/" in url else {"job_id": "j"}).encode()
-        return pages[url.split("/web/")[1].split("id_")[0]]
+        page = pages[url.split("/web/")[1].split("id_")[0]]
+        if page is None:
+            raise archive.Unanswered("no answer")
+        return page
     monkeypatch.setattr(archive, "fetch", fetch)
-    monkeypatch.setattr(archive.time, "sleep", lambda _: None)
 
-    def run(*copies, key=""):
+    def run(*copies, key="", memory=None):
+        requests.clear()
         monkeypatch.setattr(archive, "existing", lambda _: list(copies))
         monkeypatch.setenv("WAYBACK_KEY", key)
-        archive.run(g)
+        archive.run(g, memory)
         return capsys.readouterr().out
-    assert f"confirmed {copy(2)}" in run(copy(1), copy(2))
-    assert "confirmed" not in run(copy(1))
-    assert f"confirmed {copy(3)}" in run(copy(1), key="a:b")
+    run.graph, run.pages, run.requests = g, pages, requests
+    return run
+
+
+def test_a_copy_is_only_confirmed_if_it_shows_the_quotes(wayback):
+    g = wayback.graph
+    assert f"confirmed {COPY(2)}" in wayback(COPY(1), COPY(2))
+    assert "confirmed" not in wayback(COPY(1))
+    assert f"confirmed {COPY(3)}" in wayback(COPY(1), key="a:good")
     # A recorded copy is tried first, and once its quotes are checked it is left alone.
-    g.sources["s"].archived = copy(2)
-    assert f"confirmed {copy(2)}" in run(copy(3))
+    g.sources["s"].archived = COPY(2)
+    assert f"confirmed {COPY(2)}" in wayback(COPY(3))
     g.works["a"].uses[0].support[0].checked = "2026-01-01"
-    assert run(copy(3)) == ""
+    assert wayback(COPY(3)) == ""
+
+
+def test_a_settled_source_is_repeated_without_asking_again(wayback, tmp_path):
+    memory = tmp_path / "build" / "memory.json"
+    first = wayback(COPY(2), memory=memory)
+    assert wayback(COPY(2), memory=memory) == first and not wayback.requests
+    # A change to the quotes makes it a new question.
+    wayback.graph.works["a"].uses[0].support[0].quote = "a big"
+    wayback(COPY(2), memory=memory)
+    assert wayback.requests
+
+
+def test_a_source_without_a_copy_waits_for_a_key_or_a_week(wayback, tmp_path):
+    memory = tmp_path / "memory.json"
+    assert "no copy that will do" in wayback(COPY(1), memory=memory)
+    wayback(COPY(1), memory=memory)
+    assert not wayback.requests
+    # A key that works goes straight to a new copy, and its result is then kept too.
+    assert f"confirmed {COPY(3)}" in wayback(COPY(1), key="a:good", memory=memory)
+    assert not any("/web/1" in url for url in wayback.requests)
+    wayback(COPY(1), key="a:good", memory=memory)
+    assert not wayback.requests
+    past = json.loads(memory.read_text())
+    past["s"] |= {"state": "missing", "day": "2026-01-01"}
+    memory.write_text(json.dumps(past))
+    assert f"confirmed {COPY(2)}" in wayback(COPY(2), memory=memory)
+
+
+def test_no_answer_is_not_taken_for_no_copy(wayback, tmp_path):
+    wayback.pages["1"] = None
+    memory = tmp_path / "memory.json"
+    out = wayback(COPY(1), key="a:good", memory=memory)
+    assert "1 left for the next run" in out and "no copy that will do" not in out
+    assert not memory.exists() and not any("/save" in url for url in wayback.requests)
+
+
+def test_a_refused_key_is_tried_once(wayback):
+    wayback.graph.sources["t"] = source("t")
+    out = wayback(key="a:bad")
+    assert out.count("WAYBACK_KEY was refused") == 1 and len(wayback.requests) == 1
+    assert "not in the form" in wayback(key="only-half") and not wayback.requests
+
+
+def test_a_host_that_does_not_answer_is_given_up_on(monkeypatch):
+    clock, asked = [1000.0], []
+    monkeypatch.setattr(archive.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(archive.time, "sleep", lambda s: clock.__setitem__(0, clock[0] + s))
+    monkeypatch.setattr(archive, "asked", {})
+    monkeypatch.setattr(archive, "lost", Counter())
+
+    def refuse(request, timeout):
+        asked.append(request.full_url)
+        raise ConnectionRefusedError
+    monkeypatch.setattr(archive, "urlopen", refuse)
+    for _ in range(20):
+        with pytest.raises(archive.Unanswered):
+            archive.fetch(COPY(1))
+    assert clock[0] - 1000 < 2 * archive.PATIENCE and len(asked) < 12
+
+    def missing(request, timeout):
+        asked.append(request.full_url)
+        raise HTTPError(request.full_url, 404, "NOT FOUND", None, None)
+    monkeypatch.setattr(archive, "urlopen", missing)
+    asked.clear()
+    with pytest.raises(HTTPError):  # an answer, so there is no point in asking again
+        archive.fetch("https://archive.org/x")
+    assert len(asked) == 1
+
+
+def test_a_copy_saved_compressed_can_be_read():
+    assert archive.unpack(gzip.compress(b"a big game")) == b"a big game"
+    with pytest.raises(ValueError):
+        archive.unpack(gzip.compress(b"a big game")[:-9])
+    zstd = pytest.importorskip("compression.zstd")  # Python 3.14
+    assert archive.unpack(zstd.compress(b"a big game")) == b"a big game"
 
 
 def arena(**fields):
