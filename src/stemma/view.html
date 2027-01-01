@@ -481,7 +481,7 @@ const compare = versions => {
 const crewText = n => '<p class="meta">Spelled as the source has them. The same name on another work may be someone else.</p>'
   + n.crew.map(c => (c.role ? `<h3>${esc(c.role[0].toUpperCase() + c.role.slice(1))}</h3>` : '') + `${cites([c])}<p>${c.names.map(esc).join(', ')}</p>`).join('');
 const role = l => l.b.crew ? facts(l.b) : unsaid(l) ? 'the credits give no role' : [l.led, l.detail].filter(Boolean).join(', ');
-const took = l => [l.about && `for ${l.about}`, l.took.length && `took ${l.took.join(', ').toLowerCase()}`].filter(Boolean).join(' · ');
+const took = l => [l.drew && `from ${l.drew}`, l.about && `for ${byId.get(l.about).name}`, l.took.length && `took ${l.took.join(', ').toLowerCase()}`].filter(Boolean).join(' · ');
 // What a work was called over time, and what each date rests on.
 const versionList = n => n.versions?.length ? `<h3>Versions</h3><ol>${n.versions.map(v => `<li>${esc(v.name)}${v.support.length ? proof([{...v, name: ''}]) : ''}</li>`).join('')}</ol>` : '';
 const reused = l => l.parts.length ? `${plural(l.parts.length, 'part')} reused` : '';
@@ -515,6 +515,8 @@ function showNode(n) {
     + list('Depicts', rows(from('depicts'), l => l.b, l => [l.detail, traits(l), spans(l)].filter(Boolean).join(' · ')))
     + (n.kind === 'entity' ? compare(to('depicts').sort((a, b) => a.a.year < b.a.year ? -1 : 1)) : '')
     + list('Appears in, each with its own version', rows(to('depicts').sort((a, b) => a.a.year < b.a.year ? -1 : 1), l => l.a, l => [facts(l.a), l.detail, spans(l)].filter(Boolean).join(' · ')))
+    + list('Drew from', lines.filter(l => l.about === n.id).map(drew))
+    + list('Influenced', lines.filter(l => l.source === n.id).map(fed))
     + list('A kind of', from('variant').map(l => row(l.b)))
     + list('Kinds of this', to('variant').map(l => row(l.a)))
     + list('Works that use it', rows(to('uses'), l => l.a, l => [facts(l.a), through(l)].filter(Boolean).join(' · ')))
@@ -528,8 +530,8 @@ function showLine(l) {
   const name = n => `<a href="#${esc(n.id)}">${esc(n.name)}</a>`;
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${name(l.a)} ${says[l.how][0].toLowerCase()} ${name(l.b)}</h2>`
     + (l.through?.length ? `<p>Seen through ${l.through.map(e => name(byId.get(e))).join(', ')}.</p>` : '')
-    + (l.how === 'influence' && l.about ? `<p>This is about ${esc(l.about)}.</p>` : '')
-    + (l.how === 'influence' && !l.took.length && !l.parts.length && !l.claims.some(c => c.support.some(s => s.quote || s.note)) ? '<p class="meta">What it took is not recorded yet.</p>' : '')
+    + (l.drew ? `<p>It drew on ${esc(l.drew)}.</p>` : '') + (l.about ? `<p>This is about ${name(byId.get(l.about))}.</p>` : '')
+    + (l.how === 'influence' && !l.took.length && !l.drew && !l.parts.length && !l.claims.some(c => c.support.some(s => s.quote || s.note)) ? '<p class="meta">What it took is not recorded yet.</p>' : '')
     + (l.type === 'depicts' ? `<p>${esc(l.detail || '')}</p>` : unsaid(l) ? '<p>The credits give no role.</p>' : role(l) && !l.b.crew ? `<p>Role: ${esc(role(l))}.</p>` : '')
     + (l.credited?.length ? `<p>Credited with ${esc(l.credited.join(', ').toLowerCase())}.</p>` : '')
     + (l.b.crew ? crewText(l.b) : l.type === 'depicts' ? cites(l.claims, [...l.has.map(c => ({...c, name: conceptOf(c).name})), ...l.lacks.map(c => ({...c, name: `Not ${conceptOf(c).name.toLowerCase()}`}))]) : cites(l.claims, l.bits));

@@ -29,22 +29,15 @@ def plain_graph(graph: Graph) -> dict:
         after = f" (became {graph.concepts[element.became].name})" if element.became else ""
         return name + after
 
-    def span(record, work):
-        """Which versions a claim holds for, if it says: 'since Season 2, 2019'."""
-        labels = {v.id: v.label for v in work.versions}
-        ends = [f"{word} {labels[v]}" for word in ("since", "until")
-                if (v := getattr(record, word, None))]
-        return ", ".join(ends) or None
-
     def role(credit, work):
-        when = span(credit, work)
+        when = work.spelled(credit)
         return f"{credit.role} ({when})" if when else credit.role
 
     def claim(record, work):
         """What a claim rests on: every source for it and against it."""
         lone = graph.lone_source(record) is not None
         return {"evidence": record.evidence, "disputed": record.disputed,
-                "span": span(record, work),
+                "span": work.spelled(record),
                 "support": [s.model_dump(exclude={"said_by"}) | {"grade": s.grade, "lone": lone and not s.disputes}
                             | {"said_by": graph.makers[s.said_by].name if s.said_by else None,
                                # Two people can share a name, so only this says who it was.
@@ -109,7 +102,10 @@ def plain_graph(graph: Graph) -> dict:
         for link in work.influenced_by:
             target = f"work-{link.work}" if link.work else f"maker-{link.maker}"
             lines.append({"from": here, "to": target, "type": "influence", "how": link.kind,
-                          "about": graph.entities[link.entity].name if link.entity else None,
+                          "about": f"entity-{link.entity}" if link.entity else None,
+                          "drew": graph.drew_on(link),
+                          "source": f"entity-{link.origin.entity}"
+                          if link.origin and link.origin.entity else None,
                           "took": [took(e) for e in link.elements],
                           "claims": [claim(link, work)],
                           "elements": [{"name": took(e),

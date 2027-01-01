@@ -96,7 +96,12 @@ CREATE TABLE influenced_by (
                       influence_maker TEXT REFERENCES maker,
                       kind TEXT NOT NULL, since TEXT,
                       entity TEXT,  -- the one thing in `work` that it shaped, if it says so
+                      -- The character and versions of `influence` that it drew from, if it says.
+                      origin_entity TEXT, origin_since TEXT, origin_until TEXT,
                       FOREIGN KEY (work, entity) REFERENCES depicts (work, entity),
+                      FOREIGN KEY (influence, origin_entity) REFERENCES depicts (work, entity),
+                      FOREIGN KEY (influence, origin_since) REFERENCES version (work, id),
+                      FOREIGN KEY (influence, origin_until) REFERENCES version (work, id),
                       FOREIGN KEY (work, since) REFERENCES version (work, id),
                       CHECK ((influence IS NULL) <> (influence_maker IS NULL)));
 -- `concept` is what the origin had, and `became` what this work turned it into, if it did.
@@ -189,10 +194,13 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                 for u in d.lacks:
                     db.execute("INSERT INTO lacks VALUES (?,?,?,?,?)",
                                (_claim(db, u), row, u.concept, u.since, u.until))
+        for w in works:  # once every work's versions and characters are in
             for i in w.influenced_by:
                 link = _claim(db, i)
-                db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?)",
-                           (link, w.id, i.work, i.maker, i.kind, i.since, i.entity))
+                db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?,?,?,?)",
+                           (link, w.id, i.work, i.maker, i.kind, i.since, i.entity,
+                            *((i.origin.entity, i.origin.since, i.origin.until)
+                              if i.origin else (None,) * 3)))
                 for e in i.elements:
                     db.execute("INSERT INTO influence_element VALUES (?,?,?,?)",
                                (_claim(db, e), link, e.concept, e.became))

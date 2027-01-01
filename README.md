@@ -73,6 +73,7 @@ influenced_by:
   entity: rook                # only Rook drew from it, so it starts when he does
   support: [...]
 ```
+- **An influence on a later work can say which seasons or character it drew from.** See [what exactly it drew from](#what-exactly-it-drew-from).
 - **List a season only if something starts or ends in it.** Any other can be added when a claim needs it.
 - **If a role changed hands during a season, both people get that season.** One has it as `until` and the other as `since`.
 - **A director speaks as `maker` only for what came in while they led.** If they were on the work at the time in another role, they are `team`, so give them a credit for that role too. If they weren't on it, they are `reported`. When nobody says which version a claim starts from, anyone who ever led can speak for it.
@@ -94,6 +95,28 @@ influenced_by:
 ```
 - **An idea can change on the way.** `concept` is what the origin had, and `became` is what this work turned it into. If a game takes another's giant sword and makes it a hammer, write `concept: giant-sword` and `became: giant-hammer`.
 - **A work can have influences before anyone has tagged its concepts.** Mark it `stub: true`, which leaves it out of similarity.
+
+### what exactly it drew from
+Sources often mean one character, or the work as it was at one time. `origin` says which, always in terms of the earlier work:
+```yaml
+id: later-shooter
+depicts:
+- entity: vex
+  support: [...]
+influenced_by:
+- work: sky-arena
+  entity: vex                     # only Vex drew from it
+  origin:
+    entity: rook                  # and only from Rook
+    since: sky-arena-2-season-1   # as he was from this version
+    until: sky-arena-2-season-1   # to this one
+  support: [...]
+```
+- **Write only what the source says.** "The original Sky Arena" is just `until: launch`. If it only names the work, leave `origin` out.
+- **The same version in both means exactly that one.** For a whole era, give its first and last listed versions.
+- **The earlier work has to depict the character,** even if it is a stub.
+- **`lineage` follows only what fits.** From Rook it goes on to what shaped Rook or the whole game, and leaves out what shaped other characters or came in later. An inferred element has to be there in those versions, and not belong to someone else.
+- **Use `since`, `until` and `entity` next to `work` for this work's side,** and the ones inside `origin` for the earlier work's.
 
 ### parts
 A track, chapter or episode is a part of a work. A link can say exactly which parts were reused:

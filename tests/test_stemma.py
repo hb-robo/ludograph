@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from stemma import archive, db, quotes, view
 from stemma.cli import years
 from stemma.graph import DataError, Graph, load, problems
-from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Source, Uses, Work
+from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Origin, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -916,3 +916,87 @@ def test_a_version_can_have_names_and_a_source():
                        ).fetchall() == [("Arena 2", 1)]
     assert con.execute("SELECT entity, since FROM influenced_by").fetchall() == [
         ("rook", "three-season-1")]
+
+
+def drew_on_arena(elements=(), **origin):
+    return work("later", "six", "rifle", date="2027", influenced_by=[
+        influence("arena", origin=origin, elements=[took(c, GUESS) for c in elements])])
+
+
+def test_an_influence_can_say_which_seasons_it_drew_from():
+    def found(**origin):
+        g = live(arena(), drew_on_arena(**origin))
+        assert problems(g) == []
+        return lineage(g, "later")
+
+    # Only the last season has Rook, and what shaped him.
+    assert found(until="season-9") == [("later", "arena")]
+    assert found(since="two-season-1", until="two-season-1") == [("later", "arena")]
+    assert ("arena", "old") in found(since="three-season-1")
+    # An idea that had been dropped by then cannot have come from there.
+    assert problems(live(arena(), drew_on_arena(["six"], until="season-9"))) == []
+    assert "is inferred" in problems(live(arena(), drew_on_arena(["six"], since="two-season-1")))[0]
+
+
+def test_an_influence_can_come_from_one_character():
+    def g(**fields):
+        game = arena(depicts=[{"entity": "rook", "since": "two-season-1", "support": GUESS},
+                              {"entity": "vex", "support": GUESS, "uses": [
+                                  Uses(concept="rifle", support=GUESS)]}], **fields)
+        made = live(game, drew_on_arena(entity="rook"))
+        made.entities["vex"] = Entity(id="vex", name="Vex", kind="character")
+        return made
+
+    follow = lambda *links: lineage(g(influenced_by=list(links)), "later")
+    assert ("arena", "old") in follow(influence("old", entity="rook"))
+    assert ("arena", "old") in follow(influence("old"))  # may have shaped Rook too
+    assert ("arena", "old") not in follow(influence("old", entity="vex"))
+    theirs = g()
+    theirs.works["later"] = drew_on_arena(["rifle"], entity="rook")
+    assert "is inferred" in problems(theirs)[0]  # the rifle is Vex's
+    theirs.works["later"] = drew_on_arena(["rifle"], entity="vex")
+    assert problems(theirs) == []
+
+
+@pytest.mark.parametrize("origin, problem", [
+    ({"since": "season-99"}, "'arena' has no version 'season-99'"),
+    ({"since": "season-9", "until": "launch"}, "'launch' comes before 'season-9' in 'arena'"),
+    ({"entity": "vex"}, "'arena' does not depict 'vex'"),
+    ({"entity": "rook", "until": "launch"}, "'rook' is not in those versions of 'arena'"),
+])
+def test_what_it_drew_from_has_to_be_there(origin, problem):
+    assert problems(live(arena(), drew_on_arena(**origin))) == [f"work later: {problem}"]
+
+
+def test_nothing_can_draw_from_a_season_that_is_still_to_come():
+    for origin in ({"since": "three-season-1"}, {"entity": "rook"}):
+        early = work("later", "five", date="2023", influenced_by=[influence("arena", origin=origin)])
+        assert "is later" in problems(live(arena(), early))[0]
+
+
+def test_origin_is_about_a_work_and_says_something():
+    with pytest.raises(ValidationError):
+        influence("arena", origin={})
+    with pytest.raises(ValidationError):
+        Influence(maker="ann", support=REPORTED, origin={"since": "launch"})
+
+
+def test_a_narrower_origin_can_settle_whose_idea_it_was():
+    makers = [credit("ann", ["six"], until="season-9"), credit("bob", ["five"], since="season-9")]
+    later = work("later", "team", date="2027", influenced_by=[
+        influence("arena", elements=[took("team")])])
+    g = live(arena(makers=makers), later)
+    g.concepts |= {"team": concept("team"), "six": concept("six", "team"), "five": concept("five", "team")}
+    assert g.reach("ann") == g.reach("bob") == []  # the team size could be either's
+    later.influenced_by[0].origin = Origin(until="season-9")
+    assert [r.work.id for r in g.reach("ann")] == ["later"] and g.reach("bob") == []
+
+
+def test_what_it_drew_from_is_stored_and_shown():
+    g = live(arena(), drew_on_arena(entity="rook", since="three-season-1", until="three-season-1"))
+    line = next(l for l in view.plain_graph(g)["lines"] if l["to"] == "work-arena")
+    assert line["drew"] == "Rook, only in Season 1, 2026"
+    con = sqlite3.connect(":memory:")
+    db.fill(con, g)
+    assert con.execute("SELECT origin_entity, origin_since FROM influenced_by WHERE work = 'later'"
+                       ).fetchall() == [("rook", "three-season-1")]

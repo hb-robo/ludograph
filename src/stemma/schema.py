@@ -288,6 +288,24 @@ class PartLink(Claim):
         return self
 
 
+class Origin(Record):
+    """What exactly an influence drew from, when the source says more than the work's name.
+
+    All of it is about the earlier work: its versions, and its own characters.
+    """
+
+    entity: Id | None = None  # the one character, place or thing it drew from
+    # The first and last version it could have drawn from. The same one twice is exact.
+    since: Id | None = None
+    until: Id | None = None
+
+    @model_validator(mode="after")
+    def says_something(self):
+        if not (self.entity or self.since or self.until):
+            raise ValueError("leave out 'origin' if the source only names the work")
+        return self
+
+
 class Influence(Claim):
     """Work -> earlier Work or Maker, in any medium. Never inferred from shared concepts.
 
@@ -301,6 +319,7 @@ class Influence(Claim):
     since: Id | None = None  # version that drew from it; left out if nobody says
     # The character, place or thing here that it shaped, if the source is only about that.
     entity: Id | None = None
+    origin: Origin | None = None  # left out if the source only names the work
     elements: list[Element] = []
     parts: list[PartLink] = []
 
@@ -328,6 +347,8 @@ class Influence(Claim):
 
     @model_validator(mode="after")
     def evidence_fits(self):
+        if self.origin and not self.work:
+            raise ValueError("'origin' narrows down a work, and this names a maker")
         if self.kind is not InfluenceKind.FORK:
             self._refuse(Evidence.CODE, f"evidence 'code' is for a fork, not '{self.kind}'")
         self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not an influence")
@@ -469,7 +490,7 @@ class Work(Record):
             link.since = link.since or starts.get(link.entity)
         return self
 
-    def span(self, claim: Claim) -> tuple[float, float]:
+    def span(self, claim: Claim | Origin) -> tuple[float, float]:
         """The first and last version a claim holds for, by position. Open if nobody says."""
         at = {v.id: n for n, v in enumerate(self.versions)}
         if isinstance(claim, Version):
@@ -477,7 +498,15 @@ class Work(Record):
         return (at.get(getattr(claim, "since", None), -math.inf),
                 at.get(getattr(claim, "until", None), math.inf))
 
-    def overlap(self, a: Claim, b: Claim) -> bool:
+    def spelled(self, claim: Claim | Origin) -> str | None:
+        """Which versions a claim holds for, if it says: 'since Season 2, 2019'."""
+        labels = {v.id: v.label for v in self.versions}
+        since, until = (labels.get(getattr(claim, end, None)) for end in ("since", "until"))
+        if since and claim.since == getattr(claim, "until", None):
+            return f"only in {since}"
+        return ", ".join(filter(None, [since and f"since {since}", until and f"until {until}"])) or None
+
+    def overlap(self, a: Claim | Origin, b: Claim | Origin) -> bool:
         """Whether two claims can hold for the same version."""
         (a_first, a_last), (b_first, b_last) = self.span(a), self.span(b)
         return a_first <= b_last and b_first <= a_last
