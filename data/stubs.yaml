@@ -157,3 +157,130 @@
   - id: original
     date: 1608/1614
   stub: true
+- id: street-fighter
+  name: Street Fighter
+  media:
+  - game
+  versions:
+  - id: original
+    date: '1987'
+  stub: true
+- id: doom
+  name: Doom
+  media:
+  - game
+  versions:
+  - id: original
+    date: '1993'
+  stub: true
+- id: quake
+  name: Quake
+  media:
+  - game
+  versions:
+  - id: original
+    date: '1996'
+  stub: true
+- id: unreal
+  name: Unreal
+  media:
+  - game
+  versions:
+  - id: original
+    date: '1998'
+  stub: true
+- id: starsiege-tribes
+  name: 'Starsiege: Tribes'
+  media:
+  - game
+  versions:
+  - id: original
+    date: '1998'
+  stub: true
+- id: dota
+  name: Defense of the Ancients
+  media:
+  - game
+  versions:
+  - id: original
+    date: '2003'
+  stub: true
+- id: world-of-warcraft
+  name: World of Warcraft
+  media:
+  - game
+  versions:
+  - id: original
+    date: '2004'
+  stub: true
+- id: league-of-legends
+  name: League of Legends
+  media:
+  - game
+  versions:
+  - id: original
+    date: '2009'
+  stub: true
+- id: modern-warfare-2
+  name: 'Call of Duty: Modern Warfare 2'
+  media:
+  - game
+  versions:
+  - id: original
+    date: '2009'
+  stub: true
+- id: dota-2
+  name: Dota 2
+  media:
+  - game
+  versions:
+  - id: original
+    date: '2013'
+  stub: true
+- id: hearthstone
+  name: Hearthstone
+  media:
+  - game
+  versions:
+  - id: original
+    date: '2014'
+  stub: true
+- id: heroes-of-the-storm
+  name: Heroes of the Storm
+  media:
+  - game
+  versions:
+  - id: original
+    date: '2015'
+  stub: true
+- id: star-wars
+  name: Star Wars
+  media:
+  - film
+  versions:
+  - id: original
+    date: '1977'
+  stub: true
+- id: jiro-dreams-of-sushi
+  name: Jiro Dreams of Sushi
+  media:
+  - film
+  versions:
+  - id: original
+    date: '2011'
+  stub: true
+- id: titan
+  name: Titan
+  media:
+  - game
+  description: An online game that Blizzard worked on for years and cancelled. It never came out, so its
+    dates are when it was being made.
+  versions:
+  - id: unreleased
+    date: 2007/2013
+    support:
+    - evidence: reported
+      source: playstation-blog-overwatch-born
+      quote: In spring 2013 came the collapse of six years' work
+      checked: '2027-01-01'
+  stub: true

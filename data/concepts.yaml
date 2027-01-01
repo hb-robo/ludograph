@@ -104,3 +104,60 @@
 - id: limited-sprint
   name: Limited sprint
   definition: The player can run faster, but only for a short time.
+- id: first-person-view
+  name: First-person view
+  definition: The player sees through the character's eyes.
+- id: objectives-over-kills
+  name: Objectives over kills
+  definition: A team wins by doing a task, not by killing the most opponents.
+- id: payload-escort
+  name: Payload escort
+  definition: One team moves an object along a fixed route, and the other tries to stop it.
+- id: many-narrow-classes
+  name: Many narrow classes
+  definition: The player picks from a large set of types, each with only a few abilities.
+- id: named-playable-characters
+  name: Named playable characters
+  definition: Each type the player can pick is one particular person with a name and a past.
+- id: mid-match-switching
+  name: Mid-match switching
+  definition: The player can change to a different character or class during a match.
+- id: cooldown-abilities
+  name: Cooldown abilities
+  definition: An ability can be used again only after a set time.
+- id: charged-ability
+  name: Charged ability
+  definition: A strong ability becomes available by filling a meter through play.
+- id: no-shared-scoreboard
+  name: No shared scoreboard
+  definition: The game keeps score of each player but does not show everyone's numbers to the others.
+- id: match-highlight
+  name: Match highlight
+  definition: After a match, the game picks one moment and replays it to everybody.
+- id: random-reward-boxes
+  name: Random reward boxes
+  definition: Play or payment earns containers whose contents are drawn at random.
+- id: visible-main-route
+  name: Visible main route
+  definition: A space is laid out so that the main way through it is easy to see.
+- id: story-told-elsewhere
+  name: Story told elsewhere
+  definition: Most of the story is told in companion works, such as comics or short films.
+- id: international-cast
+  name: International cast
+  definition: The main characters come from many different countries.
+- id: optimistic-future
+  name: Optimistic future
+  definition: The story is set in a future that is better than the present in ways people would want.
+- id: aftermath-setting
+  name: Aftermath setting
+  definition: The story starts after its great events are over and its heroes have scattered.
+- id: short-teleport
+  name: Short teleport
+  definition: A character can move a short distance instantly.
+- id: self-rewind
+  name: Self-rewind
+  definition: A character can return to where and how they were a few seconds earlier.
+- id: dual-wielding
+  name: Dual wielding
+  definition: A character fights with a weapon in each hand.
