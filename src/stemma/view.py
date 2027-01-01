@@ -46,16 +46,17 @@ def plain_graph(graph: Graph) -> dict:
 
     def when(work):
         """The first and last year it was made in, or came out if nobody says more."""
-        first, last = date_bounds(work.created or work.versions[0].date)
+        first, last = date_bounds(work.created or work.date)
         return [first // 10000, last // 10000]
 
     for work in graph.works.values():
         here = f"work-{work.id}"
         nodes.append({"id": here, "kind": "work", "name": work.name, "media": work.media,
-                      "year": years(work.versions[0].date),
+                      "year": years(work.date),
                       "created": years(work.created) if work.created else None,
                       "when": when(work), "text": work.description,
-                      "stub": work.stub,
+                      "stub": work.stub, "unconsidered": len(graph.unconsidered(work.id)),
+                      "unreleased": claim(work.unreleased, work) if work.unreleased else None,
                       "aka": list(dict.fromkeys(v.known_as for v in work.versions
                                                 if v.known_as not in (None, work.name))),
                       # A plain date says nothing that the year above it does not.
@@ -100,7 +101,8 @@ def plain_graph(graph: Graph) -> dict:
                       for key, held in (("has", d.uses), ("lacks", d.lacks))}}
                   for d in work.depicts]
         for link in work.influenced_by:
-            target = f"work-{link.work}" if link.work else f"maker-{link.maker}"
+            target = (f"work-{link.work}" if link.work else f"maker-{link.maker}" if link.maker
+                      else f"series-{link.series}")
             lines.append({"from": here, "to": target, "type": "influence", "how": link.kind,
                           "about": f"entity-{link.entity}" if link.entity else None,
                           "drew": graph.drew_on(link),
@@ -121,6 +123,8 @@ def plain_graph(graph: Graph) -> dict:
                           "type": "variant"})
     nodes += [{"id": f"entity-{e.id}", "kind": "entity", "name": e.name, "sort": e.kind,
                "text": e.description} for e in graph.entities.values()]
+    nodes += [{"id": f"series-{s.id}", "kind": "series", "name": s.name, "text": s.description}
+              for s in graph.series.values()]
     for maker in graph.makers.values():
         # Worked out from credits, so it is listed but not drawn as a line.
         reach = [{"to": f"work-{r.work.id}", "via": graph.works[r.link.work].name,

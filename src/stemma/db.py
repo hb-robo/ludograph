@@ -13,11 +13,15 @@ CREATE TABLE source  (id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NUL
                       archived TEXT, paywalled INTEGER NOT NULL,
                       kind TEXT NOT NULL, author TEXT, published TEXT);
 CREATE TABLE concept (id TEXT PRIMARY KEY, name TEXT NOT NULL, definition TEXT NOT NULL,
+                      added TEXT NOT NULL,
                       variant_of TEXT REFERENCES concept DEFERRABLE INITIALLY DEFERRED);
 CREATE TABLE work    (id TEXT PRIMARY KEY, name TEXT NOT NULL,
                       description TEXT, stub INTEGER NOT NULL,
                       date TEXT NOT NULL, earliest INTEGER NOT NULL,
-                      created TEXT);  -- if it was made well before it came out
+                      created TEXT,  -- if it was made well before it came out
+                      considered TEXT,  -- when its concepts were last gone through
+                      -- The claim that it never came out. `date` is then when it was made.
+                      unreleased INTEGER REFERENCES claim);
 CREATE TABLE work_medium (
                       work TEXT NOT NULL REFERENCES work, medium TEXT NOT NULL,
                       PRIMARY KEY (work, medium));
@@ -41,6 +45,7 @@ CREATE TABLE source_compares (
                       source TEXT NOT NULL REFERENCES source, comparison INTEGER NOT NULL,
                       work TEXT NOT NULL REFERENCES work, PRIMARY KEY (source, comparison, work));
 CREATE TABLE maker   (id TEXT PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE series  (id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT);
 CREATE TABLE entity  (id TEXT PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL,
                       description TEXT);
 -- Every claim is a row in one of the next tables, and shares its id with `claim`.
@@ -94,6 +99,7 @@ CREATE TABLE influenced_by (
                       work TEXT NOT NULL REFERENCES work,
                       influence TEXT REFERENCES work,
                       influence_maker TEXT REFERENCES maker,
+                      influence_series TEXT REFERENCES series,
                       kind TEXT NOT NULL, since TEXT,
                       entity TEXT,  -- the one thing in `work` that it shaped, if it says so
                       -- The character and versions of `influence` that it drew from, if it says.
@@ -103,7 +109,8 @@ CREATE TABLE influenced_by (
                       FOREIGN KEY (influence, origin_since) REFERENCES version (work, id),
                       FOREIGN KEY (influence, origin_until) REFERENCES version (work, id),
                       FOREIGN KEY (work, since) REFERENCES version (work, id),
-                      CHECK ((influence IS NULL) <> (influence_maker IS NULL)));
+                      CHECK ((influence IS NOT NULL) + (influence_maker IS NOT NULL)
+                             + (influence_series IS NOT NULL) = 1));
 -- `concept` is what the origin had, and `became` what this work turned it into, if it did.
 CREATE TABLE influence_element (
                       claim INTEGER PRIMARY KEY REFERENCES claim,
@@ -145,13 +152,14 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                        [(s.id, s.title, s.url, s.archived, s.paywalled, s.kind,
                          s.author, s.published)
                         for s in graph.sources.values()])
-        db.executemany("INSERT INTO concept VALUES (?,?,?,?)",
-                       [(c.id, c.name, c.definition, c.variant_of)
+        db.executemany("INSERT INTO concept VALUES (?,?,?,?,?)",
+                       [(c.id, c.name, c.definition, c.added, c.variant_of)
                         for c in graph.concepts.values()])
         works = graph.works.values()
-        db.executemany("INSERT INTO work VALUES (?,?,?,?,?,?,?)",
-                       [(w.id, w.name, w.description, w.stub, w.versions[0].date,
-                         date_bounds(w.versions[0].date)[0], w.created) for w in works])
+        db.executemany("INSERT INTO work VALUES (?,?,?,?,?,?,?,?,?)",
+                       [(w.id, w.name, w.description, w.stub, w.date,
+                         date_bounds(w.date)[0], w.created, w.considered,
+                         _claim(db, w.unreleased) if w.unreleased else None) for w in works])
         db.executemany("INSERT INTO work_medium VALUES (?,?)",
                        [(w.id, m) for w in works for m in w.media])
         db.executemany("INSERT INTO part VALUES (?,?,?,?,?,?)",
@@ -164,6 +172,8 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                         for n, group in enumerate(s.compares) for w in group])
         db.executemany("INSERT INTO maker VALUES (?,?)",
                        [(m.id, m.name) for m in graph.makers.values()])
+        db.executemany("INSERT INTO series VALUES (?,?,?)",
+                       [(s.id, s.name, s.description) for s in graph.series.values()])
         db.executemany("INSERT INTO entity VALUES (?,?,?,?)",
                        [(e.id, e.name, e.kind, e.description) for e in graph.entities.values()])
         db.executemany("INSERT INTO made_concept VALUES (?,?,?)",
@@ -197,8 +207,8 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
         for w in works:  # once every work's versions and characters are in
             for i in w.influenced_by:
                 link = _claim(db, i)
-                db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?,?,?,?)",
-                           (link, w.id, i.work, i.maker, i.kind, i.since, i.entity,
+                db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                           (link, w.id, i.work, i.maker, i.series, i.kind, i.since, i.entity,
                             *((i.origin.entity, i.origin.since, i.origin.until)
                               if i.origin else (None,) * 3)))
                 for e in i.elements:
