@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from stemma import archive, db, quotes, view
 from stemma.cli import years
 from stemma.graph import DataError, Graph, load, problems
-from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Origin, Source, Uses, Work
+from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Origin, Series, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -18,8 +18,8 @@ def source(id, **fields):
     return Source(id=id, title=id, url=id, kind="review", **fields)
 
 
-def concept(id, variant_of=None):
-    return Concept(id=id, name=id, definition=id, variant_of=variant_of)
+def concept(id, variant_of=None, added="2026-01-01"):
+    return Concept(id=id, name=id, definition=id, added=added, variant_of=variant_of)
 
 
 def says(evidence, said_by=None, source="s", **fields):
@@ -417,12 +417,63 @@ def test_an_idea_can_change_on_the_way():
         influence("b", elements=[took("sword", became="sword")])
 
 
-def test_a_stub_can_have_influences_but_not_concepts():
+def test_a_stub_can_have_influences_and_sourced_concepts():
     linked = work("a", date="2001", stub=True, influenced_by=[influence("b")])
     g = graph([linked, work("b", "x")], [concept("x")])
     assert problems(g) == []
     assert lineage(g, "a") == [("a", "b")]
-    assert "remove 'stub'" in problems(graph([work("a", "x", stub=True)], [concept("x")]))[0]
+    assert "needs a source" in problems(graph([work("a", "x", stub=True)], [concept("x")]))[0]
+    critic = Uses(concept="x", support=[says("inferred") | {"source": "s"}])
+    g = graph([work("a", critic, stub=True), work("b", "x"), work("c", "y")],
+              [concept("x"), concept("y")])
+    assert problems(g) == [] and [r[0] for r in g.neighbors("b")] == ["c"]
+
+
+def test_a_series_ends_the_trail():
+    link = Influence(series="saga", support=REPORTED, elements=[took()])
+    later = work("a", "x", date="2001", influenced_by=[link])
+    g = graph([later], [concept("x")])
+    assert "unknown series 'saga'" in problems(g)[0]
+    g.series["saga"] = Series(id="saga", name="Saga")
+    assert problems(g) == [] and lineage(g, "a") == [("a", "saga")]
+    assert ("work-a", "series-saga") in {(x["from"], x["to"]) for x in view.plain_graph(g)["lines"]}
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    assert connection.execute("SELECT influence_series FROM influenced_by").fetchall() == [("saga",)]
+    link.elements[0].support = Uses(concept="x", support=GUESS).support
+    assert "cite a source" in problems(g)[0]  # no single work there can show it
+    for wrong in ({"kind": "adaptation"}, {"work": "b"}, {"origin": {"since": "v0"}}):
+        with pytest.raises(ValidationError):
+            Influence(series="saga", support=REPORTED, **wrong)
+
+
+def test_a_cancelled_work_is_dated_by_when_it_was_made():
+    def cancelled(**fields):
+        return Work(id="lost", name="lost", media=["game"], stub=True, **fields)
+    never = {"support": REPORTED}
+    lost = cancelled(unreleased=never, created="2007/2013")
+    g = graph([lost, work("a", "x", date="2016", influenced_by=[influence("lost")])], [concept("x")])
+    assert problems(g) == [] and lineage(g, "a") == [("a", "lost")]
+    node = next(n for n in view.plain_graph(g)["nodes"] if n["name"] == "lost")
+    assert node["when"] == [2007, 2013] and node["unreleased"]["support"]
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    assert connection.execute("SELECT date FROM work WHERE unreleased").fetchall() == [("2007/2013",)]
+    early = work("b", "x", date="2001", influenced_by=[influence("lost")])
+    assert "later" in problems(graph([lost, early], [concept("x")]))[0]
+    for wrong in ({}, {"unreleased": never}, {"unreleased": {"support": GUESS}, "created": "2007"},
+                  {"unreleased": never, "created": "2007", "versions": [{"id": "v", "date": "2013"}]}):
+        with pytest.raises(ValidationError):
+            cancelled(**wrong)
+
+
+def test_concepts_added_later_are_listed_until_somebody_looks():
+    concepts = [concept("x"), concept("old"), concept("new", added="2026-03-01")]
+    g = graph([work("never", "x"), work("before", "x", considered="2026-02-01"),
+               work("has-it", "x", "new", considered="2026-02-01"),
+               work("since", "x", considered="2026-03-01"), work("stub", stub=True)], concepts)
+    assert {w: g.unconsidered(w) for w in g.works} == {
+        "never": ["old", "new"], "before": ["new"], "has-it": [], "since": [], "stub": []}
 
 
 def test_lineage_does_not_run_forward_in_time():
@@ -545,7 +596,7 @@ def test_plain_graph_draws_each_claim_as_one_line():
     plain = view.plain_graph(g)
     ids = [n["id"] for n in plain["nodes"]]
     assert len(ids) == len(set(ids)) == (
-        len(g.works) + len(g.concepts) + len(g.makers) + len(g.entities)
+        len(g.works) + len(g.concepts) + len(g.makers) + len(g.entities) + len(g.series)
         + sum(bool(w.crew) for w in g.works.values()))
     assert all(line["from"] in ids and line["to"] in ids for line in plain["lines"])
     drawn = [(x["from"], x["to"]) for x in plain["lines"] if x["type"] == "influence"]

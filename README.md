@@ -32,13 +32,31 @@ A work has one or more `media`: architecture, comics, dance, film, game, literat
 - **Dates can be ranges or BCE:** `1508/1512`, or `'-0799/-0700'` for roughly the 8th century BCE. Year 0 is 1 BCE, as in ISO 8601.
 
 ## versions and remakes
-Ask two questions, in this order:
+**The first version is the first one anyone could get without being picked.** An open beta, a public demo or early access counts. A closed beta or a trade show demo doesn't, so list one only if a claim starts or ends in it.
+
+To tell a version from a new work, ask two questions, in this order:
 1. **Was it made again, or is it the same thing carried on?** Patches, ports, early access, new editions and added content are always versions.
 2. **If it was made again, is there a claim that isn't true of the original?** Then it is a new work, linked with `kind: adaptation`. Until then, list it as a version. This covers remakes, new productions, performances and recordings.
 
 - **`since` names the version a claim starts from, and `until` the last one it holds for.** Leave either out if the source doesn't say. The work still had a dropped idea, so it counts towards similarity and later works can draw from it. If it comes back, list it again with a new `since`.
 - **A work only passes on what it had by the time the later one drew from it.** `check` and `stemma lineage` both hold to this. Only something certainly later is ruled out.
 - **If a source just says "Nier", link to the original,** read as "Nier, in some form". Link to a remake only when the source clearly means it.
+
+### works that never came out
+A cancelled work can still shape later ones. It has no versions. Say who reports that it never came out, and use `created` for when it was being made:
+```yaml
+id: lost-game
+name: Lost Game
+media: [game]
+created: 2007/2013
+unreleased:
+  support:
+  - evidence: reported
+    source: some-article
+    quote: The studio cancelled it after six years.
+stub: true
+```
+If it comes out after all, replace `unreleased` with a version and keep `created`.
 
 ### live service games
 A game that keeps changing is one work, and its seasons are versions. This one is made up:
@@ -82,7 +100,7 @@ influenced_by:
 ## recording an influence
 ```yaml
 influenced_by:
-- work: rashomon            # or `maker: akira-kurosawa`, if that is all the source says
+- work: rashomon            # or `maker:` or `series:`, if that is all the source says
   kind: adaptation
   support:                  # the link itself always needs a source
   - evidence: reported
@@ -94,7 +112,9 @@ influenced_by:
     - evidence: inferred    # allowed here, because the link above is sourced
 ```
 - **An idea can change on the way.** `concept` is what the origin had, and `became` is what this work turned it into. If a game takes another's giant sword and makes it a hammer, write `concept: giant-sword` and `became: giant-hammer`.
-- **A work can have influences before anyone has tagged its concepts.** Mark it `stub: true`, which leaves it out of similarity.
+- **If a source names only a series, link to the series.** "We love Street Fighter" doesn't say which game, so write `series: street-fighter` and add it to `data/series.yaml`. As with a maker, tracing stops there. To adapt, quote or fork something, name the work.
+- **If it names only a genre, add no link.** If it says what they took from the genre, tag that concept on this work and cite the source. If it goes on to name works, link to each of those.
+- **A work can have influences before anyone has gone through its concepts.** Mark it `stub: true`, which leaves it out of similarity. It can hold the few concepts that a source gives it, such as one a critic compares another work to, but not your own reading.
 
 ### what exactly it drew from
 Sources often mean one character, or the work as it was at one time. `origin` says which, always in terms of the earlier work:
@@ -163,7 +183,7 @@ depicts:
 - **Sharing an entity isn't influence.** Record who drew from whom under `influenced_by`.
 - **A type anyone can use is a concept.** Gordon Freeman is an entity. The silent hero is a concept.
 
-`lineage` marks inferred elements, and stops at a maker because their name alone doesn't say which works mattered.
+`lineage` marks inferred elements, and stops at a maker or a series because the name alone doesn't say which works mattered.
 
 ## grading evidence
 Every claim has a `support` list with one entry per source. The best grade counts, and more sources never raise it: five articles repeating one interview are still one interview.
@@ -219,6 +239,13 @@ Interviews and reviews are worth adding on their own, before anyone has pulled c
 - **Quote the sentence a claim rests on** in the claim's `quote`, up to 300 characters. `check` lists claims that cite a paywalled source with neither a quote nor a saved copy.
 - **Link to the source and describe it.** Don't paste the text in, because it belongs to whoever published it.
 
+## new concepts and older works
+A concept that is missing from a work can mean that the work doesn't have it, or that nobody has looked. Two dates tell these apart:
+- **`added` on a concept** is the day it joined the list.
+- **`considered` on a work** is the day somebody last went through the whole list for it. Set it only after doing that.
+
+`stemma check` counts the concepts each work hasn't been considered for, and the page says so too. Whoever adds a concept also tags the works already here that obviously have it, with a source where they can. That alone doesn't change `considered`.
+
 ## crediting makers
 ```yaml
 makers:
@@ -258,8 +285,9 @@ The YAML in `data/` is the source of truth. Python validates it and compiles it 
 | Path | Contents |
 | --- | --- |
 | `data/works/*.yaml` | One work per file, named after its id: media, versions, concepts used, influences |
-| `data/stubs.yaml` | Works whose concepts nobody has tagged yet |
+| `data/stubs.yaml` | Works whose concepts nobody has gone through yet |
 | `data/entities.yaml` | Characters, groups, places and objects that works depict |
+| `data/series.yaml` | Series, for influences whose source names no single work |
 | `data/makers.yaml` | People, groups and studios, credited by works or named as influences |
 | `data/concepts.yaml` | Concepts and their definitions; `variant_of` makes a hierarchy |
 | `data/sources.yaml` | Interviews, reviews and other writing about works, whether or not a claim cites them yet |
@@ -294,7 +322,7 @@ Every push to `main` that passes the checks rebuilds the page and publishes it t
 - [ ] test it: two people tag the same ~50 games separately, and we measure how often they agree
 - [ ] repeat that across media, where concepts are more abstract and harder to agree on
 - [ ] model games within games: modes, minigames and disjoint gameplay styles, treated like a compilation. The same goes for tracks, episodes and chapters
-- [ ] add series, characters and tools
+- [ ] add tools, and say which works belong to a series
 - [x] draw the graph as a page you can click through
 - [ ] create a suitable web interface for browsing and querying the database
 - [ ] open up contributions (pull requests against `data/` work today)

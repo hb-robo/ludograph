@@ -82,7 +82,7 @@ def main() -> None:
             stubs = sum(g.stub for g in graph.works.values())
             print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "
                   f"{len(graph.makers)} makers, {len(graph.concepts)} concepts, "
-                  f"{len(graph.entities)} entities, "
+                  f"{len(graph.entities)} entities, {len(graph.series)} series, "
                   f"{len(graph.sources)} sources")
             for group in graph.merge_candidates():
                 print(f"not yet told apart by any work: {', '.join(group)}")
@@ -107,6 +107,11 @@ def main() -> None:
                     print(f"  {source}: {count}")
             if unsourced := graph.unsourced():
                 print(f"no source: {unsourced} claims are only a contributor's reading")
+            if unseen := {w: n for w in graph.works if (n := len(graph.unconsidered(w)))}:
+                print(f"concepts not considered yet: {len(unseen)} works may be missing some, so go "
+                      "through the ones added since each was last 'considered'")
+                for work_id, count in unseen.items():
+                    print(f"  {work_id}: {count}")
             for work in graph.works.values():
                 if disputed := sum(c.disputed for c in work.claims):
                     print(f"disputed: {disputed} in {work.id}")
@@ -130,8 +135,8 @@ def main() -> None:
         elif args.command == "lineage":
             for work, link in graph.lineage(args.work, args.evidence):
                 origin = graph.works.get(link.work)
-                parent = origin.name if origin else graph.makers[link.maker].name
-                what = f"{media(origin)}, {years(origin.versions[0].date)}" if origin else "maker"
+                parent = (origin or graph.makers.get(link.maker) or graph.series[link.series]).name
+                what = f"{media(origin)}, {years(origin.date)}" if origin else "maker" if link.maker else "series"
                 via = f" for {', '.join(taken(graph, link, e) for e in link.elements)}"
                 if drew := graph.drew_on(link):
                     what += f", {drew}"

@@ -1,106 +1,139 @@
 - id: run-reset
+  added: '2026-12-30'
   name: Run reset
   definition: Failing ends the attempt, and the next one starts again from the beginning.
 - id: persistent-upgrades
+  added: '2026-12-30'
   name: Persistent upgrades
   definition: Something earned in one run makes the player stronger in later runs.
 - id: unlockable-options
+  added: '2026-12-30'
   name: Unlockable options
   definition: Play adds new characters, items or loadouts to later runs without directly adding
     power.
 - id: chance-determined-form
+  added: '2026-12-30'
   name: Chance-determined form
   definition: Chance, not the maker, settles part of the work, such as its order, timing or
     shape.
 - id: procedural-generation
+  added: '2026-12-30'
   name: Procedural generation
   definition: An algorithm arranges the content, so it differs between playthroughs.
   variant_of: chance-determined-form
 - id: template-assembly
+  added: '2026-12-30'
   name: Template assembly
   definition: Levels are assembled at random from hand-made rooms or sections.
   variant_of: procedural-generation
 - id: turn-based-play
+  added: '2026-12-30'
   name: Turn-based play
   definition: The game state only advances when a player or enemy takes a turn.
 - id: grid-movement
+  added: '2026-12-30'
   name: Grid movement
   definition: Characters move between discrete cells.
 - id: real-time-combat
+  added: '2026-12-30'
   name: Real-time combat
   definition: Combat advances continuously without waiting for input.
 - id: pausable-combat
+  added: '2026-12-30'
   name: Pausable combat
   definition: Real-time combat that the player can pause to give orders.
   variant_of: real-time-combat
 - id: platforming
+  added: '2026-12-30'
   name: Platforming
   definition: Moving through space by jumping between surfaces under gravity.
 - id: unidentified-items
+  added: '2026-12-30'
   name: Unidentified items
   definition: An item's effect is hidden and reshuffled each run, until it is used or identified.
 - id: bones-levels
+  added: '2026-12-30'
   name: Bones levels
   definition: A level where an earlier character died can turn up in a later run.
 - id: destructible-terrain
+  added: '2026-12-30'
   name: Destructible terrain
   definition: The player can permanently remove parts of the level.
 - id: stacking-item-effects
+  added: '2026-12-30'
   name: Stacking item effects
   definition: Passive pickups combine, so their joint effect defines the run.
 - id: pick-one-reward
+  added: '2026-12-30'
   name: Pick-one reward
   definition: The player is offered a few random rewards and keeps one.
 - id: audience-chosen-path
+  added: '2026-12-30'
   name: Audience-chosen path
   definition: The audience picks which of several continuations comes next.
 - id: branching-route
+  added: '2026-12-30'
   name: Branching route
   definition: The player picks the next encounter from several visible paths.
   variant_of: audience-chosen-path
 - id: deck-building
+  added: '2026-12-30'
   name: Deck-building
   definition: The player acts by drawing from a deck that they build up during play.
 - id: enemy-intent
+  added: '2026-12-30'
   name: Enemy intent
   definition: The game shows what an enemy will do before the player commits to an action.
 - id: heir-succession
+  added: '2026-12-30'
   name: Heir succession
   definition: After a death, the player continues as a descendant with different traits.
 - id: power-routing
+  added: '2026-12-30'
   name: Power routing
   definition: A limited power supply is divided between systems during play.
 - id: conflicting-accounts
+  added: '2026-12-30'
   name: Conflicting accounts
   definition: The same events are told more than once, and the versions contradict each other.
 - id: interchangeable-parts
+  added: '2026-12-30'
   name: Interchangeable parts
   definition: The work is published as parts made to be recombined, so it has many valid versions.
 - id: simultaneous-viewpoints
+  added: '2026-12-30'
   name: Simultaneous viewpoints
   definition: One image shows its subject from several positions at once.
 - id: ruled-surface
+  added: '2026-12-30'
   name: Ruled surface
   definition: Many straight lines, each at a slightly different angle, together form a curved
     surface.
 - id: impossible-geometry
+  added: '2026-12-30'
   name: Impossible geometry
   definition: A space that looks consistent in the image but could not exist in three dimensions.
 - id: young-lead
+  added: '2026-12-30'
   name: Young lead
   definition: The central figure is a teenager or young adult.
 - id: oversized-weapon
+  added: '2026-12-30'
   name: Oversized weapon
   definition: A character carries a weapon far too large to use in reality.
 - id: socketed-abilities
+  added: '2026-12-30'
   name: Socketed abilities
   definition: Abilities come from items slotted into equipment, and can be moved between characters.
 - id: silent-hero
+  added: '2026-12-31'
   name: Silent hero
   definition: The character the player controls never speaks.
 - id: long-jump
+  added: '2026-12-31'
   name: Long jump
   definition: The player can leap much further than a normal jump.
 - id: limited-sprint
+  added: '2026-12-31'
   name: Limited sprint
   definition: The player can run faster, but only for a short time.
