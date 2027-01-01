@@ -199,7 +199,11 @@ function settle(timed) {
       const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
       // Nodes with many lines are pulled less, or they would drag everything in.
       const pull = heat * (d - (type === 'made' ? 45 : 85)) / d / Math.min(a.lines.length, b.lines.length) * .6;
-      a.vx += dx * pull; a.vy += dy * pull; b.vx -= dx * pull; b.vy -= dy * pull;
+      // The end with more lines gives way less. With equal shares, the pulls on a work with
+      // dozens of lines add up until each step overshoots further than the last.
+      const give = b.lines.length / (a.lines.length + b.lines.length), take = 1 - give;
+      a.vx += dx * pull * give; a.vy += dy * pull * give;
+      b.vx -= dx * pull * take; b.vy -= dy * pull * take;
     }
     for (const n of nodes) {
       n.vx -= n.x * heat * .012; n.vy -= n.y * heat * (timed ? .006 : .017);
