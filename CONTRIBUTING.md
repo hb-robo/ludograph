@@ -10,7 +10,8 @@ Follow these steps in order whenever someone asks to add a work, such as "add Ov
 
 ## 2. Decide what counts as this work
 - Apply the two questions in [versions and remakes](README.md#versions-and-remakes) to every sequel, remake, port and relaunch that shares its name.
-- List the first public version, the full release if that came later, and any version a claim starts from. Skip other patches.
+- List the first public version, the full release if that came later, and any version a claim starts or ends in. Skip the rest.
+- A [live service game](README.md#live-service-games) is one work, and its seasons are versions. The same rule decides which seasons to list. Look up when it changed its name or its director, because both need one.
 - Sequels, soundtracks and adaptations are works of their own. Don't add them here, except as a stub that a link needs.
 
 ## 3. Collect the sources
@@ -24,8 +25,8 @@ Look in each of these places, and note the ones that had nothing:
 Stop when you have looked in all five and the last two sources you read added no new claim. Add every source you read about the work to `data/sources.yaml`, [even if no claim cites it](README.md#collecting-sources).
 
 ## 4. Record the facts
-- **Dates:** check each one against a source. A version has no field for its source, so list them in the pull request.
-- **Makers:** the studio or author, whoever led the work, and anyone a source ties to a specific part. Follow [crediting makers](README.md#crediting-makers).
+- **Dates:** check each one against a source, and put that source in the version's `support`. A stub's date can go without.
+- **Makers:** the studio or author, whoever led the work, and anyone a source ties to a specific part. If a role changed hands, say from which version and until which. Follow [crediting makers](README.md#crediting-makers).
 - **Crew:** everyone else in the credits, if you can read the full list.
 
 ## 5. Tag the concepts
@@ -35,11 +36,12 @@ Stop when you have looked in all five and the last two sources you read added no
 
 ## 6. Add the influences
 - Record each work or maker that a source says this one drew from, following [recording an influence](README.md#recording-an-influence). Similarity is never enough.
+- If a source says that one character drew from something, name that character as the link's `entity`.
 - If the origin isn't in the data, add it as a stub with its name, medium and first version. Don't research it further.
 - Only look backwards. What this work influenced is recorded when the later work is added.
 
 ## 7. Add characters and places, if needed
-Add an [entity](README.md#entities) only if another work in the data depicts it too, or a source gives a concept to it and not to the whole work. Don't list the cast.
+Add an [entity](README.md#entities) only if another work in the data depicts it too, or a source gives a concept or an influence to it and not to the whole work. Don't list the cast.
 
 ## 8. Verify
 1. Match every quote with `stemma quotes`, then read the text around it to confirm who is speaking and about what. A match alone doesn't show either. Add `checked` only then.
@@ -57,7 +59,7 @@ Add an [entity](README.md#entities) only if another work in the data depicts it 
 
 ## 9. Open a pull request
 Merging publishes it, so the reviewer decides when. Use these headings:
-- **What was added:** the work, its versions and a source for each date, and any new stubs, concepts, makers and entities.
+- **What was added:** the work, its versions, and any new stubs, concepts, makers and entities.
 - **Judgement calls:** each choice someone could reasonably have made differently, with the quote beside the claim. Leave out the clear-cut ones.
 - **Gaps:** every new line from the comparison in step 8, and every place in step 3 that had nothing, with what you tried.
 
@@ -65,7 +67,7 @@ Then add the links that the `archive` job prints to `data/sources.yaml`.
 
 ## When it is finished
 A work is ready to merge when all of these are true:
-- [ ] Every date has been checked against a source.
+- [ ] Every version of the work has a source for its date.
 - [ ] The studio or author is credited, and so is whoever led the work, or the gaps say that no source names a lead.
 - [ ] All five places in step 3 were searched.
 - [ ] Every concept in the list was considered.
