@@ -46,7 +46,12 @@ Stop when you have looked in all five and the last two sources you read added no
 - Only look backwards. What this work influenced is recorded when the later work is added.
 
 ## 7. Add characters and places, if needed
-Add an [entity](README.md#entities) only if another work in the data depicts it too, or a source gives a concept or an influence to it and not to the whole work, or a later work drew from it in particular. Don't list the cast.
+Add an [entity](README.md#entities) only in one of these cases:
+- Another work in the data depicts it too.
+- A source says that it drew from something, and not just the whole work.
+- A later work drew from it in particular.
+
+An idea of its own isn't enough, or a game with a big cast would need an entry for everyone. Tag that idea on the work, and name the character in the claim's `note`. If a case above comes up later, add the entity then and move its ideas to it.
 
 ## 8. Verify
 1. Match every quote with `stemma quotes`, then read the text around it to confirm who is speaking and about what. A match alone doesn't show either. Add `checked` only then.

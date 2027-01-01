@@ -168,8 +168,9 @@ depicts:
   description: Wears the Mark V suit, with zoom and sprint but no long jump.
   support: [...]
 ```
+- **Having an idea of its own isn't enough to be an entity.** It also has to be in another work here, or a source has to say that it drew from something or that something drew from it. Until then the idea is the work's, with the character's name in the claim's `note`.
 - **What is true in one work stays there.** Half-Life's Gordon can long jump and Half-Life 2's can't, and neither statement touches the other.
-- **A concept can belong to one work's version.** Put it under that `depicts` entry, not under the work's own `uses`. The work still has it, and it counts towards similarity once.
+- **A concept can belong to one work's version.** Once the character is an entity, put it under that `depicts` entry, not under the work's own `uses`. The work still has it, and it counts towards similarity once.
 - **`lacks` records what a version doesn't have, though another version does.** Leaving a concept out only means that nobody has recorded it. Jak is silent in his first game and speaks in the second:
   ```yaml
   # jak-and-daxter             # jak-2
