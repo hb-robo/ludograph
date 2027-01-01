@@ -17,6 +17,13 @@ makers:
 versions:
 - id: original
   date: '1998-11-19'
+uses:
+- concept: first-person-view
+  support:
+  - evidence: reported
+    source: wp-half-life
+    quote: Half-Life is a 1998 first-person shooter (FPS) game
+    checked: '2027-01-01'
 depicts:
 - entity: gordon-freeman
   description: Wears the Mark IV suit.

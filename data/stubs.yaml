@@ -101,6 +101,13 @@
   versions:
   - id: original
     date: '2007'
+  uses:
+  - concept: payload-escort
+    support:
+    - evidence: inferred
+      source: pcgamer-overwatch-review
+      quote: Escort mode maps – think TF2's payload mode
+      checked: '2027-01-01'
   stub: true
 - id: battlestar-galactica-board-game
   name: 'Battlestar Galactica: The Board Game'
@@ -156,14 +163,6 @@
   versions:
   - id: original
     date: 1608/1614
-  stub: true
-- id: street-fighter
-  name: Street Fighter
-  media:
-  - game
-  versions:
-  - id: original
-    date: '1987'
   stub: true
 - id: doom
   name: Doom
@@ -253,14 +252,6 @@
   - id: original
     date: '2015'
   stub: true
-- id: star-wars
-  name: Star Wars
-  media:
-  - film
-  versions:
-  - id: original
-    date: '1977'
-  stub: true
 - id: jiro-dreams-of-sushi
   name: Jiro Dreams of Sushi
   media:
@@ -273,11 +264,9 @@
   name: Titan
   media:
   - game
-  description: An online game that Blizzard worked on for years and cancelled. It never came out, so its
-    dates are when it was being made.
-  versions:
-  - id: unreleased
-    date: 2007/2013
+  description: An online game that Blizzard worked on for years and cancelled.
+  created: 2007/2013
+  unreleased:
     support:
     - evidence: reported
       source: playstation-blog-overwatch-born

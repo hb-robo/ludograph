@@ -64,6 +64,12 @@ uses:
   support:
   - evidence: inferred
     note: Pill effects are reshuffled each run.
+- concept: charged-ability
+  support:
+  - evidence: reported
+    source: wp-isaac
+    quote: active power-ups that can be used once before they are recharged by completing additional rooms in the dungeon
+    checked: '2027-01-01'
 influenced_by:
 - work: legend-of-zelda
   support:

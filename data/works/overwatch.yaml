@@ -2,6 +2,7 @@ id: overwatch
 name: Overwatch
 media:
 - game
+considered: '2027-01-01'
 description: Two teams of six fight over objectives on a near-future Earth, as heroes with abilities of
   their own.
 makers:
@@ -313,6 +314,18 @@ uses:
     source: game-informer-overwatch-cast
     quote: Then we had this other idea, which was this post-Overwatch era.
     checked: '2027-01-01'
+- concept: long-jump
+  support:
+  - evidence: inferred
+    source: kotaku-overwatch-review
+    quote: Winston the gorilla, for example, can leap right into an enemy frontline
+    checked: '2027-01-01'
+    note: Winston only.
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: he has a jump pack that enables him to leap through the air
+    checked: '2027-01-01'
+    note: Winston only.
 - concept: oversized-weapon
   support:
   - evidence: inferred
@@ -357,28 +370,6 @@ depicts:
       quote: the Jumper used dual-wield pistols
       checked: '2027-01-01'
       note: He goes on to say that this is where her guns came from.
-- entity: winston
-  description: A scientist who is a gorilla, and leads from the front.
-  support:
-  - evidence: inferred
-    source: kotaku-overwatch-review
-    quote: Winston the gorilla
-    checked: '2027-01-01'
-  - evidence: inferred
-    source: pcgamer-overwatch-heroes
-    quote: a genetically-engineered, super-intelligent gorilla who's also a brilliant scientist
-    checked: '2027-01-01'
-  uses:
-  - concept: long-jump
-    support:
-    - evidence: inferred
-      source: kotaku-overwatch-review
-      quote: can leap right into an enemy frontline
-      checked: '2027-01-01'
-    - evidence: inferred
-      source: pcgamer-overwatch-heroes
-      quote: he has a jump pack that enables him to leap through the air
-      checked: '2027-01-01'
 - entity: hanzo
   description: An archer, and Genji's brother.
   support:
@@ -545,6 +536,24 @@ influenced_by:
     quote: one of our ultimate inspirations on the Overwatch team is Hearthstone
     checked: '2027-01-01'
     note: For staying approachable while being competitive.
+- series: call-of-duty
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: time-overwatch
+    quote: We love games like Call of Duty and Battlefield and think very highly of them.
+    checked: '2027-01-01'
+    note: On how the shooting works. His sentence before it is "we took a lot of inspiration from present-day
+      shooters".
+- series: battlefield
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: time-overwatch
+    quote: We love games like Call of Duty and Battlefield and think very highly of them.
+    checked: '2027-01-01'
+    note: On how the shooting works. His sentence before it is "we took a lot of inspiration from present-day
+      shooters".
 - work: doom
   support:
   - evidence: maker
@@ -597,7 +606,7 @@ influenced_by:
       source: gamedeveloper-overwatch-arenas
       quote: I still felt like I wanted to bring that road mentality over to Overwatch
       checked: '2027-01-01'
-- work: street-fighter
+- series: street-fighter
   support:
   - evidence: team
     said_by: michael-chu
@@ -613,7 +622,7 @@ influenced_by:
       source: game-informer-overwatch-cast
       quote: The way they have a diverse and international cast.
       checked: '2027-01-01'
-- work: star-wars
+- series: star-wars
   support:
   - evidence: team
     said_by: james-waugh

@@ -10,10 +10,6 @@
   name: Tracer
   kind: character
   description: Time-jumping pilot and mascot of Overwatch.
-- id: winston
-  name: Winston
-  kind: character
-  description: Gorilla scientist in Overwatch.
 - id: hanzo
   name: Hanzo
   kind: character

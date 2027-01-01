@@ -1,1 +1,8 @@
-[]
+- id: battlefield
+  name: Battlefield
+- id: call-of-duty
+  name: Call of Duty
+- id: star-wars
+  name: Star Wars
+- id: street-fighter
+  name: Street Fighter
