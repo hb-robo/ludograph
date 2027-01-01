@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from .graph import Graph
-from .schema import years
+from .schema import date_bounds, years
 
 TEMPLATE = Path(__file__).with_name("view.html")
 
@@ -40,11 +40,17 @@ def plain_graph(graph: Graph) -> dict:
                                "speaker": f"maker-{s.said_by}" if s.said_by else None}
                             for s in record.support]}
 
+    def when(work):
+        """The first and last year it was made in, or came out if nobody says more."""
+        first, last = date_bounds(work.created or work.versions[0].date)
+        return [first // 10000, last // 10000]
+
     for work in graph.works.values():
         here = f"work-{work.id}"
         nodes.append({"id": here, "kind": "work", "name": work.name, "media": work.media,
                       "year": years(work.versions[0].date),
-                      "created": years(work.created) if work.created else None, "text": work.description,
+                      "created": years(work.created) if work.created else None,
+                      "when": when(work), "text": work.description,
                       "stub": work.stub,
                       "parts": [p.model_dump(exclude_none=True) for p in work.parts]})
         leads = {c.maker for c in work.makers if c.led}

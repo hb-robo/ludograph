@@ -554,6 +554,13 @@ def test_plain_graph_draws_each_claim_as_one_line():
     assert ("work-monument-valley", "maker-m-c-escher") in drawn
 
 
+def test_works_carry_the_years_the_timeline_places_them_by():
+    g = graph([work("a", "c", date="1953-11/1954-02"), work("b", "c", date="-0799"),
+               work("c", "c", date="2014", created="1998")], [concept("c")])
+    when = {n["name"]: n["when"] for n in view.plain_graph(g)["nodes"] if n["kind"] == "work"}
+    assert list(when.values()) == [[1953, 1954], [-799, -799], [1998, 1998]]
+
+
 def test_view_page_survives_awkward_names(tmp_path):
     g = graph([work("a", "c")], [concept("c")])
     g.works["a"].name = "</script><b>"
