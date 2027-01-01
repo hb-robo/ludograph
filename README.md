@@ -220,6 +220,8 @@ The nine roguelikes in `data/` are an example to exercise the schema, tagged by 
 ## the plain graph
 The records keep the evidence, and `stemma view` works out a simple graph from it: works, concepts and makers, with one line per claim. An influence is one arrow from a work to what it drew from, however much evidence sits behind it. The page is a single file that opens in any browser. Click a node to see what it touches, or a line to see the evidence and source behind it, and use Back to retrace your steps.
 
+The Timeline button puts works in order from left to right by year, using `created` if a work has it and its first version's date if not. Concepts, entities and makers still float. Works from the same year share a column, and long gaps between years are shortened.
+
 Every push to `main` that passes the checks rebuilds the page and publishes it to GitHub Pages.
 
 ## project goals

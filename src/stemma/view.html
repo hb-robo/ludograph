@@ -29,6 +29,8 @@ input{flex:1 1 180px;max-width:320px;height:44px;padding:0 12px;background:var(-
 #layers button:hover{background:var(--fill)}
 #layers button[aria-pressed=false]{color:var(--soft);text-decoration:line-through}
 #layers button[aria-pressed=false] svg{opacity:.3}
+#timeline{min-height:44px;padding:0 14px;background:var(--fill);font-weight:600}
+#timeline[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #stage{position:relative;overflow:hidden}
 #graph{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:4px}
@@ -65,6 +67,10 @@ small,.meta{font-size:14px;color:var(--soft)}
 #graph .shape{stroke-width:2;cursor:pointer}
 #graph .hit{fill:transparent;cursor:pointer}
 #graph line{stroke:var(--soft);stroke-opacity:.32}
+#graph #years line{stroke-opacity:.16}
+#graph #years .lit line{stroke-opacity:.7}
+#graph #years .lit text{font-weight:600}
+#years{pointer-events:none}
 #graph line.influence{stroke:var(--ink);stroke-width:2;stroke-opacity:.85}
 #graph line.variant{stroke-dasharray:4 4;stroke-opacity:.7}
 #graph line.lit{stroke-opacity:1}
@@ -86,12 +92,13 @@ small,.meta{font-size:14px;color:var(--soft)}
 <header>
   <h1>Stemma</h1>
   <input id="search" type="search" placeholder="Find a name or a medium" aria-label="Find a name or a medium" autocomplete="off">
+  <button id="timeline" aria-pressed="false">Timeline</button>
   <div id="layers" role="group" aria-label="Layers"></div>
 </header>
 <div id="stage">
   <svg id="graph" aria-hidden="true">
     <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--ink)"/></marker><marker id="hot" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--hot)"/></marker></defs>
-    <g id="lines"></g><g id="touch"></g><g id="nodes"></g><g id="labels"></g><g id="verbs"></g>
+    <g id="years"></g><g id="lines"></g><g id="touch"></g><g id="nodes"></g><g id="labels"></g><g id="verbs"></g>
   </svg>
   <div id="zoom"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
 </div>
@@ -150,34 +157,54 @@ const pieces = [];
   pieces.sort((p, q) => q.length - p.length);
 }
 
+// ---- The time scale: one step for each year some work has, further apart after a
+// longer gap. An even scale would be mostly empty, with every game in one corner.
+const ticks = [...new Set(nodes.flatMap(n => n.when || []))].sort((a, b) => a - b).map(year => ({year}));
+ticks.forEach((t, i) => t.x = i && ticks[i - 1].x + 36 + 12 * Math.log2(t.year - ticks[i - 1].year));
+{
+  const middle = (ticks.at(-1)?.x || 0) / 2, at = new Map(ticks.map(t => [t.year, t.x -= middle]));
+  // A work that took years, or can only be dated roughly, sits between its two ends.
+  for (const n of nodes) if (n.when) n.time = (at.get(n.when[0]) + at.get(n.when[1])) / 2;
+}
+
 // ---- Layout: lines pull like springs, nodes push apart. It starts from fixed
 // positions and has no randomness, so the same data always gives the same picture.
-nodes.forEach((n, i) => {
-  n.r = n.kind === 'maker' ? 5 : 5 + Math.sqrt(n.lines.length) * (n.kind === 'work' ? 1.6 : 2);
-  n.x = Math.sqrt(i + 1) * 40 * Math.cos(i * 2.4);
-  n.y = Math.sqrt(i + 1) * 40 * Math.sin(i * 2.4);
-  n.vx = n.vy = 0;
-});
-for (let heat = 1; heat > .004; heat *= .988) {
-  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-    const a = nodes[i], b = nodes[j], dx = b.x - a.x, dy = b.y - a.y;
-    const near = dx * dx + dy * dy;
-    if (near > 90000) continue; // so separate pieces settle side by side
-    const push = heat * 4200 / Math.max(near, 150);
-    a.vx -= dx * push / 20; a.vy -= dy * push / 20;
-    b.vx += dx * push / 20; b.vy += dy * push / 20;
-  }
-  for (const {a, b, type} of lines) {
-    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
-    // Nodes with many lines are pulled less, or they would drag everything in.
-    const pull = heat * (d - (type === 'made' ? 45 : 85)) / d / Math.min(a.lines.length, b.lines.length) * .6;
-    a.vx += dx * pull; a.vy += dy * pull; b.vx -= dx * pull; b.vy -= dy * pull;
-  }
-  for (const n of nodes) {
-    n.vx -= n.x * heat * .012; n.vy -= n.y * heat * .017;
-    n.x += n.vx *= .6; n.y += n.vy *= .6;
+// In the timeline a work is held at its date and can only settle up or down.
+for (const n of nodes) n.r = n.kind === 'maker' ? 5 : 5 + Math.sqrt(n.lines.length) * (n.kind === 'work' ? 1.6 : 2);
+function settle(timed) {
+  nodes.forEach((n, i) => {
+    n.x = Math.sqrt(i + 1) * 40 * Math.cos(i * 2.4);
+    n.y = Math.sqrt(i + 1) * 40 * Math.sin(i * 2.4);
+    n.vx = n.vy = 0;
+  });
+  for (let heat = 1; heat > .004; heat *= .988) {
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], dx = b.x - a.x, dy = b.y - a.y;
+      // Works in a row would hide which arrow goes to which, so each finds its own height.
+      if (timed && a.when && b.when && Math.abs(dx) < 400 && Math.abs(dy) < 45) {
+        const part = heat * (45 - Math.abs(dy)) * .06 * (dy < 0 ? -1 : 1);
+        a.vy -= part; b.vy += part;
+      }
+      const near = dx * dx + dy * dy;
+      if (near > 90000) continue; // so separate pieces settle side by side
+      const push = heat * 4200 / Math.max(near, 150);
+      a.vx -= dx * push / 20; a.vy -= dy * push / 20;
+      b.vx += dx * push / 20; b.vy += dy * push / 20;
+    }
+    for (const {a, b, type} of lines) {
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+      // Nodes with many lines are pulled less, or they would drag everything in.
+      const pull = heat * (d - (type === 'made' ? 45 : 85)) / d / Math.min(a.lines.length, b.lines.length) * .6;
+      a.vx += dx * pull; a.vy += dy * pull; b.vx -= dx * pull; b.vy -= dy * pull;
+    }
+    for (const n of nodes) {
+      n.vx -= n.x * heat * .012; n.vy -= n.y * heat * (timed ? .006 : .017);
+      n.x += n.vx *= .6; n.y += n.vy *= .6;
+      if (timed && n.when) { n.x = n.time; n.vx = 0; }
+    }
   }
 }
+settle(false);
 
 // ---- Drawing. Positions are worked out in screen pixels on each draw, so text
 // and shapes keep their size at every zoom.
@@ -197,6 +224,8 @@ $('lines').innerHTML = lines.map(l =>
 $('nodes').innerHTML = nodes.map((n, i) =>
   `<g data-i="${i}"><circle class="hit" r="${Math.max(n.r + 6, 14)}"/>${shape(n.kind, n.r, n.stub ? 'stub' : '')}</g>`).join('');
 $('labels').innerHTML = nodes.map(n => `<text>${esc(n.name)}</text>`).join('');
+$('years').innerHTML = ticks.map(t => `<g><line/><text y="18">${t.year > 0 ? t.year : `${1 - t.year} BCE`}</text></g>`).join('');
+ticks.forEach((t, i) => t.el = $('years').children[i]);
 $('touch').innerHTML = lines.map((l, i) => `<line data-l="${i}"/>`).join('');
 $('verbs').innerHTML = lines.map(l => `<text>${esc(l.verb)}</text>`).join('');
 lines.forEach((l, i) => { l.touch = $('touch').children[i]; l.label = $('verbs').children[i]; });
@@ -205,10 +234,13 @@ nodes.forEach((n, i) => { n.el = $('nodes').children[i]; n.label = $('labels').c
 
 const layers = {influence: true, concept: true, entity: true, maker: true};
 let view = {x: 0, y: 0, k: 1}, chosen = null, hovered = null, found = null, queued = false;
+// While the layout changes, nodes are drawn part of the way from where they were.
+let timed = false, slid = 1;
+const spots = {};
 const nodeOn = n => n.kind === 'work' || layers[n.kind];
 const lineOn = l => nodeOn(l.a) && nodeOn(l.b) && (l.type !== 'influence' || layers.influence);
 const around = n => n.type ? new Set([n.a, n.b]) : new Set([n, ...n.lines.filter(lineOn).map(l => other(l, n))]);
-const measure = () => { for (const n of nodes) n.w = n.label.getComputedTextLength() || n.name.length * 7; for (const l of lines) l.w = l.label.getComputedTextLength() * 1.06 || l.verb.length * 7; };
+const measure = () => { for (const n of nodes) n.w = n.label.getComputedTextLength() || n.name.length * 7; for (const l of lines) l.w = l.label.getComputedTextLength() * 1.06 || l.verb.length * 7; for (const t of ticks) t.w = t.el.lastChild.getComputedTextLength() * 1.06 || 34; };
 
 function draw() {
   queued = false;
@@ -217,7 +249,8 @@ function draw() {
   const focus = hovered || chosen;
   const near = focus ? around(focus) : found;
   for (const n of nodes) {
-    n.sx = n.x * view.k + view.x; n.sy = n.y * view.k + view.y;
+    const x = slid < 1 ? n.was.x + (n.x - n.was.x) * slid : n.x, y = slid < 1 ? n.was.y + (n.y - n.was.y) * slid : n.y;
+    n.sx = x * view.k + view.x; n.sy = y * view.k + view.y;
     n.el.setAttribute('transform', `translate(${n.sx} ${n.sy}) scale(${size})`);
     n.el.setAttribute('class', [!nodeOn(n) && 'off', near && !near.has(n) && 'dim',
       n === chosen && 'chosen'].filter(Boolean).join(' '));
@@ -242,6 +275,7 @@ function draw() {
     const r = n.r * size + 1;
     return {n, l: n.sx - r, r: n.sx + r, t: n.sy - r, b: n.sy + r};
   });
+  if (timed) drawYears(near, taken);
   const wide = svg.clientWidth, cut = s => s.n.sx > 0 && s.n.sx < wide && (s.l < 2 || s.r > wide - 2);
   const rank = n => (n === focus ? 1e4 : 0) + (near?.has(n) ? 1e3 : 0) + n.lines.length + (n.kind === 'maker' ? -5 : 0);
   for (const n of shown.sort((a, b) => rank(b) - rank(a))) {
@@ -274,6 +308,22 @@ function draw() {
     l.label.setAttribute('x', spot.x); l.label.setAttribute('y', spot.y + 4);
   }
 }
+// Years stay along the top at any zoom. Those of the nodes in focus get their
+// label first, and a year whose label would cover another goes without.
+function drawYears(near, taken) {
+  const lit = new Set([...near || []].flatMap(n => n.when || []));
+  const placed = [], tall = svg.clientHeight;
+  for (const t of [...ticks].sort((a, b) => lit.has(b.year) - lit.has(a.year))) {
+    const x = t.x * view.k + view.x, [line, text] = t.el.children;
+    const room = !placed.some(p => Math.abs(p.x - x) < (p.w + t.w) / 2 + 6);
+    if (room) placed.push({x, w: t.w});
+    t.el.setAttribute('class', lit.has(t.year) ? 'lit' : '');
+    line.setAttribute('x1', x); line.setAttribute('x2', x);
+    line.setAttribute('y1', room ? 24 : 30); line.setAttribute('y2', tall);
+    text.setAttribute('x', x); text.style.display = room ? '' : 'none';
+  }
+  taken.push({l: -1e5, r: 1e5, t: 0, b: 26});
+}
 const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
 
 let flight = 0;
@@ -295,6 +345,23 @@ function fitTo(set, most = 1.9) {
   const {width, height} = svg.getBoundingClientRect(), pad = Math.min(width * .16, 90);
   const k = Math.min(most, (width - 2 * pad) / (r - l || 1), (height - 90) / (b - t || 1));
   return {k, x: width / 2 - (l + r) / 2 * k, y: height / 2 - (t + b) / 2 * k - 6};
+}
+function setTimeline(on) {
+  for (const n of nodes) n.was = {x: n.x, y: n.y};
+  // Each layout is kept, along with whatever was dragged in it.
+  spots[timed] = nodes.map(n => n.was);
+  timed = on;
+  if (spots[on]) nodes.forEach((n, i) => Object.assign(n, spots[on][i])); else settle(on);
+  $('timeline').setAttribute('aria-pressed', on);
+  $('years').style.display = on ? '' : 'none';
+  hovered = null;
+  const start = performance.now(), step = now => {
+    slid = still.matches ? 1 : 1 - (1 - Math.min(1, Math.max(0, now - start) / 420)) ** 3;
+    redraw();
+    if (slid < 1) requestAnimationFrame(step);
+  };
+  step(start);
+  moveTo(frame());
 }
 const frame = () => fitTo(chosen ? [...around(chosen)] : nodes.filter(nodeOn));
 function zoomBy(f, x = svg.clientWidth / 2, y = svg.clientHeight / 2) {
@@ -467,6 +534,7 @@ function showStart() {
   panel.innerHTML = `<h2>${plural(count('work'), 'work')}, ${plural(count('concept'), 'concept')}, ${count('entity') === 1 ? '1 entity' : `${count('entity')} entities`}, ${plural(count('maker'), 'maker')}</h2>`
     + `<p>${plural(lines.length, 'line')} between them. Click anything to see what it touches, then keep walking.</p>`
     + `<p class="meta">Arrows point from a work to what it drew from, adapted or forked, and you can click any line to see what it rests on. Dashed lines join a concept to the broader one above it. Hollow circles are works whose concepts nobody has tagged yet.</p>`
+    + `<p class="meta">Timeline puts works in order from left to right by the year they were made, or came out if that is all we know. Everything else floats near the works it belongs to. Long gaps between years are shortened.</p>`
     + `<p class="meta">Stemma is an open project. ${link('https://github.com/hb-robo/stemma', 'See the data and code, or suggest a change')}.</p>`
     + list('Concepts that cross media', bridges.map(([n, m]) => row(n, m.join(', '))))
     + list(pieces.length === 1 ? 'Best connected' : `${pieces.length} separate pieces, by their best-connected node`,
@@ -531,6 +599,8 @@ $('layers').addEventListener('click', e => {
   setLayer(name, !layers[name]);
   if (chosen && !(chosen.type ? lineOn(chosen) : nodeOn(chosen))) go(''); else redraw();
 });
+$('timeline').onclick = () => setTimeline(!timed);
+$('years').style.display = 'none';
 $('in').onclick = () => zoomBy(1.4);
 $('out').onclick = () => zoomBy(1 / 1.4);
 $('fit').onclick = () => moveTo(frame());
@@ -571,7 +641,7 @@ svg.addEventListener('pointermove', e => {
     moved = 99;
   } else if (moved > 4) {
     cancelAnimationFrame(flight);
-    if (grabbed && !grabbed.type) { grabbed.x += dx / view.k; grabbed.y += dy / view.k; }
+    if (grabbed && !grabbed.type) { if (!timed || !grabbed.when) grabbed.x += dx / view.k; grabbed.y += dy / view.k; }
     else view = {...view, x: view.x + dx, y: view.y + dy};
     redraw();
   }
