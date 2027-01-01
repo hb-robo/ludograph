@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from stemma import archive, db, quotes, view
 from stemma.cli import years
 from stemma.graph import DataError, Graph, load, problems
-from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Source, Uses, Work
+from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Origin, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -816,3 +816,187 @@ def test_a_copy_is_only_confirmed_if_it_shows_the_quotes(monkeypatch, capsys):
     assert f"confirmed {copy(2)}" in run(copy(3))
     g.works["a"].uses[0].support[0].checked = "2026-01-01"
     assert run(copy(3)) == ""
+
+
+def arena(**fields):
+    """A made-up live service game: renamed once, and led by one person after another."""
+    return Work(**{
+        "id": "arena", "name": "Arena", "media": ["game"],
+        "versions": [{"id": "launch", "date": "2016"},
+                     {"id": "season-9", "name": "Season 9", "date": "2021"},
+                     {"id": "two-season-1", "name": "Season 1", "known_as": "Arena 2", "date": "2022",
+                      "support": REPORTED},
+                     {"id": "three-season-1", "name": "Season 1", "date": "2026"}],
+        "makers": [credit("ann", role="director", led=True, until="season-9"),
+                   credit("bob", role="designer", until="season-9"),
+                   credit("bob", role="director", led=True, since="season-9")],
+        "uses": [Uses(concept="six", support=GUESS, until="season-9"),
+                 Uses(concept="five", support=GUESS, since="two-season-1")],
+        "depicts": [{"entity": "rook", "since": "three-season-1", "support": GUESS,
+                     "uses": [Uses(concept="rifle", support=GUESS)]}],
+        "influenced_by": [influence("old", entity="rook")]} | fields)
+
+
+def live(game, *others):
+    return Graph({w.id: w for w in [game, work("old", "rifle", date="2001"), *others]},
+                 {c: concept(c) for c in ("six", "five", "rifle")}, {"s": source("s")},
+                 {m: Maker(id=m, name=m) for m in ("ann", "bob")},
+                 {"rook": Entity(id="rook", name="Rook", kind="character")})
+
+
+def test_what_belongs_to_a_character_starts_with_it():
+    game = arena()
+    assert problems(live(game)) == []
+    assert game.depicts[0].uses[0].since == game.influenced_by[0].since == "three-season-1"
+    # A work from 2023 drew from the game before the character was in it.
+    later = work("later", "five", date="2023", influenced_by=[influence("arena")])
+    assert lineage(live(game, later), "later") == [("later", "arena")]
+    later = work("later", "five", date="2027", influenced_by=[influence("arena")])
+    assert ("arena", "old") in lineage(live(game, later), "later")
+    early = arena(influenced_by=[influence("old", entity="rook", since="launch")])
+    assert "outside the versions that 'rook' is in" in problems(live(early))[0]
+    assert "not in 'depicts'" in problems(live(arena(depicts=[])))[0]
+
+
+def test_a_dropped_idea_can_still_be_drawn_from_and_come_back():
+    later = work("later", "six", date="2024", influenced_by=[
+        influence("arena", elements=[took("six", GUESS)])])
+    assert problems(live(arena(), later)) == []
+    six = [Uses(concept="six", support=GUESS, until="season-9"),
+           Uses(concept="six", support=GUESS, since="three-season-1")]
+    assert problems(live(arena(uses=six))) == []
+    six[1].since = "season-9"
+    assert problems(live(arena(uses=six))) == ["work arena: uses 'six' twice"]
+
+
+def test_versions_a_claim_names_have_to_exist_in_order():
+    bad = Uses(concept="six", support=GUESS, since="two-season-1", until="launch")
+    assert problems(live(arena(uses=[bad]))) == [
+        "work arena: 'launch' comes before 'two-season-1'"]
+    who = [credit("ann", until="season-99")]
+    assert problems(live(arena(makers=who))) == ["work arena: unknown version 'season-99'"]
+
+
+@pytest.mark.parametrize("who, evidence, since, problem", [
+    ("ann", "maker", "launch", None),
+    ("ann", "maker", None, None),  # nobody says when, so anyone who ever led can speak
+    ("ann", "maker", "season-9", None),  # the handover belongs to both
+    ("bob", "maker", "season-9", None),
+    ("bob", "maker", "launch", "so the evidence is 'team'"),
+    ("bob", "team", "launch", None),
+    ("ann", "team", "two-season-1", "so the evidence is 'reported'"),
+])
+def test_a_lead_speaks_for_what_came_in_while_they_led(who, evidence, since, problem):
+    found = problems(live(arena(uses=[
+        Uses(concept="six", support=[says(evidence, who)], since=since)])))
+    assert found == [] if problem is None else problem in found[0]
+
+
+def test_nobody_is_credited_with_what_came_after_them():
+    found = problems(live(arena(makers=[credit("ann", ["five"], until="season-9")])))
+    assert found == ["work arena: credits 'ann' with 'five', which came in after they left"]
+
+
+def test_a_version_can_have_names_and_a_source():
+    g = live(arena(versions=[{"id": v, "date": d} for v, d in (
+        ("launch", "2016"), ("season-9", "2021"), ("two-season-1", "2022"))] + [
+        {"id": "three-season-1", "date": "2026", "support": [says("reported", source="lost")]}]))
+    assert problems(g) == ["work arena: unknown source 'lost'"]
+    page = view.plain_graph(live(arena()))
+    node = next(n for n in page["nodes"] if n["id"] == "work-arena")
+    assert node["aka"] == ["Arena 2"]
+    assert [v["name"] for v in node["versions"]] == [
+        "2016", "Season 9, 2021", "Arena 2 Season 1, 2022", "Season 1, 2026"]
+    bob = next(l for l in page["lines"] if l["to"] == "maker-bob")
+    assert bob["detail"] == "designer (until Season 9, 2021), director (since Season 9, 2021)"
+    assert bob["led"] == "led the work"  # one after the other, not shared
+    con = sqlite3.connect(":memory:")
+    db.fill(con, live(arena()))
+    assert con.execute("SELECT known_as, claim IS NOT NULL FROM version WHERE position = 3"
+                       ).fetchall() == [("Arena 2", 1)]
+    assert con.execute("SELECT entity, since FROM influenced_by").fetchall() == [
+        ("rook", "three-season-1")]
+
+
+def drew_on_arena(elements=(), **origin):
+    return work("later", "six", "rifle", date="2027", influenced_by=[
+        influence("arena", origin=origin, elements=[took(c, GUESS) for c in elements])])
+
+
+def test_an_influence_can_say_which_seasons_it_drew_from():
+    def found(**origin):
+        g = live(arena(), drew_on_arena(**origin))
+        assert problems(g) == []
+        return lineage(g, "later")
+
+    # Only the last season has Rook, and what shaped him.
+    assert found(until="season-9") == [("later", "arena")]
+    assert found(since="two-season-1", until="two-season-1") == [("later", "arena")]
+    assert ("arena", "old") in found(since="three-season-1")
+    # An idea that had been dropped by then cannot have come from there.
+    assert problems(live(arena(), drew_on_arena(["six"], until="season-9"))) == []
+    assert "is inferred" in problems(live(arena(), drew_on_arena(["six"], since="two-season-1")))[0]
+
+
+def test_an_influence_can_come_from_one_character():
+    def g(**fields):
+        game = arena(depicts=[{"entity": "rook", "since": "two-season-1", "support": GUESS},
+                              {"entity": "vex", "support": GUESS, "uses": [
+                                  Uses(concept="rifle", support=GUESS)]}], **fields)
+        made = live(game, drew_on_arena(entity="rook"))
+        made.entities["vex"] = Entity(id="vex", name="Vex", kind="character")
+        return made
+
+    follow = lambda *links: lineage(g(influenced_by=list(links)), "later")
+    assert ("arena", "old") in follow(influence("old", entity="rook"))
+    assert ("arena", "old") in follow(influence("old"))  # may have shaped Rook too
+    assert ("arena", "old") not in follow(influence("old", entity="vex"))
+    theirs = g()
+    theirs.works["later"] = drew_on_arena(["rifle"], entity="rook")
+    assert "is inferred" in problems(theirs)[0]  # the rifle is Vex's
+    theirs.works["later"] = drew_on_arena(["rifle"], entity="vex")
+    assert problems(theirs) == []
+
+
+@pytest.mark.parametrize("origin, problem", [
+    ({"since": "season-99"}, "'arena' has no version 'season-99'"),
+    ({"since": "season-9", "until": "launch"}, "'launch' comes before 'season-9' in 'arena'"),
+    ({"entity": "vex"}, "'arena' does not depict 'vex'"),
+    ({"entity": "rook", "until": "launch"}, "'rook' is not in those versions of 'arena'"),
+])
+def test_what_it_drew_from_has_to_be_there(origin, problem):
+    assert problems(live(arena(), drew_on_arena(**origin))) == [f"work later: {problem}"]
+
+
+def test_nothing_can_draw_from_a_season_that_is_still_to_come():
+    for origin in ({"since": "three-season-1"}, {"entity": "rook"}):
+        early = work("later", "five", date="2023", influenced_by=[influence("arena", origin=origin)])
+        assert "is later" in problems(live(arena(), early))[0]
+
+
+def test_origin_is_about_a_work_and_says_something():
+    with pytest.raises(ValidationError):
+        influence("arena", origin={})
+    with pytest.raises(ValidationError):
+        Influence(maker="ann", support=REPORTED, origin={"since": "launch"})
+
+
+def test_a_narrower_origin_can_settle_whose_idea_it_was():
+    makers = [credit("ann", ["six"], until="season-9"), credit("bob", ["five"], since="season-9")]
+    later = work("later", "team", date="2027", influenced_by=[
+        influence("arena", elements=[took("team")])])
+    g = live(arena(makers=makers), later)
+    g.concepts |= {"team": concept("team"), "six": concept("six", "team"), "five": concept("five", "team")}
+    assert g.reach("ann") == g.reach("bob") == []  # the team size could be either's
+    later.influenced_by[0].origin = Origin(until="season-9")
+    assert [r.work.id for r in g.reach("ann")] == ["later"] and g.reach("bob") == []
+
+
+def test_what_it_drew_from_is_stored_and_shown():
+    g = live(arena(), drew_on_arena(entity="rook", since="three-season-1", until="three-season-1"))
+    line = next(l for l in view.plain_graph(g)["lines"] if l["to"] == "work-arena")
+    assert line["drew"] == "Rook, only in Season 1, 2026"
+    con = sqlite3.connect(":memory:")
+    db.fill(con, g)
+    assert con.execute("SELECT origin_entity, origin_since FROM influenced_by WHERE work = 'later'"
+                       ).fetchall() == [("rook", "three-season-1")]

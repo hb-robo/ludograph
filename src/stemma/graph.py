@@ -8,8 +8,8 @@ from pathlib import Path
 import yaml
 
 from .schema import (Claim, Concept, Credit, Depiction, Element, Entity, Evidence, Influence,
-                     InfluenceKind, Maker, Medium, PartLink, Source, SourceKind, Support, Uses, Work,
-                     date_bounds)
+                     InfluenceKind, Maker, Medium, Origin, PartLink, Source, SourceKind, Support,
+                     Uses, Version, Work, date_bounds)
 
 
 class DataError(Exception):
@@ -52,11 +52,22 @@ class Graph:
             current = self.concepts[current].variant_of
         return chain
 
-    def concepts_of(self, work_id: str, by: float = math.inf) -> set[str]:
-        """What the work has, variants included, leaving out what it certainly got after `by`."""
+    def concepts_of(self, work_id: str, by: float = math.inf,
+                    origin: Origin | None = None) -> set[str]:
+        """What the work has, variants included, leaving out what it certainly got after `by`.
+
+        `origin` narrows that to the versions and the character it names.
+        """
         work = self.works[work_id]
-        return {c for u in work.tagged if earliest(work, u.since) <= by
+        return {c for u in _within(work, origin) if earliest(work, u.since) <= by
                 for c in self.ancestors(u.concept)}
+
+    def drew_on(self, link: Influence) -> str | None:
+        """What a link says it drew from, in words: 'Gordon Freeman, until Season 2, 2019'."""
+        if not link.origin:
+            return None
+        name = self.entities[link.origin.entity].name if link.origin.entity else None
+        return ", ".join(filter(None, [name, self.works[link.work].spelled(link.origin)]))
 
     def shown_by(self, entity_id: str, concept_id: str, besides: str) -> list[str]:
         """Other works whose version of an entity has a concept."""
@@ -64,14 +75,16 @@ class Graph:
                 for d in w.depicts if d.entity == entity_id
                 for u in d.uses if concept_id in self.ancestors(u.concept)]
 
-    def credits_for(self, work_id: str, maker_id: str, concept_id: str) -> list[Credit]:
+    def credits_for(self, work_id: str, maker_id: str, concept_id: str,
+                    origin: Origin | None = None) -> list[Credit]:
         """The credits that make a concept of a work this maker's.
 
         A work can have several kinds of a broad concept. That one is theirs only if
-        every kind is, because otherwise nobody can say whose was meant.
+        every kind is, because otherwise nobody can say whose was meant. `origin` can
+        leave fewer kinds to choose from.
         """
         work = self.works[work_id]
-        kinds = {u.concept for u in work.tagged if concept_id in self.ancestors(u.concept)}
+        kinds = {u.concept for u in _within(work, origin) if concept_id in self.ancestors(u.concept)}
         held = [c for c in work.makers if c.maker == maker_id and c.concepts]
         found = []
         for kind in kinds:
@@ -103,7 +116,8 @@ class Graph:
                 for element in link.elements:
                     credits = []
                     if link.work:
-                        credits = self.credits_for(link.work, maker_id, element.concept)
+                        credits = self.credits_for(link.work, maker_id, element.concept,
+                                                   link.origin)
                         if not credits:
                             continue
                     elif link.maker != maker_id:
@@ -127,33 +141,39 @@ class Graph:
         """Every influence behind a work, all the way back, latest work first.
 
         A work only passes on what it had when the later one drew from it, so each
-        step back carries the latest day that could have been. A maker ends the
-        trail: being influenced by a person does not say by which works.
+        step back carries the latest day that could have been, and the versions and
+        character it drew from if the link says. A maker ends the trail: being
+        influenced by a person does not say by which works.
         """
-        def visible(work: Work, by: float) -> list[Influence]:
+        def visible(work: Work, by: float, last: float, entity: str | None) -> list[Influence]:
             return [i for i in work.influenced_by
                     if i.kind is not InfluenceKind.RELEASE
-                    and i.evidence.rank <= weakest.rank and earliest(work, i.since) <= by
+                    and i.evidence.rank <= weakest.rank
+                    and earliest(work, i.since) <= by and work.span(i)[0] <= last
+                    # What shaped another character did not come along with this one.
+                    and (None in (entity, i.entity) or entity == i.entity)
                     and (i.work is None or reachable(self.works[i.work], i) <= by)]
 
-        cutoff = {work_id: math.inf}
-        queue = [work_id]
+        # Two paths can meet at one work and each see a different side of it.
+        found, seen, queue = {}, set(), [(work_id, math.inf, math.inf, None)]
         while queue:
-            work = self.works[queue.pop()]
-            for link in visible(work, cutoff[work.id]):
-                by = min(cutoff[work.id], latest(work, link.since))
-                # Two paths can meet at one work. The later one sees more of it.
-                if link.work and by > cutoff.get(link.work, -math.inf):
-                    cutoff[link.work] = by
-                    queue.append(link.work)
+            if (view := queue.pop()) in seen:
+                continue
+            seen.add(view)
+            work, by = self.works[view[0]], view[1]
+            for link in visible(work, *view[1:]):
+                found[id(link)] = work, link
+                if link.work:
+                    last = self.works[link.work].span(link.origin)[1]
+                    queue.append((link.work, min(by, latest(work, link.since)), last,
+                                  link.origin and link.origin.entity))
 
         def order(row):
             work, link = row
             origin = self.works.get(link.work)
             return (-earliest(work), work.id, -earliest(origin) if origin else math.inf, link.target)
 
-        return sorted(((self.works[w], i) for w, by in cutoff.items()
-                       for i in visible(self.works[w], by)), key=order)
+        return sorted(found.values(), key=order)
 
     def unquoted_paywalls(self) -> list[tuple[str, str]]:
         """Claims resting on a paywalled source with no saved copy and no quote."""
@@ -305,11 +325,27 @@ def latest(work: Work, since: str | None = None) -> int:
     return max(date_bounds(d)[1] for d in _version_dates(work, since))
 
 
+def _within(work: Work, origin: Origin | None) -> list[Uses]:
+    """The concepts somebody could have met in the versions and the character they drew from.
+
+    What the whole work has may be the character's too. What another character has is not.
+    """
+    if origin is None:
+        return work.tagged
+    others = {id(u) for d in work.depicts if origin.entity not in (None, d.entity) for u in d.uses}
+    return [u for u in work.tagged if id(u) not in others and work.overlap(u, origin)]
+
+
 def reachable(origin: Work, link: Influence) -> int:
     """The first day this link could have been made: when what it took existed."""
     made = {p.id: p.created for p in origin.parts}
-    return max((date_bounds(made[p.part])[0] if made.get(p.part) else earliest(origin)
-                for p in link.parts), default=earliest(origin))
+    start = None
+    if link.origin:
+        start = link.origin.since or next(
+            (d.since for d in origin.depicts if d.entity == link.origin.entity), None)
+    there = earliest(origin, start)
+    return max((date_bounds(made[p.part])[0] if made.get(p.part) else there
+                for p in link.parts), default=there)
 
 
 def _is_after(a: str, b: str) -> bool:
@@ -359,7 +395,9 @@ def problems(graph: Graph) -> list[str]:
         if not work.stub and not work.tagged:
             found.append(f"{where}: needs at least one concept, or 'stub: true'")
         used = Counter(u.concept for u in work.uses)
-        found += [f"{where}: uses '{c}' twice" for c, n in used.items() if n > 1]
+        # An idea can be dropped and come back, but not be there twice at once.
+        found += [f"{where}: uses '{a.concept}' twice" for n, a in enumerate(work.uses)
+                  if any(a.concept == b.concept and work.overlap(a, b) for b in work.uses[:n])]
 
         found += [f"{where}: unknown maker '{c.maker}'"
                   for c in work.makers if c.maker not in graph.makers]
@@ -395,11 +433,28 @@ def problems(graph: Graph) -> list[str]:
                 found += [f"{who} lacks '{u.concept}', but no other work's version has it"
                           for u in d.lacks if not graph.shown_by(d.entity, u.concept, work.id)]
         lacks = [u for d in work.depicts for u in d.lacks]
-        for claim in [*work.tagged, *work.depicts, *lacks, *work.influenced_by]:
-            if claim.since is not None and claim.since not in versions:
-                found.append(f"{where}: unknown version '{claim.since}'")
+        for claim in [*work.tagged, *work.depicts, *lacks, *work.influenced_by, *work.makers]:
+            ends = claim.since, getattr(claim, "until", None)
+            found += [f"{where}: unknown version '{v}'" for v in ends if v and v not in versions]
+            first, last = work.span(claim)
+            if first > last:
+                found.append(f"{where}: '{claim.until}' comes before '{claim.since}'")
+        entities = {d.entity: d for d in work.depicts}
+        inside = [(d, u, u.concept) for d in work.depicts for u in [*d.uses, *d.lacks]]
+        for link in work.influenced_by:
+            if link.entity in entities:
+                inside.append((entities[link.entity], link, link.target))
+            elif link.entity:
+                found.append(f"{where}: an influence is about '{link.entity}', "
+                             "which is not in 'depicts'")
+        for depiction, claim, what in inside:
+            (first, last), (start, end) = work.span(depiction), work.span(claim)
+            if start < first or start > last or end < start or (
+                    hasattr(claim, "until") and end > last):
+                found.append(f"{where}: '{what}' is outside the versions "
+                             f"that '{depiction.entity}' is in")
 
-        links = Counter((i.target, i.kind, i.since) for i in work.influenced_by)
+        links = Counter((i.target, i.kind, i.since, i.entity, str(i.origin)) for i in work.influenced_by)
         found += [f"{where}: lists '{t}' twice, put the elements and sources under one link"
                   for (t, *_), n in links.items() if n > 1]
         for claim in work.influenced_by:
@@ -417,6 +472,8 @@ def problems(graph: Graph) -> list[str]:
                                (work, [p.became for p in claim.parts if p.became])):
                 known = {p.id for p in owner.parts}
                 found += [f"{where}: '{owner.id}' has no part '{p}'" for p in ids if p not in known]
+            if claim.origin:
+                found += _origin_problems(where, target, claim.origin)
             pairs = Counter((p.part, p.became) for p in claim.parts)
             found += [f"{where}: takes part '{p}' from '{target.id}' twice"
                       for (p, _), n in pairs.items() if n > 1]
@@ -429,31 +486,66 @@ def problems(graph: Graph) -> list[str]:
     return found or _element_problems(graph)
 
 
+def _origin_problems(where: str, work: Work, origin: Origin) -> list[str]:
+    """What an influence says it drew from has to be there in the earlier work."""
+    known = {v.id for v in work.versions}
+    if unknown := [v for v in (origin.since, origin.until) if v and v not in known]:
+        return [f"{where}: '{work.id}' has no version '{v}'" for v in unknown]
+    first, last = work.span(origin)
+    if first > last:
+        return [f"{where}: '{origin.until}' comes before '{origin.since}' in '{work.id}'"]
+    if origin.entity:
+        depiction = next((d for d in work.depicts if d.entity == origin.entity), None)
+        if depiction is None:
+            return [f"{where}: '{work.id}' does not depict '{origin.entity}'"]
+        if not work.overlap(depiction, origin):
+            return [f"{where}: '{origin.entity}' is not in those versions of '{work.id}'"]
+    return []
+
+
 def _speaker_problems(graph: Graph, work: Work) -> list[str]:
     """First-hand claims have to come from someone credited on the work.
 
     Only whoever made a part speaks as its maker. A sole author or a lead speaks for
     the work as a whole, and for parts that are not credited to anybody else.
+
+    Roles can change hands. What counts is who held them when the thing came in, or
+    anyone who ever did if nobody says when that was.
     """
     crew = {c.maker for c in work.makers}
-    leads = {c.maker for c in work.makers if c.led or c.concepts == "all"}
+    # What was taken came in when the work drew from it.
+    link_of = {id(e): i for i in work.influenced_by for e in [*i.elements, *i.parts]}
 
-    def is_maker(who: str, concept: str) -> bool:
+    def then(claim: Claim, credit: Credit) -> bool:
+        """Whether the credit held when the claim's subject came in."""
+        start = work.span(link_of.get(id(claim), claim))[0]
+        first, last = work.span(credit)
+        return start == -math.inf or first <= start <= last
+
+    def leads(claim: Claim, who: str) -> bool:
+        return any(c.maker == who and (c.led or c.concepts == "all") and then(claim, c)
+                   for c in work.makers)
+
+    def is_maker(claim: Claim, who: str, concept: str) -> bool:
         kinds = {u.concept for u in work.tagged if concept in graph.ancestors(u.concept)}
         taken = any(graph.made(m, work.id) & kinds for m in crew)
-        return bool(graph.credits_for(work.id, who, concept)) or (not taken and who in leads)
+        own = any(then(claim, c) for c in graph.credits_for(work.id, who, concept))
+        return own or (not taken and leads(claim, who))
 
     def allowed(claim: Claim, who: str) -> tuple[bool, str]:
         if isinstance(claim, Credit):
             return True, ""  # checked on the credit itself
         if isinstance(claim, Uses):
-            return is_maker(who, claim.concept), f"who '{claim.concept}' is credited to"
+            return is_maker(claim, who, claim.concept), f"who '{claim.concept}' is credited to"
         if isinstance(claim, Element):
-            return is_maker(who, claim.here), f"who '{claim.here}' is credited to"
-        if isinstance(claim, (PartLink, Depiction)):
-            return who in leads, "its sole author or a lead"
-        return (who in leads or any(is_maker(who, e.here) for e in claim.elements),
-                "its sole author or a lead")
+            return is_maker(claim, who, claim.here), f"who '{claim.here}' is credited to"
+        needed = "its sole author or a lead"
+        if work.span(claim)[0] > -math.inf:
+            needed += " at the time"
+        if isinstance(claim, (PartLink, Depiction, Version)):
+            return leads(claim, who), needed
+        return (leads(claim, who) or any(is_maker(e, who, e.here) for e in claim.elements),
+                needed)
 
     found = []
     for claim in work.claims:
@@ -464,6 +556,10 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
             where = f"work {work.id}: '{who}'"
             if who not in crew:
                 found.append(f"{where} is not credited on it, so the evidence is 'reported'")
+            elif not any(c.maker == who and work.overlap(c, link_of.get(id(claim), claim))
+                         for c in work.makers):
+                found.append(f"{where} was not credited on it at the time, "
+                             "so the evidence is 'reported'")
             elif support.evidence is Evidence.MAKER:
                 ok, needed = allowed(claim, who)
                 if not ok:
@@ -485,10 +581,17 @@ def _element_problems(graph: Graph) -> list[str]:
                 found += [f"work {work.id}: credits '{credit.maker}' with '{c}', "
                           "which is not in 'uses'"
                           for c in credit.concepts if c not in graph.concepts_of(work.id)]
+                last = work.span(credit)[1]
+                for c in credit.concepts:
+                    starts = [work.span(u)[0] for u in work.tagged
+                              if c in graph.ancestors(u.concept)]
+                    if starts and min(starts) > last:
+                        found.append(f"work {work.id}: credits '{credit.maker}' with '{c}', "
+                                     "which came in after they left")
         for link in work.influenced_by:
             by = latest(work, link.since)
             if link.work:
-                passed_on = graph.concepts_of(link.work, by)
+                passed_on = graph.concepts_of(link.work, by, link.origin)
             else:
                 passed_on = {c for w in graph.works.values()
                              if w.id != work.id and earliest(w) <= by

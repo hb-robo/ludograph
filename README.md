@@ -16,7 +16,7 @@ An open-source graph database that rips games and other art into tiny pieces, so
 - Academic citation-esque system for relations between works
     - A work points to its influences, and never forward in time
     - Every claim is graded by who is speaking: see [grading evidence](#grading-evidence)
-    - Works change after release, so a claim can name the version it starts from
+    - Works change after release, so a claim can name the versions it starts and ends in
     - Sources are often vague. Record what they say, and leave out what they don't
 - Genres are not real - or rather, they have to be proven with specific mutual concepts
     - Sort of like unsupervised machine learning, we’re going to inadvertently “create” the likeness groups by way of their atomic parts, not shuffle games into pre-existing labels.
@@ -36,9 +36,48 @@ Ask two questions, in this order:
 1. **Was it made again, or is it the same thing carried on?** Patches, ports, early access, new editions and added content are always versions.
 2. **If it was made again, is there a claim that isn't true of the original?** Then it is a new work, linked with `kind: adaptation`. Until then, list it as a version. This covers remakes, new productions, performances and recordings.
 
-- **`since` names the version a claim starts from.** Leave it out if the source doesn't say.
+- **`since` names the version a claim starts from, and `until` the last one it holds for.** Leave either out if the source doesn't say. The work still had a dropped idea, so it counts towards similarity and later works can draw from it. If it comes back, list it again with a new `since`.
 - **A work only passes on what it had by the time the later one drew from it.** `check` and `stemma lineage` both hold to this. Only something certainly later is ruled out.
 - **If a source just says "Nier", link to the original,** read as "Nier, in some form". Link to a remake only when the source clearly means it.
+
+### live service games
+A game that keeps changing is one work, and its seasons are versions. This one is made up:
+```yaml
+id: sky-arena
+name: Sky Arena
+versions:
+- id: launch
+  date: '2016-05'
+- id: sky-arena-2-season-1    # numbers can restart, so say which Season 1 it is
+  name: Season 1
+  known_as: Sky Arena 2       # what the game was called then, if not Sky Arena
+  date: '2022-10'
+  support: [...]              # optional: where the date and names come from
+makers:
+- maker: first-director
+  role: director
+  led: true
+  until: launch
+  support: [...]
+- maker: second-director
+  role: director
+  led: true
+  since: sky-arena-2-season-1
+  support: [...]
+depicts:
+- entity: rook
+  since: sky-arena-2-season-1
+  support: [...]
+influenced_by:
+- work: older-shooter
+  entity: rook                # only Rook drew from it, so it starts when he does
+  support: [...]
+```
+- **An influence on a later work can say which seasons or character it drew from.** See [what exactly it drew from](#what-exactly-it-drew-from).
+- **List a season only if something starts or ends in it.** Any other can be added when a claim needs it.
+- **If a role changed hands during a season, both people get that season.** One has it as `until` and the other as `since`.
+- **A director speaks as `maker` only for what came in while they led.** If they were on the work at the time in another role, they are `team`, so give them a credit for that role too. If they weren't on it, they are `reported`. When nobody says which version a claim starts from, anyone who ever led can speak for it.
+- **What belongs to a character keeps to the character's versions.** Its concepts and influences start when it does unless they say otherwise.
 
 ## recording an influence
 ```yaml
@@ -56,6 +95,28 @@ influenced_by:
 ```
 - **An idea can change on the way.** `concept` is what the origin had, and `became` is what this work turned it into. If a game takes another's giant sword and makes it a hammer, write `concept: giant-sword` and `became: giant-hammer`.
 - **A work can have influences before anyone has tagged its concepts.** Mark it `stub: true`, which leaves it out of similarity.
+
+### what exactly it drew from
+Sources often mean one character, or the work as it was at one time. `origin` says which, always in terms of the earlier work:
+```yaml
+id: later-shooter
+depicts:
+- entity: vex
+  support: [...]
+influenced_by:
+- work: sky-arena
+  entity: vex                     # only Vex drew from it
+  origin:
+    entity: rook                  # and only from Rook
+    since: sky-arena-2-season-1   # as he was from this version
+    until: sky-arena-2-season-1   # to this one
+  support: [...]
+```
+- **Write only what the source says.** "The original Sky Arena" is just `until: launch`. If it only names the work, leave `origin` out.
+- **The same version in both means exactly that one.** For a whole era, give its first and last listed versions.
+- **The earlier work has to depict the character,** even if it is a stub.
+- **`lineage` follows only what fits.** From Rook it goes on to what shaped Rook or the whole game, and leaves out what shaped other characters or came in later. An inferred element has to be there in those versions, and not belong to someone else.
+- **Use `since`, `until` and `entity` next to `work` for this work's side,** and the ones inside `origin` for the earlier work's.
 
 ### parts
 A track, chapter or episode is a part of a work. A link can say exactly which parts were reused:

@@ -122,6 +122,7 @@ for (const l of lines) {
 const says = {influence: ['Drew from', 'Influenced'], adaptation: ['Adapted', 'Adapted by'], quotation: ['Quotes', 'Quoted by'], fork: ['Forked', 'Forked by'], release: ['Is a release of', 'Released as'], uses: ['Uses'], depicts: ['Depicts'], made: ['Was made by'], variant: ['Is a kind of']};
 // Influence is drawn last, so that its arrows are the easiest lines to hit.
 lines.sort((a, b) => (a.type === 'influence') - (b.type === 'influence'));
+const lineIds = new Set();
 for (const l of lines) {
   l.how ??= l.type; l.took ??= []; l.claims ??= []; l.elements ??= []; l.parts ??= [];
   // A credit can come from the person credited. "Who made it" would only repeat the claim.
@@ -135,6 +136,9 @@ for (const l of lines) {
   }
   l.bits = [...l.elements, ...l.parts];
   l.id = `${l.how}-${l.from}--${l.to}`;
+  // One work can draw from another twice, say once for a single character.
+  for (let n = 2; lineIds.has(l.id); n++) l.id = `${l.how}-${l.from}--${l.to}--${n}`;
+  lineIds.add(l.id);
   l.verb = l.how === 'influence' && l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : says[l.how][0].toLowerCase();
 }
 const lineById = new Map(lines.map(l => [l.id, l]));
@@ -404,7 +408,7 @@ const cite = (c, i, all) => {
 // share one entry, headed by the concepts. A note is about its own claim, so
 // claims with different notes stay apart.
 const gather = (claims, elements) => {
-  const same = (a, b, notes) => a.since === b.since && (b.pair === undefined || a.pair !== undefined)
+  const same = (a, b, notes) => a.span === b.span && (b.pair === undefined || a.pair !== undefined)
     && JSON.stringify(a.support, notes) === JSON.stringify(b.support, notes);
   const bare = (key, value) => key === 'note' ? null : value;
   const groups = [];
@@ -419,7 +423,7 @@ const gather = (claims, elements) => {
 };
 const cites = (claims, elements = []) => gather(claims, elements).map(g => {
   const names = g.pairs?.length ? plural(g.pairs.length, 'reused part') : g.names.join(', ') || (elements.length ? 'The link as a whole' : '');
-  const title = [names, g.since && `since the ${g.since} version`, g.disputed && 'disputed'].filter(Boolean).join(', ');
+  const title = [names, g.span, g.disputed && 'disputed'].filter(Boolean).join(', ');
   return `<div class="cites">${title ? `<h3>${esc(title[0].toUpperCase() + title.slice(1))}</h3>` : ''}${g.pairs?.length ? `<ul class="pairs">${g.pairs.map(p => `<li>${esc(p.name)}<br><small>${esc(p.pair)}</small></li>`).join('')}</ul>` : ''}${g.support.map(cite).join('')}</div>`;
 }).join('');
 const fold = (summary, claims, elements) => `<details><summary>${esc(summary)}</summary>${cites(claims, elements)}</details>`;
@@ -452,7 +456,9 @@ const rows = (lines, node, detail = () => '') => {
 const unsaid = l => !l.led && !l.detail && l.claims.some(c => c.support.some(s => s.evidence === 'credits' && !s.disputes));
 // A crew is a list of names, not of known people, so none of them is a link.
 // Which characters or things a concept is seen through in one work, and the reverse.
-const through = l => l.through?.length ? `through ${l.through.map(e => byId.get(e).name).join(', ')}` : '';
+// An idea can come late or be dropped, so the versions it holds for go with it.
+const spans = l => l.claims.map(c => c.span).filter(Boolean).join('; ');
+const through = l => [l.through?.length && `through ${l.through.map(e => byId.get(e).name).join(', ')}`, spans(l)].filter(Boolean).join(' · ');
 const conceptOf = c => byId.get(c.concept);
 const traits = l => [l.has.map(c => conceptOf(c).name).join(', '), l.lacks.length && `not ${l.lacks.map(c => conceptOf(c).name).join(', ')}`].filter(Boolean).join(' · ').toLowerCase();
 // What the versions of an entity share and where they part. A version that says
@@ -475,7 +481,9 @@ const compare = versions => {
 const crewText = n => '<p class="meta">Spelled as the source has them. The same name on another work may be someone else.</p>'
   + n.crew.map(c => (c.role ? `<h3>${esc(c.role[0].toUpperCase() + c.role.slice(1))}</h3>` : '') + `${cites([c])}<p>${c.names.map(esc).join(', ')}</p>`).join('');
 const role = l => l.b.crew ? facts(l.b) : unsaid(l) ? 'the credits give no role' : [l.led, l.detail].filter(Boolean).join(', ');
-const took = l => l.took.length ? `took ${l.took.join(', ').toLowerCase()}` : '';
+const took = l => [l.drew && `from ${l.drew}`, l.about && `for ${byId.get(l.about).name}`, l.took.length && `took ${l.took.join(', ').toLowerCase()}`].filter(Boolean).join(' · ');
+// What a work was called over time, and what each date rests on.
+const versionList = n => n.versions?.length ? `<h3>Versions</h3><ol>${n.versions.map(v => `<li>${esc(v.name)}${v.support.length ? proof([{...v, name: ''}]) : ''}</li>`).join('')}</ol>` : '';
 const reused = l => l.parts.length ? `${plural(l.parts.length, 'part')} reused` : '';
 // Each part of a work, with where it came from and where it went.
 const partList = n => {
@@ -495,6 +503,7 @@ function showNode(n) {
   const drew = l => row(l.b, [facts(l.b), took(l), reused(l)].filter(Boolean).join(' · '), l.claims, l.bits);
   const fed = l => row(l.a, [facts(l.a), took(l), reused(l)].filter(Boolean).join(' · '), l.claims, l.bits);
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${esc(n.name)}</h2><p class="meta">${esc(facts(n))}</p>`
+    + (n.aka?.length ? `<p class="meta">Also called ${esc(n.aka.join(', '))}</p>` : '')
     + (n.text ? `<p>${esc(n.text)}</p>` : '')
     + (n.crew ? crewText(n) : '')
     + (n.stub ? '<p class="meta">Nobody has tagged this work’s concepts yet.</p>' : '')
@@ -503,22 +512,26 @@ function showNode(n) {
         + list(back, to('influence').filter(l => l.how === how).map(fed))).join('')
     + list('Influenced through their work', (n.reach || []).map(r => row(byId.get(r.to), `via ${r.via}${r.took.length ? ` · took ${r.took.join(', ').toLowerCase()}` : ''} · ${r.disputed ? 'disputed' : r.evidence}`)))
     + list('Concepts it uses', rows(from('uses'), l => l.b, through))
-    + list('Depicts', rows(from('depicts'), l => l.b, l => [l.detail, traits(l)].filter(Boolean).join(' · ')))
+    + list('Depicts', rows(from('depicts'), l => l.b, l => [l.detail, traits(l), spans(l)].filter(Boolean).join(' · ')))
     + (n.kind === 'entity' ? compare(to('depicts').sort((a, b) => a.a.year < b.a.year ? -1 : 1)) : '')
-    + list('Appears in, each with its own version', rows(to('depicts').sort((a, b) => a.a.year < b.a.year ? -1 : 1), l => l.a, l => [facts(l.a), l.detail].filter(Boolean).join(' · ')))
+    + list('Appears in, each with its own version', rows(to('depicts').sort((a, b) => a.a.year < b.a.year ? -1 : 1), l => l.a, l => [facts(l.a), l.detail, spans(l)].filter(Boolean).join(' · ')))
+    + list('Drew from', lines.filter(l => l.about === n.id).map(drew))
+    + list('Influenced', lines.filter(l => l.source === n.id).map(fed))
     + list('A kind of', from('variant').map(l => row(l.b)))
     + list('Kinds of this', to('variant').map(l => row(l.a)))
     + list('Works that use it', rows(to('uses'), l => l.a, l => [facts(l.a), through(l)].filter(Boolean).join(' · ')))
     + list('Characters and things without it', nodes.flatMap(e => e.kind !== 'entity' ? [] : e.lines.flatMap(l => l.lacks.filter(c => c.concept === n.id).map(c => row(l.a, `${facts(l.a)} · ${e.name}`, [c])))))
     + list('Made by', rows(from('made'), l => l.b, role))
     + partList(n)
+    + versionList(n)
     + list('Made', rows(to('made'), l => l.a, l => [facts(l.a), role(l)].filter(Boolean).join(' · ')));
 }
 function showLine(l) {
   const name = n => `<a href="#${esc(n.id)}">${esc(n.name)}</a>`;
   panel.innerHTML = `<button id="home">Whole graph</button><h2>${name(l.a)} ${says[l.how][0].toLowerCase()} ${name(l.b)}</h2>`
     + (l.through?.length ? `<p>Seen through ${l.through.map(e => name(byId.get(e))).join(', ')}.</p>` : '')
-    + (l.how === 'influence' && !l.took.length && !l.parts.length && !l.claims.some(c => c.support.some(s => s.quote || s.note)) ? '<p class="meta">What it took is not recorded yet.</p>' : '')
+    + (l.drew ? `<p>It drew on ${esc(l.drew)}.</p>` : '') + (l.about ? `<p>This is about ${name(byId.get(l.about))}.</p>` : '')
+    + (l.how === 'influence' && !l.took.length && !l.drew && !l.parts.length && !l.claims.some(c => c.support.some(s => s.quote || s.note)) ? '<p class="meta">What it took is not recorded yet.</p>' : '')
     + (l.type === 'depicts' ? `<p>${esc(l.detail || '')}</p>` : unsaid(l) ? '<p>The credits give no role.</p>' : role(l) && !l.b.crew ? `<p>Role: ${esc(role(l))}.</p>` : '')
     + (l.credited?.length ? `<p>Credited with ${esc(l.credited.join(', ').toLowerCase())}.</p>` : '')
     + (l.b.crew ? crewText(l.b) : l.type === 'depicts' ? cites(l.claims, [...l.has.map(c => ({...c, name: conceptOf(c).name})), ...l.lacks.map(c => ({...c, name: `Not ${conceptOf(c).name.toLowerCase()}`}))]) : cites(l.claims, l.bits));
@@ -541,7 +554,7 @@ function showStart() {
         pieces.map(p => row(hub(p), `${plural(p.length, 'node')} · ${mediaOf(p).join(', ') || 'no works'}`)));
 }
 function showFound(q) {
-  const hits = nodes.filter(n => `${n.name} ${(n.media || []).join(' ')} ${n.kind}`.toLowerCase().includes(q));
+  const hits = nodes.filter(n => `${n.name} ${(n.aka || []).join(' ')} ${(n.media || []).join(' ')} ${n.kind}`.toLowerCase().includes(q));
   // Names in a crew are found through their work, a few at a time.
   const crews = nodes.filter(n => n.crew).map(n => [n, [...new Set(n.crew.flatMap(c => c.names))].filter(x => x.toLowerCase().includes(q))])
     .filter(([n, names]) => names.length && !hits.includes(n));
