@@ -8,8 +8,8 @@ from pathlib import Path
 import yaml
 
 from .schema import (Claim, Concept, Credit, Depiction, Element, Entity, Evidence, Influence,
-                     InfluenceKind, Maker, Medium, Origin, PartLink, Source, SourceKind, Support,
-                     Uses, Version, Work, date_bounds)
+                     InfluenceKind, Maker, Medium, Origin, PartLink, Series, Source, SourceKind,
+                     Support, Uses, Unreleased, Version, Work, date_bounds)
 
 
 class DataError(Exception):
@@ -42,6 +42,7 @@ class Graph:
     sources: dict[str, Source]
     makers: dict[str, Maker]
     entities: dict[str, Entity] = field(default_factory=dict)
+    series: dict[str, Series] = field(default_factory=dict)
 
     def ancestors(self, concept_id: str) -> list[str]:
         """The concept followed by everything it is a variant of."""
@@ -134,7 +135,7 @@ class Graph:
                         disputed |= any(c.disputed for c in whole)
                         found.append(Reach(work, link, took,
                                            strongest([*grades, *took.values()]), disputed))
-        return sorted(found, key=lambda r: (date_bounds(r.work.versions[0].date), r.work.id))
+        return sorted(found, key=lambda r: (date_bounds(r.work.date), r.work.id))
 
     def lineage(self, work_id: str, weakest: Evidence = Evidence.REPORTED
                 ) -> list[tuple[Work, Influence]]:
@@ -142,8 +143,8 @@ class Graph:
 
         A work only passes on what it had when the later one drew from it, so each
         step back carries the latest day that could have been, and the versions and
-        character it drew from if the link says. A maker ends the trail: being
-        influenced by a person does not say by which works.
+        character it drew from if the link says. A maker or a series ends the trail:
+        neither says which works mattered.
         """
         def visible(work: Work, by: float, last: float, entity: str | None) -> list[Influence]:
             return [i for i in work.influenced_by
@@ -269,7 +270,7 @@ class Graph:
         themselves when they share concepts that only that medium has.
         """
         if self.works[work_id].stub:
-            raise DataError(f"{work_id} is a stub with no concepts to compare")
+            raise DataError(f"{work_id} is a stub, so its concepts are not complete enough to compare")
         weights = self.weights()
         mine = self.concepts_of(work_id)
         result = []
@@ -294,6 +295,19 @@ class Graph:
             same[" ".join(maker.name.casefold().split())].append(maker.id)
         return [ids for ids in same.values() if len(ids) > 1]
 
+    def unconsidered(self, work_id: str) -> list[str]:
+        """Concepts a work may be missing only because nobody has looked.
+
+        Those are the ones added since somebody last went through the list for it. A
+        stub is left out, because being one already says so.
+        """
+        work = self.works[work_id]
+        if work.stub:
+            return []
+        has = self.concepts_of(work_id)
+        return [c.id for c in self.concepts.values()
+                if c.id not in has and (work.considered is None or c.added > work.considered)]
+
     def merge_candidates(self) -> list[list[str]]:
         """Concepts used by exactly the same works (two or more).
 
@@ -302,6 +316,8 @@ class Graph:
         """
         users = defaultdict(set)
         for work in self.works.values():
+            if work.stub:  # what it lacks may only be untagged
+                continue
             for concept in self.concepts_of(work.id):
                 users[concept].add(work.id)
         groups = defaultdict(list)
@@ -314,7 +330,7 @@ class Graph:
 def _version_dates(work: Work, since: str | None) -> list[str]:
     """The dates a claim could start from: one version, or any if nobody says which."""
     made = [work.created] if work.created and since is None else []
-    return made + [v.date for v in work.versions if since in (None, v.id)] or [work.versions[0].date]
+    return made + [v.date for v in work.versions if since in (None, v.id)] or [work.date]
 
 
 def earliest(work: Work, since: str | None = None) -> int:
@@ -384,14 +400,17 @@ def problems(graph: Graph) -> list[str]:
             if _is_after(earlier.date, later.date):
                 found.append(f"{where}: versions must be oldest first")
         for what, made in [("it", work.created), *((f"part '{p.id}'", p.created) for p in work.parts)]:
-            if made and _is_after(made, work.versions[-1].date):
+            if made and work.versions and _is_after(made, work.versions[-1].date):
                 found.append(f"{where}: {what} was created after it came out")
         found += [f"{where}: duplicate part id '{p}'"
                   for p, n in Counter(p.id for p in work.parts).items() if n > 1]
         if len(set(work.media)) < len(work.media):
             found.append(f"{where}: lists a medium twice")
-        if work.stub and work.tagged:
-            found.append(f"{where}: has concepts, so remove 'stub'")
+        if work.stub:
+            found += [f"{where}: is a stub, so '{u.concept}' needs a source"
+                      for u in work.tagged if not any(s.source and not s.disputes for s in u.support)]
+            if work.considered:
+                found.append(f"{where}: somebody went through its concepts, so remove 'stub'")
         if not work.stub and not work.tagged:
             found.append(f"{where}: needs at least one concept, or 'stub: true'")
         used = Counter(u.concept for u in work.uses)
@@ -461,6 +480,10 @@ def problems(graph: Graph) -> list[str]:
             if claim.maker is not None:
                 if claim.maker not in graph.makers:
                     found.append(f"{where}: influenced by unknown maker '{claim.maker}'")
+                continue
+            if claim.series is not None:
+                if claim.series not in graph.series:
+                    found.append(f"{where}: influenced by unknown series '{claim.series}'")
                 continue
             target = graph.works.get(claim.work)
             if target is None:
@@ -542,7 +565,7 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
         needed = "its sole author or a lead"
         if work.span(claim)[0] > -math.inf:
             needed += " at the time"
-        if isinstance(claim, (PartLink, Depiction, Version)):
+        if isinstance(claim, (PartLink, Depiction, Version, Unreleased)):
             return leads(claim, who), needed
         return (leads(claim, who) or any(is_maker(e, who, e.here) for e in claim.elements),
                 needed)
@@ -592,6 +615,8 @@ def _element_problems(graph: Graph) -> list[str]:
             by = latest(work, link.since)
             if link.work:
                 passed_on = graph.concepts_of(link.work, by, link.origin)
+            elif link.series:
+                passed_on = set()  # nobody said which work, so none can show it
             else:
                 passed_on = {c for w in graph.works.values()
                              if w.id != work.id and earliest(w) <= by
@@ -652,6 +677,7 @@ def load(root: Path) -> Graph:
         sources=_index(records(root / "sources.yaml", Source), "source"),
         makers=_index(records(root / "makers.yaml", Maker), "maker"),
         entities=_index(records(root / "entities.yaml", Entity), "entity"),
+        series=_index(records(root / "series.yaml", Series), "series"),
     )
     if found := problems(graph):
         raise DataError("\n".join(found))

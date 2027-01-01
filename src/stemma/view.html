@@ -222,6 +222,8 @@ const shape = (kind, r, extra = '') => kind === 'work'
   ? `<path class="shape concept" d="M0 ${-r * 1.2}L${r * 1.2} 0L0 ${r * 1.2}L${-r * 1.2} 0Z"/>`
   : kind === 'entity'
   ? `<path class="shape entity" d="M0 ${-r * 1.2}L${r * 1.15} ${r * .9}H${-r * 1.15}Z"/>`
+  : kind === 'series' // a work inside a work
+  ? `<circle class="shape work stub" r="${r}"/><circle class="work" r="${r * .45}" stroke-width="0" pointer-events="none"/>`
   : `<rect class="shape maker" x="${-r}" y="${-r}" width="${2 * r}" height="${2 * r}"/>`;
 const icon = (kind, extra) => kind === 'influence'
   ? '<svg width="22" height="14" aria-hidden="true"><path d="M0 7H14" stroke="var(--ink)" stroke-width="2"/><path d="M13 2L21 7L13 12Z" fill="var(--ink)"/></svg>'
@@ -245,7 +247,7 @@ let view = {x: 0, y: 0, k: 1}, chosen = null, hovered = null, found = null, queu
 // While the layout changes, nodes are drawn part of the way from where they were.
 let timed = false, slid = 1;
 const spots = {};
-const nodeOn = n => n.kind === 'work' || layers[n.kind];
+const nodeOn = n => layers[n.kind] ?? true; // works and series are always there
 const lineOn = l => nodeOn(l.a) && nodeOn(l.b) && (l.type !== 'influence' || layers.influence);
 const around = n => n.type ? new Set([n.a, n.b]) : new Set([n, ...n.lines.filter(lineOn).map(l => other(l, n))]);
 const measure = () => { for (const n of nodes) n.w = n.label.getComputedTextLength() || n.name.length * 7; for (const l of lines) l.w = l.label.getComputedTextLength() * 1.06 || l.verb.length * 7; for (const t of ticks) t.w = t.el.lastChild.getComputedTextLength() * 1.06 || 34; };
@@ -381,7 +383,7 @@ function zoomBy(f, x = svg.clientWidth / 2, y = svg.clientHeight / 2) {
 
 // ---- Side panel
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const facts = n => n.kind === 'work' ? [...n.media, n.year, n.created && `made ${n.created}`].filter(Boolean).join(', ') : n.crew ? 'a list of names' : n.kind === 'entity' ? n.sort : n.kind;
+const facts = n => n.kind === 'work' ? [...n.media, n.unreleased ? 'never released' : n.year, n.created && `made ${n.created}`].filter(Boolean).join(', ') : n.crew ? 'a list of names' : n.kind === 'entity' ? n.sort : n.kind;
 const link = (url, text) => /^https?:/.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 // Who is speaking and how close they were to the work, which is how strong it is.
 const untraced = c => c.secondhand || sources[c.source]?.kind === 'encyclopedia';
@@ -510,7 +512,9 @@ function showNode(n) {
     + (n.aka?.length ? `<p class="meta">Also called ${esc(n.aka.join(', '))}</p>` : '')
     + (n.text ? `<p>${esc(n.text)}</p>` : '')
     + (n.crew ? crewText(n) : '')
-    + (n.stub ? '<p class="meta">Nobody has tagged this work’s concepts yet.</p>' : '')
+    + (n.stub ? '<p class="meta">Nobody has gone through this work’s concepts yet, so any below are only the ones a source mentioned.</p>' : '')
+    + (n.unconsidered ? `<p class="meta">${plural(n.unconsidered, 'concept')} in the list ${n.unconsidered === 1 ? 'has' : 'have'} not been considered for it yet, so one that is missing here may still fit.</p>` : '')
+    + (n.unreleased ? `<h3>Never released</h3>${proof([n.unreleased])}` : '')
     + Object.entries(says).map(([how, [out, back]]) =>
         list(out, from('influence').filter(l => l.how === how).map(drew))
         + list(back, to('influence').filter(l => l.how === how).map(fed))).join('')
@@ -550,7 +554,7 @@ function showStart() {
   const hub = p => p.reduce((a, b) => b.lines.length > a.lines.length ? b : a);
   panel.innerHTML = `<h2>${plural(count('work'), 'work')}, ${plural(count('concept'), 'concept')}, ${count('entity') === 1 ? '1 entity' : `${count('entity')} entities`}, ${plural(count('maker'), 'maker')}</h2>`
     + `<p>${plural(lines.length, 'line')} between them. Click anything to see what it touches, then keep walking.</p>`
-    + `<p class="meta">Arrows point from a work to what it drew from, adapted or forked, and you can click any line to see what it rests on. Dashed lines join a concept to the broader one above it. Hollow circles are works whose concepts nobody has tagged yet.</p>`
+    + `<p class="meta">Arrows point from a work to what it drew from, adapted or forked, and you can click any line to see what it rests on. Dashed lines join a concept to the broader one above it. Hollow circles are works whose concepts nobody has gone through yet. A circle with a dot is a whole series, for when a maker named no single work.</p>`
     + `<p class="meta">Timeline puts works in order from left to right by the year they were made, or came out if that is all we know. Everything else floats near the works it belongs to. Long gaps between years are shortened.</p>`
     + `<p class="meta">Stemma is an open project. ${link('https://github.com/hb-robo/stemma', 'See the data and code, or suggest a change')}.</p>`
     + list('Concepts that cross media', bridges.map(([n, m]) => row(n, m.join(', '))))
@@ -583,8 +587,8 @@ function arrive() {
   search.value = '';
   if (chosen?.type) {
     if (chosen.type === 'influence') setLayer('influence', true);
-    for (const n of [chosen.a, chosen.b]) if (n.kind !== 'work') setLayer(n.kind, true);
-  } else if (chosen && chosen.kind !== 'work') setLayer(chosen.kind, true);
+    for (const n of [chosen.a, chosen.b]) if (n.kind in layers) setLayer(n.kind, true);
+  } else if (chosen && chosen.kind in layers) setLayer(chosen.kind, true);
   !chosen ? showStart() : chosen.type ? showLine(chosen) : showNode(chosen);
   panel.scrollTop = 0;
   moveTo(frame());

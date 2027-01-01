@@ -55,6 +55,9 @@ PartialDate = Annotated[
 ]
 
 
+FullDate = Annotated[str, Field(pattern=r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")]
+
+
 class Medium(StrEnum):
     """The form a work is presented in. A label: no rule or score depends on it."""
 
@@ -307,7 +310,7 @@ class Origin(Record):
 
 
 class Influence(Claim):
-    """Work -> earlier Work or Maker, in any medium. Never inferred from shared concepts.
+    """Work -> earlier Work, Series or Maker, in any medium. Never inferred from shared concepts.
 
     "My film is inspired by that book" is complete without saying what was taken.
     `elements` adds that, each with support of its own.
@@ -315,6 +318,7 @@ class Influence(Claim):
 
     work: Id | None = None
     maker: Id | None = None  # when the source names a person, not a work
+    series: Id | None = None  # when it names a series, and does not say which work
     kind: InfluenceKind = InfluenceKind.INFLUENCE
     since: Id | None = None  # version that drew from it; left out if nobody says
     # The character, place or thing here that it shaped, if the source is only about that.
@@ -325,7 +329,7 @@ class Influence(Claim):
 
     @property
     def target(self) -> str:
-        return self.work or self.maker
+        return self.work or self.maker or self.series
 
     @property
     def evidence(self) -> Evidence:
@@ -335,8 +339,11 @@ class Influence(Claim):
 
     @model_validator(mode="after")
     def one_target(self):
-        if (self.work is None) == (self.maker is None):
-            raise ValueError("influence needs either a work or a maker")
+        if sum(t is not None for t in (self.work, self.maker, self.series)) != 1:
+            raise ValueError("influence needs one of a work, a maker or a series")
+        if self.series is not None and (self.kind is not InfluenceKind.INFLUENCE or self.parts):
+            raise ValueError("to adapt, quote, fork or release something, name the work, "
+                             "not its series")
         if self.maker is not None and self.kind is not InfluenceKind.INFLUENCE:
             raise ValueError(f"'{self.kind}' needs a work, not a maker")
         if self.maker is not None and self.parts:
@@ -348,7 +355,7 @@ class Influence(Claim):
     @model_validator(mode="after")
     def evidence_fits(self):
         if self.origin and not self.work:
-            raise ValueError("'origin' narrows down a work, and this names a maker")
+            raise ValueError("'origin' narrows down a work, and this names a maker or a series")
         if self.kind is not InfluenceKind.FORK:
             self._refuse(Evidence.CODE, f"evidence 'code' is for a fork, not '{self.kind}'")
         self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not an influence")
@@ -385,6 +392,18 @@ class Version(Claim):
         return ", ".join(filter(None, [named, years(self.date)]))
 
 
+class Unreleased(Claim):
+    """Nobody outside ever got the work: it was cancelled, lost or kept private."""
+
+    @model_validator(mode="after")
+    def evidence_fits(self):
+        self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not a cancelled work")
+        self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, "
+                                       "not whether it came out")
+        self._refuse(Evidence.INFERRED, "that a work never came out cannot be inferred")
+        return self
+
+
 class Part(Record):
     """A piece of a work with a name of its own: a track, chapter or episode.
 
@@ -402,6 +421,17 @@ class Maker(Record):
 
     id: Id
     name: str
+
+
+class Series(Record):
+    """Several works under one name, for when a source names only that.
+
+    Like a maker, it ends the trail: nobody said which of its works mattered.
+    """
+
+    id: Id
+    name: str
+    description: str | None = None
 
 
 class Credit(Claim):
@@ -470,18 +500,36 @@ class Work(Record):
     description: str | None = None
     makers: list[Credit] = []
     crew: list[Crew] = []  # everyone else, when there are too many to record one by one
-    versions: list[Version] = Field(min_length=1)  # oldest first
+    versions: list[Version] = []  # oldest first; only an unreleased work has none
+    unreleased: Unreleased | None = None  # it never came out, so `created` dates it
     # When it was made, if it came out much later: an archival album, a posthumous novel.
     # Others could have drawn from it since then.
     created: PartialDate | None = None
     parts: list[Part] = []  # in order
     depicts: list[Depiction] = []
-    # Nobody has tagged its concepts yet, so it is left out of similarity. It can
-    # still have influences.
+    # Nobody has gone through its concepts yet, so it is left out of similarity. It can
+    # still have influences, and the concepts that a source gives it.
     stub: bool = False
+    # The day somebody last went through the whole list of concepts for it. One added
+    # since then may be missing here only because nobody has looked.
+    considered: FullDate | None = None
     historical_genres: list[str] = []  # footnote only, never used in queries
     uses: list[Uses] = []
     influenced_by: list[Influence] = []
+
+    @model_validator(mode="after")
+    def came_out_or_did_not(self):
+        if self.unreleased:
+            if self.versions or self.created is None:
+                raise ValueError("an unreleased work has no 'versions', so date it with 'created'")
+        elif not self.versions:
+            raise ValueError("list at least one version, or say 'unreleased'")
+        return self
+
+    @property
+    def date(self) -> str:
+        """When it first came out, or when it was being made if it never did."""
+        return self.versions[0].date if self.versions else self.created
 
     @model_validator(mode="after")
     def influences_start_with_their_entity(self):
@@ -525,7 +573,8 @@ class Work(Record):
         elements = [e for i in self.influenced_by for e in [*i.elements, *i.parts]]
         lacks = [u for d in self.depicts for u in d.lacks]
         dated = [v for v in self.versions if v.support]
-        return [*dated, *self.makers, *self.crew, *self.tagged, *self.depicts, *lacks,
+        never = [self.unreleased] if self.unreleased else []
+        return [*dated, *never, *self.makers, *self.crew, *self.tagged, *self.depicts, *lacks,
                 *self.influenced_by, *elements]
 
 
@@ -553,6 +602,7 @@ class Concept(Record):
     id: Id
     name: str
     definition: str
+    added: FullDate  # when it joined the list, so `check` knows which works predate it
     variant_of: Id | None = None  # a work using the variant also uses the parent
 
 

@@ -10,7 +10,7 @@ Follow these steps in order whenever someone asks to add a work, such as "add Ov
 
 ## 2. Decide what counts as this work
 - Apply the two questions in [versions and remakes](README.md#versions-and-remakes) to every sequel, remake, port and relaunch that shares its name.
-- List the first public version, the full release if that came later, and any version a claim starts or ends in. Skip the rest.
+- List the [first public version](README.md#versions-and-remakes), the full release if that came later, and any version a claim starts or ends in. Skip the rest.
 - A [live service game](README.md#live-service-games) is one work, and its seasons are versions. The same rule decides which seasons to list. Look up when it changed its name or its director, because both need one.
 - Sequels, soundtracks and adaptations are works of their own. Don't add them here, except as a stub that a link needs.
 
@@ -31,18 +31,27 @@ Stop when you have looked in all five and the last two sources you read added no
 
 ## 5. Tag the concepts
 - Go through every entry in `data/concepts.yaml` and decide whether the work has it. Starting from the list, not from memory, keeps two contributors' tags alike.
-- Then look for what the list is missing. Add a concept only if a source describes it in this work, and some work could have it without its nearest neighbour or the other way round.
+- Then look for what the list is missing. Add a concept only if a source describes it in this work, and some work could have it without its nearest neighbour or the other way round. Give it today's date as `added`.
+- For each concept you add, tag the works already in `data/works/` that [obviously have it](README.md#new-concepts-and-older-works). Don't go through them in full.
+- Set the work's `considered` to today.
 - Find a source for each tag where you can. Your own reading is allowed, but it is the weakest grade.
 
 ## 6. Add the influences
 - Record each work or maker that a source says this one drew from, following [recording an influence](README.md#recording-an-influence). Similarity is never enough.
 - If a source says that one character drew from something, name that character as the link's `entity`.
-- If the earlier work isn't in the data, add it as a stub with its name, medium and first version. Don't research it further.
+- If the earlier work isn't in the data, add it as a stub with its name, medium and first version, or as [never released](README.md#works-that-never-came-out). Don't research it further.
+- If a source names only a series or a genre, follow [recording an influence](README.md#recording-an-influence). Don't pick a work for it.
+- If a critic says how this work is like one that is a stub, tag that concept on the stub too, citing the critic.
 - If a source says which character or versions of the earlier work it drew from, put that in [`origin`](README.md#what-exactly-it-drew-from). The earlier work has to list them first, so add that one `depicts` entry or version to it, with a source, even if it is a stub.
 - Only look backwards. What this work influenced is recorded when the later work is added.
 
 ## 7. Add characters and places, if needed
-Add an [entity](README.md#entities) only if another work in the data depicts it too, or a source gives a concept or an influence to it and not to the whole work, or a later work drew from it in particular. Don't list the cast.
+Add an [entity](README.md#entities) only in one of these cases:
+- Another work in the data depicts it too.
+- A source says that it drew from something, and not just the whole work.
+- A later work drew from it in particular.
+
+An idea of its own isn't enough, or a game with a big cast would need an entry for everyone. Tag that idea on the work, and name the character in the claim's `note`. If a case above comes up later, add the entity then and move its ideas to it.
 
 ## 8. Verify
 1. Match every quote with `stemma quotes`, then read the text around it to confirm who is speaking and about what. A match alone doesn't show either. Add `checked` only then.
@@ -71,7 +80,7 @@ A work is ready to merge when all of these are true:
 - [ ] Every version of the work has a source for its date.
 - [ ] The studio or author is credited, and so is whoever led the work, or the gaps say that no source names a lead.
 - [ ] All five places in step 3 were searched.
-- [ ] Every concept in the list was considered.
+- [ ] Every concept in the list was considered, and `considered` has the date.
 - [ ] Every quote is checked, or listed as a gap with the reason.
 - [ ] `stemma check` and the tests pass.
 - [ ] Every remaining gap is in the pull request.
