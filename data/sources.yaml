@@ -553,12 +553,14 @@
 - id: pcgamer-overwatch-review
   title: 'PC Gamer: Overwatch review'
   url: https://www.pcgamer.com/overwatch-review/
+  archived: https://web.archive.org/web/20160529110512/http://www.pcgamer.com:80/overwatch-review/
   kind: review
   author: Phil Savage
   published: '2016-05-28'
 - id: kotaku-overwatch-review
   title: 'Overwatch: The Kotaku Review'
   url: https://kotaku.com/overwatch-the-kotaku-review-1779831636
+  archived: https://web.archive.org/web/20160602025513/http://kotaku.com/overwatch-the-kotaku-review-1779831636
   kind: review
   author: Patricia Hernandez
   published: '2016-06-01'
@@ -586,18 +588,21 @@
 - id: gamedeveloper-hero-shooters
   title: 'Game Developer: Hero Shooters: Charting the (re)birth of a genre'
   url: https://www.gamedeveloper.com/design/hero-shooters-charting-the-re-birth-of-a-genre
+  archived: https://web.archive.org/web/20210827092836/https://www.gamedeveloper.com/design/hero-shooters-charting-the-re-birth-of-a-genre
   kind: article
   author: Alex Wawro
   published: '2016-05-06'
 - id: gamedeveloper-overwatch-arenas
   title: 'Game Developer: Applying lessons from Warcraft''s world to Overwatch arenas'
   url: https://www.gamedeveloper.com/design/applying-lessons-from-i-warcraft-i-s-world-to-i-overwatch-i-arenas
+  archived: https://web.archive.org/web/20210827100542/https://www.gamedeveloper.com/design/applying-lessons-from-i-warcraft-i-s-world-to-i-overwatch-i-arenas
   kind: interview
   author: Bryant Francis
   published: '2016-04-29'
 - id: gamedeveloper-overwatch-titan
   title: 'Game Developer: How Blizzard is building Overwatch out of the ashes of Titan'
   url: https://www.gamedeveloper.com/design/how-blizzard-is-building-i-overwatch-i-out-of-the-ashes-of-i-titan-i-
+  archived: https://web.archive.org/web/20210827160759/https://www.gamedeveloper.com/design/how-blizzard-is-building-i-overwatch-i-out-of-the-ashes-of-i-titan-i-
   kind: article
   author: Alex Wawro
   published: '2016-04-27'
@@ -607,6 +612,7 @@
 - id: gamedeveloper-overwatch-fantasy
   title: 'Game Developer: How Blizzard embraced fantasy to create Overwatch''s reality'
   url: https://www.gamedeveloper.com/design/how-blizzard-embraced-fantasy-to-create-i-overwatch-i-s-reality
+  archived: https://web.archive.org/web/20210827104116/https://www.gamedeveloper.com/design/how-blizzard-embraced-fantasy-to-create-i-overwatch-i-s-reality
   kind: article
   author: Alissa McAloon
   published: '2017-03-09'
@@ -623,12 +629,14 @@
 - id: pcgamer-metzen-overwatch
   title: 'PC Gamer: How Blizzard is making up Overwatch''s story as it goes'
   url: https://www.pcgamer.com/overwatch-story-chris-metzen-interview/
+  archived: https://web.archive.org/web/20151212172656/http://www.pcgamer.com:80/overwatch-story-chris-metzen-interview/
   kind: interview
   author: Tom Marks
   published: '2015-12-10'
 - id: pcgamer-kaplan-blueprint
   title: 'PC Gamer: Blizzard''s blueprint: Overwatch as a competitive FPS'
   url: https://www.pcgamer.com/overwatch-game-interview-jeff-kaplan/
+  archived: https://web.archive.org/web/20150416000306/http://www.pcgamer.com:80/overwatch-game-interview-jeff-kaplan/
   kind: interview
   author: Evan Lahti
   published: '2015-04-13'
@@ -645,6 +653,7 @@
 - id: pcgamer-kaplan-pitch
   title: 'PC Gamer: Jeff Kaplan only got 6 weeks to come up with and pitch Overwatch'
   url: https://www.pcgamer.com/games/fps/it-was-supposed-to-be-the-greatest-time-ever-jeff-kaplan-only-got-6-weeks-to-come-up-with-and-pitch-overwatch-we-were-probably-the-most-demoralised-wed-ever-been
+  archived: https://web.archive.org/web/20260522082100/https://www.pcgamer.com/games/fps/it-was-supposed-to-be-the-greatest-time-ever-jeff-kaplan-only-got-6-weeks-to-come-up-with-and-pitch-overwatch-we-were-probably-the-most-demoralised-wed-ever-been/
   kind: article
   author: Elie Gould
   published: '2026-03-13'
@@ -654,12 +663,14 @@
 - id: pcgamer-overwatch-anniversary
   title: 'PC Gamer: Blizzard on hero design, balance, and the future of Overwatch'
   url: https://www.pcgamer.com/i-feel-like-we-have-barely-scratched-the-surface-blizzard-on-hero-design-balance-and-the-future-of-the-overwatch/
+  archived: https://web.archive.org/web/20170527062428/http://www.pcgamer.com/i-feel-like-we-have-barely-scratched-the-surface-blizzard-on-hero-design-balance-and-the-future-of-the-overwatch/
   kind: interview
   author: Bo Moore
   published: '2017-05-24'
 - id: pcgamer-hero-shooter-evolution
   title: 'PC Gamer: What the strange evolution of the hero shooter tells us about the genre''s future'
   url: https://www.pcgamer.com/what-the-strange-evolution-of-the-hero-shooter-tells-us-about-the-genres-future/
+  archived: https://web.archive.org/web/20161028112341/http://www.pcgamer.com:80/what-the-strange-evolution-of-the-hero-shooter-tells-us-about-the-genres-future/
   kind: article
   author: Austin Wood
   published: '2016-10-25'
@@ -671,6 +682,7 @@
 - id: pcgamer-overwatch-season-1
   title: 'PC Gamer: Overwatch season 1 ends in just over a week'
   url: https://www.pcgamer.com/overwatch-season-1-ends-next-week/
+  archived: https://web.archive.org/web/20160807014215/http://www.pcgamer.com/overwatch-season-1-ends-next-week/
   kind: article
   author: Tom Sykes
   published: '2016-08-06'
@@ -687,12 +699,14 @@
 - id: gamesradar-overwatch-date
   title: 'GamesRadar: Overwatch release date revealed, Blizzard''s team shooter arrives May 24'
   url: https://www.gamesradar.com/overwatch-release-date-may-24/
+  archived: https://web.archive.org/web/20160308113213/http://www.gamesradar.com/overwatch-release-date-may-24/
   kind: article
   author: Sam Prell
   published: '2016-03-07'
 - id: playstation-blog-overwatch-born
   title: 'PlayStation Blog: How Blizzard''s larger than life hero shooter Overwatch was born'
   url: https://blog.playstation.com/archive/2017/05/24/extended-play-how-blizzards-larger-than-life-hero-shooter-overwatch-was-born/
+  archived: https://web.archive.org/web/20200812184251/https://blog.playstation.com/archive/2017/05/24/extended-play-how-blizzards-larger-than-life-hero-shooter-overwatch-was-born/
   kind: article
   author: PlayStation Blog Staff
   published: '2017-05-24'
@@ -702,53 +716,62 @@
 - id: playstation-blog-overwatch-oral-history
   title: 'PlayStation Blog: An oral history of the first two years of Overwatch'
   url: https://blog.playstation.com/archive/2018/05/22/an-oral-history-of-the-first-two-years-of-overwatch/
+  archived: https://web.archive.org/web/20250821222409/https://blog.playstation.com/archive/2018/05/22/an-oral-history-of-the-first-two-years-of-overwatch/
   kind: interview
   published: '2018-05-22'
 - id: shacknews-overwatch-heroes
   title: 'Shacknews: Heroes Never Die: How Blizzard Created the Characters of Overwatch'
   url: https://www.shacknews.com/article/97067/heroes-never-die-how-blizzard-created-the-characters-of-overwatch
+  archived: https://web.archive.org/web/20161006150433/http://www.shacknews.com/article/97067/heroes-never-die-how-blizzard-created-the-characters-of-overwatch
   kind: interview
   author: Cassidee Moser
   published: '2016-10-05'
 - id: kotaku-torbjorn
   title: 'Kotaku: Overwatch''s Unique Art Style Began With Torbjorn'
   url: https://kotaku.com/without-torbjorn-overwatch-wouldnt-be-overwatch-1792919785
+  archived: https://web.archive.org/web/20170303040136/http://kotaku.com/without-torbjorn-overwatch-wouldnt-be-overwatch-1792919785
   kind: article
   author: Nathan Grayson
   published: '2017-03-02'
 - id: pcgamer-overwatch-heroes
   title: 'PC Gamer: A guide to all 21 heroes in Blizzard''s fantasy FPS'
   url: https://www.pcgamer.com/overwatch-a-guide-to-all-21-heroes-in-blizzards-fantasy-fps/
+  archived: https://web.archive.org/web/20160516171106/http://www.pcgamer.com:80/overwatch-a-guide-to-all-21-heroes-in-blizzards-fantasy-fps/
   kind: article
   author: Jim McCauley
   published: '2016-05-11'
 - id: pcgamer-overwatch-maps
   title: 'PC Gamer: The hidden lore of Overwatch''s maps'
   url: https://www.pcgamer.com/the-hidden-lore-of-overwatchs-maps/
+  archived: https://web.archive.org/web/20160603175950/http://www.pcgamer.com:80/the-hidden-lore-of-overwatchs-maps/
   kind: article
   author: Tom Marks
   published: '2016-06-01'
 - id: time-overwatch
   title: 'Time: ''Overwatch'' Wants To Appeal To Every Kind of Gamer'
   url: https://time.com/4344566/overwatch-interview/
+  archived: https://web.archive.org/web/20160523175254/http://time.com/4344566/overwatch-interview/
   kind: interview
   author: Matt Peckham
   published: '2016-05-23'
 - id: engadget-overwatch-beta
   title: 'Engadget: ''Overwatch'' open beta pulls in over 9 million players'
   url: https://www.engadget.com/2016-05-13-overwatch-open-beta-pulls-in-over-9-million-players.html
+  archived: https://web.archive.org/web/20201022153506/https://www.engadget.com/2016-05-13-overwatch-open-beta-pulls-in-over-9-million-players.html
   kind: article
   author: Brittany Vincent
   published: '2016-05-13'
 - id: playstation-blog-overwatch-music
   title: 'PlayStation Blog: New album of Overwatch music hits streaming services today, new composer Q&A'
   url: https://blog.playstation.com/2020/07/13/new-album-of-overwatch-music-hits-streaming-services-today-new-composer-qa/
+  archived: https://web.archive.org/web/20200714043852/https://blog.playstation.com/2020/07/13/new-album-of-overwatch-music-hits-streaming-services-today-new-composer-qa/
   kind: interview
   author: Chris Sico
   published: '2020-07-13'
 - id: vice-overwatch-art
   title: 'Vice: What''s It Like to Art Direct a Major Video Game?'
   url: https://www.vice.com/en/article/heres-what-its-like-to-art-direct-overwatch/
+  archived: https://web.archive.org/web/20260618054536/https://www.vice.com/en/article/heres-what-its-like-to-art-direct-overwatch/
   kind: interview
   author: Giaco Furino
   published: '2016-06-21'
@@ -763,6 +786,7 @@
 - id: gamespot-kaplan-overwatch
   title: 'GameSpot: The Story of Overwatch: The Complete Jeff Kaplan Interview'
   url: https://www.gamespot.com/articles/the-story-of-overwatch-the-complete-jeff-kaplan-in/1100-6439202/
+  archived: https://web.archive.org/web/20261224140240/https://www.gamespot.com/articles/the-story-of-overwatch-the-complete-jeff-kaplan-in/1100-6439202/
   kind: interview
   author: Danny O'Dwyer and Justin Haywald
   published: '2016-04-26'
@@ -772,6 +796,7 @@
 - id: gamespot-metzen-overwatch
   title: 'GameSpot: The Story of Overwatch: The Complete Chris Metzen Interview'
   url: https://www.gamespot.com/articles/the-story-of-overwatch-the-complete-chris-metzen-i/1100-6439194/
+  archived: https://web.archive.org/web/20160427143953/http://www.gamespot.com/articles/the-story-of-overwatch-the-complete-chris-metzen-i/1100-6439194/
   kind: interview
   author: Danny O'Dwyer and Justin Haywald
   published: '2016-04-25'
