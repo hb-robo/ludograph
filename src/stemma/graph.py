@@ -8,8 +8,8 @@ from pathlib import Path
 import yaml
 
 from .schema import (Claim, Concept, Credit, Depiction, Element, Entity, Evidence, Influence,
-                     InfluenceKind, Maker, Medium, PartLink, Source, SourceKind, Support, Uses, Work,
-                     date_bounds)
+                     InfluenceKind, Maker, Medium, PartLink, Source, SourceKind, Support, Uses,
+                     Version, Work, date_bounds)
 
 
 class DataError(Exception):
@@ -359,7 +359,9 @@ def problems(graph: Graph) -> list[str]:
         if not work.stub and not work.tagged:
             found.append(f"{where}: needs at least one concept, or 'stub: true'")
         used = Counter(u.concept for u in work.uses)
-        found += [f"{where}: uses '{c}' twice" for c, n in used.items() if n > 1]
+        # An idea can be dropped and come back, but not be there twice at once.
+        found += [f"{where}: uses '{a.concept}' twice" for n, a in enumerate(work.uses)
+                  if any(a.concept == b.concept and work.overlap(a, b) for b in work.uses[:n])]
 
         found += [f"{where}: unknown maker '{c.maker}'"
                   for c in work.makers if c.maker not in graph.makers]
@@ -395,11 +397,28 @@ def problems(graph: Graph) -> list[str]:
                 found += [f"{who} lacks '{u.concept}', but no other work's version has it"
                           for u in d.lacks if not graph.shown_by(d.entity, u.concept, work.id)]
         lacks = [u for d in work.depicts for u in d.lacks]
-        for claim in [*work.tagged, *work.depicts, *lacks, *work.influenced_by]:
-            if claim.since is not None and claim.since not in versions:
-                found.append(f"{where}: unknown version '{claim.since}'")
+        for claim in [*work.tagged, *work.depicts, *lacks, *work.influenced_by, *work.makers]:
+            ends = claim.since, getattr(claim, "until", None)
+            found += [f"{where}: unknown version '{v}'" for v in ends if v and v not in versions]
+            first, last = work.span(claim)
+            if first > last:
+                found.append(f"{where}: '{claim.until}' comes before '{claim.since}'")
+        entities = {d.entity: d for d in work.depicts}
+        inside = [(d, u, u.concept) for d in work.depicts for u in [*d.uses, *d.lacks]]
+        for link in work.influenced_by:
+            if link.entity in entities:
+                inside.append((entities[link.entity], link, link.target))
+            elif link.entity:
+                found.append(f"{where}: an influence is about '{link.entity}', "
+                             "which is not in 'depicts'")
+        for depiction, claim, what in inside:
+            (first, last), (start, end) = work.span(depiction), work.span(claim)
+            if start < first or start > last or end < start or (
+                    hasattr(claim, "until") and end > last):
+                found.append(f"{where}: '{what}' is outside the versions "
+                             f"that '{depiction.entity}' is in")
 
-        links = Counter((i.target, i.kind, i.since) for i in work.influenced_by)
+        links = Counter((i.target, i.kind, i.since, i.entity) for i in work.influenced_by)
         found += [f"{where}: lists '{t}' twice, put the elements and sources under one link"
                   for (t, *_), n in links.items() if n > 1]
         for claim in work.influenced_by:
@@ -434,26 +453,44 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
 
     Only whoever made a part speaks as its maker. A sole author or a lead speaks for
     the work as a whole, and for parts that are not credited to anybody else.
+
+    Roles can change hands. What counts is who held them when the thing came in, or
+    anyone who ever did if nobody says when that was.
     """
     crew = {c.maker for c in work.makers}
-    leads = {c.maker for c in work.makers if c.led or c.concepts == "all"}
+    # What was taken came in when the work drew from it.
+    link_of = {id(e): i for i in work.influenced_by for e in [*i.elements, *i.parts]}
 
-    def is_maker(who: str, concept: str) -> bool:
+    def then(claim: Claim, credit: Credit) -> bool:
+        """Whether the credit held when the claim's subject came in."""
+        start = work.span(link_of.get(id(claim), claim))[0]
+        first, last = work.span(credit)
+        return start == -math.inf or first <= start <= last
+
+    def leads(claim: Claim, who: str) -> bool:
+        return any(c.maker == who and (c.led or c.concepts == "all") and then(claim, c)
+                   for c in work.makers)
+
+    def is_maker(claim: Claim, who: str, concept: str) -> bool:
         kinds = {u.concept for u in work.tagged if concept in graph.ancestors(u.concept)}
         taken = any(graph.made(m, work.id) & kinds for m in crew)
-        return bool(graph.credits_for(work.id, who, concept)) or (not taken and who in leads)
+        own = any(then(claim, c) for c in graph.credits_for(work.id, who, concept))
+        return own or (not taken and leads(claim, who))
 
     def allowed(claim: Claim, who: str) -> tuple[bool, str]:
         if isinstance(claim, Credit):
             return True, ""  # checked on the credit itself
         if isinstance(claim, Uses):
-            return is_maker(who, claim.concept), f"who '{claim.concept}' is credited to"
+            return is_maker(claim, who, claim.concept), f"who '{claim.concept}' is credited to"
         if isinstance(claim, Element):
-            return is_maker(who, claim.here), f"who '{claim.here}' is credited to"
-        if isinstance(claim, (PartLink, Depiction)):
-            return who in leads, "its sole author or a lead"
-        return (who in leads or any(is_maker(who, e.here) for e in claim.elements),
-                "its sole author or a lead")
+            return is_maker(claim, who, claim.here), f"who '{claim.here}' is credited to"
+        needed = "its sole author or a lead"
+        if work.span(claim)[0] > -math.inf:
+            needed += " at the time"
+        if isinstance(claim, (PartLink, Depiction, Version)):
+            return leads(claim, who), needed
+        return (leads(claim, who) or any(is_maker(e, who, e.here) for e in claim.elements),
+                needed)
 
     found = []
     for claim in work.claims:
@@ -464,6 +501,10 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
             where = f"work {work.id}: '{who}'"
             if who not in crew:
                 found.append(f"{where} is not credited on it, so the evidence is 'reported'")
+            elif not any(c.maker == who and work.overlap(c, link_of.get(id(claim), claim))
+                         for c in work.makers):
+                found.append(f"{where} was not credited on it at the time, "
+                             "so the evidence is 'reported'")
             elif support.evidence is Evidence.MAKER:
                 ok, needed = allowed(claim, who)
                 if not ok:
@@ -485,6 +526,13 @@ def _element_problems(graph: Graph) -> list[str]:
                 found += [f"work {work.id}: credits '{credit.maker}' with '{c}', "
                           "which is not in 'uses'"
                           for c in credit.concepts if c not in graph.concepts_of(work.id)]
+                last = work.span(credit)[1]
+                for c in credit.concepts:
+                    starts = [work.span(u)[0] for u in work.tagged
+                              if c in graph.ancestors(u.concept)]
+                    if starts and min(starts) > last:
+                        found.append(f"work {work.id}: credits '{credit.maker}' with '{c}', "
+                                     "which came in after they left")
         for link in work.influenced_by:
             by = latest(work, link.since)
             if link.work:

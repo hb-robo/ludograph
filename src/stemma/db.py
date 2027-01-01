@@ -26,9 +26,13 @@ CREATE TABLE part    (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
                       created TEXT,
                       PRIMARY KEY (work, id));
 -- Dates can be ranges or BCE, which do not sort as text. earliest and latest do.
+-- A version is a claim only if it says what its date rests on, or else `claim` is empty.
+-- `position` puts a work's versions in order. `known_as` is the work's name at the time.
 CREATE TABLE version (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
+                      position INTEGER NOT NULL, name TEXT, known_as TEXT,
                       date TEXT NOT NULL, earliest INTEGER NOT NULL,
-                      latest INTEGER NOT NULL, PRIMARY KEY (work, id));
+                      latest INTEGER NOT NULL, claim INTEGER REFERENCES claim,
+                      PRIMARY KEY (work, id));
 CREATE TABLE source_about (
                       source TEXT NOT NULL REFERENCES source, work TEXT NOT NULL REFERENCES work,
                       PRIMARY KEY (source, work));
@@ -50,7 +54,9 @@ CREATE TABLE support (claim INTEGER NOT NULL REFERENCES claim,
 CREATE TABLE made_by (claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
                       maker TEXT NOT NULL REFERENCES maker, role TEXT,
-                      led INTEGER NOT NULL);
+                      led INTEGER NOT NULL, since TEXT, until TEXT,
+                      FOREIGN KEY (work, since) REFERENCES version (work, id),
+                      FOREIGN KEY (work, until) REFERENCES version (work, id));
 -- A list of names as a source gives them. They are text, not makers: the same name on two
 -- works may be two people.
 CREATE TABLE crew    (claim INTEGER PRIMARY KEY REFERENCES claim,
@@ -63,22 +69,25 @@ CREATE TABLE made_concept (
                       maker TEXT NOT NULL REFERENCES maker,
                       concept TEXT NOT NULL REFERENCES concept,
                       PRIMARY KEY (work, maker, concept));
--- `since` is empty when nobody says which version a claim starts from.
+-- `since` is empty when nobody says which version a claim starts from. `until` is the last
+-- version it holds for, and is empty when it still does or nobody says.
 CREATE TABLE uses    (claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
-                      concept TEXT NOT NULL REFERENCES concept, since TEXT,
+                      concept TEXT NOT NULL REFERENCES concept, since TEXT, until TEXT,
                       depicts INTEGER REFERENCES depicts,  -- the entity that has it, if one does
+                      FOREIGN KEY (work, until) REFERENCES version (work, id),
                       FOREIGN KEY (work, since) REFERENCES version (work, id));
 -- One work's own version of an entity. `description` is only true in that work.
 CREATE TABLE depicts (claim INTEGER PRIMARY KEY REFERENCES claim,
                       work TEXT NOT NULL REFERENCES work,
-                      entity TEXT NOT NULL REFERENCES entity, description TEXT, since TEXT,
+                      entity TEXT NOT NULL REFERENCES entity, description TEXT, since TEXT, until TEXT,
                       UNIQUE (work, entity),
+                      FOREIGN KEY (work, until) REFERENCES version (work, id),
                       FOREIGN KEY (work, since) REFERENCES version (work, id));
 -- What one work's version of an entity does not have, though another's does.
 CREATE TABLE lacks   (claim INTEGER PRIMARY KEY REFERENCES claim,
                       depicts INTEGER NOT NULL REFERENCES depicts,
-                      concept TEXT NOT NULL REFERENCES concept, since TEXT);
+                      concept TEXT NOT NULL REFERENCES concept, since TEXT, until TEXT);
 -- Kind 'release' only publishes another work's material, so leave it out of influence.
 CREATE TABLE influenced_by (
                       claim INTEGER PRIMARY KEY REFERENCES claim,
@@ -86,6 +95,8 @@ CREATE TABLE influenced_by (
                       influence TEXT REFERENCES work,
                       influence_maker TEXT REFERENCES maker,
                       kind TEXT NOT NULL, since TEXT,
+                      entity TEXT,  -- the one thing in `work` that it shaped, if it says so
+                      FOREIGN KEY (work, entity) REFERENCES depicts (work, entity),
                       FOREIGN KEY (work, since) REFERENCES version (work, id),
                       CHECK ((influence IS NULL) <> (influence_maker IS NULL)));
 -- `concept` is what the origin had, and `became` what this work turned it into, if it did.
@@ -138,9 +149,6 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                          date_bounds(w.versions[0].date)[0], w.created) for w in works])
         db.executemany("INSERT INTO work_medium VALUES (?,?)",
                        [(w.id, m) for w in works for m in w.media])
-        db.executemany("INSERT INTO version VALUES (?,?,?,?,?)",
-                       [(w.id, v.id, v.date, *date_bounds(v.date))
-                        for w in works for v in w.versions])
         db.executemany("INSERT INTO part VALUES (?,?,?,?,?,?)",
                        [(w.id, p.id, n, p.name, p.medium, p.created)
                         for w in works for n, p in enumerate(w.parts, 1)])
@@ -157,30 +165,34 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                        [(w.id, m, c) for w in works for m in {c.maker for c in w.makers}
                         for c in graph.made(m, w.id)])
         for w in works:
+            for n, v in enumerate(w.versions, 1):
+                db.execute("INSERT INTO version VALUES (?,?,?,?,?,?,?,?,?)",
+                           (w.id, v.id, n, v.name, v.known_as, v.date, *date_bounds(v.date),
+                            _claim(db, v) if v.support else None))
             for c in w.makers:
-                db.execute("INSERT INTO made_by VALUES (?,?,?,?,?)",
-                           (_claim(db, c), w.id, c.maker, c.role, c.led))
+                db.execute("INSERT INTO made_by VALUES (?,?,?,?,?,?,?)",
+                           (_claim(db, c), w.id, c.maker, c.role, c.led, c.since, c.until))
             for c in w.crew:
                 row = _claim(db, c)
                 db.execute("INSERT INTO crew VALUES (?,?,?)", (row, w.id, c.role))
                 db.executemany("INSERT INTO crew_name VALUES (?,?)", [(row, n) for n in c.names])
             for u in w.uses:
-                db.execute("INSERT INTO uses VALUES (?,?,?,?,NULL)",
-                           (_claim(db, u), w.id, u.concept, u.since))
+                db.execute("INSERT INTO uses VALUES (?,?,?,?,?,NULL)",
+                           (_claim(db, u), w.id, u.concept, u.since, u.until))
             for d in w.depicts:
                 row = _claim(db, d)
-                db.execute("INSERT INTO depicts VALUES (?,?,?,?,?)",
-                           (row, w.id, d.entity, d.description, d.since))
+                db.execute("INSERT INTO depicts VALUES (?,?,?,?,?,?)",
+                           (row, w.id, d.entity, d.description, d.since, d.until))
                 for u in d.uses:
-                    db.execute("INSERT INTO uses VALUES (?,?,?,?,?)",
-                               (_claim(db, u), w.id, u.concept, u.since, row))
+                    db.execute("INSERT INTO uses VALUES (?,?,?,?,?,?)",
+                               (_claim(db, u), w.id, u.concept, u.since, u.until, row))
                 for u in d.lacks:
-                    db.execute("INSERT INTO lacks VALUES (?,?,?,?)",
-                               (_claim(db, u), row, u.concept, u.since))
+                    db.execute("INSERT INTO lacks VALUES (?,?,?,?,?)",
+                               (_claim(db, u), row, u.concept, u.since, u.until))
             for i in w.influenced_by:
                 link = _claim(db, i)
-                db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?)",
-                           (link, w.id, i.work, i.maker, i.kind, i.since))
+                db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?)",
+                           (link, w.id, i.work, i.maker, i.kind, i.since, i.entity))
                 for e in i.elements:
                     db.execute("INSERT INTO influence_element VALUES (?,?,?,?)",
                                (_claim(db, e), link, e.concept, e.became))

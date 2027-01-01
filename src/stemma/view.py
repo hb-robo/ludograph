@@ -5,6 +5,7 @@ for the side panel.
 """
 
 import json
+from collections import Counter
 from pathlib import Path
 
 from .graph import Graph
@@ -28,12 +29,22 @@ def plain_graph(graph: Graph) -> dict:
         after = f" (became {graph.concepts[element.became].name})" if element.became else ""
         return name + after
 
+    def span(record, work):
+        """Which versions a claim holds for, if it says: 'since Season 2, 2019'."""
+        labels = {v.id: v.label for v in work.versions}
+        ends = [f"{word} {labels[v]}" for word in ("since", "until")
+                if (v := getattr(record, word, None))]
+        return ", ".join(ends) or None
+
+    def role(credit, work):
+        when = span(credit, work)
+        return f"{credit.role} ({when})" if when else credit.role
+
     def claim(record, work):
         """What a claim rests on: every source for it and against it."""
-        since = getattr(record, "since", None)
         lone = graph.lone_source(record) is not None
         return {"evidence": record.evidence, "disputed": record.disputed,
-                "since": next((years(v.date) for v in work.versions if v.id == since), None),
+                "span": span(record, work),
                 "support": [s.model_dump(exclude={"said_by"}) | {"grade": s.grade, "lone": lone and not s.disputes}
                             | {"said_by": graph.makers[s.said_by].name if s.said_by else None,
                                # Two people can share a name, so only this says who it was.
@@ -52,16 +63,24 @@ def plain_graph(graph: Graph) -> dict:
                       "created": years(work.created) if work.created else None,
                       "when": when(work), "text": work.description,
                       "stub": work.stub,
+                      "aka": list(dict.fromkeys(v.known_as for v in work.versions
+                                                if v.known_as not in (None, work.name))),
+                      # A plain date says nothing that the year above it does not.
+                      "versions": [{"name": v.label, **(claim(v, work) if v.support else {"support": []})}
+                                   for v in work.versions]
+                      if any(v.name or v.known_as or v.support for v in work.versions) else [],
                       "parts": [p.model_dump(exclude_none=True) for p in work.parts]})
-        leads = {c.maker for c in work.makers if c.led}
-        lead = "shared the lead" if len(leads) > 1 else "led the work"
+        leads = {c.maker: (c.since, c.until) for c in work.makers if c.led}
+        # One lead can follow another. They shared it only if they held it together.
+        held_by = Counter(leads.values())
         # A credit can be repeated for a second role, but it is still one line.
         credits = {}
         for credit in work.makers:
             credits.setdefault(credit.maker, []).append(credit)
         lines += [{"from": here, "to": f"maker-{maker}", "type": "made",
-                   "detail": ", ".join(c.role for c in held if c.role),
-                   "led": lead if maker in leads else None,
+                   "detail": ", ".join(role(c, work) for c in held if c.role),
+                   "led": None if maker not in leads else
+                   "shared the lead" if held_by[leads[maker]] > 1 else "led the work",
                    "credited": names(graph.made(maker, work.id)),
                    "claims": [claim(c, work) for c in held]}
                   for maker, held in credits.items()]
@@ -90,6 +109,7 @@ def plain_graph(graph: Graph) -> dict:
         for link in work.influenced_by:
             target = f"work-{link.work}" if link.work else f"maker-{link.maker}"
             lines.append({"from": here, "to": target, "type": "influence", "how": link.kind,
+                          "about": graph.entities[link.entity].name if link.entity else None,
                           "took": [took(e) for e in link.elements],
                           "claims": [claim(link, work)],
                           "elements": [{"name": took(e),

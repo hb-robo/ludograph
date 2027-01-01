@@ -1,5 +1,6 @@
 """The Stemma ontology. Every record in data/ is validated against these models."""
 
+import math
 from datetime import date as Date
 from enum import StrEnum
 from typing import Annotated, Literal
@@ -198,6 +199,7 @@ class Uses(ConceptClaim):
     """Work -> Concept. Says nothing about where the work got the idea."""
 
     since: Id | None = None  # version that introduced it; left out if nobody says
+    until: Id | None = None  # last version that had it; left out if it stayed or nobody says
 
 
 class Depiction(Claim):
@@ -210,6 +212,7 @@ class Depiction(Claim):
     entity: Id
     description: str | None = None  # what it is like in this work
     since: Id | None = None  # version that introduced it; left out if nobody says
+    until: Id | None = None  # last version that had it; left out if it stayed or nobody says
     uses: list[Uses] = []  # the work has these too, without tagging them again
     # What it does not have, though another work's version does. Leaving a concept out
     # of both lists only means that nobody has recorded it.
@@ -219,6 +222,13 @@ class Depiction(Claim):
     def evidence_fits(self):
         self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not an entity")
         self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not an entity")
+        return self
+
+    @model_validator(mode="after")
+    def concepts_come_and_go_with_it(self):
+        for use in [*self.uses, *self.lacks]:
+            use.since = use.since or self.since
+            use.until = use.until or self.until
         return self
 
 
@@ -289,6 +299,8 @@ class Influence(Claim):
     maker: Id | None = None  # when the source names a person, not a work
     kind: InfluenceKind = InfluenceKind.INFLUENCE
     since: Id | None = None  # version that drew from it; left out if nobody says
+    # The character, place or thing here that it shaped, if the source is only about that.
+    entity: Id | None = None
     elements: list[Element] = []
     parts: list[PartLink] = []
 
@@ -323,11 +335,33 @@ class Influence(Claim):
         return self
 
 
-class Version(Record):
-    """A dated state of a work: a release, edition, premiere or cut."""
+class Version(Claim):
+    """A dated state of a work: a release, edition, premiere, cut or season."""
 
     id: Id
     date: PartialDate
+    name: str | None = None  # what this version is called, like "Season 1"
+    known_as: str | None = None  # what the work was called then, if not by its own name
+    support: list[Support] = []  # for the date and names; optional, unlike on other claims
+
+    @model_validator(mode="after")
+    def someone_backs_it(self):
+        if self.support and all(s.disputes for s in self.support):
+            raise ValueError("a version needs support, not only disputes")
+        return self
+
+    @model_validator(mode="after")
+    def evidence_fits(self):
+        self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not a version")
+        self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not a version")
+        self._refuse(Evidence.INFERRED, "when a version came out cannot be inferred")
+        return self
+
+    @property
+    def label(self) -> str:
+        """'Overwatch 2 Season 1, 2022', or just the year if it has no name."""
+        named = " ".join(filter(None, [self.known_as, self.name]))
+        return ", ".join(filter(None, [named, years(self.date)]))
 
 
 class Part(Record):
@@ -360,6 +394,8 @@ class Credit(Claim):
     # Led the whole work, as a director does, so can speak for it. Optional: a work may
     # have no lead on record, or several, as when a flat team shared every decision.
     led: bool = False
+    since: Id | None = None  # first version they held this role on; left out if nobody says
+    until: Id | None = None  # last one, which a successor can share; left out if nobody says
     # "all" is for a sole author. Left out means nobody has said, and then nothing
     # is attributed: a designer does not get the credit for the music.
     concepts: Literal["all"] | Annotated[list[Id], Field(min_length=1)] | None = None
@@ -375,6 +411,8 @@ class Credit(Claim):
     def evidence_fits(self):
         self._refuse(Evidence.CODE, "evidence 'code' is for a fork, not a credit")
         self._refuse(Evidence.INFERRED, "who made something cannot be inferred")
+        if self.concepts == "all" and (self.since or self.until):
+            raise ValueError("'concepts: all' is for a sole author, who made every version")
         if self.concepts and not any(s.evidence is not Evidence.CREDITS and not s.disputes
                                      for s in self.support):
             raise ValueError("evidence 'credits' does not show who made a specific part")
@@ -424,6 +462,26 @@ class Work(Record):
     uses: list[Uses] = []
     influenced_by: list[Influence] = []
 
+    @model_validator(mode="after")
+    def influences_start_with_their_entity(self):
+        starts = {d.entity: d.since for d in self.depicts}
+        for link in self.influenced_by:
+            link.since = link.since or starts.get(link.entity)
+        return self
+
+    def span(self, claim: Claim) -> tuple[float, float]:
+        """The first and last version a claim holds for, by position. Open if nobody says."""
+        at = {v.id: n for n, v in enumerate(self.versions)}
+        if isinstance(claim, Version):
+            return at[claim.id], at[claim.id]
+        return (at.get(getattr(claim, "since", None), -math.inf),
+                at.get(getattr(claim, "until", None), math.inf))
+
+    def overlap(self, a: Claim, b: Claim) -> bool:
+        """Whether two claims can hold for the same version."""
+        (a_first, a_last), (b_first, b_last) = self.span(a), self.span(b)
+        return a_first <= b_last and b_first <= a_last
+
     @property
     def tagged(self) -> list[Uses]:
         """Every concept here, whether the whole work has it or one of its entities."""
@@ -431,10 +489,14 @@ class Work(Record):
 
     @property
     def claims(self) -> list[Claim]:
-        """Every claim on this work, including the ones inside its influences."""
+        """Every claim on this work, including the ones inside its influences.
+
+        A version is only one if it says what its date rests on.
+        """
         elements = [e for i in self.influenced_by for e in [*i.elements, *i.parts]]
         lacks = [u for d in self.depicts for u in d.lacks]
-        return [*self.makers, *self.crew, *self.tagged, *self.depicts, *lacks,
+        dated = [v for v in self.versions if v.support]
+        return [*dated, *self.makers, *self.crew, *self.tagged, *self.depicts, *lacks,
                 *self.influenced_by, *elements]
 
 
