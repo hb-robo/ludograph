@@ -289,9 +289,12 @@ def run(graph: Graph, memory: Path | None = None) -> None:
 
     key = os.environ.get("WAYBACK_KEY", "").strip()  # "access:secret", from archive.org/account/s3.php
     if key and missing:
-        access, _, secret = key.partition(":")
-        if not access or not secret or ":" in secret or len(key.split()) > 1:
-            print("WAYBACK_KEY is not in the form access:secret, so no new copies were made")
+        wrong = ("it has a space in it" if len(key.split()) > 1 else
+                 "it has no colon" if ":" not in key else
+                 "it has more than one colon" if key.count(":") > 1 else
+                 "one half is empty" if "" in key.split(":") else None)
+        if wrong:
+            print(f"WAYBACK_KEY is not in the form access:secret ({wrong}), so no new copies were made")
         else:
             try:
                 for wanted in batched(missing, AT_ONCE):

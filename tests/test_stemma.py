@@ -927,7 +927,9 @@ def test_a_refused_key_is_tried_once(wayback):
     wayback.graph.sources["t"] = source("t")
     out = wayback(key="a:bad")
     assert out.count("WAYBACK_KEY was refused") == 1 and len(wayback.requests) == 1
-    assert "not in the form" in wayback(key="only-half") and not wayback.requests
+    for key, wrong in {"half": "no colon", "a: b": "a space", "a:b:c": "more than one", "a:": "empty"}.items():
+        out = wayback(key=key)
+        assert wrong in out and key not in out.split() and not wayback.requests
 
 
 def test_a_host_that_does_not_answer_is_given_up_on(monkeypatch):
