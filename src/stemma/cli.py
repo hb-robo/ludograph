@@ -31,7 +31,7 @@ def taken(graph: Graph, link: Influence, element: Element) -> str:
     if link.work:
         crew = dict.fromkeys(c.maker for c in graph.works[link.work].makers)
         if by := [graph.makers[m].name for m in crew
-                  if graph.credits_for(link.work, m, element.concept)]:
+                  if graph.credits_for(link.work, m, element.concept, link.origin)]:
             text += f" by {' and '.join(by)}"
     return text
 
@@ -133,6 +133,8 @@ def main() -> None:
                 parent = origin.name if origin else graph.makers[link.maker].name
                 what = f"{media(origin)}, {years(origin.versions[0].date)}" if origin else "maker"
                 via = f" for {', '.join(taken(graph, link, e) for e in link.elements)}"
+                if drew := graph.drew_on(link):
+                    what += f", {drew}"
                 if link.parts:
                     what += f", {len(link.parts)} part{'s' if len(link.parts) > 1 else ''} reused"
                 print(f"{work.name} <- {parent} ({what}){via if link.elements else ''} "
