@@ -248,6 +248,20 @@ A concept that is missing from a work can mean that the work doesn't have it, or
 
 `stemma check` counts the concepts each work hasn't been considered for, and the page says so too. Whoever adds a concept also tags the works already here that obviously have it, with a source where they can. That alone doesn't change `considered`.
 
+## reviewing
+Data is published before the project's owner, Hayden, has read it. Until then the page marks each claim "not reviewed yet", and concept definitions too. Only what Hayden has read and agreed with loses the label, and passing the checks isn't enough.
+```sh
+uv run stemma review                         # list what is waiting
+uv run stemma review hades nier              # mark every claim on these works
+uv run stemma review --concepts run-reset    # mark these definitions
+```
+- **The marks are in `data/reviews.yaml`,** one line per claim. To leave one out or take it back, delete its line.
+- **A mark holds for exactly what was read.** If a claim or its evidence changes, it is "not reviewed yet" again. Adding `checked` to a quote doesn't count as a change. A new claim on a reviewed work starts without a mark.
+- **Each claim has a mark of its own.** Reviewing an influence doesn't cover an element added to it later.
+- **Only claims and definitions are marked.** A work's description, a date without a source and a list of empty searches are not, so the page doesn't say whether those were reviewed.
+- **A review says that the claims are right, not that the work is complete.** A work with every claim reviewed can still be missing concepts, makers or influences. `stub`, [`considered`](#new-concepts-and-older-works) and [`nothing_found`](#searches-that-found-nothing) say how far anyone has looked.
+- **Being reviewed isn't evidence.** It changes no grade and no score.
+
 ## searches that found nothing
 A character or feature without a source can mean that nobody has explained it, or that nobody has looked. `nothing_found` on a work lists the ones that were searched for by name without result:
 ```yaml
@@ -310,6 +324,7 @@ The YAML in `data/` is the source of truth. Python validates it and compiles it 
 | `data/makers.yaml` | People, groups and studios, credited by works or named as influences |
 | `data/concepts.yaml` | Concepts and their definitions; `variant_of` makes a hierarchy |
 | `data/sources.yaml` | Interviews, reviews and other writing about works, whether or not a claim cites them yet |
+| `data/reviews.yaml` | Which claims and definitions Hayden has reviewed; anything else is "not reviewed yet" |
 | `src/stemma/schema.py` | The ontology |
 | `src/stemma/view.py`, `view.html` | The clickable graph |
 
@@ -321,6 +336,7 @@ uv run stemma neighbors slay-the-spire --medium comics
 uv run stemma lineage slay-the-spire   # sourced influences, all the way back
 uv run stemma maker tetsuya-nomura     # what someone made, and what it influenced
 uv run stemma sources meanwhile        # everything written about a work
+uv run stemma review                   # what nobody has reviewed yet, and how to mark it
 uv run stemma view                     # write build/stemma.html, the clickable graph
 uv run stemma build                    # write build/stemma.db
 uv run pytest

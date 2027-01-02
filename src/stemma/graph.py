@@ -3,12 +3,13 @@
 import math
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 
 import yaml
 
 from .schema import (Claim, Concept, Credit, Depiction, Element, Entity, Evidence, Influence,
-                     InfluenceKind, Maker, Medium, Origin, PartLink, Series, Source, SourceKind,
+                     InfluenceKind, Maker, Medium, Origin, PartLink, Review, Series, Source, SourceKind,
                      Support, Uses, Unreleased, Version, Work, date_bounds)
 
 
@@ -43,6 +44,25 @@ class Graph:
     makers: dict[str, Maker]
     entities: dict[str, Entity] = field(default_factory=dict)
     series: dict[str, Series] = field(default_factory=dict)
+    reviews: list[Review] = field(default_factory=list)
+
+    @cached_property
+    def _reviewed(self) -> dict[int, str]:
+        """When each claim and concept was last reviewed, by the `id()` of the record."""
+        claims = {(r.work, mark): r.reviewed for r in self.reviews for mark in r.claims}
+        concepts = {mark: r.reviewed for r in self.reviews for mark in r.concepts}
+        found = {id(claim): claims.get((w.id, mark))
+                 for w in self.works.values() for mark, _, claim in w.marks}
+        return found | {id(c): concepts.get(c.mark) for c in self.concepts.values()}
+
+    def reviewed(self, record: Claim | Concept) -> str | None:
+        """The day the owner reviewed a claim or concept as it is now, if they have."""
+        return self._reviewed[id(record)]
+
+    def unreviewed(self) -> dict[str, int]:
+        """Works with claims nobody has reviewed yet, and how many."""
+        found = Counter(w.id for w in self.works.values() for c in w.claims if not self.reviewed(c))
+        return dict(found.most_common())
 
     def ancestors(self, concept_id: str) -> list[str]:
         """The concept followed by everything it is a variant of."""
@@ -674,7 +694,7 @@ def load(root: Path) -> Graph:
 
     def records(path, model):
         try:
-            raw = yaml.load(path.read_text(encoding="utf-8"), _Loader)
+            raw = yaml.load(path.read_text(encoding="utf-8"), _Loader) or []
             return [model.model_validate(r) for r in (raw if isinstance(raw, list) else [raw])]
         except (OSError, ValueError, yaml.YAMLError) as error:
             raise DataError(f"{path}: {error}") from error
@@ -694,6 +714,7 @@ def load(root: Path) -> Graph:
         makers=_index(records(root / "makers.yaml", Maker), "maker"),
         entities=_index(records(root / "entities.yaml", Entity), "entity"),
         series=_index(records(root / "series.yaml", Series), "series"),
+        reviews=records(root / "reviews.yaml", Review),
     )
     if found := problems(graph):
         raise DataError("\n".join(found))

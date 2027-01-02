@@ -37,7 +37,7 @@ def plain_graph(graph: Graph) -> dict:
         """What a claim rests on: every source for it and against it."""
         lone = graph.lone_source(record) is not None
         return {"evidence": record.evidence, "disputed": record.disputed,
-                "span": work.spelled(record),
+                "reviewed": graph.reviewed(record) is not None, "span": work.spelled(record),
                 "support": [s.model_dump(exclude={"said_by"}) | {"grade": s.grade, "lone": lone and not s.disputes}
                             | {"said_by": graph.makers[s.said_by].name if s.said_by else None,
                                # Two people can share a name, so only this says who it was.
@@ -64,6 +64,8 @@ def plain_graph(graph: Graph) -> dict:
                       "created": years(work.created) if work.created else None,
                       "when": when(work), "text": work.description,
                       "stub": work.stub, "unconsidered": len(graph.unconsidered(work.id)),
+                      "claimed": len(work.claims),
+                      "unreviewed": sum(not graph.reviewed(c) for c in work.claims),
                       "nothingFound": searches(work),
                       "unreleased": claim(work.unreleased, work) if work.unreleased else None,
                       "aka": list(dict.fromkeys(v.known_as for v in work.versions
@@ -126,7 +128,7 @@ def plain_graph(graph: Graph) -> dict:
     for concept in graph.concepts.values():
         here = f"concept-{concept.id}"
         nodes.append({"id": here, "kind": "concept", "name": concept.name,
-                      "text": concept.definition})
+                      "text": concept.definition, "unreviewed": not graph.reviewed(concept)})
         if concept.variant_of:
             lines.append({"from": here, "to": f"concept-{concept.variant_of}",
                           "type": "variant"})

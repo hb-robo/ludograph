@@ -9,10 +9,10 @@ from urllib.error import HTTPError
 import pytest
 from pydantic import ValidationError
 
-from stemma import archive, db, quotes, view
+from stemma import archive, cli, db, quotes, view
 from stemma.cli import years
 from stemma.graph import DataError, Graph, load, problems
-from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Origin, Series, Source, Uses, Work
+from stemma.schema import Concept, Credit, Entity, Evidence, Influence, Maker, Medium, Origin, Review, Series, Source, Uses, Work
 
 DATA = Path(__file__).parent.parent / "data"
 
@@ -1193,3 +1193,48 @@ def test_what_it_drew_from_is_stored_and_shown():
     db.fill(con, g)
     assert con.execute("SELECT origin_entity, origin_since FROM influenced_by WHERE work = 'later'"
                        ).fetchall() == [("rook", "three-season-1")]
+
+
+def test_a_review_holds_only_for_what_was_read():
+    def made(**fields):
+        link = influence("b", **fields)
+        return graph([work("a", "x", influenced_by=[link]), work("b", "x")], [concept("x")])
+
+    read = Review(reviewed="2026-01-01", work="a",
+                  claims={mark: what for mark, what, _ in made().works["a"].marks})
+
+    def waiting(after):
+        return Graph(after.works, after.concepts, after.sources, after.makers,
+                     reviews=[read]).unreviewed()
+
+    assert made().unreviewed() == {"a": 2, "b": 1}
+    assert waiting(made()) == {"b": 1}
+    # Matching the quote to its page does not change the claim. Another source does.
+    quoted = made(support=[says("reported", quote="It did.")])
+    checked = made(support=[says("reported", quote="It did.", checked="2026-01-02")])
+    marks = [[mark for mark, *_ in g.works["a"].marks] for g in (quoted, checked)]
+    assert marks[0] == marks[1]
+    assert waiting(quoted) == {"a": 1, "b": 1}
+    # An element added later is a claim of its own, and the link around it stays reviewed.
+    assert waiting(made(elements=[{"concept": "x", "support": GUESS}])) == {"a": 1, "b": 1}
+
+
+def test_every_claim_in_the_data_has_a_mark_of_its_own():
+    for w in load(DATA).works.values():
+        assert len({mark for mark, *_ in w.marks}) == len(w.claims)
+
+
+def test_marking_a_review_shows_on_the_page(tmp_path, monkeypatch, capsys):
+    data = tmp_path / "data"
+    shutil.copytree(DATA, data)
+    (data / "reviews.yaml").write_text("# Nothing yet.\n")
+    monkeypatch.setattr("sys.argv", ["stemma", "--data", str(data), "review", "hades",
+                                     "--concepts", "run-reset"])
+    cli.main()
+    cli.main()  # a second time finds nothing left to mark
+    assert "hades: marked 0 as reviewed" in capsys.readouterr().out
+    g = load(data)
+    assert len(g.reviews) == 2 and "hades" not in g.unreviewed()
+    nodes = {n["id"]: n for n in view.plain_graph(g)["nodes"]}
+    assert nodes["work-hades"]["unreviewed"] == 0 < nodes["work-nier"]["unreviewed"]
+    assert not nodes["concept-run-reset"]["unreviewed"] and nodes["concept-deck-building"]["unreviewed"]
