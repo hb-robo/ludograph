@@ -1055,6 +1055,7 @@
 - id: comicbook-ana-bane
   title: 'ComicBook.com: ''Overwatch'': Ana Was Basically Bane At One Point'
   url: https://comicbook.com/gaming/news/overwatch-ana-ps4-xbox-pc/
+  archived: https://web.archive.org/web/20261209203505/https://comicbook.com/gaming/news/overwatch-ana-ps4-xbox-pc/
   kind: article
   author: Tyler Fischer
   published: '2018-09-30'
@@ -1063,6 +1064,7 @@
 - id: bleacher-report-mercer
   title: 'Bleacher Report: Scott Mercer on Overwatch''s Competitive Mode and Future'
   url: https://bleacherreport.com/articles/2650196-principle-game-designer-scott-mercer-on-overwatchs-competitive-mode-and-future
+  archived: https://web.archive.org/web/20160706025506/http://bleacherreport.com/articles/2650196-principle-game-designer-scott-mercer-on-overwatchs-competitive-mode-and-future
   kind: interview
   author: Seven
   published: '2016-07-05'
@@ -1079,6 +1081,7 @@
 - id: push-square-lucioball
   title: 'Push Square: Hands On: Overwatch''s Olympian PS4 Update Scores with Rocket League Mode'
   url: https://www.pushsquare.com/news/2016/08/hands_on_overwatchs_olympian_ps4_update_scores_with_rocket_league_mode
+  archived: https://web.archive.org/web/20160804180256/http://www.pushsquare.com/news/2016/08/hands_on_overwatchs_olympian_ps4_update_scores_with_rocket_league_mode
   kind: review
   author: Sammy Barker
   published: '2016-08-03'
