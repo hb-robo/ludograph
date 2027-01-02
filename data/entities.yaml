@@ -26,3 +26,75 @@
   name: Many Mothers
   kind: group
   description: Clan of older women in Mad Max, also called the Vuvalini.
+- id: reinhardt
+  name: Reinhardt
+  kind: character
+  description: German knight in powered armor in Overwatch.
+- id: mercy
+  name: Mercy
+  kind: character
+  description: Winged field doctor in Overwatch.
+- id: reaper
+  name: Reaper
+  kind: character
+  description: Black-robed mercenary in Overwatch.
+- id: soldier-76
+  name: 'Soldier: 76'
+  kind: character
+  description: Masked veteran soldier, from a 2004 comic and Overwatch.
+- id: bastion
+  name: Bastion
+  kind: character
+  description: Robot in Overwatch that turns into a gun turret.
+- id: cassidy
+  name: Cole Cassidy
+  kind: character
+  description: Gunslinger in Overwatch, first called Jesse McCree.
+- id: lucio
+  name: Lúcio
+  kind: character
+  description: Brazilian DJ and healer in Overwatch.
+- id: mei
+  name: Mei
+  kind: character
+  description: Climate scientist with an ice gun in Overwatch.
+- id: junkrat
+  name: Junkrat
+  kind: character
+  description: Explosives-loving outlaw in Overwatch.
+- id: roadhog
+  name: Roadhog
+  kind: character
+  description: Masked outlaw with a chain hook in Overwatch.
+- id: torbjorn
+  name: Torbjörn
+  kind: character
+  description: Short, bearded turret builder in Overwatch.
+- id: widowmaker
+  name: Widowmaker
+  kind: character
+  description: French sniper and assassin in Overwatch.
+- id: winston
+  name: Winston
+  kind: character
+  description: Scientist gorilla in Overwatch.
+- id: the-charger
+  name: The Charger
+  kind: character
+  description: Infected in Left 4 Dead 2 that charges at survivors.
+- id: giselle
+  name: Giselle
+  kind: character
+  description: Heroine of the film Enchanted, who starts out as a fairy-tale princess.
+- id: rapunzel
+  name: Rapunzel
+  kind: character
+  description: Long-haired princess of the fairy tale, and heroine of Tangled.
+- id: yomiko-readman
+  name: Yomiko Readman
+  kind: character
+  description: Book-loving agent in Read or Die.
+- id: sylvanas-windrunner
+  name: Sylvanas Windrunner
+  kind: character
+  description: Undead elf archer and leader in the Warcraft games.
