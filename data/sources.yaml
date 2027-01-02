@@ -623,6 +623,7 @@
 - id: game-informer-overwatch-world
   title: 'Game Informer: Jeff Kaplan Talks Overwatch''s World, Shows Spider-Like Character'
   url: https://gameinformer.com/b/news/archive/2017/02/22/jeff-kaplan-talks-about-the-inspiration-behind-overwatch-39-s-world
+  archived: https://web.archive.org/web/20270102043935/https://gameinformer.com/b/news/archive/2017/02/22/jeff-kaplan-talks-about-the-inspiration-behind-overwatch-39-s-world
   kind: article
   author: Andrew Reiner
   published: '2017-02-22'
@@ -782,6 +783,7 @@
 - id: blizzard-overwatch-competitive
   title: 'Blizzard: Welcome to Competitive Play'
   url: https://news.blizzard.com/en-us/article/20167051/welcome-to-competitive-play
+  archived: https://web.archive.org/web/20270102043939/https://news.blizzard.com/en-us/article/20167051/welcome-to-competitive-play
   kind: article
   author: Blizzard Entertainment
   published: '2016-06-28'
@@ -1090,6 +1092,7 @@
 - id: lex-fridman-kaplan
   title: 'Lex Fridman Podcast #493: Jeff Kaplan (transcript)'
   url: https://lexfridman.com/jeff-kaplan-transcript/
+  archived: https://web.archive.org/web/20260317101804/https://lexfridman.com/jeff-kaplan-transcript/
   kind: interview
   author: Lex Fridman
   published: 2026-03
@@ -1099,6 +1102,7 @@
   title: 'PC Gamer: Jeff Kaplan''s favorite hero is Reinhardt, and his charge was inspired by Left 4 Dead
     2'
   url: https://www.pcgamer.com/games/fps/former-overwatch-director-jeff-kaplans-favorite-hero-is-reinhardt-and-reveals-his-charge-was-inspired-by-left-4-dead-2-its-what-separates-a-great-rein-from-a-sh-tty-one
+  archived: https://web.archive.org/web/20260313002644/https://www.pcgamer.com/games/fps/former-overwatch-director-jeff-kaplans-favorite-hero-is-reinhardt-and-reveals-his-charge-was-inspired-by-left-4-dead-2-its-what-separates-a-great-rein-from-a-sh-tty-one/
   kind: article
   author: Tyler Colp
   published: '2026-03-12'
@@ -1107,6 +1111,7 @@
 - id: pcgamesn-reinhardt-titan
   title: 'PCGamesN: Reinhardt''s new look in Overwatch 2 is based on the cancelled Project Titan'
   url: https://www.pcgamesn.com/overwatch-2/reinhardt-project-titan
+  archived: https://web.archive.org/web/20191103003645/https://www.pcgamesn.com/overwatch-2/reinhardt-project-titan
   kind: article
   author: Chris J Capel
   published: '2019-11-02'
@@ -1115,6 +1120,7 @@
 - id: blizzard-mercy-history
   title: 'Blizzard: The History of Mercy: From Guardian to Guardian Angel'
   url: https://overwatch.blizzard.com/en-us/news/23229614/the-history-of-mercy-from-guardian-to-guardian-angel/
+  archived: https://web.archive.org/web/20240613051918/https://overwatch.blizzard.com:443/en-us/news/23229614/the-history-of-mercy-from-guardian-to-guardian-angel/
   kind: article
   author: Blizzard Entertainment
   published: 2019-11
@@ -1147,6 +1153,7 @@
 - id: 80lv-mei
   title: '80 Level: David Gibson: Animating Mei in Overwatch'
   url: https://80.lv/articles/david-gibson-animating-mei-in-overwatch
+  archived: https://web.archive.org/web/20160626070327/http://80.lv:80/articles/david-gibson-animating-mei-in-overwatch/
   kind: article
   published: '2016-06-23'
   about:
@@ -1154,6 +1161,7 @@
 - id: playstation-blog-dva
   title: 'PlayStation Blog: D.Va Deconstructed: How Blizzard Created One of Overwatch''s Most Iconic Heroes'
   url: https://blog.playstation.com/2018/08/28/d-va-deconstructed-how-blizzard-created-one-of-overwatchs-most-iconic-heroes/
+  archived: https://web.archive.org/web/20200530190058/https://blog.playstation.com/2018/08/28/d-va-deconstructed-how-blizzard-created-one-of-overwatchs-most-iconic-heroes/
   kind: article
   author: Michael Chu
   published: '2018-08-28'
@@ -1162,6 +1170,7 @@
 - id: comicbook-juno
   title: 'ComicBook.com: Overwatch 2 Devs Break Down Juno''s Development, Backstory'
   url: https://comicbook.com/gaming/news/overwatch-2-devs-break-down-junos-development-backstory/
+  archived: https://web.archive.org/web/20240820023723/https://comicbook.com/gaming/news/overwatch-2-devs-break-down-junos-development-backstory/
   kind: interview
   author: Spencer Perry
   published: '2024-08-19'
@@ -1170,6 +1179,7 @@
 - id: pcgamesn-overwatch-archives
   title: 'PCGamesN: Overwatch Archives panel at BlizzCon 2017'
   url: https://www.pcgamesn.com/overwatch/overwatch-archives-unused-heroes
+  archived: https://web.archive.org/web/20171104224425/https://www.pcgamesn.com/overwatch/overwatch-archives-unused-heroes
   kind: article
   author: Dustin Bailey
   published: '2017-11-04'
@@ -1178,6 +1188,7 @@
 - id: pcgamer-crossworlds
   title: 'PC Gamer: The Overwatch team originally considered making a multi-class MMO called Crossworlds'
   url: https://www.pcgamer.com/the-overwatch-team-considered-making-a-multi-class-mmo-called-crossworlds-before-landing-on-the-hero-shooter
+  archived: https://web.archive.org/web/20171106190355/http://www.pcgamer.com/the-overwatch-team-considered-making-a-multi-class-mmo-called-crossworlds-before-landing-on-the-hero-shooter/
   kind: article
   author: Samuel Horti
   published: '2017-11-05'
@@ -1186,6 +1197,7 @@
 - id: blizzard-watch-titan
   title: 'Blizzard Watch: BlizzCon 2017: How Overwatch rose from Titan''s failure'
   url: https://blizzardwatch.com/2017/11/05/blizzcon-2017-overwatch-rose-titans-failure/
+  archived: https://web.archive.org/web/20171108021108/http://blizzardwatch.com:80/2017/11/05/blizzcon-2017-overwatch-rose-titans-failure
   kind: article
   author: Elizabeth Harper
   published: '2017-11-05'
@@ -1194,6 +1206,7 @@
 - id: blizzard-watch-heroes
   title: 'Blizzard Watch: The evolution of Overwatch''s heroes'
   url: https://blizzardwatch.com/2017/11/08/evolution-overwatchs-heroes/
+  archived: https://web.archive.org/web/20171110222650/http://blizzardwatch.com:80/2017/11/08/evolution-overwatchs-heroes/
   kind: article
   author: Matthew Rossi
   published: '2017-11-08'
@@ -1202,6 +1215,7 @@
 - id: blizzard-watch-soldier-76
   title: 'Blizzard Watch: Overwatch Reddit AMA highlights Soldier: 76'
   url: https://blizzardwatch.com/2015/07/15/overwatch-reddit-ama-soldier-76
+  archived: https://web.archive.org/web/20150717020011/http://blizzardwatch.com:80/2015/07/15/overwatch-reddit-ama-soldier-76/
   kind: article
   author: Matthew Rossi
   published: '2015-07-15'
@@ -1218,6 +1232,7 @@
 - id: engadget-overwatch-origins
   title: 'Engadget: BlizzCon Overwatch Origins liveblog'
   url: https://www.engadget.com/2014-11-08-blizzcon-overwatch-origins-liveblog.html
+  archived: https://web.archive.org/web/20260615204820/https://www.engadget.com/2014-11-08-blizzcon-overwatch-origins-liveblog.html
   kind: article
   published: '2014-11-08'
   about:
@@ -1225,6 +1240,7 @@
 - id: pcgamer-torbjorn
   title: 'PC Gamer: How Torbjörn became the art inspiration for all of Overwatch'
   url: https://www.pcgamer.com/how-torbjrn-became-the-art-inspiration-for-all-of-overwatch
+  archived: https://web.archive.org/web/20170307125209/http://www.pcgamer.com:80/how-torbjrn-became-the-art-inspiration-for-all-of-overwatch/
   kind: article
   author: Joseph Knoop
   published: '2017-03-03'
@@ -1233,6 +1249,7 @@
 - id: pcgamesn-hero-trivia
   title: 'PCGamesN: Pharah''s original name was Mercy in early versions of Overwatch'
   url: https://www.pcgamesn.com/overwatch/overwatch-hero-development-trivia
+  archived: https://web.archive.org/web/20170521155150/https://www.pcgamesn.com//overwatch/overwatch-hero-development-trivia
   kind: article
   author: Sam Foxall
   published: '2017-05-21'
@@ -1241,6 +1258,7 @@
 - id: pcgamesn-soldier-76-name
   title: 'PCGamesN: Soldier: 76''s middle name is Francis'
   url: https://www.pcgamesn.com/overwatch/overwatch-soldier-76-middle-name
+  archived: https://web.archive.org/web/20180930193348/https://www.pcgamesn.com/overwatch/overwatch-soldier-76-middle-name
   kind: article
   author: Ian Boudreau
   published: '2018-09-30'
@@ -1249,6 +1267,7 @@
 - id: gamesradar-real-life-inspiration
   title: 'GamesRadar: The real-life inspiration behind our favourite video games'
   url: https://www.gamesradar.com/the-real-life-inspiration-behind-our-favourite-video-games-destiny-overwatch-assassins-creed-and-more/
+  archived: https://web.archive.org/web/20240816165447/https://www.gamesradar.com/the-real-life-inspiration-behind-our-favourite-video-games-destiny-overwatch-assassins-creed-and-more/
   kind: article
   author: Zoe Delahunty-Light
   published: '2016-10-25'
@@ -1257,6 +1276,7 @@
 - id: gameranx-zarya
   title: 'Gameranx: Overwatch: Introducing Tamara, The Inspiration Behind Zarya'
   url: https://gameranx.com/updates/id/27135/article/overwatch-introducing-tamara-the-inspiration-behind-zarya/
+  archived: https://web.archive.org/web/20150319235555/http://www.gameranx.com:80/updates/id/27135/article/overwatch-introducing-tamara-the-inspiration-behind-zarya
   kind: article
   author: Ryan Parreno
   published: '2015-03-16'
@@ -1265,6 +1285,7 @@
 - id: scmp-overwatch-diversity
   title: 'South China Morning Post: Latest Blizzard first-person shooter video game a fresh take on diversity'
   url: https://www.scmp.com/tech/apps-gaming/article/1951451/latest-blizzard-first-person-shooter-video-game-fresh-take
+  archived: https://web.archive.org/web/20171019073817/http://www.scmp.com/tech/apps-gaming/article/1951451/latest-blizzard-first-person-shooter-video-game-fresh-take
   kind: article
   author: Associated Press
   published: '2016-05-24'
@@ -1273,6 +1294,7 @@
 - id: gamereactor-kaplan
   title: 'Gamereactor: An audience with Blizzard''s Jeffrey Kaplan'
   url: https://www.gamereactor.eu/an-audience-with-blizzards-jeffrey-kaplan/
+  archived: https://web.archive.org/web/20190530204753/https://www.gamereactor.eu/an-audience-with-blizzards-jeffrey-kaplan/
   kind: interview
   author: Bengt Lemne
   published: '2015-03-24'
@@ -1281,6 +1303,7 @@
 - id: blizzard-zarya
   title: 'Blizzard: Together We Are Strong! Designing Zarya in Overwatch and Heroes of the Storm'
   url: https://news.blizzard.com/en-us/overwatch/23612224/together-we-are-strong-designing-zarya-in-overwatch-and-heroes-of-the-storm
+  archived: https://web.archive.org/web/20210130050114/https://news.blizzard.com/en-us/overwatch/23612224/together-we-are-strong-designing-zarya-in-overwatch-and-heroes-of-the-storm
   kind: article
   author: Blizzard Entertainment
   published: '2021-01-29'
@@ -1289,6 +1312,7 @@
 - id: wp-overwatch-development
   title: 'Wikipedia: Development of Overwatch'
   url: https://en.wikipedia.org/wiki/Development_of_Overwatch
+  archived: https://web.archive.org/web/20260930101338/https://en.wikipedia.org/wiki/Development_of_Overwatch
   kind: encyclopedia
   about:
   - overwatch
@@ -1307,12 +1331,14 @@
 - id: wp-lucio
   title: 'Wikipedia: Lúcio (Overwatch)'
   url: https://en.wikipedia.org/wiki/L%C3%BAcio_(Overwatch)
+  archived: https://web.archive.org/web/20261014074729/https://en.wikipedia.org/wiki/L%C3%BAcio_(Overwatch)
   kind: encyclopedia
   about:
   - overwatch
 - id: wp-mei
   title: 'Wikipedia: Mei (Overwatch)'
   url: https://en.wikipedia.org/wiki/Mei_(Overwatch)
+  archived: https://web.archive.org/web/20261004031420/https://en.wikipedia.org/wiki/Mei_(Overwatch)
   kind: encyclopedia
   about:
   - overwatch
@@ -1325,18 +1351,21 @@
 - id: wp-symmetra
   title: 'Wikipedia: Symmetra'
   url: https://en.wikipedia.org/wiki/Symmetra
+  archived: https://web.archive.org/web/20261114234906/https://en.wikipedia.org/wiki/Symmetra
   kind: encyclopedia
   about:
   - overwatch
 - id: wp-widowmaker
   title: 'Wikipedia: Widowmaker (Overwatch)'
   url: https://en.wikipedia.org/wiki/Widowmaker_(Overwatch)
+  archived: https://web.archive.org/web/20261028171306/https://en.wikipedia.org/wiki/Widowmaker_(Overwatch)
   kind: encyclopedia
   about:
   - overwatch
 - id: wp-zenyatta
   title: 'Wikipedia: Zenyatta (Overwatch)'
   url: https://en.wikipedia.org/wiki/Zenyatta_(Overwatch)
+  archived: https://web.archive.org/web/20260102164604/https://en.wikipedia.org/wiki/Zenyatta_(Overwatch)
   kind: encyclopedia
   about:
   - overwatch
