@@ -18,6 +18,8 @@
   name: Chris Metzen
 - id: david-hockney
   name: David Hockney
+- id: david-kang
+  name: David Kang
 - id: derek-duke
   name: Derek Duke
 - id: derek-yu
@@ -40,6 +42,8 @@
   name: Greg Kasavin
 - id: hagai-levi
   name: Hagai Levi
+- id: hakseong-lee
+  name: Hakseong Lee
 - id: hironobu-sakaguchi
   name: Hironobu Sakaguchi
 - id: iannis-xenakis
@@ -105,6 +109,8 @@
   name: Ryūnosuke Akutagawa
 - id: sarah-treem
   name: Sarah Treem
+- id: scott-mercer
+  name: Scott Mercer
 - id: sebastien-benard
   name: Sébastien Bénard
 - id: square

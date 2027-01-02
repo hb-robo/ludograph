@@ -278,3 +278,26 @@
         reeling.
       checked: '2027-01-02'
   stub: true
+- id: mad-max-fury-road
+  name: 'Mad Max: Fury Road'
+  media:
+  - film
+  versions:
+  - id: original
+    date: '2015'
+  depicts:
+  - entity: many-mothers
+    support:
+    - evidence: reported
+      source: inven-ana-technical-art
+      quote: In creating the concept art for Ana, the artists set her visual references as “middle east,
+        badass sniper, and hijab”, combined with inspirations from the Many Mothers in the movie, Mad
+        Max.
+      checked: '2027-01-02'
+    - evidence: reported
+      source: inside-games-ana-technical-art
+      quote: アナを開発した当時、全世界でヒットした映画「MAD MAX」の後半に登場するライフルをもったおばあちゃんからインスピレーションを受けている部分もあるのだとか。
+      translation: When Ana was being developed, part of the inspiration apparently came from the rifle-carrying
+        grandmothers who appear in the second half of the film "MAD MAX", a worldwide hit.
+      checked: '2027-01-02'
+  stub: true

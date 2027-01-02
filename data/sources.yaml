@@ -694,6 +694,7 @@
 - id: game-informer-overwatch-competitive
   title: 'Game Informer: Overwatch Competitive Mode Arrives Today On PC, Consoles Next Week'
   url: https://gameinformer.com/b/news/archive/2016/06/28/overwatch-competitive-mode-arrives-today-on-pc-consoles-next-week
+  archived: https://web.archive.org/web/20270102034013/https://gameinformer.com/b/news/archive/2016/06/28/overwatch-competitive-mode-arrives-today-on-pc-consoles-next-week
   kind: article
   author: Mike Futter
   published: '2016-06-28'
@@ -809,5 +810,259 @@
   title: 'MobyGames: Overwatch credits (Windows)'
   url: https://www.mobygames.com/game/79170/overwatch/credits/windows/
   kind: reference
+  about:
+  - overwatch
+- id: blizzard-overwatch-patches-2016-06
+  title: 'Blizzard: Overwatch patch notes, June 2016'
+  url: https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/06/
+  archived: https://web.archive.org/web/20240512083840/https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/06/
+  kind: reference
+  author: Blizzard Entertainment
+  published: '2016-06'
+  about:
+  - overwatch
+- id: blizzard-overwatch-patches-2016-07
+  title: 'Blizzard: Overwatch patch notes, July 2016'
+  url: https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/07/
+  archived: https://web.archive.org/web/20221222023313/https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/07/
+  kind: reference
+  author: Blizzard Entertainment
+  published: '2016-07'
+  about:
+  - overwatch
+- id: blizzard-overwatch-patches-2016-08
+  title: 'Blizzard: Overwatch patch notes, August 2016'
+  url: https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/08/
+  kind: reference
+  author: Blizzard Entertainment
+  published: '2016-08'
+  about:
+  - overwatch
+- id: pcgamer-mercer-competitive
+  title: 'PC Gamer: Blizzard talks about the past, present, and future of Overwatch''s Competitive mode'
+  url: https://www.pcgamer.com/overwatchs-principal-designer-talks-about-the-past-present-and-future-of-competitive-play/
+  archived: https://web.archive.org/web/20160708085856/http://www.pcgamer.com/overwatchs-principal-designer-talks-about-the-past-present-and-future-of-competitive-play/
+  kind: interview
+  author: Steven Messner
+  published: '2016-07-07'
+  about:
+  - overwatch
+- id: pcgamer-overwatch-hero-limit
+  title: 'PC Gamer: Overwatch Competitive Mode will soon have a one hero per team limit'
+  url: https://www.pcgamer.com/overwatch-competitive-mode-will-soon-have-a-one-hero-per-team-limit/
+  archived: https://web.archive.org/web/20160714191817/http://www.pcgamer.com:80/overwatch-competitive-mode-will-soon-have-a-one-hero-per-team-limit/
+  kind: article
+  author: Andy Chalk
+  published: '2016-07-12'
+  about:
+  - overwatch
+- id: gamedeveloper-overwatch-hero-limit
+  title: 'Game Developer: Blizzard nixing hero stacking in Overwatch competitive play'
+  url: https://www.gamedeveloper.com/design/blizzard-nixing-hero-stacking-in-i-overwatch-i-competitive-play
+  archived: https://web.archive.org/web/20210827102916/https://www.gamedeveloper.com/design/blizzard-nixing-hero-stacking-in-i-overwatch-i-competitive-play
+  kind: article
+  author: Chris Kerr
+  published: '2016-07-13'
+  about:
+  - overwatch
+- id: gamedeveloper-overwatch-avoid
+  title: 'Game Developer: Overwatch losing ''Avoid this player'' feature after top players can''t find games'
+  url: https://www.gamedeveloper.com/design/-i-overwatch-i-losing-avoid-this-player-feature-after-top-players-can-t-find-games
+  archived: https://web.archive.org/web/20210827082820/https://www.gamedeveloper.com/design/-i-overwatch-i-losing-avoid-this-player-feature-after-top-players-can-t-find-games
+  kind: article
+  author: Bryant Francis
+  published: '2016-06-21'
+  about:
+  - overwatch
+- id: kotaku-kaplan-competitive
+  title: 'Kotaku: Overwatch''s Director On Competitive Mode, Controversies, And The Future'
+  url: https://kotaku.com/overwatchs-director-on-competitive-controversies-and-1783869335
+  kind: interview
+  author: Nathan Grayson
+  published: '2016-07-18'
+  about:
+  - overwatch
+- id: kotaku-overwatch-competitive-odds
+  title: 'Kotaku: Overwatch''s Competitive Mode Is At Odds With The Rest Of The Game'
+  url: https://kotaku.com/overwatchs-competitive-mode-is-at-odds-with-the-rest-of-1782990226
+  kind: review
+  author: Nathan Grayson
+  published: '2016-07-02'
+  about:
+  - overwatch
+- id: kotaku-ana-critique
+  title: 'Kotaku: What Ana Amari Says About Overwatch'
+  url: https://kotaku.com/what-ana-amari-says-about-overwatch-1784494522
+  kind: review
+  author: Heather Alexandra
+  published: '2016-07-29'
+  about:
+  - overwatch
+- id: kotaku-lucioball
+  title: 'Kotaku: Overwatch Gets Rocket League-Like Summer Games Mode'
+  url: https://kotaku.com/overwatch-gets-rocket-league-like-summer-games-mode-1784717229
+  kind: article
+  author: Cecilia D'Anastasio
+  published: '2016-08-02'
+  about:
+  - overwatch
+- id: kotaku-summer-games-loot
+  title: 'Kotaku: Blizzard Defends Overwatch''s Limited-Time Summer Games Loot'
+  url: https://kotaku.com/blizzard-defends-overwatch-s-limited-time-summer-games-1784782332
+  kind: article
+  author: Nathan Grayson
+  published: '2016-08-03'
+  about:
+  - overwatch
+- id: playstation-blog-lucioball
+  title: 'PlayStation Blog: Overwatch: Celebrate Summer Games with Lucioball'
+  url: https://blog.playstation.com/2016/08/02/overwatch-celebrate-summer-games-with-lucioball/
+  kind: article
+  author: Aaron Keller
+  published: '2016-08-02'
+  about:
+  - overwatch
+- id: gamesradar-lucioball
+  title: 'GamesRadar: Overwatch''s first-ever seasonal event adds the Rocket League-like Lucioball mode'
+  url: https://www.gamesradar.com/overwatchs-first-ever-seasonal-event-adds-the-rocket-league-like-lucioball-mode/
+  kind: article
+  author: Connor Sheridan
+  published: '2016-08-02'
+  about:
+  - overwatch
+- id: gamesradar-overwatch-events
+  title: 'GamesRadar: The genius behind Overwatch''s special events and their boundless charm'
+  url: https://www.gamesradar.com/overwatch-special-events/
+  kind: review
+  author: Matt Newstead
+  published: '2017-10-31'
+  about:
+  - overwatch
+- id: pcgamer-lucioball
+  title: 'PC Gamer: Overwatch update adds Lúcioball game mode and "Summer Games" goodies'
+  url: https://www.pcgamer.com/overwatch-update-adds-lcioball-game-mode-and-summer-games-goodies/
+  kind: article
+  author: James Davenport
+  published: '2016-08-02'
+  about:
+  - overwatch
+- id: pcgamer-overwatch-season-2
+  title: 'PC Gamer: Big changes are coming to Overwatch in season two'
+  url: https://www.pcgamer.com/big-changes-are-coming-to-overwatch-in-season-two/
+  kind: article
+  author: Andy Chalk
+  published: '2016-08-15'
+  about:
+  - overwatch
+- id: engadget-overwatch-season-2
+  title: 'Engadget: ''Overwatch'' season two takes cues from ''League of Legends'''
+  url: https://www.engadget.com/2016-08-16-overwatch-season-two-takes-cues-from-league-of-legends.html
+  kind: article
+  author: Timothy J. Seppala
+  published: '2016-08-16'
+  about:
+  - overwatch
+- id: shacknews-overwatch-sudden-death
+  title: 'Shacknews: Overwatch Competitive Play will eventually lose Sudden Death and coin flips'
+  url: https://www.shacknews.com/article/95502/overwatch-competitive-play-will-eventually-lose-sudden-death-and-coin-flips
+  kind: article
+  author: John Keefer
+  published: '2016-06-24'
+  about:
+  - overwatch
+- id: game-informer-golden-guns
+  title: 'Game Informer: Overwatch Update Will Have Golden Guns And Other Rewards For Competitive Mode'
+  url: https://gameinformer.com/b/news/archive/2016/06/20/overwatch-update-will-have-golden-guns-and-other-rewards-for-competitive-mode
+  kind: article
+  author: Haley MacLean
+  published: '2016-06-20'
+  about:
+  - overwatch
+- id: game-informer-sombra
+  title: 'Game Informer: Making Stealth Fun: Blizzard Talks The Creation Of Sombra'
+  url: https://gameinformer.com/b/features/archive/2016/11/12/making-stealth-fun-blizzard-talks-the-creation-of-sombra
+  kind: interview
+  author: Daniel Tack
+  published: '2016-11-12'
+  about:
+  - overwatch
+- id: pcgamer-ana-abilities
+  title: 'PC Gamer: Ana''s abilities revealed: how Overwatch''s new sniper will work'
+  url: https://www.pcgamer.com/anas-abilities-revealed-how-overwatchs-new-sniper-will-work/
+  kind: article
+  author: Tom Marks
+  published: '2016-07-12'
+  about:
+  - overwatch
+- id: inven-ana-technical-art
+  title: 'Inven Global: How technical artists streamline Overwatch character development in the case of Ana'
+  url: https://www.invenglobal.com/articles/1701/ndc-2017-how-technical-artists-streamline-overwatch-character-development-in-the-case-of-ana
+  kind: article
+  author: Sung Wook Baek
+  published: '2017-04-25'
+  about:
+  - overwatch
+- id: inside-games-ana-technical-art
+  title: 'Inside: 『オーバーウォッチ』ヒーローの制作過程とテクニカルアートが明かされた大人気セッション'
+  url: https://www.inside-games.jp/article/2017/04/27/106836_2.html
+  kind: article
+  author: Inside editorial staff
+  published: '2017-04-27'
+  about:
+  - overwatch
+- id: inven-david-kang
+  title: 'Inven Global: Behind the weapons and skins of Overwatch: an interview with Blizzard''s concept artist David Kang'
+  url: https://www.invenglobal.com/articles/1492/behind-the-weapons-and-skins-of-overwatch-an-interview-with-blizzards-concept-artist-david-kang
+  kind: interview
+  author: HyunJun Lee and Seong-Mo Jeong
+  published: '2017-04-03'
+  about:
+  - overwatch
+- id: inven-michael-chu
+  title: 'Inven Global: Michael Chu''s story of how Blizzard built "the future worth fighting for" through Overwatch'
+  url: https://www.invenglobal.com/overwatch/articles/1239
+  kind: article
+  author: HyunJun Lee
+  published: '2017-03-06'
+  about:
+  - overwatch
+- id: pcgamesn-ana-prototype
+  title: 'PCGamesN: Overwatch''s Ana was nearly a potion-swigging alchemist'
+  url: https://www.pcgamesn.com/overwatch/overwatch-ana-prototype
+  kind: article
+  author: Dean Smith
+  published: '2016-08-11'
+  about:
+  - overwatch
+- id: comicbook-ana-bane
+  title: 'ComicBook.com: ''Overwatch'': Ana Was Basically Bane At One Point'
+  url: https://comicbook.com/gaming/news/overwatch-ana-ps4-xbox-pc/
+  kind: article
+  author: Tyler Fischer
+  published: '2018-09-30'
+  about:
+  - overwatch
+- id: bleacher-report-mercer
+  title: 'Bleacher Report: Scott Mercer on Overwatch''s Competitive Mode and Future'
+  url: https://bleacherreport.com/articles/2650196-principle-game-designer-scott-mercer-on-overwatchs-competitive-mode-and-future
+  kind: interview
+  author: Seven
+  published: '2016-07-05'
+  about:
+  - overwatch
+- id: gamereactor-mercer-lucioball
+  title: 'Gamereactor: Blizzard: Lucio Ball in Overwatch may get a follow-up'
+  url: https://www.gamereactor.eu/blizzard-lucio-ball-in-overwatch-may-get-a-followup/
+  kind: interview
+  author: Sam Bishop
+  published: '2016-08-25'
+  about:
+  - overwatch
+- id: push-square-lucioball
+  title: 'Push Square: Hands On: Overwatch''s Olympian PS4 Update Scores with Rocket League Mode'
+  url: https://www.pushsquare.com/news/2016/08/hands_on_overwatchs_olympian_ps4_update_scores_with_rocket_league_mode
+  kind: review
+  author: Sammy Barker
+  published: '2016-08-03'
   about:
   - overwatch
