@@ -623,6 +623,7 @@
 - id: game-informer-overwatch-world
   title: 'Game Informer: Jeff Kaplan Talks Overwatch''s World, Shows Spider-Like Character'
   url: https://gameinformer.com/b/news/archive/2017/02/22/jeff-kaplan-talks-about-the-inspiration-behind-overwatch-39-s-world
+  archived: https://web.archive.org/web/20270102043935/https://gameinformer.com/b/news/archive/2017/02/22/jeff-kaplan-talks-about-the-inspiration-behind-overwatch-39-s-world
   kind: article
   author: Andrew Reiner
   published: '2017-02-22'
@@ -782,6 +783,7 @@
 - id: blizzard-overwatch-competitive
   title: 'Blizzard: Welcome to Competitive Play'
   url: https://news.blizzard.com/en-us/article/20167051/welcome-to-competitive-play
+  archived: https://web.archive.org/web/20270102043939/https://news.blizzard.com/en-us/article/20167051/welcome-to-competitive-play
   kind: article
   author: Blizzard Entertainment
   published: '2016-06-28'
@@ -1090,6 +1092,7 @@
 - id: lex-fridman-kaplan
   title: 'Lex Fridman Podcast #493: Jeff Kaplan (transcript)'
   url: https://lexfridman.com/jeff-kaplan-transcript/
+  archived: https://web.archive.org/web/20260317101804/https://lexfridman.com/jeff-kaplan-transcript/
   kind: interview
   author: Lex Fridman
   published: 2026-03
@@ -1099,6 +1102,7 @@
   title: 'PC Gamer: Jeff Kaplan''s favorite hero is Reinhardt, and his charge was inspired by Left 4 Dead
     2'
   url: https://www.pcgamer.com/games/fps/former-overwatch-director-jeff-kaplans-favorite-hero-is-reinhardt-and-reveals-his-charge-was-inspired-by-left-4-dead-2-its-what-separates-a-great-rein-from-a-sh-tty-one
+  archived: https://web.archive.org/web/20260313002644/https://www.pcgamer.com/games/fps/former-overwatch-director-jeff-kaplans-favorite-hero-is-reinhardt-and-reveals-his-charge-was-inspired-by-left-4-dead-2-its-what-separates-a-great-rein-from-a-sh-tty-one/
   kind: article
   author: Tyler Colp
   published: '2026-03-12'
@@ -1107,6 +1111,7 @@
 - id: pcgamesn-reinhardt-titan
   title: 'PCGamesN: Reinhardt''s new look in Overwatch 2 is based on the cancelled Project Titan'
   url: https://www.pcgamesn.com/overwatch-2/reinhardt-project-titan
+  archived: https://web.archive.org/web/20191103003645/https://www.pcgamesn.com/overwatch-2/reinhardt-project-titan
   kind: article
   author: Chris J Capel
   published: '2019-11-02'
