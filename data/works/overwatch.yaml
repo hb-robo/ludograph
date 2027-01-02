@@ -86,8 +86,9 @@ makers:
   support:
   - evidence: reported
     source: kotaku-torbjorn
-    quote: Overwatch art director Bill Petras and assistant art director Arnold Tsang
-    checked: '2027-01-01'
+    quote: During a GDC panel earlier today, Overwatch art director Bill Petras and assistant art director
+      Arnold Tsang explained, among other things, how Blizzard molded the game in Torbjorn's image.
+    checked: '2027-01-02'
   - evidence: reported
     source: vice-overwatch-art
     quote: Bill Petras, art director of Overwatch, and Overwatch character-concept artist Arnold Tsang
@@ -98,8 +99,9 @@ makers:
   support:
   - evidence: reported
     source: kotaku-torbjorn
-    quote: Overwatch art director Bill Petras and assistant art director Arnold Tsang
-    checked: '2027-01-01'
+    quote: During a GDC panel earlier today, Overwatch art director Bill Petras and assistant art director
+      Arnold Tsang explained, among other things, how Blizzard molded the game in Torbjorn's image.
+    checked: '2027-01-02'
   - evidence: team
     said_by: jeff-kaplan
     source: playstation-blog-overwatch-oral-history
@@ -253,14 +255,19 @@ uses:
     checked: '2027-01-02'
   - evidence: inferred
     source: kotaku-overwatch-review
-    quote: pure kills won't win you the game
-    checked: '2027-01-01'
+    quote: Kills are almost meaningless really, given that the game awards you a "kill" even if you don't
+      do the bulk of the damage or land the killing blow—the game seems to track any damage contribution,
+      no matter how small. It's easy to rack up kills if you want, especially given that skills refresh
+      rather rapidly, but pure kills won't win you the game.
+    checked: '2027-01-02'
 - concept: payload-escort
   support:
   - evidence: inferred
     source: kotaku-overwatch-review
-    quote: players will then be tasked with pushing a payload forward to win
-    checked: '2027-01-01'
+    quote: In Overwatch, sometimes the objective changes mid-match. Once an attacker successfully captures
+      a point, the game will suddenly open up more of the map, and players will then be tasked with pushing
+      a payload forward to win.
+    checked: '2027-01-02'
   - evidence: inferred
     source: pcgamer-overwatch-review
     quote: Escort mode maps – think TF2's payload mode – are, to my mind, the weaker set.
@@ -302,14 +309,16 @@ uses:
     checked: '2027-01-02'
   - evidence: inferred
     source: kotaku-overwatch-review
-    quote: skills refresh rather rapidly
-    checked: '2027-01-01'
+    quote: It's easy to rack up kills if you want, especially given that skills refresh rather rapidly,
+      but pure kills won't win you the game.
+    checked: '2027-01-02'
 - concept: charged-ability
   support:
   - evidence: inferred
     source: kotaku-overwatch-review
-    quote: which the game slowly charges as you play
-    checked: '2027-01-01'
+    quote: Heroes also have something called an "ultimate ability," which the game slowly charges as you
+      play, regardless of whether or not you're winning or landing kills (though they help).
+    checked: '2027-01-02'
   - evidence: inferred
     source: pcgamer-overwatch-review
     quote: Right now, I hate Junkrat. He's a scrawny, impish explosives expert with a grenade lobbing
@@ -327,14 +336,18 @@ uses:
     checked: '2027-01-02'
   - evidence: inferred
     source: kotaku-overwatch-review
-    quote: There is no scoreboard you can pull up midmatch keeping track of how many kills you get
-    checked: '2027-01-01'
+    quote: Blizzard, however, has designed Overwatch from the ground up to be objective oriented. There
+      is no scoreboard you can pull up midmatch keeping track of how many kills you get, no kill/death
+      ratio to really obsess over.
+    checked: '2027-01-02'
 - concept: match-highlight
   support:
   - evidence: inferred
     source: kotaku-overwatch-review
-    quote: where Overwatch highlights a moment where someone kicked a lot of ass
-    checked: '2027-01-01'
+    quote: Once a match is over, Overwatch spends a couple of minutes handing out kudos to star players.
+      First, every match has a "play of the game," where Overwatch highlights a moment where someone kicked
+      a lot of ass; the most ass, if you will.
+    checked: '2027-01-02'
   - evidence: inferred
     source: pcgamer-overwatch-review
     quote: The end of match "Play of the Game" clip doesn't exactly help. As the name suggests, it caps
@@ -354,8 +367,9 @@ uses:
     note: The items only change how things look.
   - evidence: inferred
     source: kotaku-overwatch-review
-    quote: you unlock a loot box, which holds a random assortment of cosmetic upgrades
-    checked: '2027-01-01'
+    quote: With enough XP, you unlock a loot box, which holds a random assortment of cosmetic upgrades,
+      such as as skins and victory poses.
+    checked: '2027-01-02'
 - concept: visible-main-route
   support:
   - evidence: maker
@@ -375,8 +389,11 @@ uses:
     checked: '2027-01-02'
   - evidence: inferred
     source: kotaku-overwatch-review
-    quote: the game itself is pretty divorced from that lore
-    checked: '2027-01-01'
+    quote: The game technically has a story—there was once an international task force of heroes who banded
+      together to restore peace under a banner called 'Overwatch'—but the game itself is pretty divorced
+      from that lore. If you've never watched any of the (excellent) short on YouTube or read any of the
+      comics, you could play Overwatch without ever really knowing what it's about.
+    checked: '2027-01-02'
 - concept: international-cast
   support:
   - evidence: maker
@@ -418,8 +435,9 @@ uses:
   support:
   - evidence: inferred
     source: kotaku-overwatch-review
-    quote: Winston the gorilla, for example, can leap right into an enemy frontline
-    checked: '2027-01-01'
+    quote: Winston the gorilla, for example, can leap right into an enemy frontline, where he'll then
+      pop a shield that can herd teammates forward.
+    checked: '2027-01-02'
     note: Winston only.
   - evidence: inferred
     source: pcgamer-overwatch-heroes

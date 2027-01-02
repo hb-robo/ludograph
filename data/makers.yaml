@@ -10,8 +10,10 @@
   name: Bill Petras
 - id: blizzard-entertainment
   name: Blizzard Entertainment
+  studio: true
 - id: cellar-door-games
   name: Cellar Door Games
+  studio: true
 - id: chris-metzen
   name: Chris Metzen
 - id: david-hockney
@@ -82,6 +84,7 @@
   name: Matthew Davis
 - id: mega-crit
   name: Mega Crit
+  studio: true
 - id: merce-cunningham
   name: Merce Cunningham
 - id: michael-chu
@@ -92,8 +95,10 @@
   name: Michael Toy
 - id: motion-twin
   name: Motion Twin
+  studio: true
 - id: naughty-dog
   name: Naughty Dog
+  studio: true
 - id: nethack-devteam
   name: NetHack DevTeam
 - id: pablo-picasso
@@ -110,20 +115,25 @@
   name: Sébastien Bénard
 - id: square
   name: Square
+  studio: true
 - id: steve-filby
   name: Steve Filby
 - id: subset-games
   name: Subset Games
+  studio: true
 - id: supergiant-games
   name: Supergiant Games
+  studio: true
 - id: teddy-lee
   name: Teddy Lee
 - id: tetsuya-nomura
   name: Tetsuya Nomura
 - id: ustwo
   name: ustwo
+  studio: true
 - id: valve
   name: Valve
+  studio: true
 - id: viktor-antonov
   name: Viktor Antonov
 - id: yoko-taro

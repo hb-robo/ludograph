@@ -413,6 +413,7 @@
 - id: csmonitor-rashomon
   title: 'Christian Science Monitor: ''Rashomon'' returns with its engaging irony'
   url: https://www.csmonitor.com/layout/set/amphtml/1988/0325/lrash.html
+  archived: https://web.archive.org/web/20270102000806/https://www.csmonitor.com/layout/set/amphtml/1988/0325/lrash.html
   kind: review
   published: '1988-03-25'
   about:
@@ -462,6 +463,7 @@
 - id: time-rashomon
   title: 'Time: New plays in Manhattan'
   url: https://time.com/archive/6827227/the-theater-new-plays-in-manhattan-feb-9-1959
+  archived: https://web.archive.org/web/20270102000909/https://time.com/archive/6827227/the-theater-new-plays-in-manhattan-feb-9-1959/
   kind: review
   published: '1959-02-09'
   about:
