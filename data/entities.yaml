@@ -98,3 +98,11 @@
   name: Sylvanas Windrunner
   kind: character
   description: Undead elf archer and leader in the Warcraft games.
+- id: zarya
+  name: Zarya
+  kind: character
+  description: Russian weightlifter and soldier in Overwatch.
+- id: tamara-bakhlycheva
+  name: Tamara Bakhlycheva
+  kind: person
+  description: 3D artist at Blizzard.
