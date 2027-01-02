@@ -1,6 +1,9 @@
 import argparse
 import sys
+from datetime import date
 from pathlib import Path
+
+import yaml
 
 from . import archive, db, quotes, view
 from .graph import DataError, Graph, load
@@ -36,6 +39,27 @@ def taken(graph: Graph, link: Influence, element: Element) -> str:
     return text
 
 
+def mark_reviewed(graph: Graph, path: Path, works: list[str], concepts: list[str]) -> None:
+    """Add a mark for everything on these works, and for these concepts, that has none yet."""
+    for kind, ids, known in [("work", works, graph.works), ("concept", concepts, graph.concepts)]:
+        if unknown := [i for i in ids if i not in known]:
+            raise DataError(f"unknown {kind} '{unknown[0]}'")
+    marked = [({"work": w}, "claims", {mark: what for mark, what, claim in graph.works[w].marks
+                                       if not graph.reviewed(claim)}) for w in dict.fromkeys(works)]
+    marked.append(({}, "concepts", {c.mark: c.id for c in map(graph.concepts.get, concepts)
+                                    if not graph.reviewed(c)}))
+    for about, kind, marks in marked:
+        if marks:
+            record = {"reviewed": date.today().isoformat(), **about, kind: marks}
+            # Added at the end, so that earlier reviews and the comment on top stay as they are.
+            with path.open("a", encoding="utf-8") as file:
+                file.write(yaml.safe_dump([record], sort_keys=False, allow_unicode=True, width=1000))
+        if about or marks:
+            print(f"{about.get('work', 'concepts')}: marked {len(marks)} as reviewed")
+        for what in marks.values():
+            print(f"  {what}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="stemma")
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -65,6 +89,10 @@ def main() -> None:
     commands.add_parser("archive", help="find or make a saved copy of each source"
                         ).add_argument("--memory", type=Path, metavar="FILE",
                                        help="keep what was settled here, and don't ask for it again")
+    review = commands.add_parser("review", help="list what is not reviewed yet, or mark it reviewed")
+    review.add_argument("works", nargs="*", metavar="work", help="mark every claim on this work")
+    review.add_argument("--concepts", nargs="+", default=[], metavar="CONCEPT",
+                        help="mark the definitions of these concepts")
     args = parser.parse_args()
 
     try:
@@ -80,6 +108,18 @@ def main() -> None:
                 print(f"{'found   ' if found else 'MISSING '} {quote}\n  {'within' if found else 'nearest'}: {near}")
         elif args.command == "archive":
             archive.run(graph, args.memory)
+        elif args.command == "review" and (args.works or args.concepts):
+            mark_reviewed(graph, args.data / "reviews.yaml", args.works, args.concepts)
+        elif args.command == "review":
+            waiting = graph.unreviewed()
+            print(f"not reviewed yet: {sum(waiting.values())} of "
+                  f"{sum(len(w.claims) for w in graph.works.values())} claims")
+            for work_id, count in waiting.items():
+                print(f"  {work_id}: {count} of {len(graph.works[work_id].claims)}")
+            defined = [c.id for c in graph.concepts.values() if not graph.reviewed(c)]
+            print(f"concepts not reviewed yet: {len(defined)} of {len(graph.concepts)}")
+            for concept_id in defined:
+                print(f"  {concept_id}")
         elif args.command == "check":
             stubs = sum(g.stub for g in graph.works.values())
             print(f"ok: {len(graph.works) - stubs} works, {stubs} stubs, "
@@ -114,6 +154,11 @@ def main() -> None:
                       "through the ones added since each was last 'considered'")
                 for work_id, count in unseen.items():
                     print(f"  {work_id}: {count}")
+            waiting = graph.unreviewed()
+            defined = sum(not graph.reviewed(c) for c in graph.concepts.values())
+            if waiting or defined:
+                print(f"not reviewed yet: {sum(waiting.values())} claims on {len(waiting)} works, and "
+                      f"{defined} concepts, which `stemma review` lists")
             for work in graph.works.values():
                 if disputed := sum(c.disputed for c in work.claims):
                     print(f"disputed: {disputed} in {work.id}")

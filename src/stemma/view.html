@@ -414,7 +414,7 @@ const cite = (c, i, all) => {
 // share one entry, headed by the concepts. A note is about its own claim, so
 // claims with different notes stay apart.
 const gather = (claims, elements) => {
-  const same = (a, b, notes) => a.span === b.span && (b.pair === undefined || a.pair !== undefined)
+  const same = (a, b, notes) => a.span === b.span && a.reviewed === b.reviewed && (b.pair === undefined || a.pair !== undefined)
     && JSON.stringify(a.support, notes) === JSON.stringify(b.support, notes);
   const bare = (key, value) => key === 'note' ? null : value;
   const groups = [];
@@ -429,10 +429,10 @@ const gather = (claims, elements) => {
 };
 const cites = (claims, elements = []) => gather(claims, elements).map(g => {
   const names = g.pairs?.length ? plural(g.pairs.length, 'reused part') : g.names.join(', ') || (elements.length ? 'The link as a whole' : '');
-  const title = [names, g.span, g.disputed && 'disputed'].filter(Boolean).join(', ');
+  const title = [names, g.span, g.disputed && 'disputed', !g.reviewed && 'not reviewed yet'].filter(Boolean).join(', ');
   return `<div class="cites">${title ? `<h3>${esc(title[0].toUpperCase() + title.slice(1))}</h3>` : ''}${g.pairs?.length ? `<ul class="pairs">${g.pairs.map(p => `<li>${esc(p.name)}<br><small>${esc(p.pair)}</small></li>`).join('')}</ul>` : ''}${g.support.map(cite).join('')}</div>`;
 }).join('');
-const fold = (summary, claims, elements) => `<details><summary>${esc(summary)}</summary>${cites(claims, elements)}</details>`;
+const fold = (summary, claims, elements) => `<details><summary>${esc(summary)}${[...claims, ...elements].every(c => c.reviewed) ? '' : ' · not reviewed yet'}</summary>${cites(claims, elements)}</details>`;
 const best = c => c.support.find(s => !s.disputes && s.grade === c.evidence) || c.support.find(s => !s.disputes);
 const proof = (claims, elements = []) => {
   const all = [...claims, ...elements];
@@ -451,7 +451,7 @@ const rows = (lines, node, detail = () => '') => {
   for (const l of lines) {
     const {claims} = l, [c] = claims;
     const alone = claims.length !== 1 || c.disputed || c.support.length > 1;
-    const key = alone ? l : JSON.stringify([grade(best(c)), !best(c).own && best(c).speaker]);
+    const key = alone ? l : JSON.stringify([c.reviewed, grade(best(c)), !best(c).own && best(c).speaker]);
     groups.set(key, [...groups.get(key) || [], l]);
   }
   return [...groups.values()].flatMap(g => g.length === 1 ? [row(node(g[0]), detail(g[0]), g[0].claims)]
@@ -504,6 +504,10 @@ const partList = n => {
   })).join('');
   return `<h3>${plural(n.parts.length, word)}</h3><ol>${n.parts.map(p => `<li>${esc(p.name)}${trail(p)}</li>`).join('')}</ol>`;
 };
+// Data is public before the project's owner has read it, so the page has to say which is which.
+const unreviewed = n => !n.unreviewed ? '' : `<p class="meta">${n.kind === 'concept' ? 'This definition is not reviewed yet.'
+  : n.unreviewed < n.claimed ? `${n.unreviewed} of its ${n.claimed} claims ${n.unreviewed === 1 ? 'is' : 'are'} not reviewed yet, and marked below.`
+  : n.claimed === 1 ? 'Its one claim is not reviewed yet.' : `None of its ${n.claimed} claims are reviewed yet.`}</p>`;
 const mediaOf = set => [...new Set(set.flatMap(n => n.media || []))];
 
 function showNode(n) {
@@ -515,6 +519,7 @@ function showNode(n) {
     + (n.aka?.length ? `<p class="meta">Also called ${esc(n.aka.join(', '))}</p>` : '')
     + (n.text ? `<p>${esc(n.text)}</p>` : '')
     + (n.crew ? crewText(n) : '')
+    + unreviewed(n)
     + (n.stub ? '<p class="meta">Nobody has gone through this work’s concepts yet, so any below are only the ones a source mentioned.</p>' : '')
     + (n.unconsidered ? `<p class="meta">${plural(n.unconsidered, 'concept')} in the list ${n.unconsidered === 1 ? 'has' : 'have'} not been considered for it yet, so one that is missing here may still fit.</p>` : '')
     + (n.unreleased ? `<h3>Never released</h3>${proof([n.unreleased])}` : '')
@@ -555,11 +560,14 @@ function showStart() {
     .flatMap(l => l.type === 'uses' ? [l.a] : l.type === 'variant' ? users(l.a) : []);
   const bridges = nodes.filter(n => n.kind === 'concept').map(n => [n, mediaOf(users(n))])
     .filter(([, m]) => m.length > 1).sort((a, b) => b[1].length - a[1].length);
+  const sum = key => nodes.reduce((n, w) => n + (w.kind === 'work' ? w[key] : 0), 0);
+  const waiting = sum('unreviewed'), total = sum('claimed');
   const hub = p => p.reduce((a, b) => b.lines.length > a.lines.length ? b : a);
   panel.innerHTML = `<h2>${plural(count('work'), 'work')}, ${plural(count('concept'), 'concept')}, ${count('entity') === 1 ? '1 entity' : `${count('entity')} entities`}, ${plural(count('maker'), 'maker')}</h2>`
     + `<p>${plural(lines.length, 'line')} between them. Click anything to see what it touches, then keep walking.</p>`
     + `<p class="meta">Arrows point from a work to what it drew from, adapted or forked, and you can click any line to see what it rests on. Dashed lines join a concept to the broader one above it. Hollow circles are works whose concepts nobody has gone through yet. A circle with a dot is a whole series, for when a maker named no single work.</p>`
     + `<p class="meta">Timeline puts works in order from left to right by the year they were made, or came out if that is all we know. Everything else floats near the works it belongs to. Long gaps between years are shortened.</p>`
+    + (waiting ? `<p class="meta">New data is published before the project’s owner has read it. ${waiting} of ${total} claims are “not reviewed yet”, so they may have mistakes.</p>` : '')
     + `<p class="meta">Stemma is an open project. ${link('https://github.com/hb-robo/stemma', 'See the data and code, or suggest a change')}.</p>`
     + list('Concepts that cross media', bridges.map(([n, m]) => row(n, m.join(', '))))
     + list(pieces.length === 1 ? 'Best connected' : `${pieces.length} separate pieces, by their best-connected node`,

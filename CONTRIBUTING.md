@@ -78,12 +78,24 @@ Having searched for a character isn't a reason to add them. An idea of its own i
 5. Run `uv run stemma view` and open the work on the page. Its evidence should read correctly to someone who hasn't seen the sources.
 
 ## 9. Open a pull request
-Merging publishes it, so the reviewer decides when. Use these headings:
+Merging publishes it, marked ["not reviewed yet"](README.md#reviewing). Who merges, and when, is under [merging](#merging). Use these headings:
 - **What was added:** the work, its versions, and any new stubs, concepts, makers and entities.
-- **Judgement calls:** each choice someone could reasonably have made differently, with the quote beside the claim. Leave out the clear-cut ones.
+- **Judgement calls:** each choice someone could reasonably have made differently, with the quote beside the claim. Leave out the clear-cut ones. Include every claim you removed, because the page can't mark what is gone. Hayden starts from this list when reviewing afterwards.
 - **Gaps:** every new line from the comparison in step 8, and every place in step 3 that had nothing, with what you tried. Name the characters and features that are in `nothing_found` and the ones that are "not searched", as two separate lists.
 
 Then add the links that the `archive` job prints to `data/sources.yaml`.
+
+## Merging
+**Hayden's and Claude's data pull requests merge once the checks pass and the finish list below is done.** Hayden reviews them afterwards, on the page or in the merged pull request.
+
+These wait for Hayden to approve them first:
+- Anything outside `data/`: code, the schema, these rules, the workflows.
+- A change to a concept that is already in the list: its name, id, definition or `variant_of`, or removing it. It would change what every work with that concept says. Adding a new concept doesn't wait.
+- A pull request from anyone else.
+
+If a data pull request needs one of these, put that part in a pull request of its own.
+
+**Only Hayden's own review clears the label.** Claude runs `stemma review` only for works or concepts that Hayden says they have reviewed, and never in the pull request that adds them. If one changed after Hayden read it, leave out the lines for what is new and say so. The marks are data, so that pull request merges by the same rule.
 
 ## When it is finished
 A work is ready to merge when all of these are true:

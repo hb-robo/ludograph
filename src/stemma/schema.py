@@ -1,5 +1,7 @@
 """The Stemma ontology. Every record in data/ is validated against these models."""
 
+import hashlib
+import json
 import math
 from datetime import date as Date
 from enum import StrEnum
@@ -77,6 +79,16 @@ class Medium(StrEnum):
 
 class Record(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+
+def _mark(what: str, record: Record, leave_out: dict | None = None) -> str:
+    """A short code for exactly what a record says, which changes when the record does.
+
+    Defaults are left out, so a new optional field does not change every code.
+    """
+    said = record.model_dump(mode="json", exclude_defaults=True, exclude=leave_out)
+    text = what + json.dumps(said, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
 class Evidence(StrEnum):
@@ -580,17 +592,42 @@ class Work(Record):
         return [*self.uses, *(u for d in self.depicts for u in d.uses)]
 
     @property
-    def claims(self) -> list[Claim]:
-        """Every claim on this work, including the ones inside its influences.
+    def named_claims(self) -> list[tuple[str, Claim]]:
+        """Every claim on this work, including the ones inside others, and what each says.
 
         A version is only one if it says what its date rests on.
         """
-        elements = [e for i in self.influenced_by for e in [*i.elements, *i.parts]]
-        lacks = [u for d in self.depicts for u in d.lacks]
-        dated = [v for v in self.versions if v.support]
-        never = [self.unreleased] if self.unreleased else []
-        return [*dated, *never, *self.makers, *self.crew, *self.tagged, *self.depicts, *lacks,
-                *self.influenced_by, *elements]
+        def of(role: str | None) -> str:
+            return f", {role}" if role else ""
+
+        return [*((f"version {v.id}", v) for v in self.versions if v.support),
+                *([("never released", self.unreleased)] if self.unreleased else []),
+                *((f"made by {c.maker}{of(c.role)}", c) for c in self.makers),
+                *((f"crew{of(c.role)}", c) for c in self.crew),
+                *((f"uses {u.concept}", u) for u in self.uses),
+                *((f"{d.entity} has {u.concept}", u) for d in self.depicts for u in d.uses),
+                *((f"depicts {d.entity}", d) for d in self.depicts),
+                *((f"{d.entity} lacks {u.concept}", u) for d in self.depicts for u in d.lacks),
+                *((f"{i.kind} from {i.target}", i) for i in self.influenced_by),
+                *((f"takes {e.concept} from {i.target}", e)
+                  for i in self.influenced_by for e in i.elements),
+                *((f"reuses {p.part} from {i.target}", p)
+                  for i in self.influenced_by for p in i.parts)]
+
+    @property
+    def claims(self) -> list[Claim]:
+        return [claim for _, claim in self.named_claims]
+
+    @property
+    def marks(self) -> list[tuple[str, str, Claim]]:
+        """Each claim with the code that a review of it is filed under.
+
+        Claims inside another have codes of their own. Matching a quote to its page does
+        not change what the claim says, so `checked` does not count.
+        """
+        inside = {"elements": True, "parts": True, "uses": True, "lacks": True,
+                  "support": {"__all__": {"checked"}}}
+        return [(_mark(what, claim, inside), what, claim) for what, claim in self.named_claims]
 
 
 class EntityKind(StrEnum):
@@ -619,6 +656,33 @@ class Concept(Record):
     definition: str
     added: FullDate  # when it joined the list, so `check` knows which works predate it
     variant_of: Id | None = None  # a work using the variant also uses the parent
+
+    @property
+    def mark(self) -> str:
+        """The code that a review of its name, definition and parent is filed under."""
+        return _mark("concept", self, {"added"})
+
+
+Mark = Annotated[str, Field(pattern=r"^[0-9a-f]{12}$")]
+
+
+class Review(Record):
+    """What the project's owner has read and agreed with, on one day. `stemma review` writes it.
+
+    Anything without a mark is public but not reviewed yet. A mark is for exact content,
+    so changing a claim makes it unreviewed again without anyone having to remember to.
+    """
+
+    reviewed: FullDate
+    work: Id | None = None
+    claims: dict[Mark, str] = {}  # on that work; the text only tells a reader which it is
+    concepts: dict[Mark, str] = {}  # definitions, which belong to no work
+
+    @model_validator(mode="after")
+    def about_one_thing(self):
+        if bool(self.work) != bool(self.claims) or bool(self.claims) == bool(self.concepts):
+            raise ValueError("a review has either a 'work' and its 'claims', or 'concepts'")
+        return self
 
 
 class SourceKind(StrEnum):

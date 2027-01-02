@@ -14,6 +14,7 @@ CREATE TABLE source  (id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT NOT NUL
                       kind TEXT NOT NULL, author TEXT, published TEXT);
 CREATE TABLE concept (id TEXT PRIMARY KEY, name TEXT NOT NULL, definition TEXT NOT NULL,
                       added TEXT NOT NULL,
+                      reviewed TEXT,  -- when the owner agreed with the definition, if they have
                       variant_of TEXT REFERENCES concept DEFERRABLE INITIALLY DEFERRED);
 CREATE TABLE work    (id TEXT PRIMARY KEY, name TEXT NOT NULL,
                       description TEXT, stub INTEGER NOT NULL,
@@ -55,9 +56,10 @@ CREATE TABLE series  (id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT)
 CREATE TABLE entity  (id TEXT PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL,
                       description TEXT);
 -- Every claim is a row in one of the next tables, and shares its id with `claim`.
--- `evidence` is its best grade. The sources for and against it are in `support`.
+-- `reviewed` is the day the project's owner agreed with it as it is now, and is empty if
+-- they have not read it yet. `evidence` is its best grade. The sources for and against it are in `support`.
 CREATE TABLE claim   (id INTEGER PRIMARY KEY, evidence TEXT NOT NULL REFERENCES grade,
-                      disputed INTEGER NOT NULL);
+                      disputed INTEGER NOT NULL, reviewed TEXT);
 CREATE TABLE support (claim INTEGER NOT NULL REFERENCES claim,
                       evidence TEXT NOT NULL REFERENCES grade, disputes INTEGER NOT NULL,
                       said_by TEXT REFERENCES maker, source TEXT REFERENCES source,
@@ -138,10 +140,10 @@ CREATE INDEX influenced_by_work ON influenced_by (work);
 CREATE INDEX influenced_by_influence ON influenced_by (influence);
 """
 
-def _claim(db: sqlite3.Connection, claim: Claim) -> int:
+def _claim(db: sqlite3.Connection, graph: Graph, claim: Claim) -> int:
     """Write what every claim has in common, and return the id it goes by."""
-    row = db.execute("INSERT INTO claim (evidence, disputed) VALUES (?,?)",
-                     (claim.evidence, claim.disputed)).lastrowid
+    row = db.execute("INSERT INTO claim (evidence, disputed, reviewed) VALUES (?,?,?)",
+                     (claim.evidence, claim.disputed, graph.reviewed(claim))).lastrowid
     db.executemany("INSERT INTO support VALUES (?,?,?,?,?,?,?,?,?,?)",
                    [(row, s.evidence, s.disputes, s.said_by, s.source, s.secondhand,
                      s.quote, s.checked, s.translation, s.note) for s in claim.support])
@@ -158,14 +160,14 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                        [(s.id, s.title, s.url, s.archived, s.paywalled, s.kind,
                          s.author, s.published)
                         for s in graph.sources.values()])
-        db.executemany("INSERT INTO concept VALUES (?,?,?,?,?)",
-                       [(c.id, c.name, c.definition, c.added, c.variant_of)
+        db.executemany("INSERT INTO concept VALUES (?,?,?,?,?,?)",
+                       [(c.id, c.name, c.definition, c.added, graph.reviewed(c), c.variant_of)
                         for c in graph.concepts.values()])
         works = graph.works.values()
         db.executemany("INSERT INTO work VALUES (?,?,?,?,?,?,?,?,?)",
                        [(w.id, w.name, w.description, w.stub, w.date,
                          date_bounds(w.date)[0], w.created, w.considered,
-                         _claim(db, w.unreleased) if w.unreleased else None) for w in works])
+                         _claim(db, graph, w.unreleased) if w.unreleased else None) for w in works])
         db.executemany("INSERT INTO work_medium VALUES (?,?)",
                        [(w.id, m) for w in works for m in w.media])
         db.executemany("INSERT INTO part VALUES (?,?,?,?,?,?)",
@@ -189,42 +191,42 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
             for n, v in enumerate(w.versions, 1):
                 db.execute("INSERT INTO version VALUES (?,?,?,?,?,?,?,?,?)",
                            (w.id, v.id, n, v.name, v.known_as, v.date, *date_bounds(v.date),
-                            _claim(db, v) if v.support else None))
+                            _claim(db, graph, v) if v.support else None))
             db.executemany("INSERT INTO nothing_found VALUES (?,?,?,?)",
                            [(w.id, s.name, s.searched, s.version) for s in w.nothing_found])
             for c in w.makers:
                 db.execute("INSERT INTO made_by VALUES (?,?,?,?,?,?,?)",
-                           (_claim(db, c), w.id, c.maker, c.role, c.led, c.since, c.until))
+                           (_claim(db, graph, c), w.id, c.maker, c.role, c.led, c.since, c.until))
             for c in w.crew:
-                row = _claim(db, c)
+                row = _claim(db, graph, c)
                 db.execute("INSERT INTO crew VALUES (?,?,?)", (row, w.id, c.role))
                 db.executemany("INSERT INTO crew_name VALUES (?,?)", [(row, n) for n in c.names])
             for u in w.uses:
                 db.execute("INSERT INTO uses VALUES (?,?,?,?,?,NULL)",
-                           (_claim(db, u), w.id, u.concept, u.since, u.until))
+                           (_claim(db, graph, u), w.id, u.concept, u.since, u.until))
             for d in w.depicts:
-                row = _claim(db, d)
+                row = _claim(db, graph, d)
                 db.execute("INSERT INTO depicts VALUES (?,?,?,?,?,?)",
                            (row, w.id, d.entity, d.description, d.since, d.until))
                 for u in d.uses:
                     db.execute("INSERT INTO uses VALUES (?,?,?,?,?,?)",
-                               (_claim(db, u), w.id, u.concept, u.since, u.until, row))
+                               (_claim(db, graph, u), w.id, u.concept, u.since, u.until, row))
                 for u in d.lacks:
                     db.execute("INSERT INTO lacks VALUES (?,?,?,?,?)",
-                               (_claim(db, u), row, u.concept, u.since, u.until))
+                               (_claim(db, graph, u), row, u.concept, u.since, u.until))
         for w in works:  # once every work's versions and characters are in
             for i in w.influenced_by:
-                link = _claim(db, i)
+                link = _claim(db, graph, i)
                 db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                            (link, w.id, i.work, i.maker, i.series, i.kind, i.since, i.entity,
                             *((i.origin.entity, i.origin.since, i.origin.until)
                               if i.origin else (None,) * 3)))
                 for e in i.elements:
                     db.execute("INSERT INTO influence_element VALUES (?,?,?,?)",
-                               (_claim(db, e), link, e.concept, e.became))
+                               (_claim(db, graph, e), link, e.concept, e.became))
                 for p in i.parts:
                     db.execute("INSERT INTO influence_part VALUES (?,?,?,?,?,?,?)",
-                               (_claim(db, p), link, i.work, p.part, w.id, p.became, p.change))
+                               (_claim(db, graph, p), link, i.work, p.part, w.id, p.became, p.change))
 
 
 def build(graph: Graph, path: Path) -> None:
