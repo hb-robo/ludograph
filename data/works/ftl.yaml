@@ -55,7 +55,7 @@ uses:
     quote: I guess if I had to define the term FTL-like, I would say a game that hits all of the main
       mechanics of the game—procedurally generated world with events that are influenced by your crew/equipment;
       slow and/or pausable combat between two stationary objects while having to micromanage their inner
-      workings
+      workings (specifically crew, system power, etc.).
     checked: '2027-01-02'
     note: His definition of an "FTL-like", by the game's main mechanics.
   - evidence: inferred
@@ -77,7 +77,7 @@ uses:
     source: destructoid-ftl
     quote: Elements of the 90's games I grew up with definitely found their way into the game as well.
       For example, I missed power management from games like X-Wing, which had you constantly shifting
-      power between your engines/shields/weapons
+      power between your engines/shields/weapons depending on the situation.
     checked: '2027-01-02'
 - concept: branching-route
   support:
@@ -99,7 +99,9 @@ influenced_by:
     said_by: matthew-davis
     source: epic-ftl-decade
     quote: 'Davis offers up a game that they were inspired by. "To flip it around, FTL was at least partially
-      inspired by Weird Worlds: Return to Infinite Space.'
+      inspired by Weird Worlds: Return to Infinite Space. It doesn''t share the combat / crew management,
+      but it does involve jumping around a node-based space map, collecting equipment to upgrade your
+      ship, and having strange encounters in a roguelike structure.'
     checked: '2027-01-02'
 - work: star-wars-x-wing
   support:
@@ -108,7 +110,7 @@ influenced_by:
     source: destructoid-ftl
     quote: Elements of the 90's games I grew up with definitely found their way into the game as well.
       For example, I missed power management from games like X-Wing, which had you constantly shifting
-      power between your engines/shields/weapons
+      power between your engines/shields/weapons depending on the situation.
     checked: '2027-01-02'
   elements:
   - concept: power-routing
@@ -118,5 +120,5 @@ influenced_by:
       source: destructoid-ftl
       quote: Elements of the 90's games I grew up with definitely found their way into the game as well.
         For example, I missed power management from games like X-Wing, which had you constantly shifting
-        power between your engines/shields/weapons
+        power between your engines/shields/weapons depending on the situation.
       checked: '2027-01-02'
