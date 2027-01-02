@@ -39,6 +39,7 @@ uses:
     quote: 'In Isaac, you can have play sessions that last 45 minutes and end in permadeath: When you
       die in Isaac, that game is 100 percent over; you never come back with items you had in your last
       play session.'
+    checked: '2027-01-02'
 - concept: template-assembly
   support:
   - evidence: maker
@@ -47,6 +48,7 @@ uses:
     quote: Isaac's maps are randomly generated. Basically, each generated map or level consists of about
       10 to 20 rooms that are randomly placed and organized. The 10 to 20 rooms are randomly picked from
       a set of 200 plus custom designed rooms (per chapter)
+    checked: '2027-01-02'
 - concept: unlockable-options
   support:
   - evidence: maker
@@ -54,6 +56,7 @@ uses:
     source: venturebeat-mcmillen
     quote: Isaac is hard, but it only gets harder the more you play — and the more you play, the more
       the game unfolds and unlocks new bosses, items, and levels.
+    checked: '2027-01-02'
 - concept: stacking-item-effects
   support:
   - evidence: maker

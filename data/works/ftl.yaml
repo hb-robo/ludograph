@@ -17,6 +17,7 @@ makers:
     source: epic-ftl-decade
     quote: '"We didn''t really expect anyone would enjoy it; we were making it entirely for our own entertainment,"
       said Justin Ma, artist and co-designer of FTL.'
+    checked: '2027-01-02'
 - maker: matthew-davis
   role: programmer and co-designer
   led: true
@@ -24,6 +25,7 @@ makers:
   - evidence: reported
     source: epic-ftl-decade
     quote: Programmer and co-designer Matthew Davis was surprised, too.
+    checked: '2027-01-02'
 versions:
 - id: original
   date: '2012-09-14'
@@ -35,6 +37,7 @@ uses:
   - evidence: inferred
     source: gamespot-ftl
     quote: You can only save and exit, and this lone save is wiped out as soon as your ship is destroyed.
+    checked: '2027-01-02'
 - concept: procedural-generation
   support:
   - evidence: maker
@@ -53,6 +56,7 @@ uses:
       mechanics of the game—procedurally generated world with events that are influenced by your crew/equipment;
       slow and/or pausable combat between two stationary objects while having to micromanage their inner
       workings
+    checked: '2027-01-02'
     note: His definition of an "FTL-like", by the game's main mechanics.
   - evidence: inferred
     source: gamespot-ftl
@@ -65,6 +69,7 @@ uses:
     quote: This makes the game predictable after a while, although encounters move fast and the combat
       is exhilarating, and things are a little freshened up over time by such things as unlocking new
       vessels to pilot.
+    checked: '2027-01-02'
 - concept: power-routing
   support:
   - evidence: maker
@@ -73,6 +78,7 @@ uses:
     quote: Elements of the 90's games I grew up with definitely found their way into the game as well.
       For example, I missed power management from games like X-Wing, which had you constantly shifting
       power between your engines/shields/weapons
+    checked: '2027-01-02'
 - concept: branching-route
   support:
   - evidence: inferred
@@ -94,6 +100,7 @@ influenced_by:
     source: epic-ftl-decade
     quote: 'Davis offers up a game that they were inspired by. "To flip it around, FTL was at least partially
       inspired by Weird Worlds: Return to Infinite Space.'
+    checked: '2027-01-02'
 - work: star-wars-x-wing
   support:
   - evidence: maker
@@ -102,6 +109,7 @@ influenced_by:
     quote: Elements of the 90's games I grew up with definitely found their way into the game as well.
       For example, I missed power management from games like X-Wing, which had you constantly shifting
       power between your engines/shields/weapons
+    checked: '2027-01-02'
   elements:
   - concept: power-routing
     support:
@@ -111,3 +119,4 @@ influenced_by:
       quote: Elements of the 90's games I grew up with definitely found their way into the game as well.
         For example, I missed power management from games like X-Wing, which had you constantly shifting
         power between your engines/shields/weapons
+      checked: '2027-01-02'
