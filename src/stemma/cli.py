@@ -182,8 +182,9 @@ def main() -> None:
         elif args.command == "lineage":
             for work, link in graph.lineage(args.work, args.evidence):
                 origin = graph.works.get(link.work)
-                parent = (origin or graph.makers.get(link.maker) or graph.series[link.series]).name
-                what = f"{media(origin)}, {years(origin.date)}" if origin else "maker" if link.maker else "series"
+                parent = (origin or graph.makers.get(link.maker) or graph.series.get(link.series)
+                          or graph.entities[link.person]).name
+                what = f"{media(origin)}, {years(origin.date)}" if origin else "maker" if link.maker else "series" if link.series else "real person"
                 via = f" for {', '.join(taken(graph, link, e) for e in link.elements)}"
                 if drew := graph.drew_on(link):
                     what += f", {drew}"

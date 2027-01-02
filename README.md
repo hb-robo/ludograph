@@ -100,7 +100,7 @@ influenced_by:
 ## recording an influence
 ```yaml
 influenced_by:
-- work: rashomon            # or `maker:` or `series:`, if that is all the source says
+- work: rashomon            # or `maker:`, `series:` or `person:`, if that is what the source says
   kind: adaptation
   support:                  # the link itself always needs a source
   - evidence: reported
@@ -113,6 +113,7 @@ influenced_by:
 ```
 - **An idea can change on the way.** `concept` is what the origin had, and `became` is what this work turned it into. If a game takes another's giant sword and makes it a hammer, write `concept: giant-sword` and `became: giant-hammer`.
 - **If a source names only a series, link to the series.** "We love Street Fighter" doesn't say which game, so write `series: street-fighter` and add it to `data/series.yaml`. As with a maker, tracing stops there. To adapt, quote or fork something, name the work.
+- **If it was a real person who inspired something, and not their work, link to the person.** See [real people](#real-people).
 - **If it names only a genre, add no link.** If it says what they took from the genre, tag that concept on this work and cite the source. If it goes on to name works, link to each of those.
 - **A work can have influences before anyone has gone through its concepts.** Mark it `stub: true`, which leaves it out of similarity. It can hold the few concepts that a source gives it, such as one a critic compares another work to, but not your own reading.
 
@@ -184,7 +185,30 @@ depicts:
 - **Sharing an entity isn't influence.** Record who drew from whom under `influenced_by`.
 - **A type anyone can use is a concept.** Gordon Freeman is an entity. The silent hero is a concept.
 
-`lineage` marks inferred elements, and stops at a maker or a series because the name alone doesn't say which works mattered.
+### real people
+Somebody's looks, life or personality can inspire a work. That person is an entity with `kind: person`, and the influence names them as `person`. This one is made up:
+```yaml
+# data/entities.yaml
+- id: jo-smith
+  name: Jo Smith
+  kind: person
+  description: Rock climber.
+  maker: jo-smith-2          # optional: only if a source shows that they are this maker
+
+# the work
+influenced_by:
+- person: jo-smith
+  entity: rook               # the character they inspired, if it wasn't the whole work
+  support: [...]
+```
+- **`person` is for who they are, and `maker` for what they made.** A hero with a colleague's haircut drew from a `person`. A hero in the style of their paintings drew from a `maker`. Somebody can be both, and then `maker` on the entity ties the two together. Nothing is traced across it: a game that borrowed someone's face didn't borrow their work.
+- **A matching name is not a matching person** here either. `stemma check` lists a person who shares a name with a maker until `maker` says they are the same.
+- **Showing somebody isn't drawing from them.** A work in which a real person appears as themselves has them under `depicts`. A made-up character based on them is an entity of its own, with the person as its influence.
+- **A name alone isn't enough.** A character who only has somebody's name took nothing else from them that we can point to, so mention it in a `note` or leave it out.
+- **Only people a source names.** "Olympic weightlifters" is a kind of person, so treat it like a genre: no link, but tag the idea if the source says what was taken.
+- **Say only who they are.** Keep the description to what makes them recognisable in the source, because most of them never asked to be here.
+
+`lineage` marks inferred elements. It stops at a maker or a series, because the name alone doesn't say which works mattered, and at a real person.
 
 ## grading evidence
 Every claim has a `support` list with one entry per source. The best grade counts, and more sources never raise it: five articles repeating one interview are still one interview.
@@ -319,7 +343,7 @@ The YAML in `data/` is the source of truth. Python validates it and compiles it 
 | --- | --- |
 | `data/works/*.yaml` | One work per file, named after its id: media, versions, concepts used, influences |
 | `data/stubs.yaml` | Works whose concepts nobody has gone through yet |
-| `data/entities.yaml` | Characters, groups, places and objects that works depict |
+| `data/entities.yaml` | Characters, groups, places and objects that works depict, and real people who inspired them |
 | `data/series.yaml` | Series, for influences whose source names no single work |
 | `data/makers.yaml` | People, groups and studios, credited by works or named as influences |
 | `data/concepts.yaml` | Concepts and their definitions; `variant_of` makes a hierarchy |

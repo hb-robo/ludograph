@@ -383,7 +383,7 @@ function zoomBy(f, x = svg.clientWidth / 2, y = svg.clientHeight / 2) {
 
 // ---- Side panel
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const facts = n => n.kind === 'work' ? [...n.media, n.unreleased ? 'never released' : n.year, n.created && `made ${n.created}`].filter(Boolean).join(', ') : n.crew ? 'a list of names' : n.kind === 'entity' ? n.sort : n.kind;
+const facts = n => n.kind === 'work' ? [...n.media, n.unreleased ? 'never released' : n.year, n.created && `made ${n.created}`].filter(Boolean).join(', ') : n.crew ? 'a list of names' : n.sort === 'person' ? 'real person' : n.sort || n.kind;
 const link = (url, text) => /^https?:/.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 // Who is speaking and how close they were to the work, which is how strong it is.
 const untraced = c => c.secondhand || sources[c.source]?.kind === 'encyclopedia';
@@ -536,7 +536,9 @@ function showNode(n) {
     + list('A kind of', from('variant').map(l => row(l.b)))
     + list('Kinds of this', to('variant').map(l => row(l.a)))
     + list('Works that use it', rows(to('uses'), l => l.a, l => [facts(l.a), through(l)].filter(Boolean).join(' · ')))
-    + list('Characters and things without it', nodes.flatMap(e => e.kind !== 'entity' ? [] : e.lines.flatMap(l => l.lacks.filter(c => c.concept === n.id).map(c => row(l.a, `${facts(l.a)} · ${e.name}`, [c])))))
+    + list('Characters and things without it', nodes.flatMap(e => e.kind !== 'entity' ? [] : e.lines.flatMap(l => (l.lacks ?? []).filter(c => c.concept === n.id).map(c => row(l.a, `${facts(l.a)} · ${e.name}`, [c])))))
+    + list('Also a maker', n.maker ? [row(byId.get(n.maker))] : [])
+    + list('Also recorded as a person', nodes.filter(e => e.maker === n.id).map(e => row(e, facts(e))))
     + list('Made by', rows(from('made'), l => l.b, role))
     + partList(n)
     + versionList(n)

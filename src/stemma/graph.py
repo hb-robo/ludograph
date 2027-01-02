@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from .schema import (Claim, Concept, Credit, Depiction, Element, Entity, Evidence, Influence,
+from .schema import (Claim, Concept, Credit, Depiction, Element, Entity, EntityKind, Evidence, Influence,
                      InfluenceKind, Maker, Medium, Origin, PartLink, Review, Series, Source, SourceKind,
                      Support, Uses, Unreleased, Version, Work, date_bounds)
 
@@ -163,8 +163,8 @@ class Graph:
 
         A work only passes on what it had when the later one drew from it, so each
         step back carries the latest day that could have been, and the versions and
-        character it drew from if the link says. A maker or a series ends the trail:
-        neither says which works mattered.
+        character it drew from if the link says. A maker or a series ends the trail,
+        because neither says which works mattered. So does a real person.
         """
         def visible(work: Work, by: float, last: float, entity: str | None) -> list[Influence]:
             return [i for i in work.influenced_by
@@ -309,10 +309,15 @@ class Graph:
         return sorted(result, key=lambda r: (-r[1], r[0]))
 
     def namesakes(self) -> list[list[str]]:
-        """Makers who share a name: one person entered twice, or two who need telling apart."""
+        """Makers and real people who share a name: one person entered twice, or two who
+        need telling apart. A person who says which maker they are is settled.
+        """
         same = defaultdict(list)
         for maker in self.makers.values():
             same[_plain(maker.name)].append(maker.id)
+        for entity in self.entities.values():
+            if entity.kind is EntityKind.PERSON and not entity.maker:
+                same[_plain(entity.name)].append(f"{entity.id} (person)")
         return [ids for ids in same.values() if len(ids) > 1]
 
     def unconsidered(self, work_id: str) -> list[str]:
@@ -408,6 +413,9 @@ def problems(graph: Graph) -> list[str]:
                 break
             seen.add(parent)
             parent = graph.concepts[parent].variant_of
+
+    found += [f"entity {e.id}: unknown maker '{e.maker}'"
+              for e in graph.entities.values() if e.maker and e.maker not in graph.makers]
 
     for source in graph.sources.values():
         for work_id in {*source.about, *(w for group in source.compares for w in group)}:
@@ -520,6 +528,14 @@ def problems(graph: Graph) -> list[str]:
             if claim.series is not None:
                 if claim.series not in graph.series:
                     found.append(f"{where}: influenced by unknown series '{claim.series}'")
+                continue
+            if claim.person is not None:
+                known = graph.entities.get(claim.person)
+                if known is None:
+                    found.append(f"{where}: influenced by unknown person '{claim.person}'")
+                elif known.kind is not EntityKind.PERSON:
+                    found.append(f"{where}: '{claim.person}' is not a real person, so name the "
+                                 "work they are from, and put them in 'origin'")
                 continue
             target = graph.works.get(claim.work)
             if target is None:
@@ -652,8 +668,8 @@ def _element_problems(graph: Graph) -> list[str]:
             by = latest(work, link.since)
             if link.work:
                 passed_on = graph.concepts_of(link.work, by, link.origin)
-            elif link.series:
-                passed_on = set()  # nobody said which work, so none can show it
+            elif link.series or link.person:
+                passed_on = set()  # there is no one work that can show it
             else:
                 passed_on = {c for w in graph.works.values()
                              if w.id != work.id and earliest(w) <= by

@@ -462,6 +462,45 @@ def test_a_series_ends_the_trail():
             Influence(series="saga", support=REPORTED, **wrong)
 
 
+def test_a_real_person_can_inspire_a_character():
+    def drew(**fields):
+        return Influence(**{"person": "jo", "support": REPORTED, **fields})
+    shown = [{"entity": "rook", "support": GUESS}]
+    g = graph([work("a", "x", depicts=shown, influenced_by=[drew(entity="rook")]),
+               work("b", "x", date="2001", influenced_by=[influence("a")])], [concept("x")], ["jo-1"])
+    g.entities["rook"] = Entity(id="rook", name="Rook", kind="character")
+    assert "unknown person 'jo'" in problems(g)[0]
+    g.entities["jo"] = Entity(id="jo", name="Jo", kind="character")
+    assert "not a real person" in problems(g)[0]
+    g.entities["jo"] = Entity(id="jo", name="Jo", kind="person", maker="jo-2")
+    assert "unknown maker 'jo-2'" in problems(g)[0]
+
+    g.entities["jo"] = Entity(id="jo", name="JO-1", kind="person")
+    assert problems(g) == [] and lineage(g, "b") == [("b", "a"), ("a", "jo")]
+    assert g.namesakes() == [["jo-1", "jo (person)"]]
+    g.entities["jo"].maker = "jo-1"
+    assert problems(g) == [] and g.namesakes() == []
+    assert g.reach("jo-1") == []  # it drew on them, not on anything they made
+
+    page = view.plain_graph(g)
+    assert ("work-a", "entity-jo", "entity-rook") in {(x["from"], x["to"], x.get("about")) for x in page["lines"]}
+    assert next(n for n in page["nodes"] if n["id"] == "entity-jo")["maker"] == "maker-jo-1"
+    connection = sqlite3.connect(":memory:")
+    db.fill(connection, g)
+    assert connection.execute("SELECT entity, influence_person, entity.maker FROM influenced_by JOIN entity "
+                              "ON entity.id = influence_person").fetchall() == [("rook", "jo", "jo-1")]
+
+    for wrong in ({"kind": "adaptation"}, {"work": "b"}, {"entity": "jo"}, {"origin": {"since": "v0"}}):
+        with pytest.raises(ValidationError):
+            drew(**wrong)
+    with pytest.raises(ValidationError):
+        Entity(id="rook", name="Rook", kind="character", maker="jo-1")
+    guess = drew(elements=[took()])
+    guess.elements[0].support = Uses(concept="x", support=GUESS).support
+    g.works["b"].influenced_by = [guess]
+    assert "cite a source" in problems(g)[0]
+
+
 def test_a_cancelled_work_is_dated_by_when_it_was_made():
     def cancelled(**fields):
         return Work(id="lost", name="lost", media=["game"], stub=True, **fields)

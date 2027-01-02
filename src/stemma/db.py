@@ -54,7 +54,8 @@ CREATE TABLE source_compares (
 CREATE TABLE maker   (id TEXT PRIMARY KEY, name TEXT NOT NULL);
 CREATE TABLE series  (id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT);
 CREATE TABLE entity  (id TEXT PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL,
-                      description TEXT);
+                      description TEXT,
+                      maker TEXT REFERENCES maker);  -- if a real person is also a maker
 -- Every claim is a row in one of the next tables, and shares its id with `claim`.
 -- `reviewed` is the day the project's owner agreed with it as it is now, and is empty if
 -- they have not read it yet. `evidence` is its best grade. The sources for and against it are in `support`.
@@ -108,6 +109,7 @@ CREATE TABLE influenced_by (
                       influence TEXT REFERENCES work,
                       influence_maker TEXT REFERENCES maker,
                       influence_series TEXT REFERENCES series,
+                      influence_person TEXT REFERENCES entity,  -- a real one
                       kind TEXT NOT NULL, since TEXT,
                       entity TEXT,  -- the one thing in `work` that it shaped, if it says so
                       -- The character and versions of `influence` that it drew from, if it says.
@@ -118,7 +120,7 @@ CREATE TABLE influenced_by (
                       FOREIGN KEY (influence, origin_until) REFERENCES version (work, id),
                       FOREIGN KEY (work, since) REFERENCES version (work, id),
                       CHECK ((influence IS NOT NULL) + (influence_maker IS NOT NULL)
-                             + (influence_series IS NOT NULL) = 1));
+                             + (influence_series IS NOT NULL) + (influence_person IS NOT NULL) = 1));
 -- `concept` is what the origin had, and `became` what this work turned it into, if it did.
 CREATE TABLE influence_element (
                       claim INTEGER PRIMARY KEY REFERENCES claim,
@@ -182,8 +184,8 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                        [(m.id, m.name) for m in graph.makers.values()])
         db.executemany("INSERT INTO series VALUES (?,?,?)",
                        [(s.id, s.name, s.description) for s in graph.series.values()])
-        db.executemany("INSERT INTO entity VALUES (?,?,?,?)",
-                       [(e.id, e.name, e.kind, e.description) for e in graph.entities.values()])
+        db.executemany("INSERT INTO entity VALUES (?,?,?,?,?)",
+                       [(e.id, e.name, e.kind, e.description, e.maker) for e in graph.entities.values()])
         db.executemany("INSERT INTO made_concept VALUES (?,?,?)",
                        [(w.id, m, c) for w in works for m in {c.maker for c in w.makers}
                         for c in graph.made(m, w.id)])
@@ -217,8 +219,8 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
         for w in works:  # once every work's versions and characters are in
             for i in w.influenced_by:
                 link = _claim(db, graph, i)
-                db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                           (link, w.id, i.work, i.maker, i.series, i.kind, i.since, i.entity,
+                db.execute("INSERT INTO influenced_by VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                           (link, w.id, i.work, i.maker, i.series, i.person, i.kind, i.since, i.entity,
                             *((i.origin.entity, i.origin.since, i.origin.until)
                               if i.origin else (None,) * 3)))
                 for e in i.elements:

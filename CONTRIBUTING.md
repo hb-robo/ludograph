@@ -50,6 +50,7 @@ Stop when you have looked in all five places, finished the searches by name, and
 - Record each work or maker that a source says this one drew from, following [recording an influence](README.md#recording-an-influence). Similarity is never enough.
 - If a source says that one character drew from something, name that character as the link's `entity`.
 - If the earlier work isn't in the data, add it as a stub with its name, medium and first version, or as [never released](README.md#works-that-never-came-out). Don't research it further.
+- If a source says that a real person inspired something, link to them as a [`person`](README.md#real-people). Use `maker` only if it was their work.
 - If a source names only a series or a genre, follow [recording an influence](README.md#recording-an-influence). Don't pick a work for it.
 - If a critic says how this work is like one that is a stub, tag that concept on the stub too, citing the critic.
 - If a source says which character or versions of the earlier work it drew from, put that in [`origin`](README.md#what-exactly-it-drew-from). The earlier work has to list them first, so add that one `depicts` entry or version to it, with a source, even if it is a stub.
@@ -60,6 +61,7 @@ Add an [entity](README.md#entities) only in one of these cases:
 - Another work in the data depicts it too.
 - A source says that it drew from something, and not just the whole work.
 - A later work drew from it in particular.
+- It is a [real person](README.md#real-people) who inspired something. They don't need to be in any work.
 
 Having searched for a character isn't a reason to add them. An idea of its own isn't enough either, or a game with a big cast would need an entry for everyone. Tag that idea on the work, and name the character in the claim's `note`. If a case above comes up later, add the entity then and move its ideas to it.
 
