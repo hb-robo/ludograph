@@ -1358,12 +1358,14 @@
 - id: wp-widowmaker
   title: 'Wikipedia: Widowmaker (Overwatch)'
   url: https://en.wikipedia.org/wiki/Widowmaker_(Overwatch)
+  archived: https://web.archive.org/web/20261028171306/https://en.wikipedia.org/wiki/Widowmaker_(Overwatch)
   kind: encyclopedia
   about:
   - overwatch
 - id: wp-zenyatta
   title: 'Wikipedia: Zenyatta (Overwatch)'
   url: https://en.wikipedia.org/wiki/Zenyatta_(Overwatch)
+  archived: https://web.archive.org/web/20260102164604/https://en.wikipedia.org/wiki/Zenyatta_(Overwatch)
   kind: encyclopedia
   about:
   - overwatch
