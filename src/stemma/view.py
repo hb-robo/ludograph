@@ -44,6 +44,14 @@ def plain_graph(graph: Graph) -> dict:
                                "speaker": f"maker-{s.said_by}" if s.said_by else None}
                             for s in record.support]}
 
+    def searches(work):
+        """Names searched for without result, together if it was the same day and version."""
+        labels, groups = {v.id: v.label for v in work.versions}, {}
+        for s in work.nothing_found:
+            groups.setdefault((s.searched, labels.get(s.version)), []).append(s.name)
+        return [{"searched": day, "version": version, "names": found}
+                for (day, version), found in groups.items()]
+
     def when(work):
         """The first and last year it was made in, or came out if nobody says more."""
         first, last = date_bounds(work.created or work.date)
@@ -56,6 +64,7 @@ def plain_graph(graph: Graph) -> dict:
                       "created": years(work.created) if work.created else None,
                       "when": when(work), "text": work.description,
                       "stub": work.stub, "unconsidered": len(graph.unconsidered(work.id)),
+                      "nothingFound": searches(work),
                       "unreleased": claim(work.unreleased, work) if work.unreleased else None,
                       "aka": list(dict.fromkeys(v.known_as for v in work.versions
                                                 if v.known_as not in (None, work.name))),

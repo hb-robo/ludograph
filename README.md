@@ -247,6 +247,23 @@ A concept that is missing from a work can mean that the work doesn't have it, or
 
 `stemma check` counts the concepts each work hasn't been considered for, and the page says so too. Whoever adds a concept also tags the works already here that obviously have it, with a source where they can. That alone doesn't change `considered`.
 
+## searches that found nothing
+A character or feature without a source can mean that nobody has explained it, or that nobody has looked. `nothing_found` on a work lists the ones that were searched for by name without result:
+```yaml
+nothing_found:
+- name: Rook
+  searched: '2027-01-05'
+- name: Vex
+  searched: '2027-01-05'
+  version: sky-arena-2-season-1   # optional: only what this version changed was searched
+```
+- **It isn't a claim.** It says that no explanation of where the thing came from turned up, not that nothing influenced it.
+- **List only what was really searched.** A name that is neither here nor in a claim counts as not searched.
+- **The name is plain text.** Having been searched for isn't a reason to add an entity.
+- **Keep it current.** After another empty search, change the date. Once a source explains it, remove the entry and record the claim. `check` notices a leftover entry only if it has the name of an entity with an influence.
+
+The work's page shows the names with their dates, and its search box finds them.
+
 ## crediting makers
 ```yaml
 makers:
