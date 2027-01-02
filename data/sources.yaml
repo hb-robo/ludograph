@@ -694,6 +694,7 @@
 - id: game-informer-overwatch-competitive
   title: 'Game Informer: Overwatch Competitive Mode Arrives Today On PC, Consoles Next Week'
   url: https://gameinformer.com/b/news/archive/2016/06/28/overwatch-competitive-mode-arrives-today-on-pc-consoles-next-week
+  archived: https://web.archive.org/web/20270102034013/https://gameinformer.com/b/news/archive/2016/06/28/overwatch-competitive-mode-arrives-today-on-pc-consoles-next-week
   kind: article
   author: Mike Futter
   published: '2016-06-28'
@@ -814,6 +815,7 @@
 - id: blizzard-overwatch-patches-2016-06
   title: 'Blizzard: Overwatch patch notes, June 2016'
   url: https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/06/
+  archived: https://web.archive.org/web/20240512083840/https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/06/
   kind: reference
   author: Blizzard Entertainment
   published: '2016-06'
@@ -822,6 +824,7 @@
 - id: blizzard-overwatch-patches-2016-07
   title: 'Blizzard: Overwatch patch notes, July 2016'
   url: https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/07/
+  archived: https://web.archive.org/web/20221222023313/https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/07/
   kind: reference
   author: Blizzard Entertainment
   published: '2016-07'
@@ -838,6 +841,7 @@
 - id: pcgamer-mercer-competitive
   title: 'PC Gamer: Blizzard talks about the past, present, and future of Overwatch''s Competitive mode'
   url: https://www.pcgamer.com/overwatchs-principal-designer-talks-about-the-past-present-and-future-of-competitive-play/
+  archived: https://web.archive.org/web/20160708085856/http://www.pcgamer.com/overwatchs-principal-designer-talks-about-the-past-present-and-future-of-competitive-play/
   kind: interview
   author: Steven Messner
   published: '2016-07-07'
@@ -846,6 +850,7 @@
 - id: pcgamer-overwatch-hero-limit
   title: 'PC Gamer: Overwatch Competitive Mode will soon have a one hero per team limit'
   url: https://www.pcgamer.com/overwatch-competitive-mode-will-soon-have-a-one-hero-per-team-limit/
+  archived: https://web.archive.org/web/20160714191817/http://www.pcgamer.com:80/overwatch-competitive-mode-will-soon-have-a-one-hero-per-team-limit/
   kind: article
   author: Andy Chalk
   published: '2016-07-12'
@@ -854,6 +859,7 @@
 - id: gamedeveloper-overwatch-hero-limit
   title: 'Game Developer: Blizzard nixing hero stacking in Overwatch competitive play'
   url: https://www.gamedeveloper.com/design/blizzard-nixing-hero-stacking-in-i-overwatch-i-competitive-play
+  archived: https://web.archive.org/web/20210827102916/https://www.gamedeveloper.com/design/blizzard-nixing-hero-stacking-in-i-overwatch-i-competitive-play
   kind: article
   author: Chris Kerr
   published: '2016-07-13'
@@ -862,6 +868,7 @@
 - id: gamedeveloper-overwatch-avoid
   title: 'Game Developer: Overwatch losing ''Avoid this player'' feature after top players can''t find games'
   url: https://www.gamedeveloper.com/design/-i-overwatch-i-losing-avoid-this-player-feature-after-top-players-can-t-find-games
+  archived: https://web.archive.org/web/20210827082820/https://www.gamedeveloper.com/design/-i-overwatch-i-losing-avoid-this-player-feature-after-top-players-can-t-find-games
   kind: article
   author: Bryant Francis
   published: '2016-06-21'
