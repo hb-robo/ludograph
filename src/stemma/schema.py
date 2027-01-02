@@ -322,15 +322,17 @@ class Origin(Record):
 
 
 class Influence(Claim):
-    """Work -> earlier Work, Series or Maker, in any medium. Never inferred from shared concepts.
+    """Work -> earlier Work, Series, Maker or person, in any medium. Never inferred from
+    shared concepts.
 
     "My film is inspired by that book" is complete without saying what was taken.
     `elements` adds that, each with support of its own.
     """
 
     work: Id | None = None
-    maker: Id | None = None  # when the source names a person, not a work
+    maker: Id | None = None  # when it drew on someone's work, and the source names no single one
     series: Id | None = None  # when it names a series, and does not say which work
+    person: Id | None = None  # when it drew on a real person: an entity of that kind
     kind: InfluenceKind = InfluenceKind.INFLUENCE
     since: Id | None = None  # version that drew from it; left out if nobody says
     # The character, place or thing here that it shaped, if the source is only about that.
@@ -341,7 +343,7 @@ class Influence(Claim):
 
     @property
     def target(self) -> str:
-        return self.work or self.maker or self.series
+        return self.work or self.maker or self.series or self.person
 
     @property
     def evidence(self) -> Evidence:
@@ -351,8 +353,13 @@ class Influence(Claim):
 
     @model_validator(mode="after")
     def one_target(self):
-        if sum(t is not None for t in (self.work, self.maker, self.series)) != 1:
-            raise ValueError("influence needs one of a work, a maker or a series")
+        if sum(t is not None for t in (self.work, self.maker, self.series, self.person)) != 1:
+            raise ValueError("influence needs one of a work, a maker, a series or a person")
+        if self.person is not None and (self.kind is not InfluenceKind.INFLUENCE or self.parts):
+            raise ValueError("a person can only be an influence. If the work shows them, "
+                             "put them in 'depicts'")
+        if self.person is not None and self.person == self.entity:
+            raise ValueError(f"'{self.person}' is there as themselves, so 'depicts' is enough")
         if self.series is not None and (self.kind is not InfluenceKind.INFLUENCE or self.parts):
             raise ValueError("to adapt, quote, fork or release something, name the work, "
                              "not its series")
@@ -367,7 +374,7 @@ class Influence(Claim):
     @model_validator(mode="after")
     def evidence_fits(self):
         if self.origin and not self.work:
-            raise ValueError("'origin' narrows down a work, and this names a maker or a series")
+            raise ValueError("'origin' narrows down a work, and this names none")
         if self.kind is not InfluenceKind.FORK:
             self._refuse(Evidence.CODE, f"evidence 'code' is for a fork, not '{self.kind}'")
         self._refuse(Evidence.CREDITS, "evidence 'credits' is for who made a work, not an influence")
@@ -633,7 +640,8 @@ class Work(Record):
 
 
 class EntityKind(StrEnum):
-    CHARACTER = "character"
+    CHARACTER = "character"  # made up, even if a real person inspired them
+    PERSON = "person"  # real
     GROUP = "group"
     PLACE = "place"
     OBJECT = "object"
@@ -650,6 +658,15 @@ class Entity(Record):
     name: str
     kind: EntityKind
     description: str | None = None
+    # The same human as a maker here. Being someone's inspiration is not the same as having
+    # made what inspired them, so nothing is traced from one to the other.
+    maker: Id | None = None
+
+    @model_validator(mode="after")
+    def only_people_make_things(self):
+        if self.maker is not None and self.kind is not EntityKind.PERSON:
+            raise ValueError(f"'maker' is for a real person, not a {self.kind}")
+        return self
 
 
 class Concept(Record):

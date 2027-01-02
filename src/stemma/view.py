@@ -113,7 +113,7 @@ def plain_graph(graph: Graph) -> dict:
                   for d in work.depicts]
         for link in work.influenced_by:
             target = (f"work-{link.work}" if link.work else f"maker-{link.maker}" if link.maker
-                      else f"series-{link.series}")
+                      else f"series-{link.series}" if link.series else f"entity-{link.person}")
             lines.append({"from": here, "to": target, "type": "influence", "how": link.kind,
                           "about": f"entity-{link.entity}" if link.entity else None,
                           "drew": graph.drew_on(link),
@@ -133,7 +133,7 @@ def plain_graph(graph: Graph) -> dict:
             lines.append({"from": here, "to": f"concept-{concept.variant_of}",
                           "type": "variant"})
     nodes += [{"id": f"entity-{e.id}", "kind": "entity", "name": e.name, "sort": e.kind,
-               "text": e.description} for e in graph.entities.values()]
+               "text": e.description, "maker": f"maker-{e.maker}" if e.maker else None} for e in graph.entities.values()]
     nodes += [{"id": f"series-{s.id}", "kind": "series", "name": s.name, "text": s.description}
               for s in graph.series.values()]
     for maker in graph.makers.values():
