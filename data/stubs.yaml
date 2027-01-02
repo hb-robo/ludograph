@@ -213,6 +213,15 @@
   versions:
   - id: original
     date: '2004'
+  depicts:
+  - entity: sylvanas-windrunner
+    support:
+    - evidence: reported
+      source: wp-widowmaker
+      quote: Taking inspiration from another Blizzard Entertainment character, Sylvanas Windrunner from
+        World of Warcraft, they chose to make a character that represented the "darker aspect" of the
+        game's storyline.
+      checked: '2027-01-02'
   stub: true
 - id: league-of-legends
   name: League of Legends
@@ -300,4 +309,139 @@
       translation: When Ana was being developed, part of the inspiration apparently came from the rifle-carrying
         grandmothers who appear in the second half of the film "MAD MAX", a worldwide hit.
       checked: '2027-01-02'
+  stub: true
+- id: left-4-dead-2
+  name: Left 4 Dead 2
+  media:
+  - game
+  uses:
+  - concept: committed-charge
+    support:
+    - evidence: reported
+      source: pcgamer-reinhardt-charge
+      quote: there was an enemy boss zombie called The Charger who had that charge ability. And I thought
+        the reason that ability was so cool is because it's a commitment, once you press the button you're
+        a runaway train.
+      checked: '2027-01-02'
+      note: Jeff Kaplan of Overwatch, as a player.
+  versions:
+  - id: original
+    date: '2009'
+  depicts:
+  - entity: the-charger
+    support:
+    - evidence: reported
+      source: pcgamer-reinhardt-charge
+      quote: there was an enemy boss zombie called The Charger who had that charge ability. And I thought
+        the reason that ability was so cool is because it's a commitment, once you press the button you're
+        a runaway train.
+      checked: '2027-01-02'
+      note: Jeff Kaplan of Overwatch, as a player.
+  stub: true
+- id: starcraft
+  name: StarCraft
+  media:
+  - game
+  versions:
+  - id: original
+    date: '1998'
+  stub: true
+- id: starcraft-frontiers
+  name: StarCraft Frontiers
+  media:
+  - game
+  description: An online game set in the StarCraft universe that Blizzard only pitched.
+  created: '2013'
+  unreleased:
+    support:
+    - evidence: reported
+      source: pcgamer-kaplan-pitch
+      quote: 'So the team got together and began work on coming up with three pitches that they could
+        bring to the Blizzard higher-ups: Overwatch, a StarCraft MMO, and Crossworlds, "a Chris Metzen
+        vision for a universe". It was described as a planet at the edge of the universe which was essentially
+        a spaceport full of freakish aliens'
+      checked: '2027-01-02'
+      note: One of three pitches. Overwatch was the one they made.
+  stub: true
+- id: digital-webbing-presents-16
+  name: 'Digital Webbing Presents #16'
+  media:
+  - comics
+  versions:
+  - id: original
+    date: 2004-07
+  depicts:
+  - entity: soldier-76
+    support:
+    - evidence: reported
+      source: mein-mmo-soldier-76
+      quote: 'Obwohl Soldier: 76 seinen ersten offiziellen Auftritt erst im Juli 2004 in einer Comicsammlung,
+        den "Digital Webbing Presents #16" hatte, gab es schon Zeichnungen von ihm, die auf das Jahr 1998
+        zurückgehen.'
+      checked: '2027-01-02'
+      translation: 'Although Soldier: 76 only made his first official appearance in July 2004, in a comic
+        collection, "Digital Webbing Presents #16", there were already drawings of him that go back to
+        1998.'
+      note: Repeating a Kotaku article.
+  stub: true
+- id: enchanted
+  name: Enchanted
+  media:
+  - film
+  versions:
+  - id: original
+    date: '2007'
+  depicts:
+  - entity: giselle
+    support:
+    - evidence: reported
+      source: wp-mei
+      quote: Additionally the animator assigned to her, David Gibson, drew inspiration from characters
+        such as Rapunzel and Giselle from the films Tangled and Enchanted respectively, namely their "Disney
+        princess vibe" but also their innocent and clumsy aspects that made one want to "spend time with
+        [them]" according to Gibson.
+      checked: '2027-01-02'
+  stub: true
+- id: tangled
+  name: Tangled
+  media:
+  - film
+  versions:
+  - id: original
+    date: '2010'
+  depicts:
+  - entity: rapunzel
+    support:
+    - evidence: reported
+      source: wp-mei
+      quote: Additionally the animator assigned to her, David Gibson, drew inspiration from characters
+        such as Rapunzel and Giselle from the films Tangled and Enchanted respectively, namely their "Disney
+        princess vibe" but also their innocent and clumsy aspects that made one want to "spend time with
+        [them]" according to Gibson.
+      checked: '2027-01-02'
+  stub: true
+- id: read-or-die
+  name: Read or Die
+  media:
+  - film
+  description: An animated series of three films for video.
+  versions:
+  - id: original
+    date: 2001/2002
+  depicts:
+  - entity: yomiko-readman
+    support:
+    - evidence: reported
+      source: wp-mei
+      quote: Additional influence came from Yomiko Readman of the anime Read or Die at Tsang's suggestion,
+        with Gibson adding an aversion to fighting but being forced to do so to Mei's character.
+      checked: '2027-01-02'
+  stub: true
+- id: jekyll-and-hyde
+  name: Strange Case of Dr Jekyll and Mr Hyde
+  media:
+  - literature
+  versions:
+  - id: original
+    date: '1886'
   stub: true

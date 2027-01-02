@@ -1066,3 +1066,256 @@
   published: '2016-08-03'
   about:
   - overwatch
+- id: lex-fridman-kaplan
+  title: 'Lex Fridman Podcast #493: Jeff Kaplan (transcript)'
+  url: https://lexfridman.com/jeff-kaplan-transcript/
+  kind: interview
+  author: Lex Fridman
+  published: 2026-03
+  about:
+  - overwatch
+- id: pcgamer-reinhardt-charge
+  title: 'PC Gamer: Jeff Kaplan''s favorite hero is Reinhardt, and his charge was inspired by Left 4 Dead
+    2'
+  url: https://www.pcgamer.com/games/fps/former-overwatch-director-jeff-kaplans-favorite-hero-is-reinhardt-and-reveals-his-charge-was-inspired-by-left-4-dead-2-its-what-separates-a-great-rein-from-a-sh-tty-one
+  kind: article
+  author: Tyler Colp
+  published: '2026-03-12'
+  about:
+  - overwatch
+- id: pcgamesn-reinhardt-titan
+  title: 'PCGamesN: Reinhardt''s new look in Overwatch 2 is based on the cancelled Project Titan'
+  url: https://www.pcgamesn.com/overwatch-2/reinhardt-project-titan
+  kind: article
+  author: Chris J Capel
+  published: '2019-11-02'
+  about:
+  - overwatch
+- id: blizzard-mercy-history
+  title: 'Blizzard: The History of Mercy: From Guardian to Guardian Angel'
+  url: https://overwatch.blizzard.com/en-us/news/23229614/the-history-of-mercy-from-guardian-to-guardian-angel/
+  kind: article
+  author: Blizzard Entertainment
+  published: 2019-11
+  about:
+  - overwatch
+- id: mein-mmo-offense-heroes
+  title: 'Mein-MMO: Overwatch: Genji und Hanzo waren mal ein Charakter – 7 Geheimnisse'
+  url: https://mein-mmo.de/en/overwatch-geheimnisse-offensivhelden,157406
+  kind: article
+  author: Cortyn
+  published: '2017-05-25'
+  about:
+  - overwatch
+- id: mein-mmo-soldier-76
+  title: 'Mein-MMO: Overwatch: Die Idee für diesen Helden gibt es schon fast 20 Jahre'
+  url: https://mein-mmo.de/en/overwatch-soldier76-altes-comic-konzept,76681
+  kind: article
+  author: Cortyn
+  published: '2016-05-01'
+  about:
+  - overwatch
+- id: gamesbeat-kaplan-moira
+  title: 'GamesBeat: Overwatch lead Jeff Kaplan on Moira, Mercy''s troubles, and fixing toxicity'
+  url: https://gamesbeat.com/overwatch-lead-jeff-kaplan-on-moira-mercys-troubles-and-fixing-toxicity/
+  kind: interview
+  author: Mike Minotti
+  published: '2017-11-03'
+  about:
+  - overwatch
+- id: 80lv-mei
+  title: '80 Level: David Gibson: Animating Mei in Overwatch'
+  url: https://80.lv/articles/david-gibson-animating-mei-in-overwatch
+  kind: article
+  published: '2016-06-23'
+  about:
+  - overwatch
+- id: playstation-blog-dva
+  title: 'PlayStation Blog: D.Va Deconstructed: How Blizzard Created One of Overwatch''s Most Iconic Heroes'
+  url: https://blog.playstation.com/2018/08/28/d-va-deconstructed-how-blizzard-created-one-of-overwatchs-most-iconic-heroes/
+  kind: article
+  author: Michael Chu
+  published: '2018-08-28'
+  about:
+  - overwatch
+- id: comicbook-juno
+  title: 'ComicBook.com: Overwatch 2 Devs Break Down Juno''s Development, Backstory'
+  url: https://comicbook.com/gaming/news/overwatch-2-devs-break-down-junos-development-backstory/
+  kind: interview
+  author: Spencer Perry
+  published: '2024-08-19'
+  about:
+  - overwatch
+- id: pcgamesn-overwatch-archives
+  title: 'PCGamesN: Overwatch Archives panel at BlizzCon 2017'
+  url: https://www.pcgamesn.com/overwatch/overwatch-archives-unused-heroes
+  kind: article
+  author: Dustin Bailey
+  published: '2017-11-04'
+  about:
+  - overwatch
+- id: pcgamer-crossworlds
+  title: 'PC Gamer: The Overwatch team originally considered making a multi-class MMO called Crossworlds'
+  url: https://www.pcgamer.com/the-overwatch-team-considered-making-a-multi-class-mmo-called-crossworlds-before-landing-on-the-hero-shooter
+  kind: article
+  author: Samuel Horti
+  published: '2017-11-05'
+  about:
+  - overwatch
+- id: blizzard-watch-titan
+  title: 'Blizzard Watch: BlizzCon 2017: How Overwatch rose from Titan''s failure'
+  url: https://blizzardwatch.com/2017/11/05/blizzcon-2017-overwatch-rose-titans-failure/
+  kind: article
+  author: Elizabeth Harper
+  published: '2017-11-05'
+  about:
+  - overwatch
+- id: blizzard-watch-heroes
+  title: 'Blizzard Watch: The evolution of Overwatch''s heroes'
+  url: https://blizzardwatch.com/2017/11/08/evolution-overwatchs-heroes/
+  kind: article
+  author: Matthew Rossi
+  published: '2017-11-08'
+  about:
+  - overwatch
+- id: blizzard-watch-soldier-76
+  title: 'Blizzard Watch: Overwatch Reddit AMA highlights Soldier: 76'
+  url: https://blizzardwatch.com/2015/07/15/overwatch-reddit-ama-soldier-76
+  kind: article
+  author: Matthew Rossi
+  published: '2015-07-15'
+  about:
+  - overwatch
+- id: blizzpro-overwatch-origins
+  title: 'BlizzPro: BlizzCon Overwatch Origins Panel'
+  url: https://blizzpro.com/?p=150
+  kind: article
+  author: JR Cook
+  published: '2014-11-09'
+  about:
+  - overwatch
+- id: engadget-overwatch-origins
+  title: 'Engadget: BlizzCon Overwatch Origins liveblog'
+  url: https://www.engadget.com/2014-11-08-blizzcon-overwatch-origins-liveblog.html
+  kind: article
+  published: '2014-11-08'
+  about:
+  - overwatch
+- id: pcgamer-torbjorn
+  title: 'PC Gamer: How Torbjörn became the art inspiration for all of Overwatch'
+  url: https://www.pcgamer.com/how-torbjrn-became-the-art-inspiration-for-all-of-overwatch
+  kind: article
+  author: Joseph Knoop
+  published: '2017-03-03'
+  about:
+  - overwatch
+- id: pcgamesn-hero-trivia
+  title: 'PCGamesN: Pharah''s original name was Mercy in early versions of Overwatch'
+  url: https://www.pcgamesn.com/overwatch/overwatch-hero-development-trivia
+  kind: article
+  author: Sam Foxall
+  published: '2017-05-21'
+  about:
+  - overwatch
+- id: pcgamesn-soldier-76-name
+  title: 'PCGamesN: Soldier: 76''s middle name is Francis'
+  url: https://www.pcgamesn.com/overwatch/overwatch-soldier-76-middle-name
+  kind: article
+  author: Ian Boudreau
+  published: '2018-09-30'
+  about:
+  - overwatch
+- id: gamesradar-real-life-inspiration
+  title: 'GamesRadar: The real-life inspiration behind our favourite video games'
+  url: https://www.gamesradar.com/the-real-life-inspiration-behind-our-favourite-video-games-destiny-overwatch-assassins-creed-and-more/
+  kind: article
+  author: Zoe Delahunty-Light
+  published: '2016-10-25'
+  about:
+  - overwatch
+- id: gameranx-zarya
+  title: 'Gameranx: Overwatch: Introducing Tamara, The Inspiration Behind Zarya'
+  url: https://gameranx.com/updates/id/27135/article/overwatch-introducing-tamara-the-inspiration-behind-zarya/
+  kind: article
+  author: Ryan Parreno
+  published: '2015-03-16'
+  about:
+  - overwatch
+- id: scmp-overwatch-diversity
+  title: 'South China Morning Post: Latest Blizzard first-person shooter video game a fresh take on diversity'
+  url: https://www.scmp.com/tech/apps-gaming/article/1951451/latest-blizzard-first-person-shooter-video-game-fresh-take
+  kind: article
+  author: Associated Press
+  published: '2016-05-24'
+  about:
+  - overwatch
+- id: gamereactor-kaplan
+  title: 'Gamereactor: An audience with Blizzard''s Jeffrey Kaplan'
+  url: https://www.gamereactor.eu/an-audience-with-blizzards-jeffrey-kaplan/
+  kind: interview
+  author: Bengt Lemne
+  published: '2015-03-24'
+  about:
+  - overwatch
+- id: blizzard-zarya
+  title: 'Blizzard: Together We Are Strong! Designing Zarya in Overwatch and Heroes of the Storm'
+  url: https://news.blizzard.com/en-us/overwatch/23612224/together-we-are-strong-designing-zarya-in-overwatch-and-heroes-of-the-storm
+  kind: article
+  author: Blizzard Entertainment
+  published: '2021-01-29'
+  about:
+  - overwatch
+- id: wp-overwatch-development
+  title: 'Wikipedia: Development of Overwatch'
+  url: https://en.wikipedia.org/wiki/Development_of_Overwatch
+  kind: encyclopedia
+  about:
+  - overwatch
+- id: wp-junkrat
+  title: 'Wikipedia: Junkrat'
+  url: https://en.wikipedia.org/wiki/Junkrat_(Overwatch)
+  kind: encyclopedia
+  about:
+  - overwatch
+- id: wp-roadhog
+  title: 'Wikipedia: Roadhog (Overwatch)'
+  url: https://en.wikipedia.org/wiki/Roadhog_(Overwatch)
+  kind: encyclopedia
+  about:
+  - overwatch
+- id: wp-lucio
+  title: 'Wikipedia: Lúcio (Overwatch)'
+  url: https://en.wikipedia.org/wiki/L%C3%BAcio_(Overwatch)
+  kind: encyclopedia
+  about:
+  - overwatch
+- id: wp-mei
+  title: 'Wikipedia: Mei (Overwatch)'
+  url: https://en.wikipedia.org/wiki/Mei_(Overwatch)
+  kind: encyclopedia
+  about:
+  - overwatch
+- id: wp-reinhardt
+  title: 'Wikipedia: Reinhardt (Overwatch)'
+  url: https://en.wikipedia.org/wiki/Reinhardt_(Overwatch)
+  kind: encyclopedia
+  about:
+  - overwatch
+- id: wp-symmetra
+  title: 'Wikipedia: Symmetra'
+  url: https://en.wikipedia.org/wiki/Symmetra
+  kind: encyclopedia
+  about:
+  - overwatch
+- id: wp-widowmaker
+  title: 'Wikipedia: Widowmaker (Overwatch)'
+  url: https://en.wikipedia.org/wiki/Widowmaker_(Overwatch)
+  kind: encyclopedia
+  about:
+  - overwatch
+- id: wp-zenyatta
+  title: 'Wikipedia: Zenyatta (Overwatch)'
+  url: https://en.wikipedia.org/wiki/Zenyatta_(Overwatch)
+  kind: encyclopedia
+  about:
+  - overwatch

@@ -253,3 +253,19 @@
   name: Older heroine
   definition: One of the central characters is an older woman.
   added: '2027-01-02'
+- id: committed-charge
+  name: Committed charge
+  definition: A character rushes straight ahead and can hardly stop once it starts.
+  added: '2027-01-02'
+- id: support-aura
+  name: Support aura
+  definition: A character helps every ally nearby just by being close to them.
+  added: '2027-01-02'
+- id: piloted-mech
+  name: Piloted mech
+  definition: A character fights from inside a walking machine that they steer.
+  added: '2027-01-02'
+- id: magic-like-technology
+  name: Magic-like technology
+  definition: A character does with technology what a wizard does with spells.
+  added: '2027-01-02'

@@ -2,7 +2,11 @@
   name: Battlefield
 - id: call-of-duty
   name: Call of Duty
+- id: mad-max
+  name: Mad Max
 - id: star-wars
   name: Star Wars
 - id: street-fighter
   name: Street Fighter
+- id: warcraft
+  name: Warcraft

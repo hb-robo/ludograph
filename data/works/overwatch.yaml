@@ -575,6 +575,30 @@ uses:
     quote: Lúcioball is a new 3-on-3 brawl reminiscent of Rocket League where everyone plays as Lúcio
       in a soccer-like match
     checked: '2027-01-02'
+- concept: piloted-mech
+  support:
+  - evidence: team
+    said_by: michael-chu
+    source: playstation-blog-dva
+    quote: We knew we wanted to make a hero that piloted a mech. We went through a lot of iteration on
+      how exactly the gameplay between the pilot and the mech played out, but it was always a constant
+      we wanted to have both. Eventually we settled on a pilot that would fight inside the mech, and then
+      eject and fight on the battlefield as an unprotected pilot. Our Assistant Art Director, Arnold Tsang,
+      took inspiration from mech anime and manga for her visual look.
+    checked: '2027-01-02'
+    note: D.Va only.
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: A former professional gamer from South Korea, D.VA swapped her keyboard and mouse for the controls
+      of a state-of-the-art mech in order to defend her homeland.
+    checked: '2027-01-02'
+- concept: magic-like-technology
+  support:
+  - evidence: reported
+    source: wp-symmetra
+    quote: The Architect concept became a "Technomancer", a character meant to be able to summon technology
+      out of thin air similar to a mage conjuring magic.
+    note: Symmetra only. It cites The Art of Overwatch.
 depicts:
 - entity: tracer
   description: A former test pilot who came loose in time, and the character on the cover.
@@ -701,6 +725,241 @@ depicts:
       quote: On paper alone, she’s a unique presence in games; above the average age range for player
         characters, a woman, a mother, and of a nationality that is not typical for AAA games.
       checked: '2027-01-02'
+- entity: reinhardt
+  description: An old German knight in powered armor, with a shield, a hammer and a charge.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: He's a modern-day Teutonic knight who's vowed to fight for justice across Europe. He can protect
+      himself and allies with a large, forward-facing energy barrier, and also charge forward, grabbing
+      any enemies in his path and dealing them significant damage when he hits a wall.
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: lex-fridman-kaplan
+    quote: That was another amazing Geoff Goodman design of this guy who just has a shield. As soon as
+      you give somebody a shield, they know what to do. They go into protector mode. The shield was designed
+      to shoot through. The shield has since been copied by like every hero shooter since, and even non-hero
+      shooters. And then he just has a giant rocket hammer.
+    checked: '2027-01-02'
+    note: On Reinhardt.
+  uses:
+  - concept: committed-charge
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: pcgamer-reinhardt-charge
+      quote: '"It''s really interesting where the charge ability came from," he explained. "I was playing
+        a ton of Left 4 Dead 2. You could play in versus mode where you could be one of the enemy zombie
+        guys, and there was an enemy boss zombie called The Charger who had that charge ability. And I
+        thought the reason that ability was so cool is because it''s a commitment, once you press the
+        button you''re a runaway train.'
+      checked: '2027-01-02'
+      note: Said to Lex Fridman, and quoted from there.
+- entity: mercy
+  description: A Swiss doctor in a winged suit, who heals and revives her team.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: Scientist and field medic Dr. Angela Ziegler brings angelic power to the Overwatch fray thanks
+      to her Valkyrie swift-response suit that enables her to quickly fly towards allies. Her Caduceus
+      staff can be targeted at teammates and either restore their health or increase the amount of damage
+      they can dish out, and she can bring fallen allies back from the dead with her Resurrect ultimate
+      ability.
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: blizzard-entertainment
+    source: blizzard-mercy-history
+    quote: As the team revisited concepts from their past work, they drew inspiration from an early iteration
+      of a healer class that had been called the Guardian. In Overwatch, this healer would ultimately
+      become Mercy, a bastion of angelic serenity
+    checked: '2027-01-02'
+- entity: reaper
+  description: A mercenary in a black robe, with two shotguns.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: Believed to be the result of a genetic alteration experiment gone wrong, Reaper is a ruthless
+      mercenary cloaked in a black robe, with more than a hint of death about him.
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: lex-fridman-kaplan
+    quote: I went through a bunch of Titan classes with a guy named The Gunjack, who was… became Reaper.
+      We had… Actually, the Ranger got split out and became 76 and became Bastion, of all things.
+    checked: '2027-01-02'
+- entity: soldier-76
+  description: An enhanced American soldier, with a pulse rifle and a sprint.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: 'The mysterious product of an American soldier enhancement program, Soldier: 76 boasts immense
+      physical prowess as well as combat augmentations and a cutting-edge arsenal. He comes equipped with
+      a heavy duty rifle that can deal out automatic pulse fire plus bursts of tiny rockets, and he can
+      race across the battlefield with a high-speed sprint.'
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: lex-fridman-kaplan
+    quote: I went through a bunch of Titan classes with a guy named The Gunjack, who was… became Reaper.
+      We had… Actually, the Ranger got split out and became 76 and became Bastion, of all things.
+    checked: '2027-01-02'
+- entity: bastion
+  description: A combat robot that can turn into a gun turret, and loves nature.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: A robot warrior that acquired a love for nature, Bastion (known to its friends as SST Laboratories
+      Siege Automaton E54) is a versatile defender that can reshape itself into three useful configurations.
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: lex-fridman-kaplan
+    quote: I went through a bunch of Titan classes with a guy named The Gunjack, who was… became Reaper.
+      We had… Actually, the Ranger got split out and became 76 and became Bastion, of all things.
+    checked: '2027-01-02'
+- entity: cassidy
+  description: A gunslinger for hire with a revolver, called Jesse McCree until 2021.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: An expert gunslinger for hire who'll only fight for just causes, Jesse McCree is an outlaw
+      who dispenses swift justice with the trusty six-shooter that's his weapon of choice.
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: gamereactor-kaplan
+    quote: '"McCree is sort of our gunslinger outlaw," says Kaplan. "He has a cool story where he was
+      originally a bad guy who''s robbing trains, stealing ammunition, you know, shutteling guns around
+      the country. He gets busted by Overwatch and now fights for the forces of good.'
+    checked: '2027-01-02'
+- entity: lucio
+  description: A Brazilian DJ whose music heals or speeds up the allies around him.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: A DJ and freedom fighter from Brazil, Lúcio brings the power of music to the battlefield with
+      his special sonic technology. His sonic amplifier is a handy sound weapon, firing sonic projectiles
+      and audio blasts at enemies, but it's in his support abilities that his powers really come into
+      play. He can energize himself and nearby allies with music, regenerating health and speeding up
+      movement by crossfading between songs
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: gamesbeat-kaplan-moira
+    quote: Lucio was a great example of that. A lot of us played classic RPGs where they always had the
+      bard with his auras around him. More of Lucio's inspiration was from RPG than traditional shooter
+      mechanics.
+    checked: '2027-01-02'
+    note: On taking inspiration from other kinds of game.
+  uses:
+  - concept: support-aura
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: gamesbeat-kaplan-moira
+      quote: Lucio was a great example of that. A lot of us played classic RPGs where they always had
+        the bard with his auras around him. More of Lucio's inspiration was from RPG than traditional
+        shooter mechanics.
+      checked: '2027-01-02'
+      note: On taking inspiration from other kinds of game.
+    - evidence: team
+      said_by: geoff-goodman
+      source: pcgamesn-ana-prototype
+      quote: '"One of the things we hadn''t really done was to aim your heals," says Goodman. "Lucio is
+        an aura, Mercy is a beam.'
+      checked: '2027-01-02'
+- entity: mei
+  description: A climate scientist who fights with ice.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: Climatologist Mei-Ling Zhou was the only survivor of an Antarctic monitoring station hit by
+      a catastrophic polar storm, and now she's out to save the planet's ecosystem on her own. Armed with
+      climate-manipulation technology, she can blast opponents with frost and icicles, block off enemy
+      attacks with an enormous ice wall, cryo-freeze herself in order to heal and, as her ultimate ability,
+      unleash a blizzard that'll slow, damage and even freeze the opposition.
+    checked: '2027-01-02'
+  - evidence: reported
+    source: 80lv-mei
+    quote: 'Mei was described as a nerdy scientist: she''s shy and she''s younger than all of the other
+      heroes. She''s also friendly and outgoing but not 100% confident.'
+    checked: '2027-01-02'
+- entity: junkrat
+  description: A bomb-throwing Australian criminal, and partner of Roadhog.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: Obsessed with explosives and mayhem, Junkrat is an anarchist, thief and mercenary on an international
+      crime spree with Roadhog. His frag launcher lobs long-range bouncing grenades that explode when
+      they hit an enemy
+    checked: '2027-01-02'
+  - evidence: team
+    said_by: michael-chu
+    source: game-informer-overwatch-cast
+    quote: We have bad guys who range from manic, chaotic troublemakers like the Junkers, Roadhog and
+      Junkrat, but you also have characters who are part of more codified organization like Reaper and
+      Widowmaker.
+    checked: '2027-01-02'
+- entity: roadhog
+  description: A huge Australian outlaw with a scrap gun and a chain hook, and partner of Junkrat.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: Describing himself as a one-man apocalypse, Roadhog is a ruthless killer with an appetite for
+      destruction and a deadly scrap gun can fire short-range blasts of shrapnel, launch shrapnel balls
+      that'll detonate at a distance, and for his ultimate ability he can knock back enemies with a non-stop
+      stream of shrapnel.
+    checked: '2027-01-02'
+  - evidence: team
+    said_by: michael-chu
+    source: game-informer-overwatch-cast
+    quote: We have bad guys who range from manic, chaotic troublemakers like the Junkers, Roadhog and
+      Junkrat, but you also have characters who are part of more codified organization like Reaper and
+      Widowmaker.
+    checked: '2027-01-02'
+- entity: torbjorn
+  description: A Swedish weapons maker, short and bearded like a dwarf, who builds turrets.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: You might expect weapons designer Torbjörn Lindholm to be a hammer-wielding maniac, but while
+      his forge hammer can be used as a weapon its primary function is as a tool for building, repairing
+      and upgrading defensive autocannons
+    checked: '2027-01-02'
+  - evidence: reported
+    source: pcgamer-torbjorn
+    quote: 'For a game that began from the ashes of Blizzard''s canceled MMO Titan, it''s only appropriate
+      that the mainstay throughout all of Overwatch''s early artistic design was its de facto black sheep:
+      a turret-loving dwarf named Torbjörn.'
+    checked: '2027-01-02'
+- entity: widowmaker
+  description: A French assassin with a sniper rifle and a grappling hook.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: French assassin Amélie Lacroix is an efficient and remorseless killer who's the perfect pick
+      if you're keen on taking the enemy down from a safe distance.
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: playstation-blog-overwatch-born
+    quote: It wasn't 'the sniper' it's now Widowmaker, and she's a cold-blooded killer turned by Talon
+      who used her to assassinate her husband.
+    checked: '2027-01-02'
+- entity: winston
+  description: A gorilla from the moon who is a scientist, until he loses his temper.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: Yes, he's a gorilla, but Winston happens to be a genetically-engineered, super-intelligent
+      gorilla who's also a brilliant scientist with a streak of heroism.
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: game-informer-kaplan-overwatch
+    quote: Winston was a scientist first and foremost, and is almost a reluctant hero.
+    checked: '2027-01-02'
 influenced_by:
 - work: team-fortress-2
   support:
@@ -1050,6 +1309,291 @@ influenced_by:
       grandmothers who appear in the second half of the film "MAD MAX", a worldwide hit.
     checked: '2027-01-02'
     note: Another reporter at the same talk.
+- work: left-4-dead-2
+  entity: reinhardt
+  origin:
+    entity: the-charger
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: pcgamer-reinhardt-charge
+    quote: '"It''s really interesting where the charge ability came from," he explained. "I was playing
+      a ton of Left 4 Dead 2. You could play in versus mode where you could be one of the enemy zombie
+      guys, and there was an enemy boss zombie called The Charger who had that charge ability. And I thought
+      the reason that ability was so cool is because it''s a commitment, once you press the button you''re
+      a runaway train.'
+    checked: '2027-01-02'
+    note: Said to Lex Fridman, and quoted from there.
+  elements:
+  - concept: committed-charge
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: pcgamer-reinhardt-charge
+      quote: '"It''s really interesting where the charge ability came from," he explained. "I was playing
+        a ton of Left 4 Dead 2. You could play in versus mode where you could be one of the enemy zombie
+        guys, and there was an enemy boss zombie called The Charger who had that charge ability. And I
+        thought the reason that ability was so cool is because it''s a commitment, once you press the
+        button you''re a runaway train.'
+      checked: '2027-01-02'
+      note: Said to Lex Fridman, and quoted from there.
+- work: titan
+  entity: reinhardt
+  support:
+  - evidence: reported
+    source: pcgamesn-reinhardt-titan
+    quote: Juggernaut was the original name of the character that became Reinhardt, back on Project Titan.
+    checked: '2027-01-02'
+    note: Retelling Arnold Tsang's talk at BlizzCon 2019.
+- work: world-of-warcraft
+  entity: reinhardt
+  support:
+  - evidence: reported
+    source: wp-reinhardt
+    quote: They chose to take a look at other Blizzard games for ideas, particularly the paladins of World
+      of Warcraft and the space marines of Starcraft, fusing different design concepts together in an
+      effort to create something both familiar and new.
+    note: On the paladins. It cites The Art of Overwatch.
+- work: starcraft
+  entity: reinhardt
+  support:
+  - evidence: reported
+    source: wp-reinhardt
+    quote: They chose to take a look at other Blizzard games for ideas, particularly the paladins of World
+      of Warcraft and the space marines of Starcraft, fusing different design concepts together in an
+      effort to create something both familiar and new.
+    note: On the space marines. It cites The Art of Overwatch.
+- work: titan
+  entity: mercy
+  support:
+  - evidence: maker
+    said_by: blizzard-entertainment
+    source: blizzard-mercy-history
+    quote: As the team revisited concepts from their past work, they drew inspiration from an early iteration
+      of a healer class that had been called the Guardian. In Overwatch, this healer would ultimately
+      become Mercy, a bastion of angelic serenity
+    checked: '2027-01-02'
+    note: The next quote names the game.
+  - evidence: maker
+    said_by: blizzard-entertainment
+    source: blizzard-mercy-history
+    quote: Years ago, when we were exploring ideas for what would eventually become Overwatch, one of
+      the areas the development team had been focusing on was the concept of a class-based online shooter—an
+      idea that stemmed from an unannounced game that had shuttered, codenamed Titan.
+    checked: '2027-01-02'
+- work: titan
+  entity: reaper
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: lex-fridman-kaplan
+    quote: I went through a bunch of Titan classes with a guy named The Gunjack, who was… became Reaper.
+      We had… Actually, the Ranger got split out and became 76 and became Bastion, of all things.
+    checked: '2027-01-02'
+- work: titan
+  entity: soldier-76
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: lex-fridman-kaplan
+    quote: I went through a bunch of Titan classes with a guy named The Gunjack, who was… became Reaper.
+      We had… Actually, the Ranger got split out and became 76 and became Bastion, of all things.
+    checked: '2027-01-02'
+- work: digital-webbing-presents-16
+  entity: soldier-76
+  origin:
+    entity: soldier-76
+  support:
+  - evidence: reported
+    source: mein-mmo-soldier-76
+    quote: 'Obwohl Soldier: 76 seinen ersten offiziellen Auftritt erst im Juli 2004 in einer Comicsammlung,
+      den "Digital Webbing Presents #16" hatte, gab es schon Zeichnungen von ihm, die auf das Jahr 1998
+      zurückgehen.'
+    checked: '2027-01-02'
+    translation: 'Although Soldier: 76 only made his first official appearance in July 2004, in a comic
+      collection, "Digital Webbing Presents #16", there were already drawings of him that go back to 1998.'
+    note: Repeating a Kotaku article.
+  - evidence: reported
+    source: mein-mmo-offense-heroes
+    quote: 'Soldier: 76 ist ein Charakter, der fast komplett von Chris Metzen erdacht wurde. Er war ursprünglich
+      ein Comic-Held, passte aber „wie die Faust aufs Auge" für die Rolle, die man suchte. Also gab Chris
+      Metzen den Charakter einfach an Overwatch.'
+    checked: '2027-01-02'
+    translation: 'Soldier: 76 is a character thought up almost entirely by Chris Metzen. He was originally
+      a comic hero, but fitted the role they were looking for perfectly. So Chris Metzen simply gave the
+      character to Overwatch.'
+    note: Retelling a video in which Jeff Kaplan talks about the offense heroes.
+- work: titan
+  entity: bastion
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: lex-fridman-kaplan
+    quote: I went through a bunch of Titan classes with a guy named The Gunjack, who was… became Reaper.
+      We had… Actually, the Ranger got split out and became 76 and became Bastion, of all things.
+    checked: '2027-01-02'
+- work: starcraft-frontiers
+  entity: cassidy
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: lex-fridman-kaplan
+    quote: that was where McCree actually came from. So that was the StarCraft Frontiers idea.
+    checked: '2027-01-02'
+    note: On concept art by Arnold Tsang and Peter Lee of Chris Metzen's space prospector, drawn for that
+      pitch.
+- work: half-life
+  entity: cassidy
+  support:
+  - evidence: reported
+    source: mein-mmo-offense-heroes
+    quote: McCree ist sehr stark von Half-Life 1 und 2 inspiriert. Auch dort gab es einen Revolver und
+      die Entwickler liebten das Gefühl der Waffe so sehr, dass sie auch in Overwatch einen Charakter
+      haben wollten, der diese Wumme nutzt. Selbst die Animationen sehen sich ähnlich!
+    checked: '2027-01-02'
+    translation: McCree is very strongly inspired by Half-Life 1 and 2. They had a revolver too, and the
+      developers loved the feel of the weapon so much that they wanted a character in Overwatch who uses
+      it. Even the animations look alike!
+    note: Retelling a video in which Jeff Kaplan talks about the offense heroes.
+- work: half-life-2
+  entity: cassidy
+  support:
+  - evidence: reported
+    source: mein-mmo-offense-heroes
+    quote: McCree ist sehr stark von Half-Life 1 und 2 inspiriert. Auch dort gab es einen Revolver und
+      die Entwickler liebten das Gefühl der Waffe so sehr, dass sie auch in Overwatch einen Charakter
+      haben wollten, der diese Wumme nutzt. Selbst die Animationen sehen sich ähnlich!
+    checked: '2027-01-02'
+    translation: McCree is very strongly inspired by Half-Life 1 and 2. They had a revolver too, and the
+      developers loved the feel of the weapon so much that they wanted a character in Overwatch who uses
+      it. Even the animations look alike!
+    note: Retelling a video in which Jeff Kaplan talks about the offense heroes.
+- work: dungeons-and-dragons
+  entity: lucio
+  support:
+  - evidence: reported
+    source: wp-lucio
+    quote: While developing Overwatch, the development team wanted to add a "bard"-type character to the
+      game, inspired by the Dungeons & Dragons character class of the same name
+    note: It cites a Blizzard live stream from Gamescom 2015.
+- work: enchanted
+  entity: mei
+  origin:
+    entity: giselle
+  support:
+  - evidence: reported
+    source: 80lv-mei
+    quote: Mei's inspiration board is rich. There's a ton of stuff there. There's animation of Amy Adams
+      from Enchanted, from Read or Die anime, pictures of Zoe Salander in glasses, Rapuntsel from Tangled.
+      It's a lot of various stuff and it all fits the right mood.
+    checked: '2027-01-02'
+    note: Retelling a 2016 talk by David Gibson, who animated her. "Rapuntsel" is Rapunzel.
+  - evidence: reported
+    source: wp-mei
+    quote: Additionally the animator assigned to her, David Gibson, drew inspiration from characters such
+      as Rapunzel and Giselle from the films Tangled and Enchanted respectively, namely their "Disney
+      princess vibe" but also their innocent and clumsy aspects that made one want to "spend time with
+      [them]" according to Gibson.
+- work: tangled
+  entity: mei
+  origin:
+    entity: rapunzel
+  support:
+  - evidence: reported
+    source: 80lv-mei
+    quote: Mei's inspiration board is rich. There's a ton of stuff there. There's animation of Amy Adams
+      from Enchanted, from Read or Die anime, pictures of Zoe Salander in glasses, Rapuntsel from Tangled.
+      It's a lot of various stuff and it all fits the right mood.
+    checked: '2027-01-02'
+    note: Retelling a 2016 talk by David Gibson, who animated her. "Rapuntsel" is Rapunzel.
+  - evidence: reported
+    source: wp-mei
+    quote: Additionally the animator assigned to her, David Gibson, drew inspiration from characters such
+      as Rapunzel and Giselle from the films Tangled and Enchanted respectively, namely their "Disney
+      princess vibe" but also their innocent and clumsy aspects that made one want to "spend time with
+      [them]" according to Gibson.
+- work: read-or-die
+  entity: mei
+  origin:
+    entity: yomiko-readman
+  support:
+  - evidence: reported
+    source: 80lv-mei
+    quote: Mei's inspiration board is rich. There's a ton of stuff there. There's animation of Amy Adams
+      from Enchanted, from Read or Die anime, pictures of Zoe Salander in glasses, Rapuntsel from Tangled.
+      It's a lot of various stuff and it all fits the right mood.
+    checked: '2027-01-02'
+    note: Retelling a 2016 talk by David Gibson, who animated her. "Rapuntsel" is Rapunzel.
+  - evidence: reported
+    source: wp-mei
+    quote: Additional influence came from Yomiko Readman of the anime Read or Die at Tsang's suggestion,
+      with Gibson adding an aversion to fighting but being forced to do so to Mei's character.
+    checked: '2027-01-02'
+- series: mad-max
+  entity: junkrat
+  support:
+  - evidence: reported
+    source: wp-junkrat
+    quote: As the design coalesced, they initially considered to have him be a member of "Los Muertos",
+      a Mexican gang in the Overwatch universe, but instead chose the "Junkers", a group of scavengers
+      in Australia taking inspiration from the Mad Max film franchise.
+    note: It cites The Art of Overwatch and a Rock Paper Shotgun interview with Michael Chu. "Him" is
+      Junkrat.
+- series: mad-max
+  entity: roadhog
+  support:
+  - evidence: reported
+    source: wp-roadhog
+    quote: After the character Junkrat was developed, they were able to finalize Roadhog's design. Now
+      giving him a more human appearance with a pig-like gas mask,[1] they utilized themes inspired from
+      the Mad Max films.
+    checked: '2027-01-02'
+    note: It cites a Rock Paper Shotgun interview with Michael Chu.
+- series: warcraft
+  entity: torbjorn
+  support:
+  - evidence: reported
+    source: wp-overwatch-development
+    quote: Torbjörn was considered the game's defining character, despite not being created first, because
+      his art style sought to bridge the gap between the Warcraft series and Overwatch.
+    checked: '2027-01-02'
+    note: It cites a Kotaku article on a 2017 talk by Bill Petras and Arnold Tsang.
+- work: titan
+  entity: widowmaker
+  support:
+  - evidence: reported
+    source: wp-widowmaker
+    quote: Longshot's concept borrowed a sniper rifle and grappling hook elements from Titan's planned
+      "Ranger" class
+    note: Longshot became Widowmaker. It cites a video in which Jeff Kaplan talks about the defense heroes.
+- work: world-of-warcraft
+  entity: widowmaker
+  origin:
+    entity: sylvanas-windrunner
+  support:
+  - evidence: reported
+    source: wp-widowmaker
+    quote: Taking inspiration from another Blizzard Entertainment character, Sylvanas Windrunner from
+      World of Warcraft, they chose to make a character that represented the "darker aspect" of the game's
+      storyline.
+- work: jekyll-and-hyde
+  entity: winston
+  support:
+  - evidence: reported
+    source: comicbook-juno
+    quote: Rogers added that the development of Juno reminded him of how they created tank hero Winston.
+      The design for that character started as an illustration labeled "Orangutank," with the design team
+      liking the idea but not quite sure how it would fit into the larger game itself. A back and forth
+      ensued between the game design and art team about how it could work.
+    checked: '2027-01-02'
+    note: The next quote goes on from here. Rogers works on Overwatch 2.
+  - evidence: reported
+    source: comicbook-juno
+    quote: This back and forth happens with most characters, and then the narrative team wrote a story,
+      'Okay, what if he's intelligent? This Dr. Jekyll, Mr. Hyde-style ape,' then that refined the drawing
+      even more.
+    checked: '2027-01-02'
+    note: Straight after the quote above, on Winston.
 nothing_found:
 - name: Competitive seasons
   searched: '2027-01-02'
@@ -1063,3 +1607,7 @@ nothing_found:
 - name: Summer Games
   searched: '2027-01-02'
   version: season-1
+- name: Pharah
+  searched: '2027-01-02'
+- name: Zenyatta
+  searched: '2027-01-02'
