@@ -9,8 +9,10 @@ makers:
   support:
   - evidence: reported
     source: grolier-queneau
-    quote: Queneau's ten sonnets are printed so that every line exists on its own cut strip of paper
-    checked: '2026-12-31'
+    quote: Queneau's ten sonnets are printed so that every line exists on its own cut strip of paper,
+      allowing the reader to technically compose "one hundred million million" different sonnets by combining
+      the lines on their own.
+    checked: '2027-01-02'
 versions:
 - id: original
   date: '1961'
@@ -19,8 +21,10 @@ uses:
   support:
   - evidence: inferred
     source: grolier-queneau
-    quote: Queneau's ten sonnets are printed so that every line exists on its own cut strip of paper
-    checked: '2026-12-31'
+    quote: Queneau's ten sonnets are printed so that every line exists on its own cut strip of paper,
+      allowing the reader to technically compose "one hundred million million" different sonnets by combining
+      the lines on their own.
+    checked: '2027-01-02'
 - concept: audience-chosen-path
   support:
   - evidence: inferred

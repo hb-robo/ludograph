@@ -25,9 +25,11 @@ makers:
   - evidence: maker
     said_by: glenn-wichman
     source: wichman-rogue-history
-    quote: The ideas in the game came from both of us.
-    checked: '2026-12-31'
-    note: Himself and Toy.
+    quote: I was still a novice "C" programmer, so Michael did most of the actual programming of the original
+      version (I pretty much learned "C" by looking over his shoulder as he wrote). The ideas in the game
+      came from both of us.
+    checked: '2027-01-02'
+    note: Michael is Michael Toy.
 - maker: ken-arnold
   support:
   - evidence: maker
@@ -48,25 +50,30 @@ uses:
   - evidence: team
     said_by: michael-toy
     source: rogue-guide
-    quote: This is to prevent people from saving a game just before a dangerous position and then restarting
-      it if they die.
-    checked: '2026-12-31'
-    note: Why the game deletes a save file once it is loaded. Toy and Arnold wrote the guide together.
+    quote: Rogue won't let you start up a copy of a saved game, and it removes the save file as soon as
+      you start up a restored game. This is to prevent people from saving a game just before a dangerous
+      position and then restarting it if they die.
+    checked: '2027-01-02'
+    note: Toy and Arnold wrote the guide together.
 - concept: procedural-generation
   support:
   - evidence: team
     said_by: glenn-wichman
     source: wichman-rogue-history
-    quote: We decided that with Rogue, the program itself should "build the dungeon", giving you a new
-      adventure every time you played
-    checked: '2026-12-31'
+    quote: Most of the existing adventure-type games had "canned" adventures — they were exactly the same
+      every time you played, and of course the programmers had to invent all of the puzzles, and therefore
+      would always know how to beat the game. We decided that with Rogue, the program itself should "build
+      the dungeon", giving you a new adventure every time you played, and making it possible for even
+      the creators to be surprised by the game.
+    checked: '2027-01-02'
 - concept: turn-based-play
   support:
   - evidence: team
     said_by: glenn-wichman
     source: spillhistorie-rogue
-    quote: you need to treat it as a turn-based puzzle game to survive.
-    checked: '2026-12-31'
+    quote: You need a good strategy of course but you need to treat it as a turn-based puzzle game to
+      survive.
+    checked: '2027-01-02'
 - concept: grid-movement
   support:
   - evidence: team
@@ -80,10 +87,11 @@ uses:
   - evidence: team
     said_by: michael-toy
     source: rogue-guide
-    quote: any two of the same kind of object with the same label are the same type. However, the labels
-      will vary from game to game.
-    checked: '2026-12-31'
-    note: On scrolls and potions. Toy and Arnold wrote the guide together.
+    quote: Others, like scrolls and potions, are given labels which vary according to type. During a game,
+      any two of the same kind of object with the same label are the same type. However, the labels will
+      vary from game to game.
+    checked: '2027-01-02'
+    note: Toy and Arnold wrote the guide together.
 influenced_by:
 - work: star-trek-1971
   support:
@@ -96,13 +104,16 @@ influenced_by:
   - evidence: team
     said_by: glenn-wichman
     source: spillhistorie-rogue
-    quote: Our main inspiration was absolutely Dungeons and Dragons.
-    checked: '2026-12-31'
+    quote: Our main inspiration was absolutely Dungeons and Dragons. Very early (pre-commercial) versions
+      had monster stats copied directly from D&D, though of course as we refined it we came up with more
+      original stuff.
+    checked: '2027-01-02'
     note: High fantasy setting.
 - work: colossal-cave-adventure
   support:
   - evidence: team
     said_by: glenn-wichman
     source: spillhistorie-rogue
-    quote: Colossal Cave Adventure and other similar text-based RPGs were also an inspiration.
-    checked: '2026-12-31'
+    quote: Colossal Cave Adventure and other similar text-based RPGs were also an inspiration. But really
+      it was mostly just D&D.
+    checked: '2027-01-02'

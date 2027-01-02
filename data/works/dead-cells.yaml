@@ -8,9 +8,10 @@ makers:
   support:
   - evidence: reported
     source: gamedeveloper-dead-cells-weapons
-    quote: producer at Motion Twin, developers of Dead Cells
-    checked: '2026-12-31'
-    note: Introducing Steve Filby.
+    quote: '"One of the big inspirations for Dead Cells is the Binding of Isaac," says Steve Filby, producer
+      at Motion Twin, developers of Dead Cells. "That game is entirely based on the choice of items that
+      you get. That''s the fun of the game."'
+    checked: '2027-01-02'
 - maker: sebastien-benard
   role: lead designer
   led: true
@@ -23,8 +24,10 @@ makers:
   support:
   - evidence: reported
     source: gamedeveloper-dead-cells-weapons
-    quote: producer at Motion Twin, developers of Dead Cells
-    checked: '2026-12-31'
+    quote: '"One of the big inspirations for Dead Cells is the Binding of Isaac," says Steve Filby, producer
+      at Motion Twin, developers of Dead Cells. "That game is entirely based on the choice of items that
+      you get. That''s the fun of the game."'
+    checked: '2027-01-02'
 versions:
 - id: early-access
   date: '2017-05-10'
@@ -39,30 +42,35 @@ uses:
   - evidence: maker
     said_by: sebastien-benard
     source: playstation-blog-dead-cells
-    quote: permadeath, randomness and challenging combat are at the core of the experience
-    checked: '2026-12-31'
+    quote: 'At first glance, Dead Cells looks a lot like Castlevania: Symphony of the Night wrapped in
+      a rogue-lite, stuffed in a souls-lite and cooked in sweet pixel art sauce. So permadeath, randomness
+      and challenging combat are at the core of the experience.'
+    checked: '2027-01-02'
 - concept: template-assembly
   support:
   - evidence: maker
     said_by: sebastien-benard
     source: gamedeveloper-dead-cells-levels
     quote: For each node, the algorithm tries a random room, among the ones dedicated for this particular
-      biome
-    checked: '2026-12-31'
+      biome, and tests to see if it complies with the instructions given by the graph (location and number
+      of entrances, type, etc). If it doesn't match, the algorithm tries another room until it finds one.
+    checked: '2027-01-02'
     note: The rooms are designed by hand.
 - concept: persistent-upgrades
   support:
   - evidence: inferred
     source: game-informer-benard
-    quote: power boosts that make subsequent runs easier
-    checked: '2026-12-31'
+    quote: Dead Cells embraces these elements, but also rewards the player well for their time spent with
+      power boosts that make subsequent runs easier.
+    checked: '2027-01-02'
   - evidence: maker
     disputes: true
     said_by: sebastien-benard
     source: playstation-blog-dead-cells
-    quote: the strength of your character being equal to the extent of your skills
-    checked: '2026-12-31'
-    note: He says that what carries over is new weapons, levels and perks to try, not power.
+    quote: That's the role of the metagame. While you're busy sharpening your skills, you will also unlock
+      new weapons, new levels and new perks which will give you new things to experience and new objectives
+      for your next runs.
+    checked: '2027-01-02'
 - concept: platforming
   support:
   - evidence: inferred
@@ -81,14 +89,17 @@ influenced_by:
   - evidence: team
     said_by: steve-filby
     source: gamedeveloper-dead-cells-weapons
-    quote: One of the big inspirations for Dead Cells is the Binding of Isaac
-    checked: '2026-12-31'
-    note: He points to its choice of items.
+    quote: '"One of the big inspirations for Dead Cells is the Binding of Isaac," says Steve Filby, producer
+      at Motion Twin, developers of Dead Cells. "That game is entirely based on the choice of items that
+      you get. That''s the fun of the game."'
+    checked: '2027-01-02'
 - work: team-fortress-2
   support:
   - evidence: team
     said_by: steve-filby
     source: gamedeveloper-dead-cells-weapons
-    quote: You know what I love as gameplay? The Engineer of Team Fortress 2.
-    checked: '2026-12-31'
-    note: Filby retelling what Sébastien Bénard, the lead developer, said to the team.
+    quote: At that point, Seb (Sebastien Bernard, lead developer/designer) said 'You know what I love
+      as gameplay? The Engineer of Team Fortress 2. You know how, by yourself, you're not all that strong,
+      but you can use your extra skills to just dominate?'" "So, we said, let's take that and use it,"
+      he says.
+    checked: '2027-01-02'

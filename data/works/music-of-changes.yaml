@@ -10,9 +10,12 @@ makers:
   - evidence: maker
     said_by: john-cage
     source: cage-silence
-    quote: the Music of Changes for piano) is structurally similar to my earlier work
-    checked: '2026-12-31'
-    note: The sentence opens "My recent work".
+    quote: 'My recent work (Imaginary Landscape No. TV for twelve radios and the Music of Changes for
+      piano) is structurally similar to my earlier work: based on a number of measures having a square
+      root, so that the large lengths have the same relation within the whole that the small lengths have
+      within a unit of it.'
+    checked: '2027-01-02'
+    note: The scan reads "No. TV" for "No. IV".
 versions:
 - id: original
   date: '1951'
@@ -22,6 +25,8 @@ uses:
   - evidence: maker
     said_by: john-cage
     source: cage-silence
-    quote: What brings about this unpredictability is the use of the method established in the I-Ching
-      (Book of Changes) for the obtaining of oracles, that of tossing three coins six times.
-    checked: '2026-12-31'
+    quote: Formerly, however, these lengths were time-lengths, whereas in the recent work the lengths
+      exist only in space, the speed of travel through this space being unpredictable. What brings about
+      this unpredictability is the use of the method established in the I-Ching (Book of Changes) for
+      the obtaining of oracles, that of tossing three coins six times.
+    checked: '2027-01-02'

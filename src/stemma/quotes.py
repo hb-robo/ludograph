@@ -63,7 +63,7 @@ def closest(quote: str, text: str) -> str:
     return text[start:start + len(quote)]
 
 
-def match(graph: Graph, source_id: str, path: Path, before: int = 150) -> list[tuple[str, bool, str]]:
+def match(graph: Graph, source_id: str, path: Path, before: int = 150, after: int = 150) -> list[tuple[str, bool, str]]:
     """Each quote recorded from a source, whether the page has it, and the text around it.
 
     The words being there does not show who said them, so the reader still has to look.
@@ -74,6 +74,6 @@ def match(graph: Graph, source_id: str, path: Path, before: int = 150) -> list[t
     result = []
     for quote in quotes:
         at = text.find(plain(quote))
-        near = text[max(0, at - before):at + len(quote) + 60] if at >= 0 else closest(plain(quote), text)
+        near = text[max(0, at - before):at + len(quote) + after] if at >= 0 else closest(plain(quote), text)
         result.append((quote, at >= 0, near))
     return result

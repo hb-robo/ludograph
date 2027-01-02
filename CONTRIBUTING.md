@@ -54,7 +54,7 @@ Add an [entity](README.md#entities) only in one of these cases:
 An idea of its own isn't enough, or a game with a big cast would need an entry for everyone. Tag that idea on the work, and name the character in the claim's `note`. If a case above comes up later, add the entity then and move its ideas to it.
 
 ## 8. Verify
-1. Match every quote with `stemma quotes`, then read the text around it to confirm who is speaking and about what. A match alone doesn't show either. Add `checked` only then.
+1. Match every quote with `stemma quotes`, then read the text around it to confirm who is speaking and about what. A match alone doesn't show either. Then cover the note and ask whether [the quote proves its claim](README.md#collecting-sources) by itself. Add `checked` only when it does.
 2. Look for a [second, independent source](README.md#grading-evidence) for each claim that rests on one report or one critic.
 3. Run `uv run stemma check` and `uv run pytest`.
 4. List what your branch left open, by comparing its check with the one on `main`:

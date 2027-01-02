@@ -15,16 +15,15 @@ makers:
   support:
   - evidence: reported
     source: epic-ftl-decade
-    quote: artist and co-designer of FTL
-    checked: '2026-12-31'
+    quote: '"We didn''t really expect anyone would enjoy it; we were making it entirely for our own entertainment,"
+      said Justin Ma, artist and co-designer of FTL.'
 - maker: matthew-davis
   role: programmer and co-designer
   led: true
   support:
   - evidence: reported
     source: epic-ftl-decade
-    quote: Programmer and co-designer
-    checked: '2026-12-31'
+    quote: Programmer and co-designer Matthew Davis was surprised, too.
 versions:
 - id: original
   date: '2012-09-14'
@@ -35,22 +34,25 @@ uses:
   support:
   - evidence: inferred
     source: gamespot-ftl
-    quote: this lone save is wiped out as soon as your ship is destroyed.
-    checked: '2026-12-31'
+    quote: You can only save and exit, and this lone save is wiped out as soon as your ship is destroyed.
 - concept: procedural-generation
   support:
   - evidence: maker
     said_by: justin-ma
     source: joystiq-ftl
-    quote: explore a randomized galaxy
-    checked: '2026-12-31'
+    quote: 'Our game is called FTL: Faster than Light and we''ve been describing it as a "spaceship simulation
+      roguelike-like." The focus is on managing a spaceship and her crew as they explore a randomized
+      galaxy.'
+    checked: '2027-01-02'
 - concept: pausable-combat
   support:
   - evidence: maker
     said_by: justin-ma
     source: epic-ftl-decade
-    quote: slow and/or pausable combat between two stationary objects
-    checked: '2026-12-31'
+    quote: I guess if I had to define the term FTL-like, I would say a game that hits all of the main
+      mechanics of the game—procedurally generated world with events that are influenced by your crew/equipment;
+      slow and/or pausable combat between two stationary objects while having to micromanage their inner
+      workings
     note: His definition of an "FTL-like", by the game's main mechanics.
   - evidence: inferred
     source: gamespot-ftl
@@ -60,15 +62,17 @@ uses:
   support:
   - evidence: inferred
     source: gamespot-ftl
-    quote: unlocking new vessels to pilot
-    checked: '2026-12-31'
+    quote: This makes the game predictable after a while, although encounters move fast and the combat
+      is exhilarating, and things are a little freshened up over time by such things as unlocking new
+      vessels to pilot.
 - concept: power-routing
   support:
   - evidence: maker
     said_by: matthew-davis
     source: destructoid-ftl
-    quote: I missed power management from games like X-Wing, which had you constantly shifting power
-    checked: '2026-12-31'
+    quote: Elements of the 90's games I grew up with definitely found their way into the game as well.
+      For example, I missed power management from games like X-Wing, which had you constantly shifting
+      power between your engines/shields/weapons
 - concept: branching-route
   support:
   - evidence: inferred
@@ -79,29 +83,31 @@ influenced_by:
   - evidence: maker
     said_by: matthew-davis
     source: joystiq-ftl
-    quote: Battlestar Galactica, and Space Alert demonstrated to us how awesome the subject matter could
-      be.
-    checked: '2026-12-31'
-    note: On board games about running a ship from the inside.
+    quote: And while the video game world has been lacking in internal ship control, board games like
+      Red November, Battlestar Galactica, and Space Alert demonstrated to us how awesome the subject matter
+      could be.
+    checked: '2027-01-02'
 - work: weird-worlds
   support:
   - evidence: maker
     said_by: matthew-davis
     source: epic-ftl-decade
-    quote: 'FTL was at least partially inspired by Weird Worlds: Return to Infinite Space.'
-    checked: '2026-12-31'
+    quote: 'Davis offers up a game that they were inspired by. "To flip it around, FTL was at least partially
+      inspired by Weird Worlds: Return to Infinite Space.'
 - work: star-wars-x-wing
   support:
   - evidence: maker
     said_by: matthew-davis
     source: destructoid-ftl
-    quote: I missed power management from games like X-Wing, which had you constantly shifting power
-    checked: '2026-12-31'
+    quote: Elements of the 90's games I grew up with definitely found their way into the game as well.
+      For example, I missed power management from games like X-Wing, which had you constantly shifting
+      power between your engines/shields/weapons
   elements:
   - concept: power-routing
     support:
     - evidence: maker
       said_by: matthew-davis
       source: destructoid-ftl
-      quote: I missed power management from games like X-Wing, which had you constantly shifting power
-      checked: '2026-12-31'
+      quote: Elements of the 90's games I grew up with definitely found their way into the game as well.
+        For example, I missed power management from games like X-Wing, which had you constantly shifting
+        power between your engines/shields/weapons

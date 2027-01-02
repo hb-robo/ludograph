@@ -8,16 +8,17 @@ makers:
   support:
   - evidence: reported
     source: psls-rogue-legacy
-    quote: the programmer and co-founder of Cellar Door Games
-    checked: '2026-12-31'
-    note: Introducing Kenny Lee.
+    quote: we found the opportunity to put down the controller and ask Kenny Lee, the programmer and co-founder
+      of Cellar Door Games, a few questions
+    checked: '2027-01-02'
 - maker: kenny-lee
   role: programmer
   support:
   - evidence: reported
     source: psls-rogue-legacy
-    quote: the programmer and co-founder of Cellar Door Games
-    checked: '2026-12-31'
+    quote: we found the opportunity to put down the controller and ask Kenny Lee, the programmer and co-founder
+      of Cellar Door Games, a few questions
+    checked: '2027-01-02'
 - maker: teddy-lee
   support:
   - evidence: reported
@@ -35,15 +36,18 @@ uses:
   - evidence: team
     said_by: teddy-lee
     source: shacknews-rogue-legacy
-    quote: we changed gears and turned it into the procedurally-generated game that it is now
-    checked: '2026-12-31'
+    quote: But when we were making it we knew we were in way over our heads with costs, so about a month
+      into development we changed gears and turned it into the procedurally-generated game that it is
+      now.
+    checked: '2027-01-02'
 - concept: persistent-upgrades
   support:
   - evidence: team
     said_by: teddy-lee
     source: shacknews-rogue-legacy
-    quote: money/XP is carried over to the start
-    checked: '2026-12-31'
+    quote: Those four main issues were resolved mechanically first (classes and traits at the start, money/XP
+      is carried over to the start), and then we overlaid the lineage to add a thematic element to it.
+    checked: '2027-01-02'
 - concept: heir-succession
   support:
   - evidence: team
@@ -75,5 +79,6 @@ influenced_by:
     said_by: kenny-lee
     source: psls-rogue-legacy
     quote: The big inspiration for us was Dark Souls and the way it handled death in a very unique way
-      with the soul system.
-    checked: '2026-12-31'
+      with the soul system. It maintained a consequence of death (much like rogue-likes) without abruptly
+      ending the experience (much UNlike rogue-likes).
+    checked: '2027-01-02'

@@ -11,8 +11,11 @@ makers:
   - evidence: maker
     said_by: derek-yu
     source: gamereactor-derek-yu
-    quote: to make a little freeware game to relax
-    checked: '2026-12-31'
+    quote: I had just finished Aquaria with my buddy Alec Holowka and I wanted to make a little freeware
+      game to relax. I made a few prototypes for platformers and roguelikes before I realized it might
+      be a good idea to combine ideas from both genres and make a platform game that could be played hundreds
+      or thousands of times without getting bored.
+    checked: '2027-01-02'
     note: What he set out to do after Aquaria.
 versions:
 - id: original
@@ -27,15 +30,18 @@ uses:
   support:
   - evidence: inferred
     source: game-informer-spelunky
-    quote: Dying means starting over from scratch (unless you manage to unlock the area-skipping shortcuts)
-    checked: '2026-12-31'
+    quote: Dying means starting over from scratch (unless you manage to unlock the area-skipping shortcuts),
+      but the thrill of exploring a new level each time you play lessens the sting of death and leads
+      to countless "one more game" restarts.
+    checked: '2027-01-02'
 - concept: procedural-generation
   support:
   - evidence: maker
     said_by: derek-yu
     source: gamereactor-derek-yu
-    quote: Spelunky is a platformer where every level is randomly-generated.
-    checked: '2026-12-31'
+    quote: Spelunky is a platformer where every level is randomly-generated. So each time you play you
+      get a new layout and a new adventure.
+    checked: '2027-01-02'
 - concept: destructible-terrain
   support:
   - evidence: maker

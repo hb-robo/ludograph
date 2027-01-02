@@ -9,8 +9,10 @@ makers:
   support:
   - evidence: reported
     source: richardson-demoiselles
-    quote: had a special stretcher made of almost the same awkward size and format as The Fifth Seal
-    checked: '2026-12-31'
+    quote: 'When he set to work on the Demoiselles, he eschewed a standard-sized canvas and had a special
+      stretcher made of almost the same awkward size and format as The Fifth Seal: 96 × 92 inches instead
+      of 88 × 77 inches.'
+    checked: '2027-01-02'
 versions:
 - id: original
   date: '1907'
@@ -19,13 +21,17 @@ uses:
   support:
   - evidence: inferred
     source: uvu-demoiselles
-    quote: one object or figure from two different points of view
-    checked: '2026-12-31'
+    quote: In the way Picasso shows one object or figure from two different points of view, the compressed
+      and concentrated space of Les Demoiselles is much like Cézanne's in his Still Life with Plaster
+      Cast.
+    checked: '2027-01-02'
 influenced_by:
 - work: opening-of-the-fifth-seal
   support:
   - evidence: reported
     source: richardson-demoiselles
-    quote: had a special stretcher made of almost the same awkward size and format as The Fifth Seal
-    checked: '2026-12-31'
+    quote: 'When he set to work on the Demoiselles, he eschewed a standard-sized canvas and had a special
+      stretcher made of almost the same awkward size and format as The Fifth Seal: 96 × 92 inches instead
+      of 88 × 77 inches.'
+    checked: '2027-01-02'
     note: He says the enveloping draperies are borrowed from it too.

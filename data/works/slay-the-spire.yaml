@@ -15,8 +15,9 @@ makers:
   - evidence: maker
     said_by: anthony-giovannetti
     source: igf-slay-the-spire
-    quote: I led the design effort and did programming on Slay the Spire.
-    checked: '2026-12-31'
+    quote: My name is Anthony Giovannetti, and I led the design effort and did programming on Slay the
+      Spire.
+    checked: '2027-01-02'
 versions:
 - id: early-access
   date: '2017'
@@ -30,28 +31,36 @@ uses:
   - evidence: maker
     said_by: anthony-giovannetti
     source: pcgamer-giovannetti
-    quote: In a roguelike you're always restarting from ground zero
-    checked: '2026-12-31'
+    quote: In a roguelike you're always restarting from ground zero and in a deck building game you're
+      always starting from ground zero again and building a new deck every time. You have a reason to
+      be trying new things, trying out new deck combinations.
+    checked: '2027-01-02'
 - concept: deck-building
   support:
   - evidence: maker
     said_by: anthony-giovannetti
     source: pcgamer-giovannetti
-    quote: I thought that roguelikes would pair really well with deck building games.
-    checked: '2026-12-31'
+    quote: I had this big card game background and I thought that roguelikes would pair really well with
+      deck building games. In a roguelike you're always restarting from ground zero and in a deck building
+      game you're always starting from ground zero again and building a new deck every time.
+    checked: '2027-01-02'
 - concept: enemy-intent
   support:
   - evidence: inferred
     source: pcgamer-slay-the-spire-early-access
-    quote: Monsters show their next move as an icon above them
-    checked: '2026-12-31'
+    quote: Monsters show their next move as an icon above them, letting you anticipate what they'll do
+      and either block or attack accordingly.
+    checked: '2027-01-02'
 - concept: branching-route
   support:
   - evidence: maker
     said_by: anthony-giovannetti
     source: igf-slay-the-spire
-    quote: The paths that the player can take were inspired by FTL.
-    checked: '2026-12-31'
+    quote: The paths that the player can take were inspired by FTL. I think it is valuable to have layered
+      decision-making in a strategy game, and navigating the map adds an extra element of risk/reward
+      and planning to the game. Choosing a path based on the meta strategy elements adds a lot of richness
+      and depth to the strategy without a ton of complexity.
+    checked: '2027-01-02'
 - concept: procedural-generation
   support:
   - evidence: inferred
@@ -78,38 +87,51 @@ influenced_by:
   - evidence: maker
     said_by: anthony-giovannetti
     source: screenhype-slay-the-spire
-    quote: We had so many inspirations for Slay the Spire, but especially deckbuilding physical games
-      like Dominion and Ascension.
-    checked: '2026-12-31'
+    quote: When creating the game, what were your inspirations? Did you have any games that you based
+      Slay the Spire on, or did it originate completely organically? We had so many inspirations for Slay
+      the Spire, but especially deckbuilding physical games like Dominion and Ascension. I managed a board
+      game shop for several years, and played everything in the deckbuilding genre I could.
+    checked: '2027-01-02'
   elements:
   - concept: deck-building
     support:
     - evidence: maker
       said_by: anthony-giovannetti
       source: screenhype-slay-the-spire
-      quote: We had so many inspirations for Slay the Spire, but especially deckbuilding physical games
-        like Dominion and Ascension.
-      checked: '2026-12-31'
+      quote: When creating the game, what were your inspirations? Did you have any games that you based
+        Slay the Spire on, or did it originate completely organically? We had so many inspirations for
+        Slay the Spire, but especially deckbuilding physical games like Dominion and Ascension. I managed
+        a board game shop for several years, and played everything in the deckbuilding genre I could.
+      checked: '2027-01-02'
 - work: netrunner
   support:
   - evidence: maker
     said_by: anthony-giovannetti
     source: pcgamer-giovannetti
-    quote: I've played a lot of Magic growing up, a lot of Netrunner
-    checked: '2026-12-31'
-    note: His answer when asked about broader design inspirations. He does not say what it gave the game.
+    quote: In terms of broader design inspirations, where did you start with Slay the Spire? We started
+      working on it about two-and-a-half years ago. I've always been a big card game player. I've played
+      a lot of Magic growing up, a lot of Netrunner, and I've enjoyed almost all of the deckbuilding games
+      like Dominion, Puzzle Strike, Ascension, games like that.
+    checked: '2027-01-02'
+    note: He does not say what it gave the game.
 - work: ftl
   support:
   - evidence: maker
     said_by: anthony-giovannetti
     source: igf-slay-the-spire
-    quote: The paths that the player can take were inspired by FTL.
-    checked: '2026-12-31'
+    quote: The paths that the player can take were inspired by FTL. I think it is valuable to have layered
+      decision-making in a strategy game, and navigating the map adds an extra element of risk/reward
+      and planning to the game. Choosing a path based on the meta strategy elements adds a lot of richness
+      and depth to the strategy without a ton of complexity.
+    checked: '2027-01-02'
   elements:
   - concept: branching-route
     support:
     - evidence: maker
       said_by: anthony-giovannetti
       source: igf-slay-the-spire
-      quote: The paths that the player can take were inspired by FTL.
-      checked: '2026-12-31'
+      quote: The paths that the player can take were inspired by FTL. I think it is valuable to have layered
+        decision-making in a strategy game, and navigating the map adds an extra element of risk/reward
+        and planning to the game. Choosing a path based on the meta strategy elements adds a lot of richness
+        and depth to the strategy without a ton of complexity.
+      checked: '2027-01-02'

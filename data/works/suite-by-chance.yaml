@@ -18,5 +18,8 @@ uses:
   - evidence: maker
     said_by: merce-cunningham
     source: mct-suite-by-chance
-    quote: Suite by Chance is exactly what the title says.
-    checked: '2026-12-31'
+    quote: 'According to Cunningham, "Suite by Chance is exactly what the title says." He used detailed
+      charts, which reportedly took months to complete, to organize all aspects of the dance: gamut of
+      movement, durations, and directions in space. The sequence for each dancer was determined by chance,
+      using the possibilities recorded in the charts.'
+    checked: '2027-01-02'

@@ -14,8 +14,8 @@ makers:
   support:
   - evidence: reported
     source: tomsguide-kasavin
-    quote: creative director and writer of Hades
-    checked: '2026-12-31'
+    quote: I spoke with Greg Kasavin, the creative director and writer of Hades.
+    checked: '2027-01-02'
 - maker: ed-gorinstein
   role: designer
   support:
@@ -37,36 +37,41 @@ uses:
     said_by: greg-kasavin
     source: gamedeveloper-hades-death
     quote: It was an explicit goal of our early development, to take the pain out of dying and having
-      to restart
-    checked: '2026-12-31'
+      to restart," explains Kasavin. "If the whole game is structured around dying and restarting, then
+      we had to make sure the moment of death isn't about rage-quitting. You have to be compelled to explore
+      further and feel the time you spent wasn't a waste of your time.
+    checked: '2027-01-02'
     note: Repeated from his Rock Paper Shotgun interview, which has not been read.
 - concept: template-assembly
   support:
   - evidence: team
     said_by: ed-gorinstein
     source: digipen-gorinstein
-    quote: We found that it was actually more effort to try and make a room modular versus just making
-      more rooms
-    checked: '2026-12-31'
+    quote: And it ended up being pretty limited what we could do within a room," Gorinstein says. "We
+      found that it was actually more effort to try and make a room modular versus just making more rooms
+      and trying to get the variety to come from the combat or the enemies.
+    checked: '2027-01-02'
     note: Why whole rooms are made by hand.
   - evidence: inferred
     source: kotaku-hades-levels
     quote: combined and recombined each time you play
-    checked: '2026-12-31'
     note: On the game's rooms.
 - concept: persistent-upgrades
   support:
   - evidence: maker
     said_by: greg-kasavin
     source: tomsguide-kasavin
-    quote: We specifically decided that we would have many channels of permanent progression
-    checked: '2026-12-31'
+    quote: We specifically decided that we would have many channels of permanent progression, as well
+      as an ongoing narrative that would evolve from one playthrough to the next.
+    checked: '2027-01-02'
 - concept: pick-one-reward
   support:
   - evidence: inferred
     source: gameskinny-hades
-    quote: which ability you receive is random, and each time you have three to choose from.
-    checked: '2026-12-31'
+    quote: Every room you enter in Hades has a chance to offer a Boon from one of the 10 Greek gods, and
+      these offer fantastical powers. Like the levels themselves, which ability you receive is random,
+      and each time you have three to choose from.
+    checked: '2027-01-02'
 - concept: real-time-combat
   support:
   - evidence: inferred

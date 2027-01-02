@@ -11,16 +11,19 @@ makers:
   - evidence: maker
     said_by: edmund-mcmillen
     source: isaac-postmortem
-    quote: when I started designing Isaac
-    checked: '2026-12-31'
+    quote: 'This was good, because I had two clear goals when I started designing Isaac: I wanted to make
+      a roguelike game using the Legend of Zelda dungeon structure, and I wanted to make a game about
+      my relationship with religion.'
+    checked: '2027-01-02'
 - maker: florian-himsl
   role: programmer
   support:
   - evidence: team
     said_by: edmund-mcmillen
     source: isaac-postmortem
-    quote: I decided to do the game jam with Florian Himsl
-    checked: '2026-12-31'
+    quote: Tommy Refenes (Super Meat Boy co-developer) was taking a vacation, so I decided to do the game
+      jam with Florian Himsl, who programmed a few of my previous Flash games
+    checked: '2027-01-02'
 versions:
 - id: original
   date: '2011-09-28'
@@ -33,29 +36,33 @@ uses:
   - evidence: maker
     said_by: edmund-mcmillen
     source: venturebeat-mcmillen
-    quote: When you die in Isaac, that game is 100 percent over
-    checked: '2026-12-31'
+    quote: 'In Isaac, you can have play sessions that last 45 minutes and end in permadeath: When you
+      die in Isaac, that game is 100 percent over; you never come back with items you had in your last
+      play session.'
 - concept: template-assembly
   support:
   - evidence: maker
     said_by: edmund-mcmillen
     source: venturebeat-mcmillen
-    quote: The 10 to 20 rooms are randomly picked from a set of 200 plus custom designed rooms (per chapter)
-    checked: '2026-12-31'
+    quote: Isaac's maps are randomly generated. Basically, each generated map or level consists of about
+      10 to 20 rooms that are randomly placed and organized. The 10 to 20 rooms are randomly picked from
+      a set of 200 plus custom designed rooms (per chapter)
 - concept: unlockable-options
   support:
   - evidence: maker
     said_by: edmund-mcmillen
     source: venturebeat-mcmillen
-    quote: the more you play, the more the game unfolds and unlocks new bosses, items, and levels.
-    checked: '2026-12-31'
+    quote: Isaac is hard, but it only gets harder the more you play — and the more you play, the more
+      the game unfolds and unlocks new bosses, items, and levels.
 - concept: stacking-item-effects
   support:
   - evidence: maker
     said_by: edmund-mcmillen
     source: isaac-postmortem
-    quote: 70 percent of the items in Isaac stack
-    checked: '2026-12-31'
+    quote: 70 percent of the items in Isaac stack, and all the item abilities will affect Isaac in some
+      way, so there were so many variables to keep track of that all the testing in the world couldn't
+      have prepared us for launch.
+    checked: '2027-01-02'
 - concept: real-time-combat
   support:
   - evidence: inferred
@@ -68,24 +75,32 @@ uses:
   support:
   - evidence: reported
     source: wp-isaac
-    quote: active power-ups that can be used once before they are recharged by completing additional rooms in the dungeon
-    checked: '2027-01-01'
+    quote: Power-ups include passive items that improve the character's attributes automatically, active
+      power-ups that can be used once before they are recharged by completing additional rooms in the
+      dungeon, and single-use power-ups such as pills or Tarot cards that confer a one-time benefit when
+      used, such as regaining full health, or increasing or decreasing all attributes of the character.
+    checked: '2027-01-02'
 influenced_by:
 - work: legend-of-zelda
   support:
   - evidence: maker
     said_by: edmund-mcmillen
     source: isaac-postmortem
-    quote: I wanted to make a roguelike game using the Legend of Zelda dungeon structure
-    checked: '2026-12-31'
-    note: Dungeon structure.
+    quote: 'This was good, because I had two clear goals when I started designing Isaac: I wanted to make
+      a roguelike game using the Legend of Zelda dungeon structure, and I wanted to make a game about
+      my relationship with religion.'
+    checked: '2027-01-02'
 - work: spelunky
   support:
   - evidence: maker
     said_by: edmund-mcmillen
     source: isaac-postmortem
-    quote: I wanted to combine the roguelike formula with some kind of real-time experience, like Spelunky
-    checked: '2026-12-31'
+    quote: I wanted to combine the roguelike formula with some kind of real-time experience, like Spelunky,
+      but I also wanted to experiment more with the traditional role-playing game aspect of roguelike
+      games Crawl and Diablo. Fortunately, using the basic Legend of Zelda dungeon structure as the game's
+      skeleton made it easy to rework almost all the elements of a traditional roguelike formula (procedurally
+      generated dungeons, permadeath, and so on) into a real-time dungeon crawler format.
+    checked: '2027-01-02'
   elements:
   - concept: procedural-generation
     support:
@@ -98,8 +113,12 @@ influenced_by:
     - evidence: maker
       said_by: edmund-mcmillen
       source: isaac-postmortem
-      quote: I wanted to combine the roguelike formula with some kind of real-time experience, like Spelunky
-      checked: '2026-12-31'
+      quote: I wanted to combine the roguelike formula with some kind of real-time experience, like Spelunky,
+        but I also wanted to experiment more with the traditional role-playing game aspect of roguelike
+        games Crawl and Diablo. Fortunately, using the basic Legend of Zelda dungeon structure as the
+        game's skeleton made it easy to rework almost all the elements of a traditional roguelike formula
+        (procedurally generated dungeons, permadeath, and so on) into a real-time dungeon crawler format.
+      checked: '2027-01-02'
 - work: desktop-dungeons
   support:
   - evidence: reported
