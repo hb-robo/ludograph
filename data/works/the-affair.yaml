@@ -9,15 +9,17 @@ makers:
   support:
   - evidence: reported
     source: deadline-the-affair
-    quote: co-created with In Treatment creator Hagai Levi
-    checked: '2026-12-31'
+    quote: Sarah Treem (House Of Cards) wrote the original script from a story co-created with In Treatment
+      creator Hagai Levi with whom she worked on HBO's adaptation of In Treatment.
+    checked: '2027-01-02'
 - maker: hagai-levi
   role: creator
   support:
   - evidence: reported
     source: deadline-the-affair
-    quote: co-created with In Treatment creator Hagai Levi
-    checked: '2026-12-31'
+    quote: Sarah Treem (House Of Cards) wrote the original script from a story co-created with In Treatment
+      creator Hagai Levi with whom she worked on HBO's adaptation of In Treatment.
+    checked: '2027-01-02'
 versions:
 - id: original
   date: '2014-10-12'
@@ -27,5 +29,6 @@ uses:
   - evidence: team
     said_by: sarah-treem
     source: indiewire-treem
-    quote: I'm pretty sure we first talked about a “Rashomon” structure first, where there were two perspectives
-    checked: '2026-12-31'
+    quote: I'm pretty sure we first talked about a "Rashomon" structure first, where there were two perspectives,
+      but it was always that they were telling the story to somebody sometime in the future.
+    checked: '2027-01-02'

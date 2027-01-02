@@ -21,8 +21,9 @@ uses:
   support:
   - evidence: inferred
     source: creative-bloq-monument-valley
-    quote: A surreal journey through fantastical architecture and impossible geometry
-    checked: '2026-12-31'
+    quote: A surreal journey through fantastical architecture and impossible geometry, ustwogames' Monument
+      Valley treads the line between game and interactive art.
+    checked: '2027-01-02'
     note: The editors' summary.
 influenced_by:
 - maker: m-c-escher
@@ -31,6 +32,7 @@ influenced_by:
     said_by: ken-wong
     source: creative-bloq-monument-valley
     quote: I've always wanted to make a game about architecture, and during these sessions I came across
-      Ascending and Descending by MC Escher.
-    checked: '2026-12-31'
+      Ascending and Descending by MC Escher. That gave me the idea for guiding a character from the bottom
+      of a building to the top.
+    checked: '2027-01-02'
     note: Development began with concept art drawn in his style.

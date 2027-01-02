@@ -136,7 +136,7 @@ def read(graph: Graph, source: Source, copy: str) -> tuple[str, list[tuple[str, 
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "page"
         path.write_bytes(raw)
-        return page_text(path)[:100], match(graph, source.id, path, before=700)
+        return page_text(path)[:100], match(graph, source.id, path, before=700, after=700)
 
 
 class Memory:

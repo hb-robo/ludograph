@@ -43,9 +43,12 @@ uses:
   support:
   - evidence: inferred
     source: gamespot-yoko-taro
-    quote: maybe like a Cloud [from Final Fantasy 7].
-    checked: '2026-12-31'
-    note: Yoko Taro, naming him as an example of a younger protagonist.
+    quote: So when we came back to the team, they were like, "Oh yeah, we did tell you that someone macho,
+      like a father figure would be great, but you know, the Western fans of Square Enix games actually
+      preferred a younger protagonist, maybe like a Cloud [from Final Fantasy 7]." I thought next time,
+      I will make sure to have a younger protagonist. So, here we are with Brother Nier.
+    checked: '2027-01-02'
+    note: Yoko Taro, repeating what Square Enix's team told him.
 - concept: oversized-weapon
   support:
   - evidence: team

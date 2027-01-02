@@ -10,8 +10,10 @@ makers:
   support:
   - evidence: reported
     source: bfi-rashomon
-    quote: introduced the name of director Akira Kurosawa to overseas audiences
-    checked: '2026-12-31'
+    quote: This was the title that first introduced the name of director Akira Kurosawa to overseas audiences,
+      along with such stars of Japan's cinematic golden age as Toshiro Mifune, Machiko Kyo and Takashi
+      Shimura.
+    checked: '2027-01-02'
 versions:
 - id: original
   date: '1950-08-25'
@@ -20,9 +22,10 @@ uses:
   support:
   - evidence: inferred
     source: bfi-rashomon
-    quote: the different versions of the events in the forest aggrandize or protect the egos of the persons
-      who related them
-    checked: '2026-12-31'
+    quote: 'It will be observed that the different versions of the events in the forest aggrandize or
+      protect the egos of the persons who related them… The basic contention is that the Japanese are
+      saying to the world: who knows who is guilty, who, in terrible truth, is without guilt?'
+    checked: '2027-01-02'
     note: Henry Hart in Films in Review, January 1952, as quoted here.
 influenced_by:
 - work: in-a-grove
@@ -30,9 +33,10 @@ influenced_by:
   support:
   - evidence: reported
     source: bfi-rashomon
-    quote: derived from the 1922 story ‘In a Grove’
-    checked: '2026-12-31'
-    note: On the main incident.
+    quote: Its main dramatic incident – the violation of a noblewoman and the murder of her samurai husband
+      in a secluded forest clearing, and the subsequent attempts to get to the elusive truth behind who
+      perpetrated the crimes – were derived from the 1922 story 'In a Grove'.
+    checked: '2027-01-02'
   elements:
   - concept: conflicting-accounts
     support:

@@ -18,9 +18,11 @@ uses:
   - evidence: team
     said_by: yoko-taro
     source: gamespot-yoko-taro
-    quote: I thought next time, I will make sure to have a younger protagonist. So, here we are with Brother
-      Nier.
-    checked: '2026-12-31'
+    quote: So when we came back to the team, they were like, "Oh yeah, we did tell you that someone macho,
+      like a father figure would be great, but you know, the Western fans of Square Enix games actually
+      preferred a younger protagonist, maybe like a Cloud [from Final Fantasy 7]." I thought next time,
+      I will make sure to have a younger protagonist. So, here we are with Brother Nier.
+    checked: '2027-01-02'
     note: The brother, now in every region.
 influenced_by:
 - work: nier
@@ -28,24 +30,29 @@ influenced_by:
   support:
   - evidence: reported
     source: game-informer-nier
-    quote: a re-release of the original with an array of interesting updates
-    checked: '2026-12-31'
+    quote: Nier Replicant ver. 1.22474487139, which hits on April 23, is a re-release of the original
+      with an array of interesting updates.
+    checked: '2027-01-02'
 - work: final-fantasy-vii
   support:
   - evidence: team
     said_by: yoko-taro
     source: gamespot-yoko-taro
-    quote: maybe like a Cloud [from Final Fantasy 7].
-    checked: '2026-12-31'
-    note: Cloud was not his own example. Square Enix's team named him when they told Yoko that Western
-      fans prefer a younger lead.
+    quote: So when we came back to the team, they were like, "Oh yeah, we did tell you that someone macho,
+      like a father figure would be great, but you know, the Western fans of Square Enix games actually
+      preferred a younger protagonist, maybe like a Cloud [from Final Fantasy 7]." I thought next time,
+      I will make sure to have a younger protagonist. So, here we are with Brother Nier.
+    checked: '2027-01-02'
+    note: Cloud was Square Enix's example, not his own.
   elements:
   - concept: young-lead
     support:
     - evidence: team
       said_by: yoko-taro
       source: gamespot-yoko-taro
-      quote: maybe like a Cloud [from Final Fantasy 7].
-      checked: '2026-12-31'
-      note: Cloud was not his own example. Square Enix's team named him when they told Yoko that Western
-        fans prefer a younger lead.
+      quote: So when we came back to the team, they were like, "Oh yeah, we did tell you that someone
+        macho, like a father figure would be great, but you know, the Western fans of Square Enix games
+        actually preferred a younger protagonist, maybe like a Cloud [from Final Fantasy 7]." I thought
+        next time, I will make sure to have a younger protagonist. So, here we are with Brother Nier.
+      checked: '2027-01-02'
+      note: Cloud was Square Enix's example, not his own.

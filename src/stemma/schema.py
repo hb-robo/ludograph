@@ -118,15 +118,15 @@ class Support(Record):
     # The source repeats another one that nobody has opened yet. Always true of an
     # encyclopedia, so it only needs writing for other kinds.
     secondhand: bool = False
-    # The sentence that supports this, word for word and in its own language. The
-    # only thing a reader can check when the source is paywalled or gone. Short,
-    # because it is their text.
-    quote: Annotated[str, Field(max_length=300)] | None = None
+    # The sentences that prove this by themselves, word for word and in their own
+    # language. The only thing a reader can check when the source is paywalled or
+    # gone. Limited, because it is their text.
+    quote: Annotated[str, Field(max_length=500)] | None = None
     # The day the quote was found, word for word, in the page's own text. Until then it
     # may be a paraphrase, so it cannot show that a maker or colleague said it.
     checked: Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")] | None = None
     translation: str | None = None  # of the quote, into English
-    note: str | None = None
+    note: str | None = None  # context only: nothing matches it to the page
 
     @property
     def grade(self) -> Evidence:

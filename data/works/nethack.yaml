@@ -21,17 +21,18 @@ uses:
   - evidence: maker
     said_by: nethack-devteam
     source: nethack-guidebook
-    quote: mode that enables you to keep old save files and cheat death, at the paltry cost of not getting
-      on the high score list
-    checked: '2026-12-31'
+    quote: Your dungeon may come equipped with an ``explore'' or ``discovery'' mode that enables you to
+      keep old save files and cheat death, at the paltry cost of not getting on the high score list.
+    checked: '2027-01-02'
     note: On explore mode, the exception to the normal rules.
 - concept: procedural-generation
   support:
   - evidence: maker
     said_by: nethack-devteam
     source: nethack-guidebook
-    quote: NetHack generates a new dungeon every time you play it
-    checked: '2026-12-31'
+    quote: NetHack generates a new dungeon every time you play it; even the authors still find it an entertaining
+      and exciting game despite having won several times.
+    checked: '2027-01-02'
 - concept: turn-based-play
   support:
   - evidence: maker
@@ -53,10 +54,10 @@ uses:
   - evidence: maker
     said_by: nethack-devteam
     source: nethack-guidebook
-    quote: any two objects with the same description are the same type. However, the descriptions will
+    quote: Others, like scrolls and potions, are given descriptions which vary according to type. During
+      a game, any two objects with the same description are the same type. However, the descriptions will
       vary from game to game.
-    checked: '2026-12-31'
-    note: On scrolls and potions.
+    checked: '2027-01-02'
 - concept: bones-levels
   support:
   - evidence: maker
@@ -79,7 +80,10 @@ influenced_by:
   - evidence: maker
     said_by: nethack-devteam
     source: nethack-343-code
-    quote: Mike Stephenson merged these various versions back together, incorporating many of the added
-      features, and produced NetHack version 1.4.
-    checked: '2026-12-31'
-    note: From the history file. "These various versions" are ports of Hack.
+    quote: Don G. Kneller ported Hack 1.0.3 to Microsoft(tm) C and MS-DOS(tm), producing PC HACK 1.01e,
+      added support for DEC Rainbow graphics in version 1.03g, and went on to produce at least four more
+      versions (3.0, 3.2, 3.51, and 3.6). R. Black ported PC HACK 3.51 to Lattice(tm) C and the Atari
+      520/1040ST, producing ST Hack 1.03. Mike Stephenson merged these various versions back together,
+      incorporating many of the added features, and produced NetHack version 1.4.
+    checked: '2027-01-02'
+    note: From the history file.

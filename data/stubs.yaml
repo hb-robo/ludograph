@@ -106,8 +106,8 @@
     support:
     - evidence: inferred
       source: pcgamer-overwatch-review
-      quote: Escort mode maps – think TF2's payload mode
-      checked: '2027-01-01'
+      quote: Escort mode maps – think TF2's payload mode – are, to my mind, the weaker set.
+      checked: '2027-01-02'
   stub: true
 - id: battlestar-galactica-board-game
   name: 'Battlestar Galactica: The Board Game'
@@ -158,8 +158,10 @@
     support:
     - evidence: reported
       source: richardson-demoiselles
-      quote: El Greco had been commissioned in 1608 to paint a number of works
-      checked: '2026-12-31'
+      quote: According to contemporary records, El Greco had been commissioned in 1608 to paint a number
+        of works for the chapel of the Hospital of Saint John the Baptist in Toledo, including an "Apocalyptic
+        Vision."
+      checked: '2027-01-02'
   versions:
   - id: original
     date: 1608/1614
@@ -270,6 +272,9 @@
     support:
     - evidence: reported
       source: playstation-blog-overwatch-born
-      quote: In spring 2013 came the collapse of six years' work
-      checked: '2027-01-01'
+      quote: In spring 2013 came the collapse of six years' work from a huge team of developers at Blizzard
+        Entertainment. Titan, a first person massively multiplayer shooter that was intended to spearhead
+        Blizzard's future, was cancelled, sending its 140 artists, designers, programmers and engineers
+        reeling.
+      checked: '2027-01-02'
   stub: true

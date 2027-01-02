@@ -623,7 +623,7 @@ def test_a_paywalled_source_needs_a_quote_or_a_saved_copy():
 
 
 def test_quotes_are_short_and_sourced():
-    for bad in ({"evidence": "inferred", "quote": "It loops."}, says("reported", quote="x" * 301),
+    for bad in ({"evidence": "inferred", "quote": "It loops."}, says("reported", quote="x" * 501),
                 says("reported", translation="It loops.")):
         with pytest.raises(ValidationError):
             Uses(concept="x", support=[bad])

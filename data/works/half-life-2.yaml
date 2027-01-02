@@ -132,8 +132,9 @@ uses:
   support:
   - evidence: reported
     source: wp-half-life-2
-    quote: Half-Life 2 is a single-player first-person shooter (FPS)
-    checked: '2027-01-01'
+    quote: Like the original Half-Life (1998), Half-Life 2 is a single-player first-person shooter (FPS)
+      in which the player controls Gordon Freeman.
+    checked: '2027-01-02'
 depicts:
 - entity: gordon-freeman
   description: Wears the Mark V suit, which adds zoom.
