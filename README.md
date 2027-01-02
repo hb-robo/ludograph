@@ -258,6 +258,7 @@ uv run stemma review --concepts run-reset    # mark these definitions
 - **A mark holds for exactly what was read.** If a claim or its evidence changes, it is "not reviewed yet" again. Adding `checked` to a quote doesn't count as a change. A new claim on a reviewed work starts without a mark.
 - **Each claim has a mark of its own.** Reviewing an influence doesn't cover an element added to it later.
 - **Only claims and definitions are marked.** A work's description, a date without a source and a list of empty searches are not, so the page doesn't say whether those were reviewed.
+- **A review says that the claims are right, not that the work is complete.** A work with every claim reviewed can still be missing concepts, makers or influences. `stub`, [`considered`](#new-concepts-and-older-works) and [`nothing_found`](#searches-that-found-nothing) say how far anyone has looked.
 - **Being reviewed isn't evidence.** It changes no grade and no score.
 
 ## searches that found nothing
