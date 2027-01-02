@@ -278,7 +278,7 @@ When a later work takes `oversized-weapon` from this one, the influence leads ba
 - **A studio credit means somebody there, but we don't know who.** Someone from the studio speaks as `team` until they are credited by name. A statement the studio signs itself is `maker`.
 
 ## adding a work
-[CONTRIBUTING.md](CONTRIBUTING.md) is the procedure: what to do in which order, how far to go, and when a work is finished. The sections above are the rules it relies on.
+[CONTRIBUTING.md](CONTRIBUTING.md) is the procedure: what to do in which order, how far to go, and when a work is finished. It also covers adding a season or characters to a work that is already here. The sections above are the rules it relies on.
 
 ## how it works
 The YAML in `data/` is the source of truth. Python validates it and compiles it to SQLite, which can be deleted and rebuilt at any time.
