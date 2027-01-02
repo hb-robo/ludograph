@@ -79,3 +79,7 @@ uses:
   support:
   - evidence: inferred
     note: Boons combine during a run.
+- concept: charged-ability
+  support:
+  - evidence: inferred
+    note: The Call, which fills a gauge as Zagreus deals and takes damage.

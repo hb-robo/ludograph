@@ -1,0 +1,664 @@
+id: overwatch
+name: Overwatch
+media:
+- game
+considered: '2027-01-01'
+description: Two teams of six fight over objectives on a near-future Earth, as heroes with abilities of
+  their own.
+makers:
+- maker: blizzard-entertainment
+  role: developer
+  support:
+  - evidence: reported
+    source: game-informer-overwatch-review
+    quote: Developer Blizzard Entertainment
+    checked: '2027-01-01'
+  - evidence: reported
+    source: pcgamer-overwatch-review
+    quote: 'Developer: Blizzard'
+    checked: '2027-01-01'
+- maker: jeff-kaplan
+  role: game director
+  led: true
+  support:
+  - evidence: reported
+    source: game-informer-titan-to-torbjorn
+    quote: game director Jeff Kaplan
+    checked: '2027-01-01'
+  - evidence: reported
+    source: playstation-blog-overwatch-oral-history
+    quote: Jeff Kaplan (Game Director)
+    checked: '2027-01-01'
+- maker: chris-metzen
+  role: creative director
+  support:
+  - evidence: reported
+    source: playstation-blog-overwatch-born
+    quote: Chris Metzen was at the time Blizzard's overall creative director.
+    checked: '2027-01-01'
+  - evidence: reported
+    source: pcgamer-metzen-overwatch
+    quote: Overwatch creative director Chris Metzen
+    checked: '2027-01-01'
+- maker: geoff-goodman
+  role: lead hero designer
+  concepts:
+  - many-narrow-classes
+  support:
+  - evidence: team
+    said_by: jeff-kaplan
+    source: pcgamer-kaplan-career
+    quote: our class designer, a guy called Geoff Goodman, said, "I wish instead of having six classes
+      or nine classes, we could have dozens of classes.
+    checked: '2027-01-01'
+  - evidence: reported
+    source: playstation-blog-overwatch-oral-history
+    quote: Geoff Goodman (Lead Hero Designer)
+    checked: '2027-01-01'
+- maker: michael-chu
+  role: senior game designer
+  support:
+  - evidence: reported
+    source: game-informer-overwatch-cast
+    quote: senior game designer Michael Chu
+    checked: '2027-01-01'
+  - evidence: reported
+    source: pcgamer-metzen-overwatch
+    quote: senior game designer Michael Chu
+    checked: '2027-01-01'
+    note: The article calls Metzen and Chu the minds behind the backstory.
+- maker: james-waugh
+  role: director of story and creative development
+  support:
+  - evidence: reported
+    source: game-informer-overwatch-cast
+    quote: Blizzard's director of story and creative development James Waugh
+    checked: '2027-01-01'
+    note: A Blizzard title. In the interview he says he worked on the story and wrote the episode about
+      Winston.
+- maker: bill-petras
+  role: art director
+  support:
+  - evidence: reported
+    source: kotaku-torbjorn
+    quote: Overwatch art director Bill Petras and assistant art director Arnold Tsang
+    checked: '2027-01-01'
+  - evidence: reported
+    source: vice-overwatch-art
+    quote: Bill Petras, art director of Overwatch
+    checked: '2027-01-01'
+- maker: arnold-tsang
+  role: assistant art director
+  support:
+  - evidence: reported
+    source: kotaku-torbjorn
+    quote: Overwatch art director Bill Petras and assistant art director Arnold Tsang
+    checked: '2027-01-01'
+  - evidence: team
+    said_by: jeff-kaplan
+    source: playstation-blog-overwatch-oral-history
+    quote: I started to take a bunch of character concept art that [assistant art director] Arnold Tsang
+      had made.
+    checked: '2027-01-01'
+- maker: aaron-keller
+  role: assistant game director and level designer
+  concepts:
+  - visible-main-route
+  support:
+  - evidence: maker
+    said_by: aaron-keller
+    source: gamedeveloper-overwatch-arenas
+    quote: I want you to be able to get into the map and see the main road you're supposed to take.
+    checked: '2027-01-01'
+- maker: derek-duke
+  role: music director
+  support:
+  - evidence: reported
+    source: playstation-blog-overwatch-music
+    quote: Derek Duke (Blizzard Music Director)
+    checked: '2027-01-01'
+    note: His title in 2020. He says there that the music had been growing for five years.
+- maker: jeremy-craig
+  role: senior game designer
+  concepts:
+  - match-highlight
+  support:
+  - evidence: reported
+    source: playstation-blog-overwatch-born
+    quote: He came up with the way they'd take starring roles in the menus, how they'd take victory poses
+      in the end of round screens, and with the Play of the Game
+    checked: '2027-01-01'
+  - evidence: team
+    said_by: jeff-kaplan
+    source: game-informer-titan-to-torbjorn
+    quote: He was very deliberate in designing the end-of-round flow
+    checked: '2027-01-01'
+versions:
+- id: open-beta
+  name: Open beta
+  date: '2016-05-05'
+  support:
+  - evidence: reported
+    source: gamesradar-overwatch-date
+    quote: An open beta for Overwatch will take place on May 5 - 9
+    checked: '2027-01-01'
+    note: Announced in March. People who bought it early could start two days sooner.
+  - evidence: reported
+    source: engadget-overwatch-beta
+    quote: During the Open Beta across Xbox One, PlayStation 4 and PC
+    checked: '2027-01-01'
+- id: launch
+  date: '2016-05-24'
+  support:
+  - evidence: reported
+    source: game-informer-overwatch-review
+    quote: Release May 24, 2016
+    checked: '2027-01-01'
+  - evidence: reported
+    source: pcgamer-overwatch-anniversary
+    quote: One year ago today, Blizzard officially launched Overwatch.
+    checked: '2027-01-01'
+    note: Published on 24 May 2017.
+historical_genres:
+- hero shooter
+- first-person shooter
+uses:
+- concept: real-time-combat
+  support:
+  - evidence: inferred
+    note: Both teams move and shoot at the same time.
+- concept: first-person-view
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: playstation-blog-overwatch-born
+    quote: But I kind of put my foot down for FPS
+    checked: '2027-01-01'
+- concept: objectives-over-kills
+  support:
+  - evidence: inferred
+    source: game-informer-overwatch-review
+    quote: modes all boil down to some form of escorting, capturing, or protecting an objective
+    checked: '2027-01-01'
+  - evidence: inferred
+    source: kotaku-overwatch-review
+    quote: pure kills won't win you the game
+    checked: '2027-01-01'
+- concept: payload-escort
+  support:
+  - evidence: inferred
+    source: kotaku-overwatch-review
+    quote: players will then be tasked with pushing a payload forward to win
+    checked: '2027-01-01'
+  - evidence: inferred
+    source: pcgamer-overwatch-review
+    quote: Escort mode maps – think TF2's payload mode
+    checked: '2027-01-01'
+- concept: many-narrow-classes
+  support:
+  - evidence: team
+    said_by: jeff-kaplan
+    source: playstation-blog-overwatch-oral-history
+    quote: what if we made a game that we had way more, but way more concentrated classes
+    checked: '2027-01-01'
+- concept: named-playable-characters
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: pcgamer-kaplan-career
+    quote: instead of this nameless, faceless class, these are actual characters?
+    checked: '2027-01-01'
+- concept: mid-match-switching
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: game-informer-kaplan-overwatch
+    quote: the magic of Overwatch is that you can change heroes at any time
+    checked: '2027-01-01'
+- concept: cooldown-abilities
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-review
+    quote: And those abilities have cooldown timers, each different depending on their power and utility.
+    checked: '2027-01-01'
+  - evidence: inferred
+    source: kotaku-overwatch-review
+    quote: skills refresh rather rapidly
+    checked: '2027-01-01'
+- concept: charged-ability
+  support:
+  - evidence: inferred
+    source: kotaku-overwatch-review
+    quote: which the game slowly charges as you play
+    checked: '2027-01-01'
+  - evidence: inferred
+    source: pcgamer-overwatch-review
+    quote: a slow charging special attack that fills faster as you do damage and score kills
+    checked: '2027-01-01'
+- concept: no-shared-scoreboard
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: game-informer-titan-to-torbjorn
+    quote: They're to celebrate individual performance without straight up putting out what we always
+      call "the spreadsheet"
+    checked: '2027-01-01'
+  - evidence: inferred
+    source: kotaku-overwatch-review
+    quote: There is no scoreboard you can pull up midmatch keeping track of how many kills you get
+    checked: '2027-01-01'
+- concept: match-highlight
+  support:
+  - evidence: inferred
+    source: kotaku-overwatch-review
+    quote: where Overwatch highlights a moment where someone kicked a lot of ass
+    checked: '2027-01-01'
+  - evidence: inferred
+    source: pcgamer-overwatch-review
+    quote: it caps things off with a brief clip showing the most impressive action of that round
+    checked: '2027-01-01'
+- concept: random-reward-boxes
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: game-informer-kaplan-overwatch
+    quote: Loot boxes contain four items, and it's all that stuff randomized.
+    checked: '2027-01-01'
+    note: The items only change how things look.
+  - evidence: inferred
+    source: kotaku-overwatch-review
+    quote: you unlock a loot box, which holds a random assortment of cosmetic upgrades
+    checked: '2027-01-01'
+- concept: visible-main-route
+  support:
+  - evidence: maker
+    said_by: aaron-keller
+    source: gamedeveloper-overwatch-arenas
+    quote: I want you to be able to get into the map and see the main road you're supposed to take.
+    checked: '2027-01-01'
+- concept: story-told-elsewhere
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-review
+    quote: this tale is told externally, through comics and short films
+    checked: '2027-01-01'
+  - evidence: inferred
+    source: kotaku-overwatch-review
+    quote: the game itself is pretty divorced from that lore
+    checked: '2027-01-01'
+- concept: international-cast
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: playstation-blog-overwatch-born
+    quote: Jeremy Craig helped with the initial pitch and he took a bunch of Arnold's concepts and put
+      names to all of them, and started putting country flags next to them
+    checked: '2027-01-01'
+  - evidence: team
+    said_by: michael-chu
+    source: game-informer-overwatch-cast
+    quote: The way they have a diverse and international cast.
+    checked: '2027-01-01'
+    note: On Street Fighter, naming what Overwatch took from it.
+- concept: optimistic-future
+  support:
+  - evidence: team
+    said_by: michael-chu
+    source: game-informer-overwatch-cast
+    quote: it's this optimistic, inspirational, bright, and vibrant vision of the future
+    checked: '2027-01-01'
+- concept: aftermath-setting
+  support:
+  - evidence: team
+    said_by: michael-chu
+    source: game-informer-overwatch-cast
+    quote: Then we had this other idea, which was this post-Overwatch era.
+    checked: '2027-01-01'
+- concept: long-jump
+  support:
+  - evidence: inferred
+    source: kotaku-overwatch-review
+    quote: Winston the gorilla, for example, can leap right into an enemy frontline
+    checked: '2027-01-01'
+    note: Winston only.
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: he has a jump pack that enables him to leap through the air
+    checked: '2027-01-01'
+    note: Winston only.
+- concept: oversized-weapon
+  support:
+  - evidence: inferred
+    note: Reinhardt's rocket hammer.
+depicts:
+- entity: tracer
+  description: A former test pilot who came loose in time, and the character on the cover.
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: game-informer-kaplan-overwatch
+    quote: Tracer was a test pilot in the RAF
+    checked: '2027-01-01'
+  uses:
+  - concept: short-teleport
+    support:
+    - evidence: inferred
+      source: pcgamer-overwatch-review
+      quote: Her basic ability, Blink, is a short range teleport
+      checked: '2027-01-01'
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: pcgamer-kaplan-career
+      quote: We had this class called the Jumper in Titan that had Blink, and Recall, and Pulse Bomb
+      checked: '2027-01-01'
+  - concept: self-rewind
+    support:
+    - evidence: inferred
+      source: pcgamer-overwatch-review
+      quote: rewinds her to the health, ammo and position she was three seconds before
+      checked: '2027-01-01'
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: pcgamer-kaplan-career
+      quote: We had this class called the Jumper in Titan that had Blink, and Recall, and Pulse Bomb
+      checked: '2027-01-01'
+  - concept: dual-wielding
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: pcgamer-kaplan-pitch
+      quote: the Jumper used dual-wield pistols
+      checked: '2027-01-01'
+      note: He goes on to say that this is where her guns came from.
+- entity: hanzo
+  description: An archer, and Genji's brother.
+  support:
+  - evidence: reported
+    source: shacknews-overwatch-heroes
+    quote: Hanzo and Genji, the two brothers hailing from Japan
+    checked: '2027-01-01'
+  - evidence: inferred
+    source: pcgamer-overwatch-maps
+    quote: is actually a memorial for Genji, who people believed was killed by his brother Hanzo
+    checked: '2027-01-01'
+- entity: genji
+  description: A cyborg ninja, and Hanzo's brother.
+  support:
+  - evidence: reported
+    source: shacknews-overwatch-heroes
+    quote: Hanzo and Genji, the two brothers hailing from Japan
+    checked: '2027-01-01'
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: Trained as a ninja and then rebuilt as a cyborg after a violent confrontation with his brother
+    checked: '2027-01-01'
+influenced_by:
+- work: team-fortress-2
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: gamedeveloper-hero-shooters
+    quote: Team Fortress 2 was a huge influence on Overwatch
+    checked: '2027-01-01'
+    note: He says it shows in a lot of the gameplay, without saying where.
+- work: titan
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: pcgamer-kaplan-career
+    quote: I started pulling a bunch of Arnold Tsang concept art of characters for Titan.
+    checked: '2027-01-01'
+- work: titan
+  entity: tracer
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: game-informer-titan-to-torbjorn
+    quote: We had a class called "the Jumper" and she evolved from that.
+    checked: '2027-01-01'
+  elements:
+  - concept: short-teleport
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: pcgamer-kaplan-career
+      quote: We had this class called the Jumper in Titan that had Blink, and Recall, and Pulse Bomb
+      checked: '2027-01-01'
+  - concept: self-rewind
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: pcgamer-kaplan-career
+      quote: We had this class called the Jumper in Titan that had Blink, and Recall, and Pulse Bomb
+      checked: '2027-01-01'
+  - concept: dual-wielding
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: pcgamer-kaplan-pitch
+      quote: the Jumper used dual-wield pistols
+      checked: '2027-01-01'
+- work: modern-warfare-2
+  entity: tracer
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: pcgamer-kaplan-pitch
+    quote: designed after my dual G18's from Modern Warfare 2, it was my favourite loadout, I was just
+      cribbing Infinity Ward, that's where Tracer's guns came from.
+    checked: '2027-01-01'
+    note: Said to Lex Fridman, and quoted from there. The guns were first made for Titan's Jumper.
+  elements:
+  - concept: dual-wielding
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: pcgamer-kaplan-pitch
+      quote: designed after my dual G18's from Modern Warfare 2
+      checked: '2027-01-01'
+- work: dota
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: game-informer-kaplan-overwatch
+    quote: 'The whole MOBA coming-of-age had happened: DotA, DOTA 2, League of Legends, Heroes of the
+      Storm, and while we didn''t want to make a MOBA, we were looking at what is super great about these
+      games that really appeals to people.'
+    checked: '2027-01-01'
+  elements:
+  - concept: named-playable-characters
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: game-informer-kaplan-overwatch
+      quote: It's that idea of delivering heroes as characters, and not just giving people classes, but
+        really developing heroes.
+      checked: '2027-01-01'
+- work: dota-2
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: game-informer-kaplan-overwatch
+    quote: 'The whole MOBA coming-of-age had happened: DotA, DOTA 2, League of Legends, Heroes of the
+      Storm, and while we didn''t want to make a MOBA, we were looking at what is super great about these
+      games that really appeals to people.'
+    checked: '2027-01-01'
+  elements:
+  - concept: named-playable-characters
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: game-informer-kaplan-overwatch
+      quote: It's that idea of delivering heroes as characters, and not just giving people classes, but
+        really developing heroes.
+      checked: '2027-01-01'
+- work: league-of-legends
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: game-informer-kaplan-overwatch
+    quote: 'The whole MOBA coming-of-age had happened: DotA, DOTA 2, League of Legends, Heroes of the
+      Storm, and while we didn''t want to make a MOBA, we were looking at what is super great about these
+      games that really appeals to people.'
+    checked: '2027-01-01'
+  elements:
+  - concept: named-playable-characters
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: game-informer-kaplan-overwatch
+      quote: It's that idea of delivering heroes as characters, and not just giving people classes, but
+        really developing heroes.
+      checked: '2027-01-01'
+- work: heroes-of-the-storm
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: game-informer-kaplan-overwatch
+    quote: 'The whole MOBA coming-of-age had happened: DotA, DOTA 2, League of Legends, Heroes of the
+      Storm, and while we didn''t want to make a MOBA, we were looking at what is super great about these
+      games that really appeals to people.'
+    checked: '2027-01-01'
+  elements:
+  - concept: named-playable-characters
+    support:
+    - evidence: maker
+      said_by: jeff-kaplan
+      source: game-informer-kaplan-overwatch
+      quote: It's that idea of delivering heroes as characters, and not just giving people classes, but
+        really developing heroes.
+      checked: '2027-01-01'
+- work: hearthstone
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: pcgamer-kaplan-blueprint
+    quote: one of our ultimate inspirations on the Overwatch team is Hearthstone
+    checked: '2027-01-01'
+    note: For staying approachable while being competitive.
+- series: call-of-duty
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: time-overwatch
+    quote: We love games like Call of Duty and Battlefield and think very highly of them.
+    checked: '2027-01-01'
+    note: On how the shooting works. His sentence before it is "we took a lot of inspiration from present-day
+      shooters".
+- series: battlefield
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: time-overwatch
+    quote: We love games like Call of Duty and Battlefield and think very highly of them.
+    checked: '2027-01-01'
+    note: On how the shooting works. His sentence before it is "we took a lot of inspiration from present-day
+      shooters".
+- work: doom
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: time-overwatch
+    quote: But we also took a lot of inspiration from old school shooters, like Quake and Doom and Unreal
+      and Tribes.
+    checked: '2027-01-01'
+    note: On how the shooting works.
+- work: quake
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: time-overwatch
+    quote: But we also took a lot of inspiration from old school shooters, like Quake and Doom and Unreal
+      and Tribes.
+    checked: '2027-01-01'
+    note: On how the shooting works.
+- work: unreal
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: time-overwatch
+    quote: But we also took a lot of inspiration from old school shooters, like Quake and Doom and Unreal
+      and Tribes.
+    checked: '2027-01-01'
+    note: On how the shooting works.
+- work: starsiege-tribes
+  support:
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: time-overwatch
+    quote: But we also took a lot of inspiration from old school shooters, like Quake and Doom and Unreal
+      and Tribes.
+    checked: '2027-01-01'
+    note: On how the shooting works.
+- work: world-of-warcraft
+  support:
+  - evidence: maker
+    said_by: aaron-keller
+    source: gamedeveloper-overwatch-arenas
+    quote: I still felt like I wanted to bring that road mentality over to Overwatch
+    checked: '2027-01-01'
+    note: He had built zones for World of Warcraft.
+  elements:
+  - concept: visible-main-route
+    support:
+    - evidence: maker
+      said_by: aaron-keller
+      source: gamedeveloper-overwatch-arenas
+      quote: I still felt like I wanted to bring that road mentality over to Overwatch
+      checked: '2027-01-01'
+- series: street-fighter
+  support:
+  - evidence: team
+    said_by: michael-chu
+    source: game-informer-overwatch-cast
+    quote: I was gonna say, Street Fighter. Obviously the art style. The way they have a diverse and international
+      cast.
+    checked: '2027-01-01'
+  elements:
+  - concept: international-cast
+    support:
+    - evidence: team
+      said_by: michael-chu
+      source: game-informer-overwatch-cast
+      quote: The way they have a diverse and international cast.
+      checked: '2027-01-01'
+- series: star-wars
+  support:
+  - evidence: team
+    said_by: james-waugh
+    source: game-informer-overwatch-cast
+    quote: There's Star Wars influences, Street Fighter.
+    checked: '2027-01-01'
+  elements:
+  - concept: aftermath-setting
+    support:
+    - evidence: team
+      said_by: james-waugh
+      source: game-informer-overwatch-cast
+      quote: I mentioned Star Wars as an influence, and I don't think anyone said it out loud, but Star
+        Wars actually starts after the Clone Wars, after the events when the heroes have to rebuild themselves.
+      checked: '2027-01-01'
+      note: He adds that it was not fully conscious.
+- maker: marvel-comics
+  support:
+  - evidence: team
+    said_by: james-waugh
+    source: game-informer-overwatch-cast
+    quote: I mean, clearly there's Marvel influences here, we all group up reading comic books, clearly.
+    checked: '2027-01-01'
+- work: jiro-dreams-of-sushi
+  entity: hanzo
+  support:
+  - evidence: reported
+    source: shacknews-overwatch-heroes
+    quote: influenced by the brothers in the documentary Jiro Dreams of Sushi
+    checked: '2027-01-01'
+    note: The writer retelling an interview with Geoff Goodman and Michael Chu.
+- work: jiro-dreams-of-sushi
+  entity: genji
+  support:
+  - evidence: reported
+    source: shacknews-overwatch-heroes
+    quote: influenced by the brothers in the documentary Jiro Dreams of Sushi
+    checked: '2027-01-01'
+    note: The writer retelling an interview with Geoff Goodman and Michael Chu.

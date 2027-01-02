@@ -127,6 +127,13 @@ influenced_by:
   - evidence: reported
     source: fandom-hl2-soundtrack
     note: Music from the first game plays again in this one. The soundtrack lists which tracks.
+uses:
+- concept: first-person-view
+  support:
+  - evidence: reported
+    source: wp-half-life-2
+    quote: Half-Life 2 is a single-player first-person shooter (FPS)
+    checked: '2027-01-01'
 depicts:
 - entity: gordon-freeman
   description: Wears the Mark V suit, which adds zoom.

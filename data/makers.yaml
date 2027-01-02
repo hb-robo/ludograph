@@ -1,11 +1,23 @@
+- id: aaron-keller
+  name: Aaron Keller
 - id: akira-kurosawa
   name: Akira Kurosawa
 - id: anthony-giovannetti
   name: Anthony Giovannetti
+- id: arnold-tsang
+  name: Arnold Tsang
+- id: bill-petras
+  name: Bill Petras
+- id: blizzard-entertainment
+  name: Blizzard Entertainment
 - id: cellar-door-games
   name: Cellar Door Games
+- id: chris-metzen
+  name: Chris Metzen
 - id: david-hockney
   name: David Hockney
+- id: derek-duke
+  name: Derek Duke
 - id: derek-yu
   name: Derek Yu
 - id: ed-gorinstein
@@ -18,6 +30,8 @@
   name: Fay Kanin
 - id: florian-himsl
   name: Florian Himsl
+- id: geoff-goodman
+  name: Geoff Goodman
 - id: glenn-wichman
   name: Glenn Wichman
 - id: greg-kasavin
@@ -28,10 +42,16 @@
   name: Hironobu Sakaguchi
 - id: iannis-xenakis
   name: Iannis Xenakis
+- id: james-waugh
+  name: James Waugh
 - id: jason-rubin
   name: Jason Rubin
 - id: jason-shiga
   name: Jason Shiga
+- id: jeff-kaplan
+  name: Jeff Kaplan
+- id: jeremy-craig
+  name: Jeremy Craig
 - id: john-cage
   name: John Cage
 - id: justin-ma
@@ -52,12 +72,16 @@
   name: Marc Laidlaw
 - id: marcel-duchamp
   name: Marcel Duchamp
+- id: marvel-comics
+  name: Marvel Comics
 - id: matthew-davis
   name: Matthew Davis
 - id: mega-crit
   name: Mega Crit
 - id: merce-cunningham
   name: Merce Cunningham
+- id: michael-chu
+  name: Michael Chu
 - id: michael-kanin
   name: Michael Kanin
 - id: michael-toy

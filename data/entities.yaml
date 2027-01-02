@@ -6,3 +6,15 @@
   name: Jak
   kind: character
   description: Hero of the Jak and Daxter games.
+- id: tracer
+  name: Tracer
+  kind: character
+  description: Time-jumping pilot and mascot of Overwatch.
+- id: hanzo
+  name: Hanzo
+  kind: character
+  description: Archer in Overwatch, from a Japanese crime family.
+- id: genji
+  name: Genji
+  kind: character
+  description: Cyborg ninja in Overwatch, from a Japanese crime family.

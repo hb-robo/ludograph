@@ -71,6 +71,10 @@ uses:
   support:
   - evidence: inferred
     note: Enemies act continuously.
+- concept: cooldown-abilities
+  support:
+  - evidence: inferred
+    note: Grenades, traps and powers.
 influenced_by:
 - work: binding-of-isaac
   support:

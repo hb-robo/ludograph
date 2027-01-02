@@ -62,3 +62,7 @@ uses:
     quote: If Materia orbs are inserted into slots in weapons or armor, various abilities become available.
     checked: '2026-12-31'
     note: Materia.
+- concept: charged-ability
+  support:
+  - evidence: inferred
+    note: Limit Breaks, which fill a gauge as a character takes damage.
