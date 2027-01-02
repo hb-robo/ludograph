@@ -1232,6 +1232,7 @@
 - id: engadget-overwatch-origins
   title: 'Engadget: BlizzCon Overwatch Origins liveblog'
   url: https://www.engadget.com/2014-11-08-blizzcon-overwatch-origins-liveblog.html
+  archived: https://web.archive.org/web/20260615204820/https://www.engadget.com/2014-11-08-blizzcon-overwatch-origins-liveblog.html
   kind: article
   published: '2014-11-08'
   about:
@@ -1239,6 +1240,7 @@
 - id: pcgamer-torbjorn
   title: 'PC Gamer: How Torbjörn became the art inspiration for all of Overwatch'
   url: https://www.pcgamer.com/how-torbjrn-became-the-art-inspiration-for-all-of-overwatch
+  archived: https://web.archive.org/web/20170307125209/http://www.pcgamer.com:80/how-torbjrn-became-the-art-inspiration-for-all-of-overwatch/
   kind: article
   author: Joseph Knoop
   published: '2017-03-03'
@@ -1247,6 +1249,7 @@
 - id: pcgamesn-hero-trivia
   title: 'PCGamesN: Pharah''s original name was Mercy in early versions of Overwatch'
   url: https://www.pcgamesn.com/overwatch/overwatch-hero-development-trivia
+  archived: https://web.archive.org/web/20170521155150/https://www.pcgamesn.com//overwatch/overwatch-hero-development-trivia
   kind: article
   author: Sam Foxall
   published: '2017-05-21'
@@ -1255,6 +1258,7 @@
 - id: pcgamesn-soldier-76-name
   title: 'PCGamesN: Soldier: 76''s middle name is Francis'
   url: https://www.pcgamesn.com/overwatch/overwatch-soldier-76-middle-name
+  archived: https://web.archive.org/web/20180930193348/https://www.pcgamesn.com/overwatch/overwatch-soldier-76-middle-name
   kind: article
   author: Ian Boudreau
   published: '2018-09-30'
@@ -1263,6 +1267,7 @@
 - id: gamesradar-real-life-inspiration
   title: 'GamesRadar: The real-life inspiration behind our favourite video games'
   url: https://www.gamesradar.com/the-real-life-inspiration-behind-our-favourite-video-games-destiny-overwatch-assassins-creed-and-more/
+  archived: https://web.archive.org/web/20240816165447/https://www.gamesradar.com/the-real-life-inspiration-behind-our-favourite-video-games-destiny-overwatch-assassins-creed-and-more/
   kind: article
   author: Zoe Delahunty-Light
   published: '2016-10-25'
@@ -1271,6 +1276,7 @@
 - id: gameranx-zarya
   title: 'Gameranx: Overwatch: Introducing Tamara, The Inspiration Behind Zarya'
   url: https://gameranx.com/updates/id/27135/article/overwatch-introducing-tamara-the-inspiration-behind-zarya/
+  archived: https://web.archive.org/web/20150319235555/http://www.gameranx.com:80/updates/id/27135/article/overwatch-introducing-tamara-the-inspiration-behind-zarya
   kind: article
   author: Ryan Parreno
   published: '2015-03-16'
@@ -1279,6 +1285,7 @@
 - id: scmp-overwatch-diversity
   title: 'South China Morning Post: Latest Blizzard first-person shooter video game a fresh take on diversity'
   url: https://www.scmp.com/tech/apps-gaming/article/1951451/latest-blizzard-first-person-shooter-video-game-fresh-take
+  archived: https://web.archive.org/web/20171019073817/http://www.scmp.com/tech/apps-gaming/article/1951451/latest-blizzard-first-person-shooter-video-game-fresh-take
   kind: article
   author: Associated Press
   published: '2016-05-24'
@@ -1287,6 +1294,7 @@
 - id: gamereactor-kaplan
   title: 'Gamereactor: An audience with Blizzard''s Jeffrey Kaplan'
   url: https://www.gamereactor.eu/an-audience-with-blizzards-jeffrey-kaplan/
+  archived: https://web.archive.org/web/20190530204753/https://www.gamereactor.eu/an-audience-with-blizzards-jeffrey-kaplan/
   kind: interview
   author: Bengt Lemne
   published: '2015-03-24'
@@ -1295,6 +1303,7 @@
 - id: blizzard-zarya
   title: 'Blizzard: Together We Are Strong! Designing Zarya in Overwatch and Heroes of the Storm'
   url: https://news.blizzard.com/en-us/overwatch/23612224/together-we-are-strong-designing-zarya-in-overwatch-and-heroes-of-the-storm
+  archived: https://web.archive.org/web/20210130050114/https://news.blizzard.com/en-us/overwatch/23612224/together-we-are-strong-designing-zarya-in-overwatch-and-heroes-of-the-storm
   kind: article
   author: Blizzard Entertainment
   published: '2021-01-29'
@@ -1303,6 +1312,7 @@
 - id: wp-overwatch-development
   title: 'Wikipedia: Development of Overwatch'
   url: https://en.wikipedia.org/wiki/Development_of_Overwatch
+  archived: https://web.archive.org/web/20260930101338/https://en.wikipedia.org/wiki/Development_of_Overwatch
   kind: encyclopedia
   about:
   - overwatch
