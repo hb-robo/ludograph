@@ -1120,6 +1120,7 @@
 - id: blizzard-mercy-history
   title: 'Blizzard: The History of Mercy: From Guardian to Guardian Angel'
   url: https://overwatch.blizzard.com/en-us/news/23229614/the-history-of-mercy-from-guardian-to-guardian-angel/
+  archived: https://web.archive.org/web/20240613051918/https://overwatch.blizzard.com:443/en-us/news/23229614/the-history-of-mercy-from-guardian-to-guardian-angel/
   kind: article
   author: Blizzard Entertainment
   published: 2019-11
@@ -1152,6 +1153,7 @@
 - id: 80lv-mei
   title: '80 Level: David Gibson: Animating Mei in Overwatch'
   url: https://80.lv/articles/david-gibson-animating-mei-in-overwatch
+  archived: https://web.archive.org/web/20160626070327/http://80.lv:80/articles/david-gibson-animating-mei-in-overwatch/
   kind: article
   published: '2016-06-23'
   about:
@@ -1159,6 +1161,7 @@
 - id: playstation-blog-dva
   title: 'PlayStation Blog: D.Va Deconstructed: How Blizzard Created One of Overwatch''s Most Iconic Heroes'
   url: https://blog.playstation.com/2018/08/28/d-va-deconstructed-how-blizzard-created-one-of-overwatchs-most-iconic-heroes/
+  archived: https://web.archive.org/web/20200530190058/https://blog.playstation.com/2018/08/28/d-va-deconstructed-how-blizzard-created-one-of-overwatchs-most-iconic-heroes/
   kind: article
   author: Michael Chu
   published: '2018-08-28'
@@ -1167,6 +1170,7 @@
 - id: comicbook-juno
   title: 'ComicBook.com: Overwatch 2 Devs Break Down Juno''s Development, Backstory'
   url: https://comicbook.com/gaming/news/overwatch-2-devs-break-down-junos-development-backstory/
+  archived: https://web.archive.org/web/20240820023723/https://comicbook.com/gaming/news/overwatch-2-devs-break-down-junos-development-backstory/
   kind: interview
   author: Spencer Perry
   published: '2024-08-19'
@@ -1175,6 +1179,7 @@
 - id: pcgamesn-overwatch-archives
   title: 'PCGamesN: Overwatch Archives panel at BlizzCon 2017'
   url: https://www.pcgamesn.com/overwatch/overwatch-archives-unused-heroes
+  archived: https://web.archive.org/web/20171104224425/https://www.pcgamesn.com/overwatch/overwatch-archives-unused-heroes
   kind: article
   author: Dustin Bailey
   published: '2017-11-04'
@@ -1183,6 +1188,7 @@
 - id: pcgamer-crossworlds
   title: 'PC Gamer: The Overwatch team originally considered making a multi-class MMO called Crossworlds'
   url: https://www.pcgamer.com/the-overwatch-team-considered-making-a-multi-class-mmo-called-crossworlds-before-landing-on-the-hero-shooter
+  archived: https://web.archive.org/web/20171106190355/http://www.pcgamer.com/the-overwatch-team-considered-making-a-multi-class-mmo-called-crossworlds-before-landing-on-the-hero-shooter/
   kind: article
   author: Samuel Horti
   published: '2017-11-05'
@@ -1191,6 +1197,7 @@
 - id: blizzard-watch-titan
   title: 'Blizzard Watch: BlizzCon 2017: How Overwatch rose from Titan''s failure'
   url: https://blizzardwatch.com/2017/11/05/blizzcon-2017-overwatch-rose-titans-failure/
+  archived: https://web.archive.org/web/20171108021108/http://blizzardwatch.com:80/2017/11/05/blizzcon-2017-overwatch-rose-titans-failure
   kind: article
   author: Elizabeth Harper
   published: '2017-11-05'
@@ -1199,6 +1206,7 @@
 - id: blizzard-watch-heroes
   title: 'Blizzard Watch: The evolution of Overwatch''s heroes'
   url: https://blizzardwatch.com/2017/11/08/evolution-overwatchs-heroes/
+  archived: https://web.archive.org/web/20171110222650/http://blizzardwatch.com:80/2017/11/08/evolution-overwatchs-heroes/
   kind: article
   author: Matthew Rossi
   published: '2017-11-08'
@@ -1207,6 +1215,7 @@
 - id: blizzard-watch-soldier-76
   title: 'Blizzard Watch: Overwatch Reddit AMA highlights Soldier: 76'
   url: https://blizzardwatch.com/2015/07/15/overwatch-reddit-ama-soldier-76
+  archived: https://web.archive.org/web/20150717020011/http://blizzardwatch.com:80/2015/07/15/overwatch-reddit-ama-soldier-76/
   kind: article
   author: Matthew Rossi
   published: '2015-07-15'
