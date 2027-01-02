@@ -833,6 +833,7 @@
 - id: blizzard-overwatch-patches-2016-08
   title: 'Blizzard: Overwatch patch notes, August 2016'
   url: https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/08/
+  archived: https://web.archive.org/web/20250511001202/https://overwatch.blizzard.com/en-us/news/patch-notes/live/2016/08/
   kind: reference
   author: Blizzard Entertainment
   published: '2016-08'
@@ -877,6 +878,7 @@
 - id: kotaku-kaplan-competitive
   title: 'Kotaku: Overwatch''s Director On Competitive Mode, Controversies, And The Future'
   url: https://kotaku.com/overwatchs-director-on-competitive-controversies-and-1783869335
+  archived: https://web.archive.org/web/20160719134430/http://kotaku.com/overwatchs-director-on-competitive-controversies-and-1783869335
   kind: interview
   author: Nathan Grayson
   published: '2016-07-18'
@@ -885,6 +887,7 @@
 - id: kotaku-overwatch-competitive-odds
   title: 'Kotaku: Overwatch''s Competitive Mode Is At Odds With The Rest Of The Game'
   url: https://kotaku.com/overwatchs-competitive-mode-is-at-odds-with-the-rest-of-1782990226
+  archived: https://web.archive.org/web/20160703011719/http://kotaku.com:80/overwatchs-competitive-mode-is-at-odds-with-the-rest-of-1782990226
   kind: review
   author: Nathan Grayson
   published: '2016-07-02'
@@ -893,6 +896,7 @@
 - id: kotaku-ana-critique
   title: 'Kotaku: What Ana Amari Says About Overwatch'
   url: https://kotaku.com/what-ana-amari-says-about-overwatch-1784494522
+  archived: https://web.archive.org/web/20160729180834/http://kotaku.com/what-ana-amari-says-about-overwatch-1784494522
   kind: review
   author: Heather Alexandra
   published: '2016-07-29'
@@ -901,6 +905,7 @@
 - id: kotaku-lucioball
   title: 'Kotaku: Overwatch Gets Rocket League-Like Summer Games Mode'
   url: https://kotaku.com/overwatch-gets-rocket-league-like-summer-games-mode-1784717229
+  archived: https://web.archive.org/web/20160803203450/http://kotaku.com/overwatch-gets-rocket-league-like-summer-games-mode-1784717229
   kind: article
   author: Cecilia D'Anastasio
   published: '2016-08-02'
@@ -909,6 +914,7 @@
 - id: kotaku-summer-games-loot
   title: 'Kotaku: Blizzard Defends Overwatch''s Limited-Time Summer Games Loot'
   url: https://kotaku.com/blizzard-defends-overwatch-s-limited-time-summer-games-1784782332
+  archived: https://web.archive.org/web/20160804122411/http://kotaku.com/blizzard-defends-overwatch-s-limited-time-summer-games-1784782332
   kind: article
   author: Nathan Grayson
   published: '2016-08-03'
@@ -917,6 +923,7 @@
 - id: playstation-blog-lucioball
   title: 'PlayStation Blog: Overwatch: Celebrate Summer Games with Lucioball'
   url: https://blog.playstation.com/2016/08/02/overwatch-celebrate-summer-games-with-lucioball/
+  archived: https://web.archive.org/web/20200810063630/https://blog.playstation.com/2016/08/02/overwatch-celebrate-summer-games-with-lucioball/
   kind: article
   author: Aaron Keller
   published: '2016-08-02'
@@ -925,6 +932,7 @@
 - id: gamesradar-lucioball
   title: 'GamesRadar: Overwatch''s first-ever seasonal event adds the Rocket League-like Lucioball mode'
   url: https://www.gamesradar.com/overwatchs-first-ever-seasonal-event-adds-the-rocket-league-like-lucioball-mode/
+  archived: https://web.archive.org/web/20160803212450/http://www.gamesradar.com/overwatchs-first-ever-seasonal-event-adds-the-rocket-league-like-lucioball-mode/
   kind: article
   author: Connor Sheridan
   published: '2016-08-02'
@@ -933,6 +941,7 @@
 - id: gamesradar-overwatch-events
   title: 'GamesRadar: The genius behind Overwatch''s special events and their boundless charm'
   url: https://www.gamesradar.com/overwatch-special-events/
+  archived: https://web.archive.org/web/20171031222250/http://www.gamesradar.com/overwatch-special-events/
   kind: review
   author: Matt Newstead
   published: '2017-10-31'
@@ -941,6 +950,7 @@
 - id: pcgamer-lucioball
   title: 'PC Gamer: Overwatch update adds Lúcioball game mode and "Summer Games" goodies'
   url: https://www.pcgamer.com/overwatch-update-adds-lcioball-game-mode-and-summer-games-goodies/
+  archived: https://web.archive.org/web/20160805151654/http://www.pcgamer.com:80/overwatch-update-adds-lcioball-game-mode-and-summer-games-goodies/
   kind: article
   author: James Davenport
   published: '2016-08-02'
@@ -949,6 +959,7 @@
 - id: pcgamer-overwatch-season-2
   title: 'PC Gamer: Big changes are coming to Overwatch in season two'
   url: https://www.pcgamer.com/big-changes-are-coming-to-overwatch-in-season-two/
+  archived: https://web.archive.org/web/20160816114532/http://www.pcgamer.com/big-changes-are-coming-to-overwatch-in-season-two/
   kind: article
   author: Andy Chalk
   published: '2016-08-15'
