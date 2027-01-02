@@ -968,6 +968,7 @@
 - id: engadget-overwatch-season-2
   title: 'Engadget: ''Overwatch'' season two takes cues from ''League of Legends'''
   url: https://www.engadget.com/2016-08-16-overwatch-season-two-takes-cues-from-league-of-legends.html
+  archived: https://web.archive.org/web/20201108114145/https://www.engadget.com/2016-08-16-overwatch-season-two-takes-cues-from-league-of-legends.html
   kind: article
   author: Timothy J. Seppala
   published: '2016-08-16'
@@ -976,6 +977,7 @@
 - id: shacknews-overwatch-sudden-death
   title: 'Shacknews: Overwatch Competitive Play will eventually lose Sudden Death and coin flips'
   url: https://www.shacknews.com/article/95502/overwatch-competitive-play-will-eventually-lose-sudden-death-and-coin-flips
+  archived: https://web.archive.org/web/20160625140936/http://www.shacknews.com/article/95502/overwatch-competitive-play-will-eventually-lose-sudden-death-and-coin-flips
   kind: article
   author: John Keefer
   published: '2016-06-24'
@@ -1000,6 +1002,7 @@
 - id: pcgamer-ana-abilities
   title: 'PC Gamer: Ana''s abilities revealed: how Overwatch''s new sniper will work'
   url: https://www.pcgamer.com/anas-abilities-revealed-how-overwatchs-new-sniper-will-work/
+  archived: https://web.archive.org/web/20260819231041/https://www.pcgamer.com/anas-abilities-revealed-how-overwatchs-new-sniper-will-work/
   kind: article
   author: Tom Marks
   published: '2016-07-12'
@@ -1008,6 +1011,7 @@
 - id: inven-ana-technical-art
   title: 'Inven Global: How technical artists streamline Overwatch character development in the case of Ana'
   url: https://www.invenglobal.com/articles/1701/ndc-2017-how-technical-artists-streamline-overwatch-character-development-in-the-case-of-ana
+  archived: https://web.archive.org/web/20240206064611/https://www.invenglobal.com/articles/1701/ndc-2017-how-technical-artists-streamline-overwatch-character-development-in-the-case-of-ana
   kind: article
   author: Sung Wook Baek
   published: '2017-04-25'
@@ -1016,6 +1020,7 @@
 - id: inside-games-ana-technical-art
   title: 'Inside: 『オーバーウォッチ』ヒーローの制作過程とテクニカルアートが明かされた大人気セッション'
   url: https://www.inside-games.jp/article/2017/04/27/106836_2.html
+  archived: https://web.archive.org/web/20170712045722/https://www.inside-games.jp/article/2017/04/27/106836_2.html
   kind: article
   author: Inside editorial staff
   published: '2017-04-27'
@@ -1024,6 +1029,7 @@
 - id: inven-david-kang
   title: 'Inven Global: Behind the weapons and skins of Overwatch: an interview with Blizzard''s concept artist David Kang'
   url: https://www.invenglobal.com/articles/1492/behind-the-weapons-and-skins-of-overwatch-an-interview-with-blizzards-concept-artist-david-kang
+  archived: https://web.archive.org/web/20201111200947/https://www.invenglobal.com/articles/1492/behind-the-weapons-and-skins-of-overwatch-an-interview-with-blizzards-concept-artist-david-kang
   kind: interview
   author: HyunJun Lee and Seong-Mo Jeong
   published: '2017-04-03'
@@ -1040,6 +1046,7 @@
 - id: pcgamesn-ana-prototype
   title: 'PCGamesN: Overwatch''s Ana was nearly a potion-swigging alchemist'
   url: https://www.pcgamesn.com/overwatch/overwatch-ana-prototype
+  archived: https://web.archive.org/web/20160812170938/http://www.pcgamesn.com/overwatch/overwatch-ana-prototype
   kind: article
   author: Dean Smith
   published: '2016-08-11'
