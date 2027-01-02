@@ -862,8 +862,8 @@ def wayback(monkeypatch, capsys):
             done = {"status": "success", "timestamp": "3", "original_url": "s"}
             return json.dumps(done if "/status/" in url else {"job_id": "j"}).encode()
         page = pages[url.split("/web/")[1].split("id_")[0]]
-        if page is None:
-            raise archive.Unanswered("no answer")
+        if isinstance(page, Exception):
+            raise page
         return page
     monkeypatch.setattr(archive, "fetch", fetch)
 
@@ -916,11 +916,21 @@ def test_a_source_without_a_copy_waits_for_a_key_or_a_week(wayback, tmp_path):
 
 
 def test_no_answer_is_not_taken_for_no_copy(wayback, tmp_path):
-    wayback.pages["1"] = None
+    wayback.pages["1"] = archive.Unanswered("no answer")
     memory = tmp_path / "memory.json"
     out = wayback(COPY(1), key="a:good", memory=memory)
     assert "1 left for the next run" in out and "no copy that will do" not in out
     assert not memory.exists() and not any("/save" in url for url in wayback.requests)
+
+
+@pytest.mark.parametrize("trouble", [archive.Unanswered("no answer"), HTTPError("s", 404, "NOT FOUND", None, None)])
+def test_a_new_copy_that_was_not_seen_finished_is_looked_for_first(wayback, tmp_path, trouble):
+    memory = tmp_path / "memory.json"
+    wayback.pages["3"] = trouble
+    assert "1 left for the next run" in wayback(COPY(1), key="a:good", memory=memory)
+    wayback.pages["3"] = b"a big game"
+    assert f"confirmed {COPY(3)}" in wayback(COPY(3), key="a:good", memory=memory)
+    assert not any("/save" in url for url in wayback.requests)
 
 
 def test_a_refused_key_is_tried_once(wayback):

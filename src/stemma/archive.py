@@ -160,6 +160,13 @@ class Memory:
 
     def keep(self, source: Source, basis: list, state: str, lines: list[str]) -> None:
         self.past[source.id] = {"basis": basis, "day": str(date.today()), "state": state, "lines": lines}
+        self.write()
+
+    def forget(self, source: Source) -> None:
+        self.past.pop(source.id, None)
+        self.write()
+
+    def write(self) -> None:
         if self.path:  # after each source, because a newer push can stop this run
             self.path.parent.mkdir(parents=True, exist_ok=True)
             self.path.write_text(json.dumps(self.past, ensure_ascii=False), encoding="utf-8")
@@ -185,11 +192,13 @@ def run(graph: Graph, memory: Path | None = None) -> None:
         for line in lines:
             print(f"{source.id}: {line}", flush=True)
 
-    def try_copy(source: Source, copy: str, lines: list[str]) -> bool:
+    def try_copy(source: Source, copy: str, lines: list[str], new: bool = False) -> bool:
         """Whether a copy will do. What it shows is added to the lines."""
         try:
             start, quotes = read(graph, source, copy)
         except (HTTPError, ValueError) as error:
+            if new and isinstance(error, HTTPError) and error.code == 404:
+                raise Unanswered("the new copy cannot be opened yet") from error
             lines.append(f"could not open {copy}, {error}")
             return False
         for text, found, near in quotes:
@@ -261,6 +270,7 @@ def run(graph: Graph, memory: Path | None = None) -> None:
         def postpone(source: Source, error: object) -> None:
             say(source, [f"not settled, {error}"])
             later.append(source.id)
+            known.forget(source)  # the copy may still get made, so the next run looks for it first
 
         jobs = []
         for source, before in wanted:
@@ -277,7 +287,7 @@ def run(graph: Graph, memory: Path | None = None) -> None:
             try:
                 copy = saved(job, key)
                 if copy:
-                    settle(source, before, "done" if try_copy(source, copy, lines) else "failed", lines)
+                    settle(source, before, "done" if try_copy(source, copy, lines, new=True) else "failed", lines)
                 elif time.monotonic() > end:
                     postpone(source, "the new copy is taking too long")
                 else:
