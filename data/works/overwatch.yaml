@@ -148,6 +148,43 @@ makers:
       your team secures the final objective until the minute the next round starts. Every one of the screens
       that follows was very carefully tuned and polished.
     checked: '2027-01-02'
+- maker: scott-mercer
+  role: principal designer
+  support:
+  - evidence: reported
+    source: pcgamer-mercer-competitive
+    quote: I caught up with principal designer Scott Mercer to not only talk about the challenges of making
+      21 heroes play nice in a highly competitive scene, but also discuss the future of Overwatch as both
+      an esport and a more casual shooter.
+    checked: '2027-01-02'
+  - evidence: reported
+    source: pcgamer-overwatch-hero-limit
+    quote: Blizzard Principal Designer Scott Mercer told GameSpot
+    checked: '2027-01-02'
+- maker: hakseong-lee
+  role: technical artist
+  support:
+  - evidence: reported
+    source: inven-ana-technical-art
+    quote: Technical Artist Hakseong Lee from Blizzard Entertainment took to the stage to give an overview
+      of Overwatch hero development from a technical artist’s point using Ana Amari as a case in point.
+    checked: '2027-01-02'
+  - evidence: reported
+    source: inside-games-ana-technical-art
+    quote: ハクソン氏は、アナはキャラクターセッティングやリーディングなど全てを自身で行い、最も愛着があり、アナをどれだけ愛しているかを語り、制作過程の解説へと進みました。
+    checked: '2027-01-02'
+    translation: Hakseong said that he did everything for Ana himself, such as character setup and rigging,
+      that he is most attached to her and how much he loves her, and went on to explain how she was made.
+    note: The page has "leading", which reads as a slip for "rigging", his job as the article describes it.
+- maker: david-kang
+  role: concept artist
+  support:
+  - evidence: maker
+    said_by: david-kang
+    source: inven-david-kang
+    quote: 'I made weapons for the cowboy, Soldier: 76, DJ, Ana recently… That’s my main focus as a concept
+      artist. The weapons. I also do skins and maps.'
+    checked: '2027-01-02'
 versions:
 - id: open-beta
   name: Open beta
@@ -176,6 +213,21 @@ versions:
     quote: One year ago today, Blizzard officially launched Overwatch.
     checked: '2027-01-01'
     note: Published on 24 May 2017.
+- id: season-1
+  name: Season 1
+  date: '2016-06-28'
+  support:
+  - evidence: reported
+    source: game-informer-overwatch-competitive
+    quote: Overwatch’s anticipated competitive mode arrives today on PC. Things kick off with a shorter
+      season before things enter the normal three-month rotation.
+    checked: '2027-01-02'
+    note: Published on 28 June 2016. Consoles followed within days, and the season ended on 17 August.
+  - evidence: reported
+    source: blizzard-overwatch-patches-2016-06
+    quote: Overwatch Patch Notes – June 28, 2016
+    checked: '2027-01-02'
+    note: The patch that added Competitive Play on PC.
 historical_genres:
 - hero shooter
 - first-person shooter
@@ -381,6 +433,130 @@ uses:
   support:
   - evidence: inferred
     note: Reinhardt's rocket hammer.
+- concept: avoid-list
+  until: launch
+  support:
+  - evidence: team
+    said_by: blizzard-entertainment
+    source: blizzard-overwatch-patches-2016-06
+    quote: the "Avoid This Player" option has impacted the matchmaker in negative way and led to some
+      very poor player experiences. Although we like the idea of being able to say "hey, I'd prefer not
+      to play with this player," the implementation of the mechanic is not where it needs to be, so we've
+      disabled it and will be removing the UI option in a future patch.
+    checked: '2027-01-02'
+    note: From the patch of 21 June 2016. The option left the menus on 28 June.
+  - evidence: reported
+    source: gamedeveloper-overwatch-avoid
+    quote: The feature, which players could use by right-clicking on a player's name, was created to help
+      players avoid being matched with toxic or abusive opponents and teammates.
+    checked: '2027-01-02'
+- concept: visible-skill-rating
+  since: season-1
+  support:
+  - evidence: team
+    said_by: blizzard-entertainment
+    source: blizzard-overwatch-competitive
+    quote: Skill ratings will be visible at the beginning of every match. As you compete, your rating
+      will increase or decrease with each win or loss based on a number of factors, including your own
+      performance and the skill of the other players in the match.
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: kotaku-kaplan-competitive
+    quote: We feel like a lot of the things we did in the UI and the numbers that we chose make players
+      think if skill rating as a leveling system.
+    checked: '2027-01-02'
+- concept: ranking-reset
+  since: season-1
+  support:
+  - evidence: team
+    said_by: blizzard-entertainment
+    source: blizzard-overwatch-competitive
+    quote: Competitive Play will consist of four seasons, each lasting two and a half months. During that
+      time, players can increase their skill rating and battle their way up the ranks before the stats
+      are reset at the end of the season.
+    checked: '2027-01-02'
+- concept: sudden-death
+  since: season-1
+  until: season-1
+  support:
+  - evidence: team
+    said_by: blizzard-entertainment
+    source: blizzard-overwatch-competitive
+    quote: In sudden death, the game randomly places one team on offense and the other on defense. Teams
+      then play a single, abbreviated round. If the attackers capture the first objective before time
+      runs out, they win the match. Otherwise, the defenders are awarded the victory.
+    checked: '2027-01-02'
+  - evidence: team
+    said_by: scott-mercer
+    source: pcgamer-mercer-competitive
+    quote: We pulled back from that, decided that, hey, for season two we're going to remove sudden death
+      and allow for the concept of ties to take place.
+    checked: '2027-01-02'
+- concept: saved-time
+  since: season-1
+  support:
+  - evidence: team
+    said_by: blizzard-entertainment
+    source: blizzard-overwatch-competitive
+    quote: If the score is tied after the first two rounds, each team plays a second round on offense.
+      Instead of playing with a standard five-minute clock, teams only have the time that was remaining
+      on the clock at the end of their previous offensive round.
+    checked: '2027-01-02'
+    note: On Assault maps only, until later seasons.
+  - evidence: team
+    said_by: scott-mercer
+    source: pcgamer-mercer-competitive
+    quote: One of the big changes for this Competitive Play release was changing the Assault game mode
+      to what we refer to as a 'time bank' system.
+    checked: '2027-01-02'
+    note: He credits the idea to a programmer he doesn't name.
+- concept: no-duplicate-characters
+  since: season-1
+  support:
+  - evidence: team
+    said_by: blizzard-entertainment
+    source: blizzard-overwatch-patches-2016-07
+    quote: Competitive Play matches can now only have one of each hero per team.
+    checked: '2027-01-02'
+    note: In Competitive Play only, from 19 July 2016.
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: gamedeveloper-overwatch-hero-limit
+    quote: in competitive play, we feel that hero stacking is becoming detrimental and leading to some
+      not-so-great player experiences.
+    checked: '2027-01-02'
+- concept: limited-time-event
+  since: season-1
+  support:
+  - evidence: team
+    said_by: aaron-keller
+    source: playstation-blog-lucioball
+    quote: Every time you earn a Loot Box (regardless of the mode you’re playing) or purchase one during
+      the event, you’ll receive at least one item from the Summer Games collection. These items cannot
+      be purchased with credits, and they’re heading back into the vault on August 22.
+    checked: '2027-01-02'
+    note: On the Summer Games, which began on 2 August 2016.
+  - evidence: inferred
+    source: gamesradar-lucioball
+    quote: Lucioball is part of Overwatch's first ever seasonal event, Summer Games 2016, and it includes
+      special loot boxes that will give out limited-time customization items.
+    checked: '2027-01-02'
+- concept: ball-game
+  since: season-1
+  support:
+  - evidence: team
+    said_by: aaron-keller
+    source: playstation-blog-lucioball
+    quote: Overwatch’s spin on soccer places you in a fast-paced, 3v3 match featuring Lúcio. Players will
+      hit the field in Rio de Janeiro, punching, bouncing, booping, and wall-riding their way to the goal.
+    checked: '2027-01-02'
+    note: Lúcioball, a mode that ran during the Summer Games.
+  - evidence: inferred
+    source: pcgamer-lucioball
+    quote: Lúcioball is a new 3-on-3 brawl reminiscent of Rocket League where everyone plays as Lúcio
+      in a soccer-like match
+    checked: '2027-01-02'
 depicts:
 - entity: tracer
   description: A former test pilot who came loose in time, and the character on the cover.
@@ -468,6 +644,45 @@ depicts:
       deadly shuriken at his opponents and deflect incoming projectiles with his katana, turning the tables
       on enemy attacks.
     checked: '2027-01-02'
+- entity: ana
+  description: An older sniper who heals her team by shooting them, and Pharah's mother.
+  since: season-1
+  support:
+  - evidence: team
+    said_by: blizzard-entertainment
+    source: blizzard-overwatch-patches-2016-07
+    quote: Introducing Ana—a battle-scarred veteran who supports her teammates from a distance using a
+      unique and highly specialized collection of weapons.
+    checked: '2027-01-02'
+    note: From the patch of 19 July 2016, which added her.
+  uses:
+  - concept: aimed-healing
+    support:
+    - evidence: team
+      said_by: geoff-goodman
+      source: pcgamesn-ana-prototype
+      quote: '"One of the things we hadn''t really done was to aim your heals," says Goodman. "Lucio is
+        an aura, Mercy is a beam. Zenyatta is a little bit fire and forget. What would it mean if you
+        actually had to aim?"'
+      checked: '2027-01-02'
+      note: Said to VG247, and quoted from there.
+    - evidence: inferred
+      source: kotaku-ana-critique
+      quote: Ana’s primary weapon is a sniper rifle that can heal teammates or damage enemies.
+      checked: '2027-01-02'
+  - concept: older-heroine
+    support:
+    - evidence: team
+      said_by: michael-chu
+      source: shacknews-overwatch-heroes
+      quote: “We knew we wanted to incorporate an older female character in the story,” Chu says. “Mostly
+        because that’s not a character type you see in games very often.”
+      checked: '2027-01-02'
+    - evidence: inferred
+      source: kotaku-ana-critique
+      quote: On paper alone, she’s a unique presence in games; above the average age range for player
+        characters, a woman, a mother, and of a nationality that is not typical for AAA games.
+      checked: '2027-01-02'
 influenced_by:
 - work: team-fortress-2
   support:
@@ -798,3 +1013,35 @@ influenced_by:
       in the documentary Jiro Dreams of Sushi.'
     checked: '2027-01-02'
     note: The writer retelling an interview with Geoff Goodman and Michael Chu.
+- work: mad-max-fury-road
+  entity: ana
+  origin:
+    entity: many-mothers
+  support:
+  - evidence: reported
+    source: inven-ana-technical-art
+    quote: In creating the concept art for Ana, the artists set her visual references as “middle east,
+      badass sniper, and hijab”, combined with inspirations from the Many Mothers in the movie, Mad Max.
+    checked: '2027-01-02'
+    note: Retelling a 2017 talk by Hakseong Lee, a technical artist who worked on her. It names only Mad
+      Max, but the Many Mothers are in Fury Road.
+  - evidence: reported
+    source: inside-games-ana-technical-art
+    quote: アナを開発した当時、全世界でヒットした映画「MAD MAX」の後半に登場するライフルをもったおばあちゃんからインスピレーションを受けている部分もあるのだとか。
+    translation: When Ana was being developed, part of the inspiration apparently came from the rifle-carrying
+      grandmothers who appear in the second half of the film "MAD MAX", a worldwide hit.
+    checked: '2027-01-02'
+    note: Another reporter at the same talk.
+nothing_found:
+- name: Competitive seasons
+  searched: '2027-01-02'
+  version: season-1
+- name: Golden weapons
+  searched: '2027-01-02'
+  version: season-1
+- name: Lúcioball
+  searched: '2027-01-02'
+  version: season-1
+- name: Summer Games
+  searched: '2027-01-02'
+  version: season-1

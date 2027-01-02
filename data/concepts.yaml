@@ -213,3 +213,43 @@
   name: Dual wielding
   definition: A character fights with a weapon in each hand.
   added: '2027-01-01'
+- id: avoid-list
+  name: Avoid list
+  definition: A player can ask not to be matched with a particular person again.
+  added: '2027-01-02'
+- id: visible-skill-rating
+  name: Visible skill rating
+  definition: Each player has a rating they can see, which rises when they win and falls when they lose.
+  added: '2027-01-02'
+- id: ranking-reset
+  name: Ranking reset
+  definition: Rankings are wiped at set times, and everyone starts to climb again.
+  added: '2027-01-02'
+- id: sudden-death
+  name: Sudden death
+  definition: A tied match is settled by one short extra round that somebody has to win.
+  added: '2027-01-02'
+- id: saved-time
+  name: Saved time
+  definition: The time a side has left when it finishes its turn is the time it gets for its next one.
+  added: '2027-01-02'
+- id: no-duplicate-characters
+  name: No duplicate characters
+  definition: Two players on a team cannot play the same character at once.
+  added: '2027-01-02'
+- id: limited-time-event
+  name: Limited-time event
+  definition: Part of a game can only be played or earned for a few weeks.
+  added: '2027-01-02'
+- id: ball-game
+  name: Ball game
+  definition: Two sides score by getting a ball into the other's goal.
+  added: '2027-01-02'
+- id: aimed-healing
+  name: Aimed healing
+  definition: A character heals teammates by aiming and shooting at them.
+  added: '2027-01-02'
+- id: older-heroine
+  name: Older heroine
+  definition: One of the central characters is an older woman.
+  added: '2027-01-02'

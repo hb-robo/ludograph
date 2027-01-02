@@ -18,3 +18,11 @@
   name: Genji
   kind: character
   description: Cyborg ninja in Overwatch, from a Japanese crime family.
+- id: ana
+  name: Ana
+  kind: character
+  description: Veteran sniper in Overwatch, and one of its founders.
+- id: many-mothers
+  name: Many Mothers
+  kind: group
+  description: Clan of older women in Mad Max, also called the Vuvalini.
