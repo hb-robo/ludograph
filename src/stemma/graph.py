@@ -292,7 +292,7 @@ class Graph:
         """Makers who share a name: one person entered twice, or two who need telling apart."""
         same = defaultdict(list)
         for maker in self.makers.values():
-            same[" ".join(maker.name.casefold().split())].append(maker.id)
+            same[_plain(maker.name)].append(maker.id)
         return [ids for ids in same.values() if len(ids) > 1]
 
     def unconsidered(self, work_id: str) -> list[str]:
@@ -325,6 +325,11 @@ class Graph:
             if len(works) > 1:
                 groups[frozenset(works)].append(concept)
         return sorted(sorted(g) for g in groups.values() if len(g) > 1)
+
+
+def _plain(name: str) -> str:
+    """A name without the differences in case and spacing that do not matter."""
+    return " ".join(name.casefold().split())
 
 
 def _version_dates(work: Work, since: str | None) -> list[str]:
@@ -406,6 +411,17 @@ def problems(graph: Graph) -> list[str]:
                   for p, n in Counter(p.id for p in work.parts).items() if n > 1]
         if len(set(work.media)) < len(work.media):
             found.append(f"{where}: lists a medium twice")
+        versions = {v.id for v in work.versions}
+        found += [f"{where}: '{s.name}' was searched for in unknown version '{s.version}'"
+                  for s in work.nothing_found if s.version and s.version not in versions]
+        found += [f"{where}: lists the search for '{name}' twice, so keep the latest"
+                  for (name, _), n in Counter((_plain(s.name), s.version)
+                                              for s in work.nothing_found).items() if n > 1]
+        explained = {(_plain(graph.entities[i.entity].name), version)
+                     for i in work.influenced_by if i.entity in graph.entities
+                     for version in (None, i.since)}
+        found += [f"{where}: '{s.name}' has an influence, so remove it from 'nothing_found'"
+                  for s in work.nothing_found if (_plain(s.name), s.version) in explained]
         if work.stub:
             found += [f"{where}: is a stub, so '{u.concept}' needs a source"
                       for u in work.tagged if not any(s.source and not s.disputes for s in u.support)]

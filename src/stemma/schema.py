@@ -493,6 +493,18 @@ class Crew(Claim):
         return self
 
 
+class EmptySearch(Record):
+    """A character or feature searched for by name, with no word on where it came from.
+
+    It is not a claim: that nothing turned up does not mean nothing influenced it. The
+    name is plain text, because most of them have no reason to be an `Entity`.
+    """
+
+    name: str = Field(min_length=1)
+    searched: FullDate
+    version: Id | None = None  # if the search was only about what this version changed
+
+
 class Work(Record):
     id: Id
     name: str
@@ -513,6 +525,9 @@ class Work(Record):
     # The day somebody last went through the whole list of concepts for it. One added
     # since then may be missing here only because nobody has looked.
     considered: FullDate | None = None
+    # Searches by name that came up empty. A name that is neither here nor in a claim has
+    # no search on record, which is a different thing.
+    nothing_found: list[EmptySearch] = []
     historical_genres: list[str] = []  # footnote only, never used in queries
     uses: list[Uses] = []
     influenced_by: list[Influence] = []

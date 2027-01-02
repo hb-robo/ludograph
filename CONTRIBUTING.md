@@ -28,9 +28,9 @@ Look in each of these places, and note the ones that had nothing:
 1. List the main cast, or everyone the player can choose, and the features that makers and reviewers single out.
 2. Start with sources that cover many of them at once, such as cast interviews, panels and art books. Cross off each one whose origin is explained.
 3. For each one left, do two searches: the name with "inspired by" or "based on", and the name with whoever designed it, or "designer" if you don't know. Open only the results where someone may be explaining where it came from.
-4. List the rest as "searched, nothing found". That means no explanation turned up, not that nothing influenced them.
+4. Add the rest to the work's [`nothing_found`](README.md#searches-that-found-nothing) with today's date. That means no explanation turned up, not that nothing influenced them.
 
-If more than about 30 are left after the shared sources, search for the ones your sources discuss most and list the others as "not searched".
+If more than about 30 are left after the shared sources, search for the ones your sources discuss most and name the others as "not searched" in the pull request. Leave those out of `nothing_found`.
 
 Stop when you have looked in all five places, finished the searches by name, and the last two sources you read added no new claim. Add every source you read about the work to `data/sources.yaml`, [even if no claim cites it](README.md#collecting-sources).
 
@@ -81,7 +81,7 @@ Having searched for a character isn't a reason to add them. An idea of its own i
 Merging publishes it, so the reviewer decides when. Use these headings:
 - **What was added:** the work, its versions, and any new stubs, concepts, makers and entities.
 - **Judgement calls:** each choice someone could reasonably have made differently, with the quote beside the claim. Leave out the clear-cut ones.
-- **Gaps:** every new line from the comparison in step 8, and every place in step 3 that had nothing, with what you tried. Name the characters and features that are "searched, nothing found" and "not searched", as two separate lists.
+- **Gaps:** every new line from the comparison in step 8, and every place in step 3 that had nothing, with what you tried. Name the characters and features that are in `nothing_found` and the ones that are "not searched", as two separate lists.
 
 Then add the links that the `archive` job prints to `data/sources.yaml`.
 
@@ -90,7 +90,7 @@ A work is ready to merge when all of these are true:
 - [ ] Every version of the work has a source for its date.
 - [ ] The studio or author is credited, and so is whoever led the work, or the gaps say that no source names a lead.
 - [ ] All five places in step 3 were searched.
-- [ ] Every character and feature listed in step 3 has a claim about where it came from, or is in the gaps as "searched, nothing found" or "not searched".
+- [ ] Every character and feature listed in step 3 has a claim about where it came from, or is in `nothing_found`, or is in the gaps as "not searched".
 - [ ] Every concept in the list was considered, and `considered` has the date.
 - [ ] Every quote is checked, or listed as a gap with the reason.
 - [ ] `stemma check` and the tests pass.
@@ -104,10 +104,10 @@ Work out what changed first, then search for who made each change and why. Searc
 1. **Set up.** Name the branch `add-<work>-<version>` and edit the work's existing file.
 2. **Pin down the version.** Find a source for its date, and check what the game was called and who led it then. Season numbers can restart, so make sure each source means the same one.
 3. **List what changed** since the version just before it, even if that one isn't in the data. Use patch notes, the makers' posts and reviews from the time. Include what was added, reworked or removed: characters, modes, rules and systems. Skip bug fixes and number changes, unless a source explains the idea behind one.
-4. **Search for each change.** Look in the five places in step 3 for this version, then search by name, with the changes as your list. The same rules say when to stop.
+4. **Search for each change.** Look in the five places in step 3 for this version, then search by name, with the changes as your list. In `nothing_found`, give each of them this `version`, once point 6 lists it. The same rules say when to stop.
 5. **Record only what changed,** following steps 4 to 7. Use [`since` and `until`](README.md#versions-and-remakes): something removed has the version before as its `until`. Consider each concept for the changes only, and leave the work's `considered` date as it is.
-6. **List the version only if a claim starts or ends in it.** If none does, add the sources you read and say so in the pull request. That is a finished result.
+6. **List the version only if a claim starts or ends in it.** If none does, add the sources you read and say so in the pull request. Name the empty searches there too, because `nothing_found` can't point to a version that isn't listed. That is a finished result.
 7. **Verify and open a pull request** with steps 8 and 9. Under "What was added", list every change from point 3, including those that led to no claim. The finish list applies to what you added.
 
 ### Its characters or features
-If nobody has searched for them by name, do that part of step 3, then steps 6 to 9. Name the branch `add-<work>-cast`, or after the feature. Skip the ones an earlier pull request lists as "searched, nothing found", unless you have a new source to try.
+If nobody has searched for them by name, do that part of step 3, then steps 6 to 9. Name the branch `add-<work>-cast`, or after the feature. Skip the ones already in the work's `nothing_found`, unless you have a new source to try. If that explains one, remove its entry. If not, change its date.

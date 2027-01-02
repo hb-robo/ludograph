@@ -479,6 +479,41 @@ def test_concepts_added_later_are_listed_until_somebody_looks():
         "never": ["old", "new"], "before": ["new"], "has-it": [], "since": [], "stub": []}
 
 
+def test_an_empty_search_is_stored_and_shown_as_one():
+    g = graph([work("a", "x", date="2000 2001", nothing_found=[
+        {"name": "Rook", "searched": "2027-01-05"}, {"name": "Vex", "searched": "2027-01-05"},
+        {"name": "Rook", "searched": "2027-01-06", "version": "v1"}]), work("b", "x")],
+        [concept("x")])
+    assert problems(g) == []
+    shown = {n["name"]: n["nothingFound"] for n in view.plain_graph(g)["nodes"] if n["kind"] == "work"}
+    assert shown == {"b": [], "a": [
+        {"searched": "2027-01-05", "version": None, "names": ["Rook", "Vex"]},
+        {"searched": "2027-01-06", "version": "2001", "names": ["Rook"]}]}
+    con = sqlite3.connect(":memory:")
+    db.fill(con, g)
+    assert con.execute("SELECT * FROM nothing_found").fetchall() == [
+        ("a", "Rook", "2027-01-05", None), ("a", "Vex", "2027-01-05", None),
+        ("a", "Rook", "2027-01-06", "v1")]
+
+
+@pytest.mark.parametrize("searches, problem", [
+    ([("Rook", "v9")], "unknown version 'v9'"),
+    ([("Vex", None), ("vex ", None)], "twice"),
+    ([("rook", None)], "has an influence"),
+    ([("Rook", "v1")], "has an influence"),
+    ([("Rook", "v0")], None),  # a search about another version can still have been empty
+])
+def test_an_empty_search_has_to_fit_the_work(searches, problem):
+    a = work("a", "x", date="2000 2001",
+             depicts=[{"entity": "rook", "support": REPORTED}],
+             influenced_by=[influence("b", entity="rook", since="v1")],
+             nothing_found=[{"name": n, "searched": "2027-01-05", "version": v} for n, v in searches])
+    g = graph([a, work("b", "x", date="1990")], [concept("x")])
+    g.entities["rook"] = Entity(id="rook", name="Rook", kind="character")
+    found = problems(g)
+    assert len(found) == bool(problem) and (not problem or problem in found[0])
+
+
 def test_lineage_does_not_run_forward_in_time():
     b = work("b", "x", date="1990 2010", influenced_by=[influence("c", since="v1")])
     c = work("c", "x", date="2005")

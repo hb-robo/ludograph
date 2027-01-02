@@ -490,6 +490,9 @@ const role = l => l.b.crew ? facts(l.b) : unsaid(l) ? 'the credits give no role'
 const took = l => [l.drew && `from ${l.drew}`, l.about && `for ${byId.get(l.about).name}`, l.took.length && `took ${l.took.join(', ').toLowerCase()}`].filter(Boolean).join(' · ');
 // What a work was called over time, and what each date rests on.
 const versionList = n => n.versions?.length ? `<h3>Versions</h3><ol>${n.versions.map(v => `<li>${esc(v.name)}${v.support.length ? proof([{...v, name: ''}]) : ''}</li>`).join('')}</ol>` : '';
+// Names searched for without result. One that is not here may never have been searched for.
+const searchList = n => n.nothingFound?.length ? `<h3>Searched for, nothing found</h3><p class="meta">No source turned up that says where these came from. That doesn’t mean nothing influenced them. Anything without a source that isn’t listed here may not have been searched for.</p>`
+  + n.nothingFound.map(s => `<p>${s.names.map(esc).join(', ')}<br><small>searched ${esc([s.searched, s.version && `for ${s.version}`].filter(Boolean).join(' '))}</small></p>`).join('') : '';
 const reused = l => l.parts.length ? `${plural(l.parts.length, 'part')} reused` : '';
 // Each part of a work, with where it came from and where it went.
 const partList = n => {
@@ -532,6 +535,7 @@ function showNode(n) {
     + list('Made by', rows(from('made'), l => l.b, role))
     + partList(n)
     + versionList(n)
+    + searchList(n)
     + list('Made', rows(to('made'), l => l.a, l => [facts(l.a), role(l)].filter(Boolean).join(' · ')));
 }
 function showLine(l) {
@@ -568,10 +572,12 @@ function showFound(q) {
     .filter(([n, names]) => names.length && !hits.includes(n));
   const tracks = nodes.map(n => [n, (n.parts || []).map(p => p.name).filter(x => x.toLowerCase().includes(q))])
     .filter(([n, names]) => names.length && !hits.includes(n));
+  const empty = nodes.map(n => [n, [...new Set((n.nothingFound || []).flatMap(s => s.names))].filter(x => x.toLowerCase().includes(q))])
+    .filter(([n, names]) => names.length && !hits.includes(n));
   const some = names => names.slice(0, 3).join(', ') + (names.length > 3 ? ` and ${names.length - 3} more` : '');
-  found = new Set([...hits, ...[...crews, ...tracks].map(([n]) => n)]);
+  found = new Set([...hits, ...[...crews, ...tracks, ...empty].map(([n]) => n)]);
   panel.innerHTML = `<h2>${found.size ? `${found.size} found` : 'No matches'}</h2>`
-    + (found.size ? `<ul>${hits.map(n => row(n, facts(n))).join('')}</ul>` + list('Has a part called', tracks.map(([n, names]) => row(n, some(names)))) + list('Named in a crew', crews.map(([n, names]) => row(n, `${n.lines[0].a.name} · ${some(names)}`))) : '<p>Try part of a name, or a medium such as “music”.</p>');
+    + (found.size ? `<ul>${hits.map(n => row(n, facts(n))).join('')}</ul>` + list('Has a part called', tracks.map(([n, names]) => row(n, some(names)))) + list('Searched for, nothing found', empty.map(([n, names]) => row(n, some(names)))) + list('Named in a crew', crews.map(([n, names]) => row(n, `${n.lines[0].a.name} · ${some(names)}`))) : '<p>Try part of a name, or a medium such as “music”.</p>');
 }
 
 // ---- Navigation. The address holds the chosen node, so Back retraces a walk.

@@ -37,6 +37,12 @@ CREATE TABLE version (work TEXT NOT NULL REFERENCES work, id TEXT NOT NULL,
                       date TEXT NOT NULL, earliest INTEGER NOT NULL,
                       latest INTEGER NOT NULL, claim INTEGER REFERENCES claim,
                       PRIMARY KEY (work, id));
+-- Characters and features searched for by name, with no word on where they came from. A
+-- name that is missing here has no search on record. `version` is empty for the whole work.
+CREATE TABLE nothing_found (
+                      work TEXT NOT NULL REFERENCES work, name TEXT NOT NULL,
+                      searched TEXT NOT NULL, version TEXT,
+                      FOREIGN KEY (work, version) REFERENCES version (work, id));
 CREATE TABLE source_about (
                       source TEXT NOT NULL REFERENCES source, work TEXT NOT NULL REFERENCES work,
                       PRIMARY KEY (source, work));
@@ -184,6 +190,8 @@ def fill(db: sqlite3.Connection, graph: Graph) -> None:
                 db.execute("INSERT INTO version VALUES (?,?,?,?,?,?,?,?,?)",
                            (w.id, v.id, n, v.name, v.known_as, v.date, *date_bounds(v.date),
                             _claim(db, v) if v.support else None))
+            db.executemany("INSERT INTO nothing_found VALUES (?,?,?,?)",
+                           [(w.id, s.name, s.searched, s.version) for s in w.nothing_found])
             for c in w.makers:
                 db.execute("INSERT INTO made_by VALUES (?,?,?,?,?,?,?)",
                            (_claim(db, c), w.id, c.maker, c.role, c.led, c.since, c.until))
