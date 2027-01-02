@@ -454,7 +454,7 @@ uses:
 - concept: avoid-list
   until: launch
   support:
-  - evidence: team
+  - evidence: maker
     said_by: blizzard-entertainment
     source: blizzard-overwatch-patches-2016-06
     quote: the "Avoid This Player" option has impacted the matchmaker in negative way and led to some
@@ -471,7 +471,7 @@ uses:
 - concept: visible-skill-rating
   since: season-1
   support:
-  - evidence: team
+  - evidence: maker
     said_by: blizzard-entertainment
     source: blizzard-overwatch-competitive
     quote: Skill ratings will be visible at the beginning of every match. As you compete, your rating
@@ -487,7 +487,7 @@ uses:
 - concept: ranking-reset
   since: season-1
   support:
-  - evidence: team
+  - evidence: maker
     said_by: blizzard-entertainment
     source: blizzard-overwatch-competitive
     quote: Competitive Play will consist of four seasons, each lasting two and a half months. During that
@@ -498,7 +498,7 @@ uses:
   since: season-1
   until: season-1
   support:
-  - evidence: team
+  - evidence: maker
     said_by: blizzard-entertainment
     source: blizzard-overwatch-competitive
     quote: In sudden death, the game randomly places one team on offense and the other on defense. Teams
@@ -514,7 +514,7 @@ uses:
 - concept: saved-time
   since: season-1
   support:
-  - evidence: team
+  - evidence: maker
     said_by: blizzard-entertainment
     source: blizzard-overwatch-competitive
     quote: If the score is tied after the first two rounds, each team plays a second round on offense.
@@ -532,7 +532,7 @@ uses:
 - concept: no-duplicate-characters
   since: season-1
   support:
-  - evidence: team
+  - evidence: maker
     said_by: blizzard-entertainment
     source: blizzard-overwatch-patches-2016-07
     quote: Competitive Play matches can now only have one of each hero per team.
@@ -666,7 +666,7 @@ depicts:
   description: An older sniper who heals her team by shooting them, and Pharah's mother.
   since: season-1
   support:
-  - evidence: team
+  - evidence: maker
     said_by: blizzard-entertainment
     source: blizzard-overwatch-patches-2016-07
     quote: Introducing Ana—a battle-scarred veteran who supports her teammates from a distance using a
