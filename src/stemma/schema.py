@@ -433,6 +433,8 @@ class Maker(Record):
 
     id: Id
     name: str
+    # Its manuals, patch notes and unsigned posts speak for the whole work, as a lead does.
+    studio: bool = False
 
 
 class Series(Record):
