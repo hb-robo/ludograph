@@ -55,6 +55,7 @@ uses:
   - evidence: inferred
     source: kotaku-hades-levels
     quote: combined and recombined each time you play
+    checked: '2026-12-31'
     note: On the game's rooms.
 - concept: persistent-upgrades
   support:
