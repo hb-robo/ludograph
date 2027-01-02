@@ -960,6 +960,25 @@ depicts:
     source: game-informer-kaplan-overwatch
     quote: Winston was a scientist first and foremost, and is almost a reluctant hero.
     checked: '2027-01-02'
+- entity: zarya
+  description: A former weightlifter whose cannon gets stronger as her barriers take damage.
+  support:
+  - evidence: inferred
+    source: pcgamer-overwatch-heroes
+    quote: Hailing from Siberia, Aleksandra Zaryanova is a former weightlifter and bodybuilder who turned
+      her back on athletics to fight with local defense forces and protect her home. Her particle cannon
+      can fire a short-range beam of destructive energy or an explosive charge that'll damage multiple
+      opponents, as well as emitting a particle barrier that'll shield her and absorb energy to increase
+      the cannon's power.
+    checked: '2027-01-02'
+  - evidence: maker
+    said_by: jeff-kaplan
+    source: gamereactor-kaplan
+    quote: And Zarya she plays really differently. I think she's a higher skill tank to play than Winston
+      or Reinhart. She has a really interesting resource mechanic where she can put a barrier either on herself
+      or an ally to protect them. As that barrier takes damage it charges up her main weapon and her primary
+      attack so she does more damage.
+    checked: '2027-01-02'
 influenced_by:
 - work: team-fortress-2
   support:
@@ -1594,6 +1613,19 @@ influenced_by:
       even more.
     checked: '2027-01-02'
     note: Straight after the quote above, on Winston.
+- person: tamara-bakhlycheva
+  entity: zarya
+  support:
+  - evidence: reported
+    source: gamesradar-real-life-inspiration
+    quote: Turns out even if I did that to my luscious locks right this second I wouldn't be the first,
+      as Zarya is actually based on Tamara Bakhlycheva, one of Blizzard's 3D artists.
+    checked: '2027-01-02'
+    note: The writer is talking about cutting one's hair short and dyeing it pink.
+  - evidence: reported
+    source: gameranx-zarya
+    quote: Ever wondered about Overwatch’s new playable character Zarya? Blizzard has revealed that she's based on one of their own artists, Tamara Bakhlycheva.
+    checked: '2027-01-02'
 nothing_found:
 - name: Competitive seasons
   searched: '2027-01-02'
