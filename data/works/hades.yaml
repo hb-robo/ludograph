@@ -54,7 +54,9 @@ uses:
     note: Why whole rooms are made by hand.
   - evidence: inferred
     source: kotaku-hades-levels
-    quote: combined and recombined each time you play
+    quote: Despite that creeping familiarity, however, Hades' various rooms—combined and recombined each
+      time you play—rarely wear out their welcome.
+    checked: '2027-01-02'
     note: On the game's rooms.
 - concept: persistent-upgrades
   support:

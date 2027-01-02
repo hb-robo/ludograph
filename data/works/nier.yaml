@@ -23,5 +23,8 @@ uses:
   support:
   - evidence: inferred
     source: kotaku-nier-macho
-    quote: the slender, younger hero
+    quote: Nier Replicant has only been released in Japan. The PS3's international version features the
+      older, macho hero of Nier Gestalt. The younger protagonist, however, does appear as part of downloadable
+      content in the West.
+    checked: '2027-01-02'
     note: The hero of the Japanese PlayStation 3 version, against the older one sold abroad.
