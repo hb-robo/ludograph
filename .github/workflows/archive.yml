@@ -1,5 +1,7 @@
 # Finds or makes a Wayback Machine copy of each source, and prints the links.
 # New copies need the secret WAYBACK_KEY; without it, only existing ones are checked.
+# On a pull request, a run repeats what earlier runs settled and asks only about the rest.
+# A run started by hand asks about everything again.
 name: archive
 on:
   pull_request:
@@ -7,7 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: archive
+concurrency:
+  group: archive-${{ github.ref }}
+  cancel-in-progress: true  # what the stopped run settled is kept
 jobs:
   archive:
     runs-on: ubuntu-latest
@@ -16,9 +20,20 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.14"  # the first that can read zstd, which some copies are saved in
       - run: pip install -e .
-      - run: stemma archive | tee "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache/restore@v4
+        if: github.event_name == 'pull_request'
+        with:
+          path: build/archive.json
+          key: archive-${{ hashFiles('src/stemma/archive.py', 'src/stemma/quotes.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: archive-${{ hashFiles('src/stemma/archive.py', 'src/stemma/quotes.py') }}-
+      - run: stemma archive --memory build/archive.json | tee "$GITHUB_STEP_SUMMARY"
         shell: bash  # so that a crash is not hidden by the pipe
         env:
           WAYBACK_KEY: ${{ secrets.WAYBACK_KEY }}
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('build/archive.json') != ''
+        with:
+          path: build/archive.json
+          key: archive-${{ hashFiles('src/stemma/archive.py', 'src/stemma/quotes.py') }}-${{ github.run_id }}-${{ github.run_attempt }}

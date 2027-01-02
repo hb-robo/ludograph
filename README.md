@@ -236,7 +236,7 @@ Interviews and reviews are worth adding on their own, before anyone has pulled c
   - [hades, dead-cells]
 ```
 - **An empty comparison is recorded but has no weight.** If the critic says *how* the works are alike, tag that concept on both and cite the review.
-- **Save a copy with the [Wayback Machine](https://web.archive.org/save)** and put its address in `archived`. Open it first: paywalled pages are often saved as a login screen, and some publishers block the archive entirely. When a pull request changes the sources, the `archive` job on GitHub looks for a copy of each one, confirms it by finding our quotes in it, and prints the link to add. It makes new copies if the repository has a `WAYBACK_KEY` secret.
+- **Save a copy with the [Wayback Machine](https://web.archive.org/save)** and put its address in `archived`. Open it first: paywalled pages are often saved as a login screen, and some publishers block the archive entirely. When a pull request changes the sources, the `archive` job on GitHub looks for a copy of each one, confirms it by finding our quotes in it, and prints the link to add. It makes new copies if the repository has a `WAYBACK_KEY` secret, which is the two [archive.org keys](https://archive.org/account/s3.php) joined as `access:secret`. Later pushes only ask about sources that are new, changed or not settled yet. To ask about all of them again, start the job by hand.
 - **Quote the sentence a claim rests on** in the claim's `quote`, up to 300 characters. `check` lists claims that cite a paywalled source with neither a quote nor a saved copy.
 - **Link to the source and describe it.** Don't paste the text in, because it belongs to whoever published it.
 
