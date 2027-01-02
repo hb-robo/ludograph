@@ -324,6 +324,18 @@ def test_a_studio_credit_does_not_say_who_it_was():
     assert said("studio", "maker", credit("studio", ["x"]), credit("artist")) == []
 
 
+def test_a_studio_speaks_for_itself_except_on_a_part_credited_to_someone():
+    def found(*credits):
+        a = work("a", Uses(concept="x", support=[says("maker", "studio")]), makers=credits)
+        g = graph([a], [concept("x")], ["artist"])
+        g.makers["studio"] = Maker(id="studio", name="Studio", studio=True)
+        return problems(g)
+
+    assert found(credit("studio"), credit("artist")) == []
+    assert "'team'" in found(credit("studio"), credit("artist", ["x"]))[0]
+    assert "'reported'" in found(credit("artist"))[0]  # a studio that isn't on the work
+
+
 def test_only_a_lead_or_sole_author_speaks_for_the_whole_work():
     def found(maker, **fields):
         link = influence("b", support=[says("maker", "m")], **fields)

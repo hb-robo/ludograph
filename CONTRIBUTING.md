@@ -115,7 +115,12 @@ Gaps don't block a merge. Hidden ones do. A work with no maker interview can be 
 Work out what changed first, then search for who made each change and why. Searching for the season's influences directly mostly finds critics' comparisons, which can't establish one.
 1. **Set up.** Name the branch `add-<work>-<version>` and edit the work's existing file.
 2. **Pin down the version.** Find a source for its date, and check what the game was called and who led it then. Season numbers can restart, so make sure each source means the same one.
-3. **List what changed** since the version just before it, even if that one isn't in the data. Use patch notes, the makers' posts and reviews from the time. Include what was added, reworked or removed: characters, modes, rules and systems. Skip bug fixes and number changes, unless a source explains the idea behind one.
+3. **List what changed** since the version just before it, even if that one isn't in the data. Use patch notes, the makers' posts and reviews from the time. Include:
+   - every character or mode that was added or removed
+   - any other change that gives the game or a character a concept, or takes one away, even for a while. When Overwatch's Cassidy had a homing grenade for a time, that is a concept with a `since` and an `until`.
+   - any other change that a source you read says drew from another work or maker
+
+   Leave out the rest, such as number changes and bug fixes, even if a source explains them. Losing that detail is fine. Don't search for those changes, and don't list them as "not searched" or as gaps.
 4. **Search for each change.** Look in the five places in step 3 for this version, then search by name, with the changes as your list. In `nothing_found`, give each of them this `version`, once point 6 lists it. The same rules say when to stop.
 5. **Record only what changed,** following steps 4 to 7. Use [`since` and `until`](README.md#versions-and-remakes): something removed has the version before as its `until`. Consider each concept for the changes only, and leave the work's `considered` date as it is.
 6. **List the version only if a claim starts or ends in it.** If none does, add the sources you read and say so in the pull request. Name the empty searches there too, because `nothing_found` can't point to a version that isn't listed. That is a finished result.

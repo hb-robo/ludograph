@@ -202,7 +202,7 @@ Every claim has a `support` list with one entry per source. The best grade count
 - **A quote counts once it is `checked`.** Save the page, run `stemma quotes <source> <file>`, and give the date it matched. Only spacing and the style of quote marks may differ. Until then `maker` and `team` count as `reported`. Never check a quote against a summary of the page.
 - **A report or a critic's reading needs a second, independent source.** Until it has one, the page marks it "single source" and `stemma check` lists it. A source that repeats another, or has the same author, isn't independent. The word of the people on the work is enough by itself, and so are its credits and code. A second source doesn't change the grade.
 - **`maker` and `team` need `said_by` and a `quote`.** Keep the quote in its own language and put the English in `translation`. The speaker has to be credited on the work.
-- **Only whoever made a part speaks as its `maker`.** For the work as a whole, that is a sole author or someone whose credit says `led: true`, such as a director. They also speak for parts nobody is credited with, but on someone else's part they are `team`.
+- **Only whoever made a part speaks as its `maker`.** For the work as a whole, that is a sole author, the [studio itself](#crediting-makers) or someone whose credit says `led: true`, such as a director. They also speak for parts nobody is credited with, but on someone else's part they are `team`.
 - **A work doesn't need a lead.** If a flat team made it together, mark each of them `led: true`, and any of them can speak for the whole work. If no source says how they worked, mark nobody, and they all speak as `team`.
 - **`code` needs a source of kind `code`.** Cite both works' files and put what you found in `note`. A fork can also rest on what somebody says, graded as usual.
 - **`reported` or `inferred`?** Ask whether the speaker is passing on something they learned about the making, or describing what they see in the work.
@@ -307,7 +307,7 @@ When a later work takes `oversized-weapon` from this one, the influence leads ba
   They are text, not makers, so nobody has to know who each one is. Search finds them, and `stemma` never links two works through them.
 - **Move someone from `crew` to `makers` when a source says what they did or ties them to another work.** They can stay in the list as well. A role that only comes from the heading of a long list isn't enough.
 - **Credits may list names without roles.** Leave `role` out, and the page says that the credits give none.
-- **A studio credit means somebody there, but we don't know who.** Someone from the studio speaks as `team` until they are credited by name. A statement the studio signs itself is `maker`.
+- **A studio credit means somebody there, but we don't know who.** Someone from the studio speaks as `team` until they are credited by name. What the studio says itself, in a manual, patch notes or an unsigned post, is `maker`, except on a part credited to somebody by name, where it is `team`. For that, its entry in `data/makers.yaml` needs `studio: true`.
 
 ## adding a work
 [CONTRIBUTING.md](CONTRIBUTING.md) is the procedure: what to do in which order, how far to go, and when a work is finished. It also covers adding a season or characters to a work that is already here. The sections above are the rules it relies on.

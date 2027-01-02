@@ -565,8 +565,8 @@ def _origin_problems(where: str, work: Work, origin: Origin) -> list[str]:
 def _speaker_problems(graph: Graph, work: Work) -> list[str]:
     """First-hand claims have to come from someone credited on the work.
 
-    Only whoever made a part speaks as its maker. A sole author or a lead speaks for
-    the work as a whole, and for parts that are not credited to anybody else.
+    Only whoever made a part speaks as its maker. A sole author, a lead or the studio
+    speaks for the work as a whole, and for parts that are not credited to anybody else.
 
     Roles can change hands. What counts is who held them when the thing came in, or
     anyone who ever did if nobody says when that was.
@@ -582,7 +582,8 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
         return start == -math.inf or first <= start <= last
 
     def leads(claim: Claim, who: str) -> bool:
-        return any(c.maker == who and (c.led or c.concepts == "all") and then(claim, c)
+        studio = who in graph.makers and graph.makers[who].studio
+        return any(c.maker == who and (studio or c.led or c.concepts == "all") and then(claim, c)
                    for c in work.makers)
 
     def is_maker(claim: Claim, who: str, concept: str) -> bool:
@@ -598,7 +599,7 @@ def _speaker_problems(graph: Graph, work: Work) -> list[str]:
             return is_maker(claim, who, claim.concept), f"who '{claim.concept}' is credited to"
         if isinstance(claim, Element):
             return is_maker(claim, who, claim.here), f"who '{claim.here}' is credited to"
-        needed = "its sole author or a lead"
+        needed = "its sole author, a lead or its studio"
         if work.span(claim)[0] > -math.inf:
             needed += " at the time"
         if isinstance(claim, (PartLink, Depiction, Version, Unreleased)):
